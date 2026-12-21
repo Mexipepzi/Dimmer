@@ -18,3 +18,5 @@ Requirements: Windows 10 or 11, Windows PowerShell (powershell.exe; PowerShell 7
 Installation: extract the ZIP, double-click Dimmer-Setup.cmd and confirm. Re-running the setup updates the program and keeps your settings.
 
 Note: the setup script is not code-signed, so Windows SmartScreen may show a warning.
+
+And yes, it is coded with the help of Claude. I am still learning and i hope some day i can do it by myselve.
