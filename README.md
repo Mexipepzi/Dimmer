@@ -11,11 +11,12 @@ Color adjustments: saturation, contrast, gamma, color temperature, presets (Stan
 Night mode with warmer colors and optional evening dimming on a schedule
 Dimming after a period of inactivity, optionally skipped in full-screen mode
 Languages: German, English, French, Spanish, Turkish, Polish
+Update notice: Dimmer checks GitHub for a new version and updates itself with one click (can be turned off)
 Installs per user, no administrator rights needed, and can be uninstalled from Windows Settings
 
 Requirements: Windows 10 or 11, Windows PowerShell (powershell.exe; PowerShell 7 is not supported)
 
-Installation: extract the ZIP, double-click Dimmer-Setup.cmd and confirm. Re-running the setup updates the program and keeps your settings.
+Installation: extract the ZIP, double-click Dimmer-Setup.cmd and confirm. Re-running the setup updates the program, keeps your settings and removes the old version completely.
 
 Note: the setup script is not code-signed, so Windows SmartScreen may show a warning.
 

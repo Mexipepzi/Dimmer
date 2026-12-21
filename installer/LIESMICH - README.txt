@@ -12,7 +12,10 @@ Installieren
 Das Symbol ist unten rechts neben der Uhr, manchmal hinter dem kleinen Pfeil.
 Rechtsklick auf das Symbol öffnet das Menü mit den Einstellungen.
 
-Aktualisieren: das neue Setup einfach nochmal starten. Einstellungen bleiben.
+Aktualisieren: Gibt es eine neue Version, zeigt der Dimmer einen Hinweis mit dem
+Knopf "Jetzt aktualisieren" (abschaltbar unter Einstellungen > System). Oder das
+neue Setup von Hand starten. Die Einstellungen bleiben, die alte Version wird
+dabei vollständig entfernt.
 Deinstallieren: Windows-Einstellungen > Apps > Dimmer > Deinstallieren.
 
 Voraussetzung: Windows 10 oder 11. Administratorrechte sind nicht nötig.
@@ -30,7 +33,9 @@ Install
 The icon is at the bottom right next to the clock, sometimes behind the small arrow.
 Right-click the icon to open the menu with the settings.
 
-Update: just run the new setup again. Your settings are kept.
+Update: When a new version is out, Dimmer shows a notice with an "Update now"
+button (can be turned off under Settings > System). Or run the new setup by hand.
+Your settings are kept and the old version is removed completely.
 Uninstall: Windows Settings > Apps > Dimmer > Uninstall.
 
 Requires Windows 10 or 11. Administrator rights are not needed.

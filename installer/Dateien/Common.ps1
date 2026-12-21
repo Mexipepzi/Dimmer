@@ -13,6 +13,7 @@ $texts = @{
         removed      = "Der Dimmer wurde entfernt."
         notInstalled = "Der Dimmer ist von hier aus nicht installiert."
         failed       = "Das hat nicht geklappt."
+        cleaned      = "Die alte Version wurde vollständig entfernt:`r`n{0}"
     }
     en = @{
         askInstall   = "Install Dimmer?`r`n`r`nFolder: {0}"
@@ -25,6 +26,7 @@ $texts = @{
         removed      = "Dimmer has been removed."
         notInstalled = "Dimmer is not installed from here."
         failed       = "That did not work."
+        cleaned      = "The old version has been removed completely:`r`n{0}"
     }
     fr = @{
         askInstall   = "Installer Dimmer ?`r`n`r`nDossier : {0}"
@@ -37,6 +39,7 @@ $texts = @{
         removed      = "Dimmer a été supprimé."
         notInstalled = "Dimmer n'est pas installé depuis cet emplacement."
         failed       = "Cela n'a pas marché."
+        cleaned      = "L'ancienne version a été entièrement supprimée :`r`n{0}"
     }
     es = @{
         askInstall   = "¿Instalar Dimmer?`r`n`r`nCarpeta: {0}"
@@ -49,6 +52,7 @@ $texts = @{
         removed      = "Dimmer se ha eliminado."
         notInstalled = "Dimmer no está instalado desde aquí."
         failed       = "No ha funcionado."
+        cleaned      = "La versión antigua se ha eliminado por completo:`r`n{0}"
     }
     tr = @{
         askInstall   = "Dimmer kurulsun mu?`r`n`r`nKlasör: {0}"
@@ -61,6 +65,7 @@ $texts = @{
         removed      = "Dimmer kaldırıldı."
         notInstalled = "Dimmer buradan kurulmamış."
         failed       = "Bu işe yaramadı."
+        cleaned      = "Eski sürüm tamamen kaldırıldı:`r`n{0}"
     }
     pl = @{
         askInstall   = "Zainstalować Dimmer?`r`n`r`nFolder: {0}"
@@ -73,6 +78,7 @@ $texts = @{
         removed      = "Dimmer został usunięty."
         notInstalled = "Dimmer nie jest stąd zainstalowany."
         failed       = "Nie udało się."
+        cleaned      = "Stara wersja została całkowicie usunięta:`r`n{0}"
     }
 }
 $language = [Globalization.CultureInfo]::CurrentUICulture.TwoLetterISOLanguageName
@@ -91,14 +97,76 @@ function Show-Text([string]$text, [string]$icon) { if ($Quiet) { Write-Output $t
 
 function Confirm-Text([string]$text) { $Quiet -or (Show-Box $text 'YesNo' 'Question') -eq 'Yes' }
 
-# Der Dimmer muss selbst beendet werden, nur dann stellt er Helligkeit und Farben zurück
-function Wait-DimmerClosed([string]$name) {
-    while ($true) {
-        $handle = $null
-        if (-not [Threading.Mutex]::TryOpenExisting($name, [ref]$handle)) { return $true }
-        $handle.Dispose()
+function Test-DimmerRunning([string]$name) {
+    $handle = $null
+    if (-not [Threading.Mutex]::TryOpenExisting($name, [ref]$handle)) { return $false }
+    $handle.Dispose()
+    $true
+}
+
+# Der Dimmer muss sich selbst beenden, nur dann stellt er Helligkeit und Farben zurück.
+# Ab Version 1.2.0 macht er das auf ein Signal hin, ältere Versionen muss man von Hand beenden.
+function Wait-DimmerClosed([string]$name, [string]$quit) {
+    if (-not (Test-DimmerRunning $name)) { return $true }
+    $signal = $null
+    if ([Threading.EventWaitHandle]::TryOpenExisting($quit, [ref]$signal)) {
+        [void]$signal.Set()
+        $signal.Dispose()
+        for ($i = 0; $i -lt 100 -and (Test-DimmerRunning $name); $i++) { Start-Sleep -Milliseconds 200 }
+    }
+    while (Test-DimmerRunning $name) {
         if ($Quiet -or (Show-Box (Get-Text 'running') 'RetryCancel' 'Information') -ne 'Retry') { return $false }
         Start-Sleep -Milliseconds 500
+    }
+    Start-Sleep -Milliseconds 300     # PowerShell des alten Dimmers kurz zu Ende laufen lassen
+    $true
+}
+
+function Get-FullPath([string]$path) {
+    if (-not $path) { return $null }
+    try { [IO.Path]::GetFullPath($path).TrimEnd('\') } catch { $null }
+}
+
+function Test-SamePath([string]$a, [string]$b) {
+    $a = Get-FullPath $a
+    $b = Get-FullPath $b
+    [bool]($a -and $b -and [string]::Equals($a, $b, [StringComparison]::OrdinalIgnoreCase))
+}
+
+# Pfad einer Dimmer.ps1 in einer Befehlszeile, sonst $null
+function Get-ScriptPath([string]$text) {
+    if ($text -match '"([^"]*\\Dimmer\.ps1)"') { return $Matches[1] }
+    if ($text -match '([^\s"]*\\Dimmer\.ps1)') { return $Matches[1] }
+    $null
+}
+
+# Verknüpfungen in einem Ordner, die eine Dimmer.ps1 starten: Path = Verknüpfung, Script = Dimmer.ps1
+function Get-DimmerShortcuts([string]$folder, [switch]$Recurse) {
+    if (-not $folder -or -not (Test-Path -LiteralPath $folder)) { return }
+    $shell = New-Object -ComObject WScript.Shell
+    foreach ($file in @(Get-ChildItem -LiteralPath $folder -Filter '*.lnk' -File -Recurse:$Recurse -ErrorAction SilentlyContinue)) {
+        try { $link = $shell.CreateShortcut($file.FullName) } catch { continue }
+        $script = Get-ScriptPath ($link.TargetPath + ' ' + $link.Arguments)
+        if ($script) { [pscustomobject]@{ Path = $file.FullName; Script = $script } }
+    }
+}
+
+# Werte im Autostart, die eine Dimmer.ps1 starten: Name, Script
+function Get-DimmerRunValues([string]$key) {
+    $values = Get-ItemProperty -Path $key -ErrorAction SilentlyContinue
+    if (-not $values) { return }
+    foreach ($p in $values.PSObject.Properties) {
+        if (@('PSPath', 'PSParentPath', 'PSChildName', 'PSDrive', 'PSProvider') -contains $p.Name -or $p.Value -isnot [string]) { continue }
+        $script = Get-ScriptPath $p.Value
+        if ($script) { [pscustomobject]@{ Name = $p.Name; Script = $script } }
+    }
+}
+
+# Reste von Updates im Temp-Ordner, außer dem Ordner, aus dem gerade installiert wird
+function Remove-UpdateLeftovers([string]$keep) {
+    foreach ($d in @(Get-ChildItem -LiteralPath $env:TEMP -Directory -Filter 'Dimmer-Update-*' -ErrorAction SilentlyContinue)) {
+        if ($keep -and (Get-FullPath $keep).StartsWith($d.FullName + '\', [StringComparison]::OrdinalIgnoreCase)) { continue }
+        Remove-Item -LiteralPath $d.FullName -Recurse -Force -ErrorAction SilentlyContinue
     }
 }
 

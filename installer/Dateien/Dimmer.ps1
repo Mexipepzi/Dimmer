@@ -32,6 +32,7 @@ namespace Dimmer
 
 public static class Program
 {
+    public const string Version = "1.2.0";      // muss zu Version.txt passen
     internal static string BaseDir;
     internal static string AutostartCommand;
 
@@ -1731,7 +1732,133 @@ IGNORUJ OSZCZĘDZANIE ENERGII
 , économie d'énergie
 , ahorro de energía
 , enerji tasarrufu
-, oszczędzanie energii";
+, oszczędzanie energii
+NACH UPDATES SUCHEN
+CHECK FOR UPDATES
+CHERCHER DES MISES À JOUR
+BUSCAR ACTUALIZACIONES
+GÜNCELLEMELERİ DENETLE
+SZUKAJ AKTUALIZACJI
+Dimmer – Update
+Dimmer – Update
+Dimmer – Mise à jour
+Dimmer – Actualización
+DIMMER – GÜNCELLEME
+Dimmer – Aktualizacja
+UPDATE VERFÜGBAR
+UPDATE AVAILABLE
+MISE À JOUR DISPONIBLE
+ACTUALIZACIÓN DISPONIBLE
+GÜNCELLEME VAR
+DOSTĘPNA AKTUALIZACJA
+NEU: VERSION {0}
+NEW: VERSION {0}
+NOUVEAU : VERSION {0}
+NUEVA: VERSIÓN {0}
+YENİ: SÜRÜM {0}
+NOWA: WERSJA {0}
+DEINE VERSION: {0}
+YOUR VERSION: {0}
+TA VERSION : {0}
+TU VERSIÓN: {0}
+SENİN SÜRÜMÜN: {0}
+TWOJA WERSJA: {0}
+DEINE EINSTELLUNGEN BLEIBEN ERHALTEN.
+YOUR SETTINGS ARE KEPT.
+TES RÉGLAGES SONT CONSERVÉS.
+TUS AJUSTES SE CONSERVAN.
+AYARLARIN KORUNUR.
+TWOJE USTAWIENIA ZOSTANĄ ZACHOWANE.
+DER DIMMER STARTET DANACH VON SELBST NEU.
+DIMMER RESTARTS BY ITSELF AFTERWARDS.
+DIMMER REDÉMARRE TOUT SEUL ENSUITE.
+DIMMER SE REINICIA SOLO DESPUÉS.
+DIMMER ARDINDAN KENDİLİĞİNDEN YENİDEN BAŞLAR.
+DIMMER POTEM SAM URUCHOMI SIĘ PONOWNIE.
+JETZT AKTUALISIEREN
+UPDATE NOW
+METTRE À JOUR
+ACTUALIZAR AHORA
+ŞİMDİ GÜNCELLE
+AKTUALIZUJ TERAZ
+SPÄTER
+LATER
+PLUS TARD
+MÁS TARDE
+SONRA
+PÓŹNIEJ
+WAS IST NEU?
+WHAT'S NEW?
+QUOI DE NEUF ?
+¿QUÉ HAY DE NUEVO?
+NELER YENİ?
+CO NOWEGO?
+ZUR DOWNLOAD-SEITE
+OPEN DOWNLOAD PAGE
+PAGE DE TÉLÉCHARGEMENT
+PÁGINA DE DESCARGA
+İNDİRME SAYFASI
+STRONA POBIERANIA
+AUTOMATISCH SUCHEN: EINSTELLUNGEN > SYSTEM.
+AUTOMATIC CHECK: SETTINGS > SYSTEM.
+RECHERCHE AUTOMATIQUE : RÉGLAGES > SYSTÈME.
+BÚSQUEDA AUTOMÁTICA: AJUSTES > SISTEMA.
+OTOMATİK DENETİM: AYARLAR > SİSTEM.
+AUTOMATYCZNE SZUKANIE: USTAWIENIA > SYSTEM.
+LÄDT HERUNTER …
+DOWNLOADING …
+TÉLÉCHARGEMENT …
+DESCARGANDO …
+İNDİRİLİYOR …
+POBIERANIE …
+HAT NICHT GEKLAPPT. BITTE SPÄTER NOCHMAL VERSUCHEN.
+THAT DID NOT WORK. PLEASE TRY AGAIN LATER.
+ÇA N'A PAS MARCHÉ. RÉESSAIE PLUS TARD.
+NO HA FUNCIONADO. VUELVE A INTENTARLO MÁS TARDE.
+OLMADI. LÜTFEN SONRA TEKRAR DENE.
+NIE UDAŁO SIĘ. SPRÓBUJ PONOWNIE PÓŹNIEJ.
+Nach Updates suchen
+Check for updates
+Rechercher des mises à jour
+Buscar actualizaciones
+Güncellemeleri denetle
+Szukaj aktualizacji
+Update auf {0} installieren …
+Install update {0} …
+Installer la mise à jour {0} …
+Instalar la actualización {0} …
+{0} güncellemesini kur …
+Zainstaluj aktualizację {0} …
+Du hast die neueste Version ({0}).
+You have the latest version ({0}).
+Tu as la dernière version ({0}).
+Tienes la última versión ({0}).
+En yeni sürüm sende ({0}).
+Masz najnowszą wersję ({0}).
+Konnte nicht nach Updates suchen. Bist du mit dem Internet verbunden?
+Could not check for updates. Are you connected to the internet?
+Impossible de chercher des mises à jour. Es-tu connecté à Internet ?
+No se pudo buscar actualizaciones. ¿Tienes conexión a internet?
+Güncellemeler denetlenemedi. İnternete bağlı mısın?
+Nie udało się sprawdzić aktualizacji. Czy masz połączenie z internetem?
+Version {0} ist da. Zum Aktualisieren hier klicken.
+Version {0} is available. Click here to update.
+La version {0} est disponible. Clique ici pour mettre à jour.
+La versión {0} está disponible. Haz clic aquí para actualizar.
+{0} sürümü çıktı. Güncellemek için buraya tıkla.
+Wersja {0} jest dostępna. Kliknij tutaj, aby zaktualizować.
+Der Dimmer ist jetzt auf Version {0}.
+Dimmer is now on version {0}.
+Dimmer est maintenant en version {0}.
+Dimmer ya está en la versión {0}.
+Dimmer artık {0} sürümünde.
+Dimmer ma teraz wersję {0}.
+BITTE DEN DIMMER OHNE ADMINRECHTE STARTEN.
+PLEASE START DIMMER WITHOUT ADMIN RIGHTS.
+LANCE DIMMER SANS DROITS D'ADMINISTRATEUR.
+INICIA DIMMER SIN DERECHOS DE ADMINISTRADOR.
+DIMMER'I YÖNETİCİ HAKLARI OLMADAN BAŞLAT.
+URUCHOM DIMMER BEZ UPRAWNIEŃ ADMINISTRATORA.";
 }
 
 // ================================================================ Einstellungen
@@ -1763,6 +1890,8 @@ class Settings
     public string Language = "de";
     public bool IgnoreSaver = false;    // auch im Energiesparmodus von selbst dimmen
     public bool FirstRun;               // es gab noch keine Dimmer.ini, wird nicht gespeichert
+    public bool UpdateCheck = true;     // regelmäßig auf GitHub nach einer neuen Version suchen
+    public string SeenVersion = "";     // Version, die die Dimmer.ini zuletzt geschrieben hat
     public string TrayName = "Dimmer";
     public string IconNormal = "";
     public string IconDim = "";
@@ -1863,6 +1992,8 @@ class Settings
                 case "inaktiv": if (int.TryParse(val, out n)) s.IdleMinutes = Clamp(n, 0, 60); break;
                 case "vollbildausnahme": s.SkipFullscreen = val == "1"; break;
                 case "sanft": s.Fade = val == "1"; break;
+                case "updatespruefen": s.UpdateCheck = val == "1"; break;
+                case "version": s.SeenVersion = val; break;
                 case "bildschirm":
                     var f = val.Split('|');
                     int fn, fd;
@@ -1896,6 +2027,7 @@ class Settings
     {
         var sb = new StringBuilder();
         sb.Append("# " + Lang.T("Einstellungen für den Dimmer – am einfachsten über Rechtsklick auf das Symbol -> Einstellungen ändern") + "\r\n\r\n");
+        sb.Append("Version=" + Program.Version + "\r\n");
         sb.Append("Sprache=" + Language + "\r\n");
         sb.Append("EnergiesparmodusUeberschreiben=" + (IgnoreSaver ? 1 : 0) + "\r\n");
         sb.Append("Methode=" + Mode + "\r\n");
@@ -1918,6 +2050,7 @@ class Settings
         foreach (var l in Levels) sb.Append("Bildschirm=" + l.Key + "|" + l.Value[0] + "|" + l.Value[1] + "\r\n");
         foreach (var l in ScreenColors) sb.Append("BildschirmFarben=" + l.Key + "|" + string.Join("|", l.Value) + "\r\n");
         sb.Append("Autostart=" + (Autostart ? "1" : "0") + "\r\n");
+        sb.Append("UpdatesPruefen=" + (UpdateCheck ? 1 : 0) + "\r\n");
         sb.Append("Name=" + TrayName + "\r\n");
         sb.Append("BildNormal=" + IconNormal + "\r\n");
         sb.Append("BildGedimmt=" + IconDim + "\r\n\r\n");
@@ -4483,7 +4616,7 @@ class SettingsForm : TermForm
     static readonly int[] IdleMinutes = { 0, 1, 2, 5, 10, 15, 30, 60 };
     static readonly string[] IdleNames = { "AUS", "1 MINUTE", "2 MINUTEN", "5 MINUTEN", "10 MINUTEN", "15 MINUTEN", "30 MINUTEN", "60 MINUTEN" };
 
-    const int W = 760, H = 592, PW = 712;      // Fenster, Breite eines Reiters
+    const int W = 760, H = 616, PW = 712;      // Fenster, Breite eines Reiters
     const string ColorHint = "WIRD SOFORT ANGEZEIGT. GILT FÜR ALLE BILDSCHIRME.";
     const string OwnHint = "WIRD SOFORT ANGEZEIGT. GILT NUR FÜR DIESEN BILDSCHIRM.";
     const string MixedHint = "VERSCHIEDENE SÄTTIGUNG BRAUCHT MEHR STROM UND KANN LEICHT RUCKELN.";
@@ -4498,7 +4631,7 @@ class SettingsForm : TermForm
     TermValue colorScreen, preset, saturation, contrast, mid, temp;
     TermValue night, nightFrom, nightTo, nightWarm, evening, eveningFrom, eveningTo, eveningLevel;
     LanguageBox language;
-    TermValue autostart, ignoreSaver;
+    TermValue autostart, ignoreSaver, updates;
     TermButton sameAsAll, sameColors;
     TermField nameField;
     Label hotHint, boostHint, colorHint;
@@ -4511,6 +4644,7 @@ class SettingsForm : TermForm
         S = current.Clone();
         Icon = icon;
         StartPosition = FormStartPosition.CenterScreen;
+        Text += "   " + Program.Version;
 
         BuildHeader();
         tabs = new TermTabs(new[] { "HELLIGKEIT", "AUTOMATISCH", "FARBEN", "UHRZEIT", "SYSTEM" }, 24, 190, PW, 26);
@@ -4567,7 +4701,7 @@ class SettingsForm : TermForm
     {
         var p = new Panel();
         p.Location = new Point(24, 230);
-        p.Size = new Size(PW, 306);
+        p.Size = new Size(PW, 330);
         p.BackColor = Theme.Bg;
         pages.Add(p);
         Controls.Add(p);
@@ -4842,27 +4976,28 @@ class SettingsForm : TermForm
         language.ValueChanged += (s, e) => { Collect(); DialogResult = DialogResult.Retry; };
         autostart = Choice(p, "MIT WINDOWS STARTEN", OffOn, S.Autostart ? 1 : 0, 0, 28, PW);
         ignoreSaver = Choice(p, "ENERGIESPARMODUS ÜBERSCHREIBEN", OffOn, S.IgnoreSaver ? 1 : 0, 0, 53, PW);
+        updates = Choice(p, "NACH UPDATES SUCHEN", OffOn, S.UpdateCheck ? 1 : 0, 0, 78, PW);
 
         string[] labels = { "TASTE: DIMMEN AN / AUS", "TASTE: HELLER", "TASTE: DUNKLER" };
         for (int i = 0; i < 3; i++)
         {
             int slot = i;
-            p.Controls.Add(new TermLeader(labels[i], 0, 80 + i * 28, 460, 26));
-            var b = new TermButton(HotkeyWindow.Describe(S.Keys[i]).ToUpperInvariant(), 466, 80 + i * 28, 246, 26);
+            p.Controls.Add(new TermLeader(labels[i], 0, 105 + i * 28, 460, 26));
+            var b = new TermButton(HotkeyWindow.Describe(S.Keys[i]).ToUpperInvariant(), 466, 105 + i * 28, 246, 26);
             b.Click += (s, e) => { if (capturing != slot) StartCapture(slot); };
             b.LostFocus += (s, e) => StopCapture();
             hotButtons[i] = b;
             p.Controls.Add(b);
         }
-        hotHint = Theme.MakeLabel("", Theme.Muted, 0, 163);
+        hotHint = Theme.MakeLabel("", Theme.Muted, 0, 188);
         p.Controls.Add(hotHint);
 
-        p.Controls.Add(new TermLeader("NAME DES SYMBOLS", 0, 184, 460, 26));
-        nameField = new TermField(S.TrayName, 466, 184, 246, 26);
+        p.Controls.Add(new TermLeader("NAME DES SYMBOLS", 0, 209, 460, 26));
+        nameField = new TermField(S.TrayName, 466, 209, 246, 26);
         p.Controls.Add(nameField);
 
-        IconRow(p, "SYMBOL NORMAL", 216, true);
-        IconRow(p, "SYMBOL GEDIMMT", 256, false);
+        IconRow(p, "SYMBOL NORMAL", 241, true);
+        IconRow(p, "SYMBOL GEDIMMT", 281, false);
     }
 
     void IconRow(Panel p, string label, int y, bool normal)
@@ -4972,8 +5107,259 @@ class SettingsForm : TermForm
         S.Autostart = autostart.Value == 1;
         S.Language = Lang.Codes[language.Value];
         S.IgnoreSaver = ignoreSaver.Value == 1;
+        S.UpdateCheck = updates.Value == 1;
         string name = nameField.Box.Text.Trim();
         S.TrayName = name.Length > 0 ? name : "Dimmer";
+    }
+}
+
+// ================================================================ Updates über GitHub
+class Release
+{
+    public string Version;      // ohne "v", z. B. 1.2.0
+    public string Page;         // Seite des Release mit der Beschreibung
+    public string Zip;          // Dimmer-Setup.zip, null = keine Datei dabei
+    public string Sha256;       // Prüfsumme laut GitHub, null = unbekannt
+}
+
+static class Updater
+{
+    const string Repo = "Mexipepzi/Dimmer";
+    const string Api = "https://api.github.com/repos/" + Repo + "/releases/latest";
+    const string Site = "https://github.com/" + Repo + "/";
+    public const string LatestPage = Site + "releases/latest";
+    const string TempPrefix = "Dimmer-Update-";
+
+    // austauschbar für Tests
+    internal static Func<string> Fetch = FetchReal;
+
+    static Updater()
+    {
+        // Windows PowerShell nimmt TLS 1.2 nicht überall von selbst, GitHub verlangt es
+        try { System.Net.ServicePointManager.SecurityProtocol |= (System.Net.SecurityProtocolType)3072; }
+        catch (NotSupportedException) { }
+    }
+
+    static string FetchReal()
+    {
+        var req = (System.Net.HttpWebRequest)System.Net.WebRequest.Create(Api);
+        req.UserAgent = "Dimmer/" + Program.Version;
+        req.Accept = "application/vnd.github+json";
+        req.Timeout = 15000;
+        req.ReadWriteTimeout = 15000;
+        using (var resp = req.GetResponse())
+        using (var r = new StreamReader(resp.GetResponseStream(), Encoding.UTF8)) return r.ReadToEnd();
+    }
+
+    // Neueres Release als diese Version, sonst null. Wirft bei Netzwerkfehlern.
+    public static Release Newer()
+    {
+        var r = Parse(Fetch());
+        return r != null && IsNewer(r.Version, Program.Version) ? r : null;
+    }
+
+    internal static Release Parse(string json)
+    {
+        var root = new System.Web.Script.Serialization.JavaScriptSerializer().DeserializeObject(json) as Dictionary<string, object>;
+        if (root == null || Flag(root, "draft") || Flag(root, "prerelease")) return null;
+        string tag = Str(root, "tag_name");
+        if (tag.Length == 0) return null;
+
+        var r = new Release();
+        r.Version = tag.TrimStart('v', 'V');
+        r.Page = Str(root, "html_url");
+        if (!r.Page.StartsWith(Site, StringComparison.OrdinalIgnoreCase)) r.Page = LatestPage;
+        object list;
+        if (root.TryGetValue("assets", out list) && list is object[])
+            foreach (var o in (object[])list)
+            {
+                var a = o as Dictionary<string, object>;
+                if (a == null || !string.Equals(Str(a, "name"), "Dimmer-Setup.zip", StringComparison.OrdinalIgnoreCase)) continue;
+                string url = Str(a, "browser_download_url");
+                if (!url.StartsWith(Site + "releases/download/", StringComparison.OrdinalIgnoreCase)) continue;    // nur aus diesem Repository
+                r.Zip = url;
+                string digest = Str(a, "digest");
+                if (digest.StartsWith("sha256:", StringComparison.OrdinalIgnoreCase)) r.Sha256 = digest.Substring(7).ToLowerInvariant();
+                break;
+            }
+        return r;
+    }
+
+    static string Str(Dictionary<string, object> d, string key) { object v; return d.TryGetValue(key, out v) && v is string ? (string)v : ""; }
+    static bool Flag(Dictionary<string, object> d, string key) { object v; return d.TryGetValue(key, out v) && v is bool && (bool)v; }
+
+    // 1.10.0 ist neuer als 1.9.2; Zusätze wie "-beta" zählen nicht
+    internal static bool IsNewer(string candidate, string current)
+    {
+        Version a, b;
+        return ParseVersion(candidate, out a) && ParseVersion(current, out b) && a > b;
+    }
+
+    static bool ParseVersion(string s, out Version v)
+    {
+        v = null;
+        var m = System.Text.RegularExpressions.Regex.Match(s ?? "", @"^\d+(\.\d+){0,2}");
+        if (!m.Success) return false;
+        string t = m.Value;
+        while (t.Split('.').Length < 3) t += ".0";      // 1.2 = 1.2.0
+        return Version.TryParse(t, out v);
+    }
+
+    // Das Setup installiert nur ohne Administratorrechte (sonst landet der Dimmer beim Administrator)
+    public static bool Elevated()
+    {
+        try
+        {
+            var id = System.Security.Principal.WindowsIdentity.GetCurrent();
+            return new System.Security.Principal.WindowsPrincipal(id).IsInRole(System.Security.Principal.WindowsBuiltInRole.Administrator);
+        }
+        catch (Exception) { return false; }
+    }
+
+    // Lädt das Setup, prüft es und startet es. Läuft im Hintergrund. Wirft bei Fehlern.
+    // Das Setup wartet, bis sich der Dimmer beendet hat, und startet danach die neue Version.
+    internal static void Install(Release r)
+    {
+        string safe = System.Text.RegularExpressions.Regex.Replace(r.Version, @"[^0-9A-Za-z.\-]", "");
+        string dir = Path.Combine(Path.GetTempPath(), TempPrefix + safe);
+        if (Directory.Exists(dir)) Directory.Delete(dir, true);
+        Directory.CreateDirectory(dir);
+
+        string zip = Path.Combine(dir, "Dimmer-Setup.zip");
+        using (var web = new System.Net.WebClient())
+        {
+            web.Headers[System.Net.HttpRequestHeader.UserAgent] = "Dimmer/" + Program.Version;
+            web.DownloadFile(r.Zip, zip);
+        }
+        if (r.Sha256 != null && Hash(zip) != r.Sha256) throw new InvalidDataException("SHA-256");
+
+        string unpacked = Path.Combine(dir, "Setup");
+        System.IO.Compression.ZipFile.ExtractToDirectory(zip, unpacked);
+        string setup = null;
+        foreach (var f in Directory.GetFiles(unpacked, "Setup.ps1", SearchOption.AllDirectories))
+            if (File.Exists(Path.Combine(Path.GetDirectoryName(f), "Dimmer.ps1"))) { setup = f; break; }
+        if (setup == null) throw new FileNotFoundException("Setup.ps1");
+
+        var start = new ProcessStartInfo(Path.Combine(Environment.SystemDirectory, "conhost.exe"),
+            "powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File \"" + setup + "\" -Update -OldFolder \"" + Program.BaseDir.TrimEnd('\\') + "\"");
+        start.UseShellExecute = false;
+        start.WorkingDirectory = Path.GetDirectoryName(setup);
+        Process.Start(start);
+    }
+
+    static string Hash(string file)
+    {
+        using (var sha = System.Security.Cryptography.SHA256.Create())
+        using (var f = File.OpenRead(file))
+            return BitConverter.ToString(sha.ComputeHash(f)).Replace("-", "").ToLowerInvariant();
+    }
+
+    // Reste früherer Updates im Temp-Ordner
+    public static void CleanUp()
+    {
+        try
+        {
+            foreach (var d in Directory.GetDirectories(Path.GetTempPath(), TempPrefix + "*"))
+                try { Directory.Delete(d, true); } catch (IOException) { } catch (UnauthorizedAccessException) { }
+        }
+        catch (Exception) { }
+    }
+}
+
+// Hinweis auf eine neue Version. DialogResult.OK = das Setup läuft, der Dimmer soll sich beenden.
+class UpdateForm : TermForm
+{
+    readonly Release release;
+    readonly TermButton now, later;
+    readonly Label status;
+    bool busy;
+
+    public UpdateForm(Release r, Icon icon) : base("Dimmer – Update", 600, 316)
+    {
+        release = r;
+        Icon = icon;
+        StartPosition = FormStartPosition.CenterScreen;
+        TopMost = true;      // startet aus einem versteckten Fenster und läge sonst vielleicht dahinter
+
+        Controls.Add(new TermMoon(24, 44, 160, 130));
+        Controls.Add(Theme.MakeLabel("◆", Theme.Green, 204, 48));
+        Controls.Add(Theme.MakeLabel("UPDATE VERFÜGBAR", Theme.Fg, 222, 48));
+        string[] lines =
+        {
+            Lang.T("NEU: VERSION {0}", r.Version),
+            Lang.T("DEINE VERSION: {0}", Program.Version),
+            "",
+            "DEINE EINSTELLUNGEN BLEIBEN ERHALTEN.",
+            "DER DIMMER STARTET DANACH VON SELBST NEU."
+        };
+        for (int i = 0; i < lines.Length; i++) if (lines[i].Length > 0) Controls.Add(Theme.MakeLabel(lines[i], i == 0 ? Theme.Fg : Theme.Muted, 204, 78 + i * 18));
+
+        now = new TermButton(r.Zip != null ? "JETZT AKTUALISIEREN" : "ZUR DOWNLOAD-SEITE", 24, 200, 270, 40);
+        now.Primary = true;
+        now.Click += (s, e) => Start();
+        later = new TermButton("SPÄTER", 306, 200, 270, 40);
+        later.DialogResult = DialogResult.Cancel;
+        var news = new TermButton("WAS IST NEU?", 24, 250, 270, 26);
+        news.Click += (s, e) => OpenPage();
+        Controls.Add(now);
+        Controls.Add(later);
+        Controls.Add(news);
+
+        status = Theme.MakeLabel("AUTOMATISCH SUCHEN: EINSTELLUNGEN > SYSTEM.", Theme.Muted, 24, 286);
+        Controls.Add(status);
+        ActiveControl = now;
+        Finish();
+    }
+
+    void OpenPage()
+    {
+        try { Process.Start(release.Page); } catch (Exception) { }
+    }
+
+    void Start()
+    {
+        if (busy) return;
+        if (release.Zip == null) { OpenPage(); DialogResult = DialogResult.Cancel; return; }
+        if (Updater.Elevated())
+        {
+            status.ForeColor = Theme.Fg;
+            status.Text = Lang.T("BITTE DEN DIMMER OHNE ADMINRECHTE STARTEN.");
+            return;
+        }
+        busy = true;
+        now.Enabled = later.Enabled = false;
+        status.ForeColor = Theme.Fg;
+        status.Text = Lang.T("LÄDT HERUNTER …");
+        var t = new Thread(() =>
+        {
+            Exception error = null;
+            try { Updater.Install(release); } catch (Exception ex) { error = ex; }
+            try { BeginInvoke((MethodInvoker)delegate { Done(error); }); } catch (InvalidOperationException) { }
+        });
+        t.IsBackground = true;
+        t.Start();
+    }
+
+    void Done(Exception error)
+    {
+        busy = false;
+        if (error == null) { DialogResult = DialogResult.OK; return; }
+        now.Enabled = later.Enabled = true;
+        status.Text = Lang.T("HAT NICHT GEKLAPPT. BITTE SPÄTER NOCHMAL VERSUCHEN.");
+        now.Focus();
+    }
+
+    // während des Herunterladens offen bleiben
+    protected override void OnFormClosing(FormClosingEventArgs e)
+    {
+        if (busy && e.CloseReason == CloseReason.UserClosing) e.Cancel = true;
+        base.OnFormClosing(e);
+    }
+
+    protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
+    {
+        if (keyData == Keys.Escape) { if (!busy) DialogResult = DialogResult.Cancel; return true; }
+        return base.ProcessCmdKey(ref msg, keyData);
     }
 }
 
@@ -4997,6 +5383,13 @@ class DimmerContext : ApplicationContext
     readonly HotkeyWindow hotkey = new HotkeyWindow();
     readonly System.Windows.Forms.Timer timer = new System.Windows.Forms.Timer();
     SettingsForm settingsForm;
+    UpdateForm updateForm;
+    readonly System.Windows.Forms.Timer updateTimer = new System.Windows.Forms.Timer();
+    Release update;                 // gefundene neuere Version
+    string later;                   // bei dieser Version wurde "Später" gewählt
+    DateTime lastCheck = DateTime.MinValue;
+    bool checking, cleaned;
+    bool balloonUpdate;             // führt ein Klick auf die letzte Sprechblase zum Update?
 
     bool dimmed;            // ist gerade gedimmt?
     bool manual;            // überall von Hand gedimmt (Tastenkürzel)?
@@ -5033,6 +5426,7 @@ class DimmerContext : ApplicationContext
         menu.Items.Add(open);
         var toggle = menu.Items.Add("", null, delegate { Toggle(); });
         var pause = menu.Items.Add("", null, delegate { TogglePause(); });
+        var updates = menu.Items.Add("", null, delegate { if (update != null) ShowUpdate(); else CheckUpdates(true); });
         menu.Items.Add(new ToolStripSeparator());
         var quit = menu.Items.Add("", null, delegate { Quit(); });
         Action texts = delegate
@@ -5040,6 +5434,7 @@ class DimmerContext : ApplicationContext
             open.Text = Lang.T("Einstellungen …");
             toggle.Text = Lang.T("Dimmen umschalten");
             pause.Text = Paused ? Lang.T("Pause beenden (läuft bis {0})", pauseUntil.ToString("HH:mm")) : Lang.T("1 Stunde nicht von selbst dimmen");
+            updates.Text = update != null ? Lang.T("Update auf {0} installieren …", update.Version) : Lang.T("Nach Updates suchen");
             quit.Text = Lang.T("Beenden");
         };
         texts();
@@ -5047,6 +5442,7 @@ class DimmerContext : ApplicationContext
 
         tray.ContextMenuStrip = menu;
         tray.MouseClick += delegate(object s, MouseEventArgs e) { if (e.Button == MouseButtons.Left) Toggle(); };
+        tray.BalloonTipClicked += delegate { if (balloonUpdate) ShowUpdate(); };
         tray.Visible = true;
 
         hotkey.Pressed += slot => { if (slot == 0) Toggle(); else Nudge(slot == 1 ? 1 : -1); };
@@ -5069,7 +5465,32 @@ class DimmerContext : ApplicationContext
         SystemEvents.PowerModeChanged += delegate(object s, PowerModeChangedEventArgs e) { if (e.Mode == PowerModes.Resume) RestartScreenTimer(); };
         SystemEvents.SessionEnding += delegate { RestoreNormal(); };
 
+        // Setup und Deinstallation bitten so ums Beenden; nur dann stellt der Dimmer Helligkeit und Farben zurück
+        try
+        {
+            var quitSignal = new EventWaitHandle(false, EventResetMode.AutoReset, "Dimmer_Quit");
+            var waiter = new Thread(() =>
+            {
+                quitSignal.WaitOne();
+                try { ui.BeginInvoke((MethodInvoker)Quit); } catch (InvalidOperationException) { }
+            });
+            waiter.IsBackground = true;
+            waiter.Start();
+        }
+        catch (Exception) { }
+
+        // nicht gleich beim Windows-Start suchen, da ist das Netz oft noch nicht da
+        updateTimer.Interval = 30 * 1000;
+        updateTimer.Tick += delegate { updateTimer.Interval = 60 * 60 * 1000; AutoCheck(); };
+        updateTimer.Start();
+
         if (settings.FirstRun) ui.BeginInvoke((Action)Welcome);
+        else if (settings.SeenVersion != Program.Version)
+        {
+            settings.SeenVersion = Program.Version;
+            settings.Save();
+            Balloon(Lang.T("Der Dimmer ist jetzt auf Version {0}.", Program.Version), ToolTipIcon.Info, false);
+        }
     }
 
     void Welcome()
@@ -5091,6 +5512,70 @@ class DimmerContext : ApplicationContext
     }
 
     void RestartScreenTimer() { screenTimer.Stop(); screenTimer.Start(); }
+
+    // ---------- Updates
+    void AutoCheck()
+    {
+        if (!cleaned && updateForm == null) { cleaned = true; Updater.CleanUp(); }
+        if (settings.UpdateCheck && (DateTime.Now - lastCheck).TotalHours >= 20) CheckUpdates(false);
+    }
+
+    void CheckUpdates(bool manual)
+    {
+        if (checking) return;
+        checking = true;
+        lastCheck = DateTime.Now;
+        var t = new Thread(() =>
+        {
+            Release found = null;
+            bool failed = false;
+            try { found = Updater.Newer(); } catch (Exception) { failed = true; }
+            try { ui.BeginInvoke((MethodInvoker)delegate { checking = false; Checked(found, failed, manual); }); }
+            catch (InvalidOperationException) { }   // Programm wird gerade beendet
+        });
+        t.IsBackground = true;
+        t.Start();
+    }
+
+    void Checked(Release found, bool failed, bool manual)
+    {
+        if (failed)
+        {
+            if (manual) Balloon(Lang.T("Konnte nicht nach Updates suchen. Bist du mit dem Internet verbunden?"), ToolTipIcon.Warning, false);
+            else lastCheck = DateTime.Now.AddHours(-19);      // in einer Stunde nochmal
+            return;
+        }
+        update = found;
+        if (found == null)
+        {
+            if (manual) Balloon(Lang.T("Du hast die neueste Version ({0}).", Program.Version), ToolTipIcon.Info, false);
+            return;
+        }
+        if (!manual && later == found.Version) return;
+        if (settingsForm != null || welcome != null || languageForm != null)
+            Balloon(Lang.T("Version {0} ist da. Zum Aktualisieren hier klicken.", found.Version), ToolTipIcon.Info, true);
+        else ShowUpdate();
+    }
+
+    void ShowUpdate()
+    {
+        if (update == null) return;
+        if (updateForm != null) { updateForm.Activate(); return; }
+        if (settingsForm != null) { settingsForm.Activate(); return; }
+        if (welcome != null) { welcome.Activate(); return; }
+        if (languageForm != null) { languageForm.Activate(); return; }
+        DialogResult result;
+        using (updateForm = new UpdateForm(update, normalIcon)) result = updateForm.ShowDialog();
+        updateForm = null;
+        if (result == DialogResult.OK) Quit();      // das Setup wartet darauf
+        else later = update.Version;
+    }
+
+    void Balloon(string text, ToolTipIcon icon, bool toUpdate)
+    {
+        balloonUpdate = toUpdate;
+        tray.ShowBalloonTip(5000, settings.TrayName, text, icon);
+    }
 
     // ---------- Einstellungen anwenden
     void ApplySettings()
@@ -5115,9 +5600,8 @@ class DimmerContext : ApplicationContext
         for (int i = 0; i < settings.Keys.Length; i++)
             if (!hotkey.Register(i, settings.Keys[i])) taken.Add(HotkeyWindow.Describe(settings.Keys[i]));
         if (taken.Count > 0)
-            tray.ShowBalloonTip(4000, settings.TrayName,
-                Lang.T("Schon von einem anderen Programm belegt: {0}. Bitte in den Einstellungen unter SYSTEM eine andere Taste wählen.", string.Join(", ", taken.ToArray())),
-                ToolTipIcon.Warning);
+            Balloon(Lang.T("Schon von einem anderen Programm belegt: {0}. Bitte in den Einstellungen unter SYSTEM eine andere Taste wählen.", string.Join(", ", taken.ToArray())),
+                ToolTipIcon.Warning, false);
 
         evening = EveningNow();
         warm = WarmTarget();
@@ -5131,6 +5615,7 @@ class DimmerContext : ApplicationContext
         if (settingsForm != null) { settingsForm.Activate(); return; }
         if (welcome != null) { welcome.Activate(); return; }
         if (languageForm != null) { languageForm.Activate(); return; }
+        if (updateForm != null) { updateForm.Activate(); return; }
         hotkey.UnregisterAll();   // damit man im Fenster jede Kombination drücken kann
         var draft = settings;
         Point? place = null;
@@ -5372,6 +5857,7 @@ class DimmerContext : ApplicationContext
     {
         timer.Stop();
         screenTimer.Stop();
+        updateTimer.Stop();
         RestoreNormal();
         hotkey.UnregisterAll();
         tray.Visible = false;
@@ -5392,7 +5878,8 @@ try {
 
     Add-Type -TypeDefinition $code -ReferencedAssemblies @(
         'System.Windows.Forms', 'System.Drawing', 'System.Management',
-        'UIAutomationClient', 'UIAutomationTypes', 'WindowsBase'
+        'UIAutomationClient', 'UIAutomationTypes', 'WindowsBase',
+        'System.Web.Extensions', 'System.IO.Compression', 'System.IO.Compression.FileSystem'
     )
 
     # conhost.exe davor: sonst öffnet Windows Terminal ein Fenster, das trotz "Hidden" stehen bleibt
