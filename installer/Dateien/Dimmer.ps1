@@ -148,7 +148,19 @@ static class Lang
     }
 
     // je 6 Zeilen: Deutsch, Englisch, Französisch, Spanisch, Türkisch, Polnisch
-    const string Table = @"SUCHE
+    const string Table = @"WIRD SOFORT ANGEZEIGT. GILT NUR FÜR DIESEN BILDSCHIRM.
+SHOWN RIGHT AWAY. APPLIES TO THIS SCREEN ONLY.
+VISIBLE TOUT DE SUITE. VAUT SEULEMENT POUR CET ÉCRAN.
+SE VE AL MOMENTO. VALE SOLO PARA ESTA PANTALLA.
+HEMEN GÖRÜNÜR. YALNIZCA BU EKRAN İÇİN GEÇERLİDİR.
+WIDOCZNE OD RAZU. DOTYCZY TYLKO TEGO EKRANU.
+VERSCHIEDENE SÄTTIGUNG BRAUCHT MEHR STROM UND KANN LEICHT RUCKELN.
+DIFFERENT SATURATION USES MORE POWER AND MAY STUTTER SLIGHTLY.
+DES SATURATIONS DIFFÉRENTES CONSOMMENT PLUS ET PEUVENT SACCADER.
+SATURACIONES DISTINTAS GASTAN MÁS Y PUEDEN DAR PEQUEÑOS TIRONES.
+FARKLI DOYGUNLUK DAHA ÇOK ENERJİ HARCAR, HAFİF TAKILABİLİR.
+RÓŻNE NASYCENIE ZUŻYWA WIĘCEJ PRĄDU I MOŻE LEKKO PRZYCINAĆ.
+SUCHE
 SEARCH
 CHERCHER
 BUSCAR
@@ -1762,6 +1774,13 @@ class Settings
     public int Dim(string id) { int[] v; return id != null && Levels.TryGetValue(id, out v) ? v[1] : DimLevel; }
 
     public int Saturation = 100, Contrast = 100, Mid = 100, Temp = 0;      // Farben, siehe Colors
+    // eigene Farben je Bildschirm-Id: { Sättigung, Kontrast, Gamma, Farbtemperatur }
+    public Dictionary<string, int[]> ScreenColors = new Dictionary<string, int[]>();
+    public int[] ColorsOf(string id)
+    {
+        int[] v;
+        return id != null && ScreenColors.TryGetValue(id, out v) ? v : new[] { Saturation, Contrast, Mid, Temp };
+    }
 
     public bool Night = false;          // Nachtmodus: wärmere Farben
     public int NightFrom = 20 * 60, NightTo = 7 * 60, NightWarm = 50;       // Minuten seit Mitternacht, Stärke in %
@@ -1785,6 +1804,8 @@ class Settings
         c.Keys = (Hotkey[])Keys.Clone();
         c.Levels = new Dictionary<string, int[]>();
         foreach (var l in Levels) c.Levels[l.Key] = (int[])l.Value.Clone();
+        c.ScreenColors = new Dictionary<string, int[]>();
+        foreach (var l in ScreenColors) c.ScreenColors[l.Key] = (int[])l.Value.Clone();
         return c;
     }
 
@@ -1848,6 +1869,12 @@ class Settings
                     if (f.Length == 3 && int.TryParse(f[1], out fn) && int.TryParse(f[2], out fd))
                         s.Levels[f[0]] = new[] { Clamp(fn, 0, 100), Clamp(fd, 0, 100) };
                     break;
+                case "bildschirmfarben":
+                    var p = val.Split('|');
+                    int ps, pc, pm, pt;
+                    if (p.Length == 5 && int.TryParse(p[1], out ps) && int.TryParse(p[2], out pc) && int.TryParse(p[3], out pm) && int.TryParse(p[4], out pt))
+                        s.ScreenColors[p[0]] = new[] { Clamp(ps, 0, 200), Clamp(pc, 50, 150), Clamp(pm, 50, 150), Clamp(pt, -100, 100) };
+                    break;
                 case "eintrag":
                     sawEntries = true;
                     int bar = val.IndexOf('|');
@@ -1889,6 +1916,7 @@ class Settings
         sb.Append("VollbildAusnahme=" + (SkipFullscreen ? 1 : 0) + "\r\n");
         sb.Append("Sanft=" + (Fade ? 1 : 0) + "\r\n");
         foreach (var l in Levels) sb.Append("Bildschirm=" + l.Key + "|" + l.Value[0] + "|" + l.Value[1] + "\r\n");
+        foreach (var l in ScreenColors) sb.Append("BildschirmFarben=" + l.Key + "|" + string.Join("|", l.Value) + "\r\n");
         sb.Append("Autostart=" + (Autostart ? "1" : "0") + "\r\n");
         sb.Append("Name=" + TrayName + "\r\n");
         sb.Append("BildNormal=" + IconNormal + "\r\n");
@@ -2043,7 +2071,6 @@ static class Colors
     [DllImport("gdi32.dll")] static extern bool DeleteDC(IntPtr dc);
     [DllImport("gdi32.dll")] static extern bool GetDeviceGammaRamp(IntPtr dc, [Out] ushort[] ramp);
     [DllImport("gdi32.dll")] static extern bool SetDeviceGammaRamp(IntPtr dc, ushort[] ramp);
-    [DllImport("Magnification.dll")] static extern bool MagInitialize();
     [DllImport("Magnification.dll")] static extern bool MagSetFullscreenColorEffect(float[] matrix);
 
     // Tabelle (3 x 256 Werte) je Bildschirm, bevor wir sie verändert haben - enthält evtl. eine Farbkalibrierung.
@@ -2058,33 +2085,43 @@ static class Colors
     internal static Func<string, ushort[], bool> Write = WriteReal;
     internal static Func<int, bool> Saturate = SaturateReal;
 
+    internal static Func<Dictionary<string, float>, bool> CopyScreens = ScreenCopies.Set;
+
     // boost 0..100, contrast und mid um 100, temp -100 (warm) .. 100 (kalt). false = Bildschirm macht nicht mit
     public static bool SetTable(int boost, int contrast, int mid, int temp)
     {
+        return SetTables(device => new[] { boost, contrast, mid, temp });
+    }
+
+    // values: Gerätename -> { boost, contrast, mid, temp }
+    public static bool SetTables(Func<string, int[]> values)
+    {
         if (originals == null) originals = LoadBackup();
-        bool neutral = boost <= 0 && contrast == 100 && mid == 100 && temp == 0;
-        if (neutral && originals.Count == 0) return true;       // nie benutzt -> nichts anfassen
+        var wanted = new Dictionary<string, int[]>();
+        foreach (var screen in Screens()) wanted[screen.Key] = values(screen.Key);
 
         bool ok = true, added = false;
-        foreach (var screen in Screen.AllScreens)
+        foreach (var w in wanted)
         {
-            string name = screen.DeviceName;
-            if (originals.ContainsKey(name) || neutral) continue;
-            var table = Read(name);
+            if (originals.ContainsKey(w.Key) || Neutral(w.Value)) continue;      // nie benutzt -> nichts anfassen
+            var table = Read(w.Key);
             if (table == null) { ok = false; continue; }
-            originals[name] = table;
+            originals[w.Key] = table;
             added = true;
         }
         if (added) SaveBackup();
 
         bool restored = true;
-        foreach (var screen in Screen.AllScreens)
+        foreach (var w in wanted)
         {
             ushort[] original;
-            if (!originals.TryGetValue(screen.DeviceName, out original)) continue;
-            if (!Write(screen.DeviceName, neutral ? original : Table(original, boost, contrast, mid, temp))) { ok = false; restored = false; }
+            if (!originals.TryGetValue(w.Key, out original)) continue;
+            bool neutral = Neutral(w.Value);
+            if (!neutral) restored = false;
+            var v = w.Value;
+            if (!Write(w.Key, neutral ? original : Table(original, v[0], v[1], v[2], v[3]))) { ok = false; restored = false; }
         }
-        if (neutral && restored)
+        if (restored && originals.Count > 0)
         {
             originals.Clear();
             try { File.Delete(BackupPath); } catch (IOException) { } catch (UnauthorizedAccessException) { }
@@ -2092,8 +2129,49 @@ static class Colors
         return ok;
     }
 
+    static bool Neutral(int[] v) { return v[0] <= 0 && v[1] == 100 && v[2] == 100 && v[3] == 0; }
+
     // 0 = schwarzweiß, 100 = normal, 200 = doppelt kräftig
-    public static bool SetSaturation(int percent) { return Saturate(percent); }
+    public static bool SetSaturation(int percent) { return SetSaturations(device => percent); }
+
+    // Haben gerade nicht alle Bildschirme dieselbe Sättigung?
+    public static bool Mixed;
+
+    // Windows kann die Sättigung nur für alle Bildschirme zusammen ändern. Der Hauptbildschirm bekommt seinen Wert
+    // auf diesem Weg, Bildschirme mit einem anderen Wert bekommen eine umgefärbte Kopie ihres Bildes, siehe ScreenCopies.
+    public static bool SetSaturations(Func<string, int> values)
+    {
+        int primary = 100, max = 0;
+        var wanted = new Dictionary<string, int>();
+        foreach (var screen in Screens())
+        {
+            int v = values(screen.Key);
+            wanted[screen.Key] = v;
+            max = Math.Max(max, v);
+            if (screen.Value) primary = v;
+        }
+        // Verlorene Farbe lässt sich nicht zurückholen: ist der Hauptbildschirm blass, zählt der kräftigste
+        int all = primary >= 100 ? primary : max;
+        var copies = new Dictionary<string, float>();
+        foreach (var w in wanted) if (w.Value != all) copies[w.Key] = w.Value * 100f / all;
+        bool ok = Saturate(all);
+        if (!ok && all != 100)       // z. B. benutzt ein anderes Programm die Bildschirmlupe: alles über Kopien
+        {
+            copies.Clear();
+            foreach (var w in wanted) if (w.Value != 100) copies[w.Key] = w.Value;
+            ok = true;
+        }
+        Mixed = copies.Count > 0;
+        return CopyScreens(copies) && ok;
+    }
+
+    // Gerätename und ob es der Hauptbildschirm ist, austauschbar für Tests
+    internal static Func<List<KeyValuePair<string, bool>>> Screens = delegate
+    {
+        var list = new List<KeyValuePair<string, bool>>();
+        foreach (var s in Screen.AllScreens) list.Add(new KeyValuePair<string, bool>(s.DeviceName, s.Primary));
+        return list;
+    };
 
     static ushort[] Table(ushort[] original, int boost, int contrast, int mid, int temp)
     {
@@ -2121,20 +2199,21 @@ static class Colors
     static bool SaturateReal(int percent)
     {
         if (percent == 100 && !magReady) return true;
-        try
+        return MagThread.Run(() => (magReady = true) && MagSetFullscreenColorEffect(Matrix(percent)));
+    }
+
+    // Farbmatrix für die Bildschirmlupe
+    internal static float[] Matrix(float percent)
+    {
+        float s = percent / 100f, r = 0.2126f * (1 - s), g = 0.7152f * (1 - s), b = 0.0722f * (1 - s);
+        return new[]
         {
-            if (!magReady && !(magReady = MagInitialize())) return false;
-            float s = percent / 100f, r = 0.2126f * (1 - s), g = 0.7152f * (1 - s), b = 0.0722f * (1 - s);
-            return MagSetFullscreenColorEffect(new[]
-            {
-                r + s, r,     r,     0, 0,
-                g,     g + s, g,     0, 0,
-                b,     b,     b + s, 0, 0,
-                0,     0,     0,     1, 0,
-                0,     0,     0,     0, 1
-            });
-        }
-        catch (DllNotFoundException) { return false; }
+            r + s, r,     r,     0, 0,
+            g,     g + s, g,     0, 0,
+            b,     b,     b + s, 0, 0,
+            0,     0,     0,     1, 0,
+            0,     0,     0,     0, 1
+        };
     }
 
     static ushort[] ReadReal(string device)
@@ -2184,6 +2263,192 @@ static class Colors
             lines.Add(p.Key + "|" + Convert.ToBase64String(bytes));
         }
         try { File.WriteAllLines(BackupPath, lines.ToArray()); } catch (IOException) { } catch (UnauthorizedAccessException) { }
+    }
+}
+
+// Die Bildschirmlupe von Windows funktioniert je Programm nur in einem Thread, deshalb läuft alles davon hier.
+// Solange es Kopien gibt, werden sie mit jedem Bild des Bildschirms erneuert, sonst schläft der Thread.
+static class MagThread
+{
+    class Job { public Func<bool> Call; public bool Result; public readonly ManualResetEvent Done = new ManualResetEvent(false); }
+
+    [DllImport("Magnification.dll")] static extern bool MagInitialize();
+    [DllImport("dwmapi.dll")] static extern int DwmFlush();
+    [DllImport("user32.dll")] static extern IntPtr SetThreadDpiAwarenessContext(IntPtr context);
+    [DllImport("user32.dll")] static extern uint MsgWaitForMultipleObjectsEx(uint count, IntPtr[] handles, uint ms, uint mask, uint flags);
+
+    static readonly Queue<Job> jobs = new Queue<Job>();
+    static readonly AutoResetEvent wake = new AutoResetEvent(false);
+    static Thread thread;
+
+    public static bool Run(Func<bool> call)
+    {
+        var job = new Job();
+        job.Call = call;
+        lock (jobs)
+        {
+            jobs.Enqueue(job);
+            if (thread == null)
+            {
+                thread = new Thread(Work);
+                thread.IsBackground = true;
+                thread.SetApartmentState(ApartmentState.STA);
+                thread.Start();
+            }
+        }
+        wake.Set();
+        return job.Done.WaitOne(3000) && job.Result;
+    }
+
+    static void Work()
+    {
+        bool ready = false;
+        // echte Pixel, auch wenn die Bildschirme verschieden skaliert sind
+        try { SetThreadDpiAwarenessContext(new IntPtr(-4)); } catch (EntryPointNotFoundException) { }
+        try { ready = MagInitialize(); } catch (DllNotFoundException) { }
+        var handle = new[] { wake.SafeWaitHandle.DangerousGetHandle() };
+        while (true)
+        {
+            while (true)
+            {
+                Job job;
+                lock (jobs) { if (jobs.Count == 0) break; job = jobs.Dequeue(); }
+                try { job.Result = ready && job.Call(); }
+                catch (Exception ex) { Debug.WriteLine(ex); }      // der Thread muss weiterlaufen
+                job.Done.Set();
+            }
+            bool busy = ScreenCopies.Refresh();
+            Application.DoEvents();
+            if (!busy) MsgWaitForMultipleObjectsEx(1, handle, 0xFFFFFFFF, 0x4FF, 4);     // Auftrag oder Fensternachricht
+            else if (DwmFlush() != 0) Thread.Sleep(15);                                  // Bildschirm aus
+        }
+    }
+}
+
+// Durchklickbare Kopie eines ganzen Bildschirms mit anderer Sättigung. Alles außer Set läuft im MagThread.
+class ScreenCopies : NativeWindow
+{
+    [StructLayout(LayoutKind.Sequential)] struct RECT { public int L, T, R, B; }
+    [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
+    struct MONITORINFOEX
+    {
+        public int Size;
+        public RECT Monitor, Work;
+        public uint Flags;
+        [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 32)] public string Device;
+    }
+    delegate bool MonitorProc(IntPtr monitor, IntPtr dc, IntPtr rect, IntPtr data);
+    [DllImport("user32.dll")] static extern bool EnumDisplayMonitors(IntPtr dc, IntPtr clip, MonitorProc proc, IntPtr data);
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern bool GetMonitorInfo(IntPtr monitor, ref MONITORINFOEX info);
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern IntPtr CreateWindowEx(int ex, string cls, string text, int style, int x, int y, int w, int h, IntPtr parent, IntPtr menu, IntPtr instance, IntPtr param);
+    [DllImport("user32.dll")] static extern bool SetLayeredWindowAttributes(IntPtr h, int key, byte alpha, int flags);
+    [DllImport("user32.dll")] static extern bool SetWindowPos(IntPtr h, IntPtr after, int x, int y, int w, int height, uint flags);
+    [DllImport("user32.dll")] static extern bool InvalidateRect(IntPtr h, IntPtr rect, bool erase);
+    [DllImport("user32.dll")] static extern IntPtr GetWindow(IntPtr h, uint cmd);
+    [DllImport("user32.dll")] static extern bool IsWindowVisible(IntPtr h);
+    [DllImport("user32.dll")] static extern bool GetWindowRect(IntPtr h, out RECT rect);
+    [DllImport("Magnification.dll")] static extern bool MagSetWindowSource(IntPtr h, RECT source);
+    [DllImport("Magnification.dll")] static extern bool MagSetColorEffect(IntPtr h, float[] matrix);
+
+    const uint NoActivate = 0x10, ShowIt = 0x40, HideIt = 0x80, OnlyOrder = 0x1 | 0x2;
+    static readonly IntPtr TopMost = new IntPtr(-1);
+    static readonly Dictionary<string, ScreenCopies> copies = new Dictionary<string, ScreenCopies>();
+    static volatile bool used;
+
+    // Prüfungen in einem kleinen Bereich statt auf dem ganzen Bildschirm
+    internal static Rectangle? TestArea = null;
+
+    // Gerätename -> Sättigung in %, alle übrigen Bildschirme zeigen ihr normales Bild
+    public static bool Set(Dictionary<string, float> wanted)
+    {
+        if (wanted.Count == 0 && !used) return true;
+        used = wanted.Count > 0;
+        return MagThread.Run(() => Update(wanted));
+    }
+
+    static bool Update(Dictionary<string, float> wanted)
+    {
+        foreach (var device in new List<string>(copies.Keys)) if (!wanted.ContainsKey(device)) Remove(device);
+        bool ok = true;
+        foreach (var w in wanted)
+        {
+            ScreenCopies c;
+            if (!copies.TryGetValue(w.Key, out c)) copies[w.Key] = c = new ScreenCopies(w.Key);
+            // ohne Farbmatrix wäre die Kopie nur eine weiße Fläche
+            if (c.lens == IntPtr.Zero || !MagSetColorEffect(c.lens, Colors.Matrix(w.Value))) { Remove(w.Key); ok = false; }
+        }
+        return ok;
+    }
+
+    static void Remove(string device) { copies[device].DestroyHandle(); copies.Remove(device); }
+
+    // Zeichnet alle Kopien neu, false = es gibt keine
+    public static bool Refresh()
+    {
+        foreach (var c in copies.Values) c.Draw();
+        return copies.Count > 0;
+    }
+
+    readonly IntPtr lens;
+    IntPtr monitor, above;
+    RECT area;
+    int frames;
+
+    ScreenCopies(string device)
+    {
+        MonitorProc find = (m, dc, rect, data) =>
+        {
+            var info = new MONITORINFOEX();
+            info.Size = Marshal.SizeOf(typeof(MONITORINFOEX));
+            if (!GetMonitorInfo(m, ref info) || info.Device != device) return true;
+            monitor = m;
+            return false;
+        };
+        EnumDisplayMonitors(IntPtr.Zero, IntPtr.Zero, find, IntPtr.Zero);
+        if (monitor == IntPtr.Zero) return;
+
+        var cp = new CreateParams();
+        cp.Style = unchecked((int)0x80000000);                       // POPUP
+        cp.ExStyle = 0x8 | 0x20 | 0x80 | 0x80000 | 0x08000000;       // TOPMOST | TRANSPARENT | TOOLWINDOW | LAYERED | NOACTIVATE
+        CreateHandle(cp);
+        SetLayeredWindowAttributes(Handle, 0, 0, 2);                 // unsichtbar, bis das erste Bild da ist
+        lens = CreateWindowEx(0, "Magnifier", "", 0x50000000, 0, 0, 1, 1, Handle, IntPtr.Zero, IntPtr.Zero, IntPtr.Zero);
+    }
+
+    void Draw()
+    {
+        var info = new MONITORINFOEX();
+        info.Size = Marshal.SizeOf(typeof(MONITORINFOEX));
+        if (!GetMonitorInfo(monitor, ref info))                      // abgesteckt
+        {
+            SetWindowPos(Handle, IntPtr.Zero, 0, 0, 0, 0, OnlyOrder | NoActivate | HideIt);
+            return;
+        }
+        var r = info.Monitor;
+        if (TestArea.HasValue) { r.L = TestArea.Value.Left; r.T = TestArea.Value.Top; r.R = TestArea.Value.Right; r.B = TestArea.Value.Bottom; }
+        if (frames == 0 || r.L != area.L || r.T != area.T || r.R != area.R || r.B != area.B)
+        {
+            area = r;
+            SetWindowPos(Handle, TopMost, r.L, r.T, r.R - r.L, r.B - r.T, NoActivate | ShowIt);
+            SetWindowPos(lens, IntPtr.Zero, 0, 0, r.R - r.L, r.B - r.T, NoActivate | ShowIt);
+        }
+        MagSetWindowSource(lens, r);
+        InvalidateRect(lens, IntPtr.Zero, true);
+        if (frames < 4 && ++frames == 4) SetLayeredWindowAttributes(Handle, 0, 255, 2);
+
+        // Fenster, die sich darüber schieben (Menüs, Abdunkeln), wären sonst nicht umgefärbt oder doppelt dunkel
+        if (WindowAbove() == above) return;
+        SetWindowPos(Handle, TopMost, 0, 0, 0, 0, OnlyOrder | NoActivate);
+        above = WindowAbove();
+    }
+
+    IntPtr WindowAbove()
+    {
+        IntPtr h = Handle;
+        RECT r;
+        for (int i = 0; i < 500 && (h = GetWindow(h, 3)) != IntPtr.Zero; i++)
+            if (IsWindowVisible(h) && GetWindowRect(h, out r) && r.L < area.R && r.R > area.L && r.T < area.B && r.B > area.T) return h;
+        return IntPtr.Zero;
     }
 }
 
@@ -2471,6 +2736,14 @@ static class Hardware
         catch (ManagementException) { }      // kein Laptop-Bildschirm
         return ids;
     }
+
+    // Id zu einem Gerätenamen wie \\.\DISPLAY1, austauschbar für Tests
+    internal static Func<string, string> IdOf = device =>
+    {
+        string id;
+        CountPanels(device, new List<string>(), out id);
+        return id;
+    };
 
     // id = Geräte-ID des ersten Bildschirms, bleibt auch nach Neustart gleich
     static int CountPanels(string device, List<string> panels, out string id)
@@ -4212,6 +4485,8 @@ class SettingsForm : TermForm
 
     const int W = 760, H = 592, PW = 712;      // Fenster, Breite eines Reiters
     const string ColorHint = "WIRD SOFORT ANGEZEIGT. GILT FÜR ALLE BILDSCHIRME.";
+    const string OwnHint = "WIRD SOFORT ANGEZEIGT. GILT NUR FÜR DIESEN BILDSCHIRM.";
+    const string MixedHint = "VERSCHIEDENE SÄTTIGUNG BRAUCHT MEHR STROM UND KANN LEICHT RUCKELN.";
     const string BoostHint = "MACHT DUNKLES HELLER. FARBEN WERDEN BLASSER.";
     const string Refused = "GEHT AUF DIESEM BILDSCHIRM NICHT (HDR AN?).";
 
@@ -4220,11 +4495,11 @@ class SettingsForm : TermForm
 
     TermList list;
     TermValue method, screen, normalLevel, dimLevel, boost, fade, fullscreen, idle;
-    TermValue preset, saturation, contrast, mid, temp;
+    TermValue colorScreen, preset, saturation, contrast, mid, temp;
     TermValue night, nightFrom, nightTo, nightWarm, evening, eveningFrom, eveningTo, eveningLevel;
     LanguageBox language;
     TermValue autostart, ignoreSaver;
-    TermButton sameAsAll;
+    TermButton sameAsAll, sameColors;
     TermField nameField;
     Label hotHint, boostHint, colorHint;
     bool loading;                              // Werte werden gerade eingetragen, nicht vom Nutzer geändert
@@ -4325,10 +4600,7 @@ class SettingsForm : TermForm
     {
         method = Choice(p, "METHODE", MethodNames, Math.Max(0, Array.IndexOf(MethodKeys, S.Mode)), 0, 0, PW);
 
-        var names = new List<string>();
-        names.Add("ALLE BILDSCHIRME");
-        foreach (var s in screens) names.Add(s.Value);
-        screen = Choice(p, "WERTE FÜR", names.ToArray(), 0, 0, 30, 560);
+        screen = Choice(p, "WERTE FÜR", ScreenNames(), 0, 0, 30, 560);
         sameAsAll = new TermButton("WIE ALLE", 582, 29, 130, 26);
         sameAsAll.Click += (s, e) => { S.Levels.Remove(screens[screen.Value - 1].Key); LoadLevels(); };
         p.Controls.Add(sameAsAll);
@@ -4348,6 +4620,14 @@ class SettingsForm : TermForm
         help.Click += (s, e) => { using (var h = new HelpForm()) h.ShowDialog(this); };
         p.Controls.Add(help);
         LoadLevels();
+    }
+
+    string[] ScreenNames()
+    {
+        var names = new List<string>();
+        names.Add("ALLE BILDSCHIRME");
+        foreach (var s in screens) names.Add(s.Value);
+        return names.ToArray();
     }
 
     // Regler zeigen die Werte des gewählten Bildschirms
@@ -4432,16 +4712,21 @@ class SettingsForm : TermForm
     // ---------- Reiter: Farben
     void BuildColors(Panel p)
     {
+        colorScreen = Choice(p, "WERTE FÜR", ScreenNames(), 0, 0, 0, 560);
+        sameColors = new TermButton("WIE ALLE", 582, 0, 130, 26);
+        sameColors.Click += (s, e) => { S.ScreenColors.Remove(ColorId()); LoadColors(); PreviewColors(); };
+        p.Controls.Add(sameColors);
+
         var names = new List<string>();
         foreach (var c in ColorPreset.All) names.Add(c.Name);
         names.Add("EIGENE");
-        preset = Choice(p, "VORLAGE", names.ToArray(), PresetIndex(), 0, 0, PW);
-        saturation = Slider(p, "SÄTTIGUNG", 0, 200, S.Saturation, 0, 36, PW);
-        contrast = Slider(p, "KONTRAST", 50, 150, S.Contrast, 0, 92, PW);
-        mid = Slider(p, "GAMMA (MITTLERE TÖNE)", 50, 150, S.Mid, 0, 148, PW);
-        temp = Slider(p, "FARBTEMPERATUR", -100, 100, S.Temp, 0, 204, PW);
+        preset = Choice(p, "VORLAGE", names.ToArray(), 0, 0, 28, PW);
+        saturation = Slider(p, "SÄTTIGUNG", 0, 200, S.Saturation, 0, 58, PW);
+        contrast = Slider(p, "KONTRAST", 50, 150, S.Contrast, 0, 110, PW);
+        mid = Slider(p, "GAMMA (MITTLERE TÖNE)", 50, 150, S.Mid, 0, 162, PW);
+        temp = Slider(p, "FARBTEMPERATUR", -100, 100, S.Temp, 0, 214, PW);
         temp.Format = v => v == 0 ? Lang.T("NEUTRAL") : v < 0 ? Lang.T("WÄRMER {0}", -v) : Lang.T("KÄLTER {0}", v);
-        colorHint = Theme.MakeLabel(ColorHint, Theme.Muted, 0, 260);
+        colorHint = Theme.MakeLabel(ColorHint, Theme.Muted, 0, 268);
         p.Controls.Add(colorHint);
 
         preset.ValueChanged += (s, e) =>
@@ -4465,6 +4750,21 @@ class SettingsForm : TermForm
         contrast.ValueChanged += changed;
         mid.ValueChanged += changed;
         temp.ValueChanged += changed;
+        colorScreen.ValueChanged += (s, e) => { LoadColors(); ShowColorHint(true, true); };
+        LoadColors();
+    }
+
+    // gewählter Bildschirm, null = alle
+    string ColorId() { return colorScreen.Value == 0 ? null : screens[colorScreen.Value - 1].Key; }
+
+    void LoadColors()
+    {
+        var c = S.ColorsOf(ColorId());
+        loading = true;
+        saturation.Value = c[0]; contrast.Value = c[1]; mid.Value = c[2]; temp.Value = c[3];
+        preset.Value = PresetIndex();
+        loading = false;
+        sameColors.Visible = ColorId() != null && S.ScreenColors.ContainsKey(ColorId());
     }
 
     int PresetIndex()
@@ -4472,24 +4772,45 @@ class SettingsForm : TermForm
         for (int i = 0; i < ColorPreset.All.Length; i++)
         {
             var c = ColorPreset.All[i];
-            if (c.Saturation == S.Saturation && c.Contrast == S.Contrast && c.Mid == S.Mid && c.Temp == S.Temp) return i;
+            if (c.Saturation == saturation.Value && c.Contrast == contrast.Value && c.Mid == mid.Value && c.Temp == temp.Value) return i;
         }
         return ColorPreset.All.Length;
     }
 
     void StoreColors()
     {
-        S.Saturation = saturation.Value; S.Contrast = contrast.Value; S.Mid = mid.Value; S.Temp = temp.Value;
+        if (ColorId() == null) { S.Saturation = saturation.Value; S.Contrast = contrast.Value; S.Mid = mid.Value; S.Temp = temp.Value; }
+        else
+        {
+            S.ScreenColors[ColorId()] = new[] { saturation.Value, contrast.Value, mid.Value, temp.Value };
+            sameColors.Visible = true;
+        }
         PreviewColors();
     }
 
     // Sofort zeigen; beim Schließen stellt ApplySettings die gespeicherten Werte wieder her
     void PreviewColors()
     {
-        bool table = Colors.SetTable(S.Boost, S.Contrast, S.Mid, S.Temp);
-        bool sat = Colors.SetSaturation(S.Saturation);
+        bool table, sat;
+        ShowColors(S, S.Boost, 0, out table, out sat);
         boostHint.Text = Lang.T(table ? BoostHint : Refused);
-        colorHint.Text = Lang.T(!table ? Refused : !sat ? "SÄTTIGUNG GEHT AUF DIESEM PC NICHT." : ColorHint);
+        ShowColorHint(table, sat);
+    }
+
+    void ShowColorHint(bool table, bool sat)
+    {
+        colorHint.Text = Lang.T(!table ? Refused : !sat ? "SÄTTIGUNG GEHT AUF DIESEM PC NICHT." : Colors.Mixed ? MixedHint : ColorId() == null ? ColorHint : OwnHint);
+    }
+
+    // Farben aller Bildschirme setzen, jeder mit seinen eigenen Werten
+    public static void ShowColors(Settings s, int boost, int warm, out bool table, out bool sat)
+    {
+        table = Colors.SetTables(device =>
+        {
+            var c = s.ColorsOf(Hardware.IdOf(device));
+            return new[] { boost, c[1], c[2], Math.Max(-100, c[3] - warm) };
+        });
+        sat = Colors.SetSaturations(device => s.ColorsOf(Hardware.IdOf(device))[0]);
     }
 
     // ---------- Reiter: Uhrzeit
@@ -5021,8 +5342,8 @@ class DimmerContext : ApplicationContext
 
     void ApplyColors()
     {
-        Colors.SetTable(dimmed ? 0 : settings.Boost, settings.Contrast, settings.Mid, Math.Max(-100, settings.Temp - warm));
-        Colors.SetSaturation(settings.Saturation);
+        bool table, sat;
+        SettingsForm.ShowColors(settings, dimmed ? 0 : settings.Boost, warm, out table, out sat);
     }
 
     void UpdateTray()
