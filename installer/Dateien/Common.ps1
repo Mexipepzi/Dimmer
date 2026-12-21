@@ -122,9 +122,22 @@ function Wait-DimmerClosed([string]$name, [string]$quit) {
     $true
 }
 
+if (-not ('DimmerSetup.Native' -as [type])) {
+    Add-Type -Namespace DimmerSetup -Name Native -MemberDefinition '[DllImport("kernel32.dll", CharSet = CharSet.Unicode)] public static extern uint GetLongPathName(string shortPath, System.Text.StringBuilder longPath, uint size);'
+}
+
+# Kurznamen wie MAXIMI~1.DRE ausschreiben, auch wenn das Ende des Pfads noch nicht existiert
+function Get-LongPath([string]$full) {
+    $sb = New-Object Text.StringBuilder 1024
+    if ([DimmerSetup.Native]::GetLongPathName($full, $sb, 1024) -gt 0) { return $sb.ToString() }
+    $parent = [IO.Path]::GetDirectoryName($full)
+    if (-not $parent -or $parent -eq $full) { return $full }
+    Join-Path (Get-LongPath $parent) ([IO.Path]::GetFileName($full))
+}
+
 function Get-FullPath([string]$path) {
     if (-not $path) { return $null }
-    try { [IO.Path]::GetFullPath($path).TrimEnd('\') } catch { $null }
+    try { (Get-LongPath ([IO.Path]::GetFullPath($path))).TrimEnd('\') } catch { $null }
 }
 
 function Test-SamePath([string]$a, [string]$b) {

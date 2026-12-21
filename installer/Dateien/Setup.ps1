@@ -63,6 +63,7 @@ try {
         exit 2
     }
 
+    $Target = Get-FullPath $Target      # immer in langer Form, auch im Eintrag unter Apps
     $files = 'Dimmer.ps1', 'Dimmer.ico', 'Common.ps1', 'Uninstall.ps1'
     foreach ($f in $files) { if (-not (Test-Path -LiteralPath (Join-Path $PSScriptRoot $f))) { throw "$f fehlt / is missing" } }
 
@@ -73,8 +74,9 @@ try {
         @($runs | ForEach-Object { Split-Path $_.Script }) + @($links | ForEach-Object { Split-Path $_.Script })
     $old = Find-OldFolders $hints
 
-    $update = (Test-Path -LiteralPath (Join-Path $Target 'Dimmer.ps1')) -or $old.Count -gt 0
-    $question = if ($update) { 'askUpdate' } else { 'askInstall' }
+    # nicht $update nennen: PowerShell unterscheidet nicht zwischen $update und $Update
+    $installed = (Test-Path -LiteralPath (Join-Path $Target 'Dimmer.ps1')) -or $old.Count -gt 0
+    $question = if ($installed) { 'askUpdate' } else { 'askInstall' }
     if (-not $Update -and -not (Confirm-Text ((Get-Text $question) -f $Target))) { exit 1 }
     if (-not (Wait-DimmerClosed $Mutex $QuitEvent)) { exit 1 }
 

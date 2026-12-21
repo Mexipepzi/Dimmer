@@ -17,7 +17,7 @@ $target = $PSScriptRoot
 
 try {
     # nur einen installierten Dimmer entfernen, nie den Ordner, aus dem installiert wird
-    if ((Get-ItemProperty -Path $UninstallKey -ErrorAction SilentlyContinue).InstallLocation -ne $target) { throw (Get-Text 'notInstalled') }
+    if (-not (Test-SamePath (Get-ItemProperty -Path $UninstallKey -ErrorAction SilentlyContinue).InstallLocation $target)) { throw (Get-Text 'notInstalled') }
     if (-not (Confirm-Text (Get-Text 'askRemove'))) { exit 1 }
     if (-not (Wait-DimmerClosed $Mutex $QuitEvent)) { exit 1 }
 
@@ -26,7 +26,7 @@ try {
 
     # Autostart nur entfernen, wenn er auf diese Installation zeigt
     $run = (Get-ItemProperty -Path $RunKey -ErrorAction SilentlyContinue).Dimmer
-    if ($run -and $run.IndexOf((Join-Path $target 'Dimmer.ps1'), [StringComparison]::OrdinalIgnoreCase) -ge 0) { Remove-ItemProperty -Path $RunKey -Name Dimmer }
+    if ($run -and (Test-SamePath (Get-ScriptPath $run) (Join-Path $target 'Dimmer.ps1'))) { Remove-ItemProperty -Path $RunKey -Name Dimmer }
 
     $names = @('Dimmer.ps1', 'Dimmer.ico', 'Dimmer.farben', 'Uninstall.ps1', 'Common.ps1')
     if ($RemoveSettings) { $names += 'Dimmer.ini' }
