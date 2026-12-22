@@ -12,6 +12,7 @@ if(-not $src.Contains($run)){throw 'Startzeile fehlt'}
 $body=$src.Replace($run,'').Replace('$PSCommandPath',"'x'") -replace '(?s)\r?\ncatch \{.*$',"`r`ncatch { throw }"
 . ([scriptblock]::Create($body)); "Add-Type OK, PS $($PSVersionTable.PSVersion)"
 $asm=[ScreenMoon.Program].Assembly; $f=[Reflection.BindingFlags]'Static,Instance,Public,NonPublic'
+function Still($w){(T 'SettingsForm').GetField('Quiet',$f).SetValue($w,$true);$w}      # Einstellungen ohne Frage nach Ungespeichertem schließen
 function T($n){$asm.GetType("ScreenMoon.$n")}
 $tmp=Join-Path $here 'daten'; New-Item -ItemType Directory -Force $tmp|Out-Null
 (T 'Program').GetField('BaseDir',$f).SetValue($null,$tmp)
@@ -53,9 +54,9 @@ foreach($case in 'set','compact','lang'){
     (T 'SettingsForm').GetField('DimToggle',$f).SetValue($form,[Schalter]::F);$logo=(T 'SettingsForm').GetField('logo',$f).GetValue($form)
     foreach($k in 1,2){[void][Windows.Forms.Control].GetMethod('OnClick',$f).Invoke($logo,@([EventArgs]::Empty));"Logo geklickt: gedimmt=$($logo.Dimmed)";(Shot $form "logo-klick$k").Dispose()}
   }
-  $form.Close();$form.Dispose()
+  (Still $form).Close();$form.Dispose()
   # zweites Öffnen am selben Tag: keine Animation
-  if($case -eq 'set'){$g=[Activator]::CreateInstance((T 'SettingsForm'),[object[]]@([Activator]::CreateInstance((T 'Settings')),$null));(T 'TermForm').GetField('WithIntro',$f).SetValue($g,$true);$g.Show();[Windows.Forms.Application]::DoEvents();"zweites Öffnen ohne Animation: $($g.Controls[0].GetType().Name -ne 'TermIntro')";$g.Close();$g.Dispose()}
+  if($case -eq 'set'){$g=[Activator]::CreateInstance((T 'SettingsForm'),[object[]]@([Activator]::CreateInstance((T 'Settings')),$null));(T 'TermForm').GetField('WithIntro',$f).SetValue($g,$true);$g.Show();[Windows.Forms.Application]::DoEvents();"zweites Öffnen ohne Animation: $($g.Controls[0].GetType().Name -ne 'TermIntro')";(Still $g).Close();$g.Dispose()}
 }
 # einmal in Echtzeit, dann per Taste überspringen
 (T 'TermIntro').GetField('Clock',$f).SetValue($null,$real)
@@ -68,7 +69,7 @@ foreach($skip in $false,$true){
   while($form.Controls[0].GetType().Name -eq 'TermIntro' -and $sw.Elapsed.TotalSeconds -lt 12){[Windows.Forms.Application]::DoEvents();Start-Sleep -Milliseconds 2
     if($skip -and $sw.Elapsed.TotalSeconds -gt 1){(T 'TermIntro').GetMethod('Skip',$f).Invoke($form.Controls[0],@());$skip=$false}}
   "Echtzeit bis zum Ende: $([math]::Round($sw.Elapsed.TotalSeconds,2)) s"
-  $form.Close();$form.Dispose()
+  (Still $form).Close();$form.Dispose()
 }
 Add-Type -Namespace W -Name U -MemberDefinition '[DllImport("user32.dll")]public static extern bool SystemParametersInfo(uint a,uint b,ref bool c,uint d);'
 $an=$false;[void][W.U]::SystemParametersInfo(0x1042,0,[ref]$an,0);"Windows-Animationseffekte an: $an"
@@ -79,14 +80,14 @@ foreach($m in 1,2){
   $form=[Activator]::CreateInstance((T 'SettingsForm'),[object[]]@($set,$null));(T 'TermForm').GetField('WithIntro',$f).SetValue($form,$true);$form.Show();[Windows.Forms.Application]::DoEvents()
   $intro=$form.Controls[0].GetType().Name -eq 'TermIntro';$sw=[Diagnostics.Stopwatch]::StartNew();(T 'SettingsForm').GetField('tabs',$f).GetValue($form).Selected=2;$w=(T 'SettingsForm').GetField('wave',$f).GetValue($form)
   if($w){Start-Sleep -Milliseconds 90;$w.Refresh();(Shot $w "leichte-welle").Dispose()};while((T 'SettingsForm').GetField('wave',$f).GetValue($form)){[Windows.Forms.Application]::DoEvents()}
-  "Animationen $m : Startanimation $intro, Welle $($null -ne $w), fertig nach $([math]::Round($sw.Elapsed.TotalMilliseconds)) ms";$form.Close();$form.Dispose()
+  "Animationen $m : Startanimation $intro, Welle $($null -ne $w), fertig nach $([math]::Round($sw.Elapsed.TotalMilliseconds)) ms";(Still $form).Close();$form.Dispose()
 }
 (T 'Theme').GetField('Motion',$f).SetValue($null,0)
 $lc=(T 'Local').GetField('Culture',$f);$was=$lc.GetValue($null);"Uhrzeit wie in Windows: $((T 'Local').GetMethod('Time',$f).Invoke($null,@([DateTime]'2026-12-22 18:30',$was.Invoke()))) ($($was.Invoke().Name))"
 Add-Type -TypeDefinition 'using System;using System.Globalization;public static class Region{public static string N;public static Func<CultureInfo> F=()=>new CultureInfo(N,false);}'
 $lc.SetValue($null,[Region]::F)
 foreach($r in 'en-US','de-DE','en-GB'){[Region]::N=$r;$form=[Activator]::CreateInstance((T 'SettingsForm'),[object[]]@([Activator]::CreateInstance((T 'Settings')),$null));$form.Show();(T 'SettingsForm').GetField('tabs',$f).GetValue($form).Selected=3
-  for($k=0;$k -lt 40;$k++){Start-Sleep -Milliseconds 20;[Windows.Forms.Application]::DoEvents()};(Shot $form "uhrzeit-$r").Dispose();$form.Close();$form.Dispose();"$r : $((T 'Local').GetMethod('Time',$f).Invoke($null,@([DateTime]'2026-12-22 18:30',[Region]::F.Invoke())))"}
+  for($k=0;$k -lt 40;$k++){Start-Sleep -Milliseconds 20;[Windows.Forms.Application]::DoEvents()};(Shot $form "uhrzeit-$r").Dispose();(Still $form).Close();$form.Dispose();"$r : $((T 'Local').GetMethod('Time',$f).Invoke($null,@([DateTime]'2026-12-22 18:30',[Region]::F.Invoke())))"}
 $lc.SetValue($null,$was)
 # Reiter in allen Sprachen und die Rückfrage, beides nur anzeigen. Die Auflösung wird nirgends umgestellt.
 $d=@($dev)[0];$modes=(T 'Resolutions').GetField('List',$f).GetValue($null).Invoke($d);$now=(T 'Resolutions').GetField('Current',$f).GetValue($null).Invoke($d)
@@ -116,16 +117,32 @@ foreach($i in 5,6){"Taste $((T 'HotkeyWindow').GetMethod('Describe',$f,$null,[ty
 $bf=[Activator]::CreateInstance((T 'BlackForm'),[object[]]@([Drawing.Rectangle]::new(100,100,600,160)))
 (T 'BlackForm').GetField('Hint',$f).SetValue($bf,[string[]]@('DER PC ARBEITET WEITER.','ZURÜCK: ALTGR + F5, ESC ODER KLICK'))
 $bi=New-Object Drawing.Bitmap 600,160;$bf.DrawToBitmap($bi,[Drawing.Rectangle]::new(0,0,600,160));$bi.Save("$PSScriptRoot\bilder\schwarz.png");$bi.Dispose();$bf.Dispose()
+# Ungespeicherte Änderungen: echte Fenster, die Antwort gibt ein Zeitgeber
+$SF=T 'SettingsForm'
+foreach($case in @('nichts','Cancel',0),@('zurück','Cancel',1),@('verwerfen','No',1),@('speichern','Yes',1)){
+  $script:asked=0;$script:n=0;$script:answer=$case[1];$script:sf=[Activator]::CreateInstance($SF,[object[]]@([Activator]::CreateInstance((T 'Settings')),$null))
+  if($case[2]){$SF.GetField('S',$f).GetValue($script:sf).DimLevel=10}
+  $tick=New-Object Windows.Forms.Timer;$tick.Interval=150
+  $tick.add_Tick({$script:n++
+    $u=@([Windows.Forms.Application]::OpenForms)|?{$_.GetType().Name -eq 'UnsavedForm'}
+    if($u){$script:asked++;$u.DialogResult=$script:answer}
+    elseif($script:n -eq 3){$script:sf.DialogResult='Cancel'}
+    elseif($script:n -ge 20){$script:open=$true;[void](Still $script:sf);$script:sf.DialogResult='Abort'}})
+  $tick.Start();$res=$script:sf.ShowDialog();$tick.Dispose();$script:sf.Dispose();"Schließen, $($case[0]): gefragt $($script:asked)x, Ergebnis $res"
+}
 foreach($l in 'de','en','fr','es','tr','pl'){
   [void](T 'Lang').GetMethod('Set',$f).Invoke($null,@($l))
-  $form=[Activator]::CreateInstance((T 'SettingsForm'),[object[]]@([Activator]::CreateInstance((T 'Settings')),$null));$form.Show()
+  $form=[Activator]::CreateInstance((T 'SettingsForm'),[object[]]@([Activator]::CreateInstance((T 'Settings')),$null))
+  $set=(T 'SettingsForm').GetField('S',$f).GetValue($form);$set.DimLevel=10;$set.Night=$true;$set.PauseMinutes=180;$set.IntroAlways=$true;$old=(T 'SettingsForm').GetField('Before',$f).GetValue($form)
+  $u=[Activator]::CreateInstance((T 'UnsavedForm'),[object[]]@(,[string[]](T 'SettingsForm').GetMethod('Changes',$f).Invoke($form,@($old,$set))));$u.Show();for($k=0;$k -lt 5;$k++){Start-Sleep -Milliseconds 20;[Windows.Forms.Application]::DoEvents()};(Shot $u "ungespeichert-$l").Dispose();$u.Close();$u.Dispose()
+  $form.Show()
   (T 'SettingsForm').GetField('tabs',$f).GetValue($form).Selected=4
   for($k=0;$k -lt 40;$k++){Start-Sleep -Milliseconds 20;[Windows.Forms.Application]::DoEvents()}
   (Shot $form "aufloesung-$l").Dispose()
   $set=(T 'SettingsForm').GetField('S',$f).GetValue($form);$set.ConfirmModes=$false;$q=[Activator]::CreateInstance((T 'SettingsForm'),[object[]]@($set,$null));$q.Show();(T 'SettingsForm').GetField('tabs',$f).GetValue($q).Selected=4
-  for($k=0;$k -lt 40;$k++){Start-Sleep -Milliseconds 20;[Windows.Forms.Application]::DoEvents()};(Shot $q "sofort-$l").Dispose();$q.Close();$q.Dispose()
+  for($k=0;$k -lt 40;$k++){Start-Sleep -Milliseconds 20;[Windows.Forms.Application]::DoEvents()};(Shot $q "sofort-$l").Dispose();(Still $q).Close();$q.Dispose()
   foreach($t in 2,5,6){(T 'SettingsForm').GetField('tabs',$f).GetValue($form).Selected=$t;for($k=0;$k -lt 30;$k++){Start-Sleep -Milliseconds 20;[Windows.Forms.Application]::DoEvents()};(Shot $form "reiter$t-$l").Dispose()}
-  $form.Close();$form.Dispose()
+  (Still $form).Close();$form.Dispose()
   $forms=[ordered]@{
     menue=[Activator]::CreateInstance((T 'ModeForm'),[object[]]@('AUFLÖSUNG 2',$modes,$now,$now,$true))
     presets=[Activator]::CreateInstance((T 'PresetForm'),[object[]]@($own,$modes,$now,'LAPTOP'))

@@ -34,7 +34,8 @@ All features listed here are included in the [latest version](../../releases/lat
 
 - Languages: German, English, French, Spanish, Turkish, Polish
 - Times are shown the way Windows is set, for example 18:00 or 6:00 PM
-- Animations can be set to full, limited or none
+- Animations can be set to full, limited or none. The start animation plays once a day or every time you open the settings
+- Closing the settings with unsaved changes shows a list of old and new values first
 - Update notice: ScreenMoon checks GitHub for a new version, shows what is new and updates itself with one click (can be turned off)
 - About tab with the people who work on ScreenMoon and buttons to suggest a feature or report a bug
 - Installs per user, no administrator rights needed, and can be uninstalled from Windows Settings
