@@ -3956,7 +3956,7 @@ class TermIntro : TermControl
 
     readonly Stopwatch watch = new Stopwatch();
     readonly System.Windows.Forms.Timer timer = new System.Windows.Forms.Timer();
-    readonly Bitmap window;             // so sieht das fertige Fenster aus
+    Bitmap window;                      // so sieht das fertige Fenster aus
     readonly TermMoon moon;             // null = kein Mond im Kopf (kleiner Bildschirm)
     readonly Action done;
     readonly double[] noise = new double[4096];
@@ -3969,9 +3969,8 @@ class TermIntro : TermControl
     readonly SolidBrush[] brushes = new SolidBrush[Levels + 1];
     bool finished;
 
-    public TermIntro(Size size, Bitmap window, TermMoon moon, Action done) : base(0, 0, size.Width, size.Height)
+    public TermIntro(Size size, TermMoon moon, Action done) : base(0, 0, size.Width, size.Height)
     {
-        this.window = window;
         this.moon = moon;
         this.done = done;
         AccessibleName = "Dimmer";
@@ -4015,7 +4014,7 @@ class TermIntro : TermControl
         timer.Tick += (s, e) => { if (Clock(watch) >= EndAt) Finish(); else Invalidate(); };
     }
 
-    public void Start() { watch.Start(); timer.Start(); }
+    public void Start(Bitmap finishedWindow) { window = finishedWindow; watch.Start(); timer.Start(); }
 
     void Finish()
     {
@@ -4031,7 +4030,7 @@ class TermIntro : TermControl
         {
             finished = true;
             timer.Dispose();
-            window.Dispose();
+            if (window != null) window.Dispose();
             foreach (var b in brushes) b.Dispose();
         }
         base.Dispose(disposing);
@@ -4088,7 +4087,7 @@ class TermIntro : TermControl
     protected override void OnPaint(PaintEventArgs e)
     {
         var g = e.Graphics;
-        double t = Clock(watch);
+        double t = window == null ? 0 : Clock(watch);
         g.Clear(Theme.Bg);
         g.SmoothingMode = SmoothingMode.AntiAlias;
         g.PixelOffsetMode = PixelOffsetMode.Half;
@@ -4116,7 +4115,7 @@ class TermIntro : TermControl
                 tsy = moon.Height / (double)Rows / 2;
                 tsize = Theme.Art.SizeInPoints * Theme.Scale * 96 / 72 / glyph;
                 tx = moon.Left + tsx * Cols / 2;
-                ty = moon.Top + moon.Height / 2.0 + 1;
+                ty = moon.Top + moon.Height / 2.0 + 2;       // so sitzt die Schrift im Kopf
             }
             else
             {
@@ -4321,33 +4320,36 @@ class TermForm : Form
     protected internal bool WithIntro;
     static DateTime introDay = DateTime.MinValue;
     TermIntro intro;
+    Control introFocus;
 
     protected override void OnLoad(EventArgs e)
     {
         base.OnLoad(e);
         if (!WithIntro || introDay == DimmerContext.Now().Date) return;
         introDay = DimmerContext.Now().Date;
-        var focus = ActiveControl;
         TermMoon moon = null;
         foreach (Control c in Controls) if (c is TermMoon && c.Visible) moon = (TermMoon)c;
-        intro = new TermIntro(ClientSize, Snapshot(), moon, () => EndIntro(focus));
+        intro = new TermIntro(ClientSize, moon, EndIntro);
         Controls.Add(intro);
         intro.BringToFront();
-        ActiveControl = intro;
     }
 
     protected override void OnShown(EventArgs e)
     {
         base.OnShown(e);
-        if (intro != null) intro.Start();
+        if (intro == null) return;
+        var window = Snapshot();            // jetzt hat das richtige Feld den Fokus und sieht auch so aus
+        introFocus = ActiveControl;
+        ActiveControl = intro;
+        intro.Start(window);
     }
 
-    void EndIntro(Control focus)
+    void EndIntro()
     {
         if (intro == null) return;
         var old = intro;
         intro = null;
-        ActiveControl = focus;
+        ActiveControl = introFocus;
         Controls.Remove(old);
         old.Dispose();
         Update();
@@ -4364,7 +4366,7 @@ class TermForm : Form
             using (var e = new PaintEventArgs(g, all)) OnPaint(e);
         }
         for (int i = Controls.Count - 1; i >= 0; i--)
-            if (Controls[i].Visible && Controls[i].Width > 0 && Controls[i].Height > 0) Controls[i].DrawToBitmap(b, Controls[i].Bounds);
+            if (Controls[i] != intro && Controls[i].Visible && Controls[i].Width > 0 && Controls[i].Height > 0) Controls[i].DrawToBitmap(b, Controls[i].Bounds);
         return b;
     }
 
