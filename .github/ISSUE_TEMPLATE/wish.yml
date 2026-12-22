@@ -1,0 +1,24 @@
+name: Feature request
+description: Suggest something ScreenMoon should be able to do
+title: "Idea: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        You can write in English or German. This entry is public, so please do not include personal details.
+        Du kannst auf Deutsch oder Englisch schreiben. Der Eintrag ist öffentlich, also bitte nichts Persönliches angeben.
+  - type: textarea
+    id: wish
+    attributes:
+      label: What would you like? / Was wünschst du dir?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What would you use it for? / Wofür brauchst du das?
+  - type: input
+    id: version
+    attributes:
+      label: ScreenMoon version

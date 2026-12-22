@@ -1,0 +1,29 @@
+name: Bug report
+description: Something in ScreenMoon does not work as it should
+title: "Bug: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        You can write in English or German. This entry is public, so please do not include personal details and check screenshots before you add them.
+        Du kannst auf Deutsch oder Englisch schreiben. Der Eintrag ist öffentlich, also bitte nichts Persönliches angeben und Screenshots vorher prüfen.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What goes wrong? / Was klappt nicht?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we see it ourselves? / Wie können wir es nachstellen?
+      placeholder: "1. ...\n2. ..."
+  - type: input
+    id: version
+    attributes:
+      label: ScreenMoon version
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
