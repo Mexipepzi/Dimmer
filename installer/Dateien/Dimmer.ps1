@@ -4868,7 +4868,8 @@ class SettingsForm : TermForm
     void BuildAbout(Panel p)
     {
         p.Controls.Add(new TermLeader("DIMMER " + Program.Version, 0, 0, 460, 26));
-        var site = new TermButton("PROJEKT AUF GITHUB", 466, 0, 246, 26);
+        var site = new TermButton("GITHUB.COM/MEXIPEPZI/DIMMER", 466, 0, 246, 26);
+        site.AccessibleName = Lang.T("PROJEKT AUF GITHUB");
         site.Click += (s, e) => { try { Process.Start(Credits.RepoPage); } catch (Exception) { } };
         p.Controls.Add(site);
         p.Controls.Add(Theme.MakeLabel("MITWIRKENDE", Theme.Fg, 0, 44));
