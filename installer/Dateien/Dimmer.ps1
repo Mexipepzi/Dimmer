@@ -1745,24 +1745,48 @@ Dimmer – Mise à jour
 Dimmer – Actualización
 DIMMER – GÜNCELLEME
 Dimmer – Aktualizacja
-UPDATE VERFÜGBAR
-UPDATE AVAILABLE
-MISE À JOUR DISPONIBLE
-ACTUALIZACIÓN DISPONIBLE
-GÜNCELLEME VAR
-DOSTĘPNA AKTUALIZACJA
+UPDATE?
+UPDATE?
+METTRE À JOUR ?
+¿ACTUALIZAR?
+GÜNCELLENSİN Mİ?
+AKTUALIZOWAĆ?
 NEU: VERSION {0}
 NEW: VERSION {0}
 NOUVEAU : VERSION {0}
 NUEVA: VERSIÓN {0}
 YENİ: SÜRÜM {0}
 NOWA: WERSJA {0}
+NEU: VERSION {0} VOM {1}
+NEW: VERSION {0} FROM {1}
+NOUVEAU : VERSION {0} DU {1}
+NUEVA: VERSIÓN {0} DEL {1}
+YENİ: SÜRÜM {0}, {1}
+NOWA: WERSJA {0} Z {1}
 DEINE VERSION: {0}
 YOUR VERSION: {0}
 TA VERSION : {0}
 TU VERSIÓN: {0}
 SENİN SÜRÜMÜN: {0}
 TWOJA WERSJA: {0}
+DEINE VERSION: {0}, AKTUALISIERT AM {1}
+YOUR VERSION: {0}, UPDATED ON {1}
+TA VERSION : {0}, MISE À JOUR LE {1}
+TU VERSIÓN: {0}, ACTUALIZADA EL {1}
+SENİN SÜRÜMÜN: {0}, GÜNCELLEME {1}
+TWOJA WERSJA: {0}, AKTUALIZACJA {1}
+AUF GITHUB ÖFFNEN
+OPEN ON GITHUB
+OUVRIR SUR GITHUB
+ABRIR EN GITHUB
+GITHUB'DA AÇ
+OTWÓRZ NA GITHUBIE
+KEINE BESCHREIBUNG DABEI.
+NO DESCRIPTION INCLUDED.
+AUCUNE DESCRIPTION.
+SIN DESCRIPCIÓN.
+AÇIKLAMA YOK.
+BRAK OPISU.
 DEINE EINSTELLUNGEN BLEIBEN ERHALTEN.
 YOUR SETTINGS ARE KEPT.
 TES RÉGLAGES SONT CONSERVÉS.
@@ -1858,7 +1882,49 @@ PLEASE START DIMMER WITHOUT ADMIN RIGHTS.
 LANCE DIMMER SANS DROITS D'ADMINISTRATEUR.
 INICIA DIMMER SIN DERECHOS DE ADMINISTRADOR.
 DIMMER'I YÖNETİCİ HAKLARI OLMADAN BAŞLAT.
-URUCHOM DIMMER BEZ UPRAWNIEŃ ADMINISTRATORA.";
+URUCHOM DIMMER BEZ UPRAWNIEŃ ADMINISTRATORA.
+ÜBER
+ABOUT
+À PROPOS
+ACERCA DE
+HAKKINDA
+O PROGRAMIE
+MITWIRKENDE
+CONTRIBUTORS
+CONTRIBUTEURS
+COLABORADORES
+KATKIDA BULUNANLAR
+WSPÓŁTWÓRCY
+HAT DEN DIMMER GEMACHT
+MADE DIMMER
+A CRÉÉ DIMMER
+CREÓ DIMMER
+DIMMER'I YAPTI
+STWORZYŁ DIMMERA
+HILFT BEIM PROGRAMMIEREN
+HELPS WITH THE CODE
+AIDE À PROGRAMMER
+AYUDA A PROGRAMAR
+KODLAMAYA YARDIM EDİYOR
+POMAGA W PROGRAMOWANIU
+HAT MITGEWIRKT
+CONTRIBUTED
+A CONTRIBUÉ
+HA COLABORADO
+KATKIDA BULUNDU
+WSPÓŁTWORZYŁ
+PROFIL ÖFFNEN >
+OPEN PROFILE >
+OUVRIR LE PROFIL >
+ABRIR PERFIL >
+PROFİLİ AÇ >
+OTWÓRZ PROFIL >
+PROJEKT AUF GITHUB
+PROJECT ON GITHUB
+PROJET SUR GITHUB
+PROYECTO EN GITHUB
+GITHUB'DAKİ PROJE
+PROJEKT NA GITHUBIE";
 }
 
 // ================================================================ Einstellungen
@@ -1892,6 +1958,7 @@ class Settings
     public bool FirstRun;               // es gab noch keine Dimmer.ini, wird nicht gespeichert
     public bool UpdateCheck = true;     // regelmäßig auf GitHub nach einer neuen Version suchen
     public string SeenVersion = "";     // Version, die die Dimmer.ini zuletzt geschrieben hat
+    public string UpdatedOn = "";       // yyyy-MM-dd: wann diese Version hier zuerst lief
     public string TrayName = "Dimmer";
     public string IconNormal = "";
     public string IconDim = "";
@@ -1994,6 +2061,7 @@ class Settings
                 case "sanft": s.Fade = val == "1"; break;
                 case "updatespruefen": s.UpdateCheck = val == "1"; break;
                 case "version": s.SeenVersion = val; break;
+                case "aktualisiert": s.UpdatedOn = val; break;
                 case "bildschirm":
                     var f = val.Split('|');
                     int fn, fd;
@@ -2028,6 +2096,7 @@ class Settings
         var sb = new StringBuilder();
         sb.Append("# " + Lang.T("Einstellungen für den Dimmer – am einfachsten über Rechtsklick auf das Symbol -> Einstellungen ändern") + "\r\n\r\n");
         sb.Append("Version=" + Program.Version + "\r\n");
+        if (UpdatedOn.Length > 0) sb.Append("Aktualisiert=" + UpdatedOn + "\r\n");
         sb.Append("Sprache=" + Language + "\r\n");
         sb.Append("EnergiesparmodusUeberschreiben=" + (IgnoreSaver ? 1 : 0) + "\r\n");
         sb.Append("Methode=" + Mode + "\r\n");
@@ -3306,16 +3375,53 @@ class TermButton : TermControl, IButtonControl
     }
     protected override bool IsInputKey(Keys k) { return k == Keys.Enter || base.IsInputKey(k); }
 
+    protected override void OnEnabledChanged(EventArgs e) { Invalidate(); base.OnEnabledChanged(e); }
+
     protected override void OnPaint(PaintEventArgs e)
     {
+        var g = e.Graphics;
+        if (!Enabled)       // gesperrt: nur grau umrandet
+        {
+            g.Clear(Theme.Bg);
+            using (var p = new Pen(Theme.Dots)) g.DrawRectangle(p, 0, 0, Width - 1, Height - 1);
+            Theme.Write(g, Text, Font, ClientRectangle, Theme.Dots, TextFormatFlags.HorizontalCenter);
+            return;
+        }
         bool active = Hover || Focused;
         bool fill = Primary || active;
-        var g = e.Graphics;
         g.Clear(fill ? Theme.Fg : Theme.Bg);
         using (var p = new Pen(Theme.Fg)) g.DrawRectangle(p, 0, 0, Width - 1, Height - 1);
         if (Primary && active)
             using (var p = new Pen(Theme.Bg)) g.DrawRectangle(p, 2, 2, Width - 5, Height - 5);
         Theme.Write(g, Text, Font, ClientRectangle, fill ? Theme.Bg : Theme.Fg, TextFormatFlags.HorizontalCenter);
+    }
+}
+
+// Text ohne Rahmen, der sich wie ein Link verhält
+class TermLink : TermControl
+{
+    public TermLink(string text, int x, int y, int w, int h) : base(x, y, w, h)
+    {
+        Text = text;
+        Cursor = Cursors.Hand;
+        AccessibleRole = AccessibleRole.Link;
+    }
+    protected override void OnKeyDown(KeyEventArgs e)
+    {
+        base.OnKeyDown(e);
+        if (e.KeyCode == Keys.Enter || e.KeyCode == Keys.Space) { e.Handled = true; OnClick(EventArgs.Empty); }
+    }
+    protected override bool IsInputKey(Keys k) { return k == Keys.Enter || base.IsInputKey(k); }
+
+    protected override void OnPaint(PaintEventArgs e)
+    {
+        var g = e.Graphics;
+        g.Clear(Theme.Bg);
+        bool active = Hover || Focused;
+        Theme.Write(g, Text, Font, ClientRectangle, active ? Theme.Fg : Theme.Muted, TextFormatFlags.Right);
+        if (!active) return;
+        int w = Theme.Measure(g, Text, Font), y = (Height + Font.Height) / 2;
+        using (var p = new Pen(Theme.Fg)) g.DrawLine(p, Width - w, y, Width - 1, y);
     }
 }
 
@@ -3461,7 +3567,9 @@ class TermTabs : TermControl
                 var r = Tab(i);
                 bool on = i == selected;
                 if (on) g.FillRectangle(fill, r);
-                Theme.Write(g, on && Focused ? "< " + names[i] + " >" : names[i], Font, r, on ? Theme.Bg : Theme.Fg, TextFormatFlags.HorizontalCenter);
+                string text = on && Focused ? "< " + names[i] + " >" : names[i];
+                if (Theme.Measure(g, text, Font) > r.Width - Theme.Px(4)) text = names[i];
+                Theme.Write(g, text, Font, r, on ? Theme.Bg : Theme.Fg, TextFormatFlags.HorizontalCenter);
             }
             g.DrawLine(line, 0, Height - 1, Width, Height - 1);
         }
@@ -3913,7 +4021,17 @@ class TermForm : Form
         close.TabStop = false;
         close.DialogResult = DialogResult.Cancel;
         Controls.Add(close);
+
+        // Wasserzeichen: wer den Dimmer gemacht hat
+        var credit = new TermLink(Credits.Owner.ToUpperInvariant(), w - 27 - 8 - 110, 5, 110, 21);
+        credit.TabStop = false;
+        credit.AccessibleName = "GitHub: " + Credits.Owner;
+        credit.Click += (s, e) => CreditClicked();
+        Controls.Add(credit);
     }
+
+    // Einstellungen zeigen dann den Reiter ÜBER, alle anderen Fenster das Profil auf GitHub
+    protected virtual void CreditClicked() { Credits.Open(Credits.Owner); }
 
     // Nach dem Einfügen aller Steuerelemente aufrufen (skaliert auf die Bildschirm-DPI)
     protected void Finish()
@@ -4647,7 +4765,7 @@ class SettingsForm : TermForm
         Text += "   " + Program.Version;
 
         BuildHeader();
-        tabs = new TermTabs(new[] { "HELLIGKEIT", "AUTOMATISCH", "FARBEN", "UHRZEIT", "SYSTEM" }, 24, 190, PW, 26);
+        tabs = new TermTabs(new[] { "HELLIGKEIT", "AUTOMATISCH", "FARBEN", "UHRZEIT", "SYSTEM", "ÜBER" }, 24, 190, PW, 26);
         tabs.SelectedChanged += (s, e) => ShowPage();
         Controls.Add(tabs);
 
@@ -4656,6 +4774,7 @@ class SettingsForm : TermForm
         BuildColors(NewPage());
         BuildTimes(NewPage());
         BuildSystem(NewPage());
+        BuildAbout(NewPage());
         ShowPage();
 
         Controls.Add(Theme.MakeLabel("PFEILTASTEN = BEWEGEN   ENTER = WÄHLEN   ESC = ABBRECHEN", Theme.Muted, 24, H - 39));
@@ -4669,6 +4788,34 @@ class SettingsForm : TermForm
         CancelButton = cancel;
         ActiveControl = tabs;
         Finish();
+        FitScreen();
+
+        Action changed = () => { try { BeginInvoke((MethodInvoker)ShowPeople); } catch (InvalidOperationException) { } };
+        Credits.Changed += changed;
+        FormClosed += (s, e) => Credits.Changed -= changed;
+    }
+
+    const int SystemPage = 4, AboutPage = 5;
+
+    // Kleiner Bildschirm (z. B. 1366 x 768 mit 125 %): Kopf mit Mond und Farbtest weglassen, damit alles draufpasst
+    internal static bool ForceCompact;      // für Tests
+    void FitScreen()
+    {
+        if (!ForceCompact && Height <= Screen.FromPoint(Cursor.Position).WorkingArea.Height) return;
+        int bar = Theme.Px(31), head = Theme.Px(185), shift = Theme.Px(146);
+        foreach (Control c in Controls)
+        {
+            if (c.Top < bar) continue;                  // Titelzeile
+            if (c.Top < head) c.Visible = false;        // Kopf
+            else c.Top -= shift;
+        }
+        Height -= shift;
+    }
+
+    protected override void CreditClicked()
+    {
+        tabs.Selected = AboutPage;
+        tabs.Focus();
     }
 
     // nach einem Sprachwechsel an derselben Stelle weitermachen
@@ -4676,7 +4823,7 @@ class SettingsForm : TermForm
     {
         StartPosition = FormStartPosition.Manual;
         Location = place;
-        tabs.Selected = pages.Count - 1;
+        tabs.Selected = SystemPage;
         ActiveControl = language;
     }
 
@@ -4712,6 +4859,36 @@ class SettingsForm : TermForm
     {
         StopCapture();
         for (int i = 0; i < pages.Count; i++) pages[i].Visible = i == tabs.Selected;
+        if (tabs.Selected == AboutPage) Credits.Load();
+    }
+
+    // ---------- Reiter: Über
+    readonly PersonRow[] people = new PersonRow[5];
+
+    void BuildAbout(Panel p)
+    {
+        p.Controls.Add(new TermLeader("DIMMER " + Program.Version, 0, 0, 460, 26));
+        var site = new TermButton("PROJEKT AUF GITHUB", 466, 0, 246, 26);
+        site.Click += (s, e) => { try { Process.Start(Credits.RepoPage); } catch (Exception) { } };
+        p.Controls.Add(site);
+        p.Controls.Add(Theme.MakeLabel("MITWIRKENDE", Theme.Fg, 0, 44));
+        for (int i = 0; i < people.Length; i++)
+        {
+            people[i] = new PersonRow(0, 70 + i * 52, PW, 46);
+            p.Controls.Add(people[i]);
+        }
+        ShowPeople();
+    }
+
+    void ShowPeople()
+    {
+        var list = Credits.People;
+        for (int i = 0; i < people.Length; i++)
+        {
+            people[i].P = i < list.Count ? list[i] : null;
+            people[i].Visible = people[i].P != null;
+            people[i].Invalidate();
+        }
     }
 
     static TermValue Choice(Panel p, string label, string[] items, int value, int x, int y, int w)
@@ -5113,6 +5290,142 @@ class SettingsForm : TermForm
     }
 }
 
+// ================================================================ Über: wer am Dimmer mitmacht
+class Person
+{
+    public string Login, Role;
+    public Bitmap Picture;      // Profilbild von GitHub, null = noch nicht geladen
+    public Person(string login, string role) { Login = login; Role = role; }
+}
+
+static class Credits
+{
+    public const string Owner = "Mexipepzi";
+    const string Repo = "Mexipepzi/Dimmer";
+    public const string RepoPage = "https://github.com/" + Repo;
+
+    // fest dabei, auch ohne Internet; weitere Mitwirkende kommen von GitHub dazu
+    public static List<Person> People = new List<Person>
+    {
+        new Person(Owner, "HAT DEN DIMMER GEMACHT"),
+        new Person("claude", "HILFT BEIM PROGRAMMIEREN")
+    };
+    public static event Action Changed;     // kommt aus dem Hintergrund-Thread
+    static bool loading, loaded;
+
+    public static void Open(string login)
+    {
+        try { Process.Start("https://github.com/" + login); } catch (Exception) { }
+    }
+
+    // erst, wenn jemand den Reiter öffnet: Mitwirkende und Profilbilder von GitHub holen
+    public static void Load()
+    {
+        if (loading || loaded) return;
+        loading = true;
+        var t = new Thread(() =>
+        {
+            try
+            {
+                try { System.Net.ServicePointManager.SecurityProtocol |= (System.Net.SecurityProtocolType)3072; } catch (NotSupportedException) { }
+                var list = new List<Person>();
+                foreach (var p in People) list.Add(new Person(p.Login, p.Role));
+                try
+                {
+                    var json = Get("https://api.github.com/repos/" + Repo + "/contributors?per_page=30");
+                    var found = new System.Web.Script.Serialization.JavaScriptSerializer().DeserializeObject(Encoding.UTF8.GetString(json)) as object[];
+                    if (found != null)
+                        foreach (var o in found)
+                        {
+                            var c = o as Dictionary<string, object>;
+                            object login, type;
+                            if (c == null || !c.TryGetValue("login", out login) || !(login is string) || !c.TryGetValue("type", out type) || (type as string) != "User") continue;
+                            string name = (string)login;
+                            if (!System.Text.RegularExpressions.Regex.IsMatch(name, "^[A-Za-z0-9-]{1,39}$")) continue;
+                            if (!list.Exists(p => string.Equals(p.Login, name, StringComparison.OrdinalIgnoreCase))) list.Add(new Person(name, "HAT MITGEWIRKT"));
+                        }
+                }
+                catch (Exception) { }   // dann eben nur die festen Namen
+                bool pictures = true;
+                foreach (var p in list)
+                {
+                    try
+                    {
+                        using (var ms = new MemoryStream(Get("https://github.com/" + p.Login + ".png?size=96")))
+                        using (var b = new Bitmap(ms)) p.Picture = new Bitmap(b);
+                    }
+                    catch (Exception) { pictures = false; }
+                }
+                People = list;
+                loaded = pictures;      // ohne Internet beim nächsten Öffnen nochmal versuchen
+            }
+            finally
+            {
+                loading = false;
+                var h = Changed;
+                if (h != null) h();
+            }
+        });
+        t.IsBackground = true;
+        t.Start();
+    }
+
+    static byte[] Get(string url)
+    {
+        using (var web = new System.Net.WebClient())
+        {
+            web.Headers[System.Net.HttpRequestHeader.UserAgent] = "Dimmer/" + Program.Version;
+            return web.DownloadData(url);
+        }
+    }
+}
+
+// Eine Zeile in der Liste: Profilbild, Name, Aufgabe. Klick öffnet das Profil auf GitHub.
+class PersonRow : TermControl
+{
+    public Person P;
+
+    public PersonRow(int x, int y, int w, int h) : base(x, y, w, h)
+    {
+        Cursor = Cursors.Hand;
+        AccessibleRole = AccessibleRole.Link;
+    }
+
+    protected override void OnClick(EventArgs e) { base.OnClick(e); if (P != null) Credits.Open(P.Login); }
+    protected override void OnKeyDown(KeyEventArgs e)
+    {
+        base.OnKeyDown(e);
+        if (e.KeyCode == Keys.Enter || e.KeyCode == Keys.Space) { e.Handled = true; OnClick(EventArgs.Empty); }
+    }
+    protected override bool IsInputKey(Keys k) { return k == Keys.Enter || base.IsInputKey(k); }
+
+    protected override void OnPaint(PaintEventArgs e)
+    {
+        var g = e.Graphics;
+        g.Clear(Theme.Bg);
+        if (P == null) return;
+        bool active = Hover || Focused;
+        using (var frame = new Pen(active ? Theme.Fg : Theme.Off)) g.DrawRectangle(frame, 0, 0, Width - 1, Height - 1);
+
+        int pad = Theme.Px(5), size = Height - 2 * pad;
+        var pic = new Rectangle(pad, pad, size, size);
+        if (P.Picture != null)
+        {
+            g.InterpolationMode = InterpolationMode.HighQualityBicubic;
+            g.DrawImage(P.Picture, pic);
+        }
+        else Theme.Write(g, P.Login.Substring(0, 1).ToUpperInvariant(), Font, pic, Theme.Muted, TextFormatFlags.HorizontalCenter);
+        using (var frame = new Pen(Theme.Fg)) g.DrawRectangle(frame, pic);
+
+        int x = pad + size + Theme.Px(12);
+        int half = Height / 2;
+        Theme.Write(g, P.Login.ToUpperInvariant(), Font, new Rectangle(x, Theme.Px(4), Width - x, half - Theme.Px(4)), Theme.Fg, TextFormatFlags.Left);
+        Theme.Write(g, Lang.T(P.Role), Font, new Rectangle(x, half, Width - x, half - Theme.Px(4)), Theme.Muted, TextFormatFlags.Left);
+        if (active)
+            Theme.Write(g, Lang.T("PROFIL ÖFFNEN >"), Font, new Rectangle(0, 0, Width - Theme.Px(12), Height), Theme.Fg, TextFormatFlags.Right);
+    }
+}
+
 // ================================================================ Updates über GitHub
 class Release
 {
@@ -5120,6 +5433,8 @@ class Release
     public string Page;         // Seite des Release mit der Beschreibung
     public string Zip;          // Dimmer-Setup.zip, null = keine Datei dabei
     public string Sha256;       // Prüfsumme laut GitHub, null = unbekannt
+    public DateTime? Published; // wann das Release erschienen ist
+    public string Notes = "";   // Beschreibung des Release, für TermText aufbereitet
 }
 
 static class Updater
@@ -5129,6 +5444,7 @@ static class Updater
     const string Site = "https://github.com/" + Repo + "/";
     public const string LatestPage = Site + "releases/latest";
     const string TempPrefix = "Dimmer-Update-";
+    internal static string SetupArgs = "";      // für Tests: weitere Parameter fürs Setup
 
     // austauschbar für Tests
     internal static Func<string> Fetch = FetchReal;
@@ -5168,6 +5484,11 @@ static class Updater
         var r = new Release();
         r.Version = tag.TrimStart('v', 'V');
         r.Page = Str(root, "html_url");
+        DateTime when;
+        if (DateTime.TryParse(Str(root, "published_at"), System.Globalization.CultureInfo.InvariantCulture,
+                System.Globalization.DateTimeStyles.AdjustToUniversal | System.Globalization.DateTimeStyles.AssumeUniversal, out when))
+            r.Published = when.ToLocalTime();
+        r.Notes = Plain(Str(root, "body"));
         if (!r.Page.StartsWith(Site, StringComparison.OrdinalIgnoreCase)) r.Page = LatestPage;
         object list;
         if (root.TryGetValue("assets", out list) && list is object[])
@@ -5183,6 +5504,24 @@ static class Updater
                 break;
             }
         return r;
+    }
+
+    // Markdown aus GitHub so umbauen, wie TermText es zeigt: "# " Überschrift, "- " Liste, *...* hervorgehoben
+    internal static string Plain(string md)
+    {
+        var lines = new List<string>();
+        foreach (var raw in (md ?? "").Replace("\r", "").Split('\n'))
+        {
+            string l = raw.TrimEnd();
+            l = System.Text.RegularExpressions.Regex.Replace(l, @"^#{1,6}\s+", "# ");
+            l = System.Text.RegularExpressions.Regex.Replace(l, @"^\s*[*+]\s+", "- ");
+            l = System.Text.RegularExpressions.Regex.Replace(l, @"^\s+-\s+", "- ");
+            l = System.Text.RegularExpressions.Regex.Replace(l, @"!?\[([^\]]*)\]\([^)]*\)", "$1");     // Links und Bilder: nur der Text
+            l = l.Replace("**", "*").Replace("__", "").Replace("`", "");
+            if (l.Length == 0 && lines.Count > 0 && lines[lines.Count - 1].Length == 0) continue;
+            lines.Add(l);
+        }
+        return string.Join("\n", lines.ToArray()).Trim('\n');
     }
 
     static string Str(Dictionary<string, object> d, string key) { object v; return d.TryGetValue(key, out v) && v is string ? (string)v : ""; }
@@ -5241,7 +5580,7 @@ static class Updater
         if (setup == null) throw new FileNotFoundException("Setup.ps1");
 
         var start = new ProcessStartInfo(Path.Combine(Environment.SystemDirectory, "conhost.exe"),
-            "powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File \"" + setup + "\" -Update -OldFolder \"" + Program.BaseDir.TrimEnd('\\') + "\"");
+            "powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File \"" + setup + "\" -Update -OldFolder \"" + Program.BaseDir.TrimEnd('\\') + "\"" + SetupArgs);
         start.UseShellExecute = false;
         start.WorkingDirectory = Path.GetDirectoryName(setup);
         Process.Start(start);
@@ -5274,7 +5613,7 @@ class UpdateForm : TermForm
     readonly Label status;
     bool busy;
 
-    public UpdateForm(Release r, Icon icon) : base("Dimmer – Update", 600, 316)
+    public UpdateForm(Release r, string updatedOn, Icon icon) : base("Dimmer – Update", 720, 524)
     {
         release = r;
         Icon = icon;
@@ -5283,32 +5622,46 @@ class UpdateForm : TermForm
 
         Controls.Add(new TermMoon(24, 44, 160, 130));
         Controls.Add(Theme.MakeLabel("◆", Theme.Green, 204, 48));
-        Controls.Add(Theme.MakeLabel("UPDATE VERFÜGBAR", Theme.Fg, 222, 48));
+        Controls.Add(Theme.MakeLabel("UPDATE?", Theme.Fg, 222, 48));
+        DateTime since;
+        bool known = DateTime.TryParseExact(updatedOn ?? "", "yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out since);
         string[] lines =
         {
-            Lang.T("NEU: VERSION {0}", r.Version),
-            Lang.T("DEINE VERSION: {0}", Program.Version),
+            r.Published.HasValue ? Lang.T("NEU: VERSION {0} VOM {1}", r.Version, Day(r.Published.Value)) : Lang.T("NEU: VERSION {0}", r.Version),
+            known ? Lang.T("DEINE VERSION: {0}, AKTUALISIERT AM {1}", Program.Version, Day(since)) : Lang.T("DEINE VERSION: {0}", Program.Version),
             "",
             "DEINE EINSTELLUNGEN BLEIBEN ERHALTEN.",
             "DER DIMMER STARTET DANACH VON SELBST NEU."
         };
         for (int i = 0; i < lines.Length; i++) if (lines[i].Length > 0) Controls.Add(Theme.MakeLabel(lines[i], i == 0 ? Theme.Fg : Theme.Muted, 204, 78 + i * 18));
 
-        now = new TermButton(r.Zip != null ? "JETZT AKTUALISIEREN" : "ZUR DOWNLOAD-SEITE", 24, 200, 270, 40);
+        Controls.Add(Theme.MakeLabel("WAS IST NEU?", Theme.Fg, 24, 190));
+        var notes = new TermText(24, 214, 672, 216);
+        notes.Body = r.Notes.Length > 0 ? r.Notes : Lang.T("KEINE BESCHREIBUNG DABEI.");
+        Controls.Add(notes);
+
+        now = new TermButton(r.Zip != null ? "JETZT AKTUALISIEREN" : "ZUR DOWNLOAD-SEITE", 24, 444, 280, 40);
         now.Primary = true;
         now.Click += (s, e) => Start();
-        later = new TermButton("SPÄTER", 306, 200, 270, 40);
+        later = new TermButton("SPÄTER", 316, 444, 180, 40);
         later.DialogResult = DialogResult.Cancel;
-        var news = new TermButton("WAS IST NEU?", 24, 250, 270, 26);
-        news.Click += (s, e) => OpenPage();
+        var site = new TermButton("AUF GITHUB ÖFFNEN", 508, 444, 188, 40);
+        site.Click += (s, e) => OpenPage();
         Controls.Add(now);
         Controls.Add(later);
-        Controls.Add(news);
+        Controls.Add(site);
 
-        status = Theme.MakeLabel("AUTOMATISCH SUCHEN: EINSTELLUNGEN > SYSTEM.", Theme.Muted, 24, 286);
+        status = Theme.MakeLabel("AUTOMATISCH SUCHEN: EINSTELLUNGEN > SYSTEM.", Theme.Muted, 24, 496);
         Controls.Add(status);
         ActiveControl = now;
         Finish();
+    }
+
+    // Datum im Stil der gewählten Sprache
+    static string Day(DateTime d)
+    {
+        try { return d.ToString("d", new System.Globalization.CultureInfo(Lang.Codes[Lang.Index])); }
+        catch (ArgumentException) { return d.ToString("yyyy-MM-dd"); }
     }
 
     void OpenPage()
@@ -5389,6 +5742,7 @@ class DimmerContext : ApplicationContext
     string later;                   // bei dieser Version wurde "Später" gewählt
     DateTime lastCheck = DateTime.MinValue;
     bool checking, cleaned;
+    bool askedByHand;               // "Nach Updates suchen" geklickt, während die Suche schon lief
     bool balloonUpdate;             // führt ein Klick auf die letzte Sprechblase zum Update?
 
     bool dimmed;            // ist gerade gedimmt?
@@ -5484,10 +5838,16 @@ class DimmerContext : ApplicationContext
         updateTimer.Tick += delegate { updateTimer.Interval = 60 * 60 * 1000; AutoCheck(); };
         updateTimer.Start();
 
-        if (settings.FirstRun) ui.BeginInvoke((Action)Welcome);
+        if (settings.FirstRun)
+        {
+            settings.UpdatedOn = DateTime.Now.ToString("yyyy-MM-dd");
+            settings.Save();
+            ui.BeginInvoke((Action)Welcome);
+        }
         else if (settings.SeenVersion != Program.Version)
         {
             settings.SeenVersion = Program.Version;
+            settings.UpdatedOn = DateTime.Now.ToString("yyyy-MM-dd");
             settings.Save();
             Balloon(Lang.T("Der Dimmer ist jetzt auf Version {0}.", Program.Version), ToolTipIcon.Info, false);
         }
@@ -5522,7 +5882,7 @@ class DimmerContext : ApplicationContext
 
     void CheckUpdates(bool manual)
     {
-        if (checking) return;
+        if (checking) { if (manual) askedByHand = true; return; }
         checking = true;
         lastCheck = DateTime.Now;
         var t = new Thread(() =>
@@ -5539,6 +5899,8 @@ class DimmerContext : ApplicationContext
 
     void Checked(Release found, bool failed, bool manual)
     {
+        manual |= askedByHand;
+        askedByHand = false;
         if (failed)
         {
             if (manual) Balloon(Lang.T("Konnte nicht nach Updates suchen. Bist du mit dem Internet verbunden?"), ToolTipIcon.Warning, false);
@@ -5565,7 +5927,7 @@ class DimmerContext : ApplicationContext
         if (welcome != null) { welcome.Activate(); return; }
         if (languageForm != null) { languageForm.Activate(); return; }
         DialogResult result;
-        using (updateForm = new UpdateForm(update, normalIcon)) result = updateForm.ShowDialog();
+        using (updateForm = new UpdateForm(update, settings.UpdatedOn, normalIcon)) result = updateForm.ShowDialog();
         updateForm = null;
         if (result == DialogResult.OK) Quit();      // das Setup wartet darauf
         else later = update.Version;

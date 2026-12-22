@@ -143,5 +143,16 @@ try {
 }
 catch {
     Show-Text ((Get-Text 'failed') + "`r`n`r`n" + $_.Exception.Message) 'Error'
+    # Update aus dem Programm: der alte Dimmer hat sich schon beendet, also wenigstens irgendeinen wieder starten
+    if ($Update -and -not $NoStart) {
+        foreach ($folder in $Target, $OldFolder) {
+            if (-not $folder) { continue }
+            $script = Join-Path $folder 'Dimmer.ps1'
+            if (Test-Path -LiteralPath $script) {
+                Start-Process -FilePath (Join-Path $env:SystemRoot 'System32\conhost.exe') -ArgumentList (Get-StartArguments $script) -WorkingDirectory $folder
+                break
+            }
+        }
+    }
     exit 3
 }

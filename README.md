@@ -11,7 +11,8 @@ Color adjustments: saturation, contrast, gamma, color temperature, presets (Stan
 Night mode with warmer colors and optional evening dimming on a schedule
 Dimming after a period of inactivity, optionally skipped in full-screen mode
 Languages: German, English, French, Spanish, Turkish, Polish
-Update notice: Dimmer checks GitHub for a new version and updates itself with one click (can be turned off)
+Update notice: Dimmer checks GitHub for a new version, shows what is new and updates itself with one click (can be turned off)
+About tab with the people who work on Dimmer
 Installs per user, no administrator rights needed, and can be uninstalled from Windows Settings
 
 Requirements: Windows 10 or 11, Windows PowerShell (powershell.exe; PowerShell 7 is not supported)
