@@ -1,3 +1,5 @@
+![ScreenMoon logo: a crescent moon with rays, made of zeros](docs/images/screenmoon-banner.png)
+
 # ScreenMoon
 
 **Everything your screen needs.** ScreenMoon is a small, lightweight Windows tray program for brightness, colors and resolution. It dims your screen automatically while a video site, a game or any other window you choose is in front. It also switches your resolution with a key, adjusts the colors of each monitor and turns all screens black while your PC keeps working.
