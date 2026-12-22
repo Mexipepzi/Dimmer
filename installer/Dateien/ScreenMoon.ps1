@@ -7882,6 +7882,21 @@ class PresetForm : TermForm
     }
 }
 
+// Uhrzeit und Datum so, wie sie in Windows eingestellt sind (18:00 oder 6:00 PM), egal welche Sprache ScreenMoon hat.
+// Gespeichert werden Zeiten immer als Minuten seit Mitternacht, es gilt die Ortszeit des PCs.
+static class Local
+{
+    // austauschbar für Tests
+    internal static Func<System.Globalization.CultureInfo> Culture = () =>
+    {
+        var now = System.Globalization.CultureInfo.CurrentCulture;
+        now.ClearCachedData();      // auch eine Umstellung, während ScreenMoon läuft
+        return new System.Globalization.CultureInfo(now.Name, true);
+    };
+
+    public static string Time(DateTime t, System.Globalization.CultureInfo culture) { return t.ToString("t", culture); }
+}
+
 // ================================================================ Einstellungsfenster
 class SettingsForm : TermForm
 {
@@ -8368,7 +8383,8 @@ class SettingsForm : TermForm
     void BuildTimes(Panel p)
     {
         var times = new string[48];
-        for (int i = 0; i < 48; i++) times[i] = string.Format("{0:00}:{1:00}", i / 2, i % 2 * 30);
+        var culture = Local.Culture();
+        for (int i = 0; i < 48; i++) times[i] = Local.Time(DateTime.Today.AddMinutes(i * 30), culture);
 
         p.Controls.Add(Theme.MakeLabel("> NACHTMODUS: WÄRMERE FARBEN, WENIGER BLAU", Theme.Fg, 0, 0));
         night = Choice(p, "NACHTMODUS", OffOn, S.Night ? 1 : 0, 0, 24, PW);
@@ -9075,12 +9091,7 @@ class UpdateForm : TermForm
         Finish();
     }
 
-    // Datum im Stil der gewählten Sprache
-    static string Day(DateTime d)
-    {
-        try { return d.ToString("d", new System.Globalization.CultureInfo(Lang.Codes[Lang.Index])); }
-        catch (ArgumentException) { return d.ToString("yyyy-MM-dd"); }
-    }
+    static string Day(DateTime d) { return d.ToString("d", Local.Culture()); }
 
     void OpenPage()
     {
@@ -9262,7 +9273,7 @@ class DimmerContext : ApplicationContext
         {
             open.Text = Lang.T("Einstellungen …");
             toggle.Text = Lang.T("Dimmen umschalten");
-            pause.Text = Paused ? Lang.T("Pause beenden (läuft bis {0})", pauseUntil.ToString("HH:mm")) : Lang.T("1 Stunde nicht von selbst dimmen");
+            pause.Text = Paused ? Lang.T("Pause beenden (läuft bis {0})", Local.Time(pauseUntil, Local.Culture())) : Lang.T("1 Stunde nicht von selbst dimmen");
             updates.Text = update != null ? Lang.T("Update auf {0} installieren …", update.Version) : Lang.T("Nach Updates suchen");
             quit.Text = Lang.T("Beenden");
             menu.Style();
@@ -9293,6 +9304,7 @@ class DimmerContext : ApplicationContext
         };
         SystemEvents.DisplaySettingsChanged += delegate { RestartScreenTimer(); };
         SystemEvents.PowerModeChanged += delegate(object s, PowerModeChangedEventArgs e) { if (e.Mode == PowerModes.Resume) RestartScreenTimer(); };
+        SystemEvents.TimeChanged += delegate { TimeZoneInfo.ClearCachedData(); };      // .NET merkt sich sonst die alte Zeitzone
         SystemEvents.SessionEnding += delegate { RestoreNormal(); };
 
         // Setup und Deinstallation bitten so ums Beenden; nur dann stellt ScreenMoon Helligkeit und Farben zurück
@@ -9763,7 +9775,7 @@ class DimmerContext : ApplicationContext
     {
         var icon = dimmed ? dimIcon : normalIcon;
         if (tray.Icon != icon) tray.Icon = icon;
-        string text = settings.TrayName + " – " + Lang.T(dimmed ? "gedimmt" : "normal") + (Paused ? Lang.T(", Pause bis {0}", pauseUntil.ToString("HH:mm")) : "") + (saver ? Lang.T(", Energiesparmodus") : "");
+        string text = settings.TrayName + " – " + Lang.T(dimmed ? "gedimmt" : "normal") + (Paused ? Lang.T(", Pause bis {0}", Local.Time(pauseUntil, Local.Culture())) : "") + (saver ? Lang.T(", Energiesparmodus") : "");
         if (text.Length > 63) text = text.Substring(0, 63);
         if (tray.Text != text) tray.Text = text;
     }

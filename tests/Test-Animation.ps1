@@ -82,6 +82,12 @@ foreach($m in 1,2){
   "Animationen $m : Startanimation $intro, Welle $($null -ne $w), fertig nach $([math]::Round($sw.Elapsed.TotalMilliseconds)) ms";$form.Close();$form.Dispose()
 }
 (T 'Theme').GetField('Motion',$f).SetValue($null,0)
+$lc=(T 'Local').GetField('Culture',$f);$was=$lc.GetValue($null);"Uhrzeit wie in Windows: $((T 'Local').GetMethod('Time',$f).Invoke($null,@([DateTime]'2026-12-22 18:30',$was.Invoke()))) ($($was.Invoke().Name))"
+Add-Type -TypeDefinition 'using System;using System.Globalization;public static class Region{public static string N;public static Func<CultureInfo> F=()=>new CultureInfo(N,false);}'
+$lc.SetValue($null,[Region]::F)
+foreach($r in 'en-US','de-DE','en-GB'){[Region]::N=$r;$form=[Activator]::CreateInstance((T 'SettingsForm'),[object[]]@([Activator]::CreateInstance((T 'Settings')),$null));$form.Show();(T 'SettingsForm').GetField('tabs',$f).GetValue($form).Selected=3
+  for($k=0;$k -lt 40;$k++){Start-Sleep -Milliseconds 20;[Windows.Forms.Application]::DoEvents()};(Shot $form "uhrzeit-$r").Dispose();$form.Close();$form.Dispose();"$r : $((T 'Local').GetMethod('Time',$f).Invoke($null,@([DateTime]'2026-12-22 18:30',[Region]::F.Invoke())))"}
+$lc.SetValue($null,$was)
 # Reiter in allen Sprachen und die Rückfrage, beides nur anzeigen. Die Auflösung wird nirgends umgestellt.
 $d=@($dev)[0];$modes=(T 'Resolutions').GetField('List',$f).GetValue($null).Invoke($d);$now=(T 'Resolutions').GetField('Current',$f).GetValue($null).Invoke($d)
 $code='SM1;1280x960;Mein%20%2AZiel%2A%5Fx%3B%20%C3%BC%20%F0%9F%8E%AF;;4BDC'
