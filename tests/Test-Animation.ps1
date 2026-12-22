@@ -118,6 +118,9 @@ foreach($l in 'de','en','fr','es','tr','pl'){
     (Shot $w "$n-$l").Dispose()
     if($n -eq 'presets'){(T 'PresetForm').GetField('search',$f).GetValue($w).Box.Text='valorant';[Windows.Forms.Application]::DoEvents();(Shot $w "valorant-$l").Dispose()}
     $w.Close();$w.Dispose()}
+  $menu=[Activator]::CreateInstance((T 'TermMenu'))
+  foreach($x in 'Einstellungen …','Dimmen umschalten','1 Stunde nicht von selbst dimmen','Nach Updates suchen','-','Beenden'){if($x -eq '-'){[void]$menu.Items.Add((New-Object Windows.Forms.ToolStripSeparator))}else{[void]$menu.Items.Add((T 'Lang').GetMethod('T',[type[]]@([string])).Invoke($null,@($x)))}}
+  (T 'TermMenu').GetMethod('Style',$f).Invoke($menu,@());$menu.Show(200,200);$menu.Items[1].Select();[Windows.Forms.Application]::DoEvents();(Shot $menu "infobereich-$l").Dispose();$menu.Close();$menu.Dispose()
   $keep=(T 'KeepForm').GetConstructors($f)[0].Invoke(@([string[]]@('TESTBILD: 1280 X 960, 144 HZ'),[Windows.Forms.Screen]::PrimaryScreen.WorkingArea,[Drawing.SystemIcons]::Application,[Action[bool]]{param($b)}))
   $keep.Show();for($k=0;$k -lt 5;$k++){Start-Sleep -Milliseconds 20;[Windows.Forms.Application]::DoEvents()}
   (Shot $keep "frage-$l").Dispose();$keep.Answer($false);$keep.Dispose()

@@ -9134,6 +9134,63 @@ class UpdateForm : TermForm
     }
 }
 
+// Rechtsklick-Menü am Symbol im Infobereich, im Stil der Fenster
+class TermMenu : ContextMenuStrip
+{
+    public TermMenu()
+    {
+        Renderer = new Look();
+        ShowImageMargin = false;
+        BackColor = Theme.Bg;
+        ForeColor = Theme.Fg;
+        Font = Theme.Body;
+        Padding = new Padding(Theme.Px(1), Theme.Px(5), Theme.Px(1), Theme.Px(5));
+    }
+
+    // Texte in Großbuchstaben der gewählten Sprache (Türkisch macht aus i ein İ)
+    public void Style()
+    {
+        var upper = new System.Globalization.CultureInfo(Lang.Codes[Lang.Index]).TextInfo;
+        foreach (ToolStripItem i in Items)
+        {
+            if (i is ToolStripSeparator) continue;
+            i.Text = upper.ToUpper(i.Text);
+            i.Padding = new Padding(Theme.Px(6), Theme.Px(4), Theme.Px(6), Theme.Px(4));
+        }
+    }
+
+    class Look : ToolStripRenderer
+    {
+        protected override void OnRenderToolStripBackground(ToolStripRenderEventArgs e) { e.Graphics.Clear(Theme.Bg); }
+
+        protected override void OnRenderToolStripBorder(ToolStripRenderEventArgs e)
+        {
+            using (var p = new Pen(Theme.Fg)) e.Graphics.DrawRectangle(p, 0, 0, e.ToolStrip.Width - 1, e.ToolStrip.Height - 1);
+        }
+
+        // gewählter Eintrag weiß mit schwarzer Schrift, wie in den Listen
+        protected override void OnRenderMenuItemBackground(ToolStripItemRenderEventArgs e)
+        {
+            if (!e.Item.Selected || !e.Item.Enabled) return;
+            int side = Theme.Px(4);
+            using (var b = new SolidBrush(Theme.Fg)) e.Graphics.FillRectangle(b, side, 0, e.Item.Width - 2 * side, e.Item.Height);
+        }
+
+        protected override void OnRenderItemText(ToolStripItemTextRenderEventArgs e)
+        {
+            var color = !e.Item.Enabled ? Theme.Muted : e.Item.Selected ? Theme.Bg : Theme.Fg;
+            int side = Theme.Px(14);
+            Theme.Write(e.Graphics, e.Text, Theme.Body, new Rectangle(side, 0, e.Item.Width - side, e.Item.Height), color, TextFormatFlags.Left);
+        }
+
+        protected override void OnRenderSeparator(ToolStripSeparatorRenderEventArgs e)
+        {
+            int side = Theme.Px(14), y = e.Item.Height / 2;
+            using (var p = new Pen(Theme.Dots)) e.Graphics.DrawLine(p, side, y, e.Item.Width - side, y);
+        }
+    }
+}
+
 // ================================================================ Programm
 class DimmerContext : ApplicationContext
 {
@@ -9193,9 +9250,8 @@ class DimmerContext : ApplicationContext
         Lang.Set(settings.Language);
         Theme.Motion = settings.Motion;
 
-        var menu = new ContextMenuStrip();
+        var menu = new TermMenu();
         var open = new ToolStripMenuItem("", null, delegate { OpenSettings(); });
-        open.Font = new Font(menu.Font, FontStyle.Bold);
         menu.Items.Add(open);
         var toggle = menu.Items.Add("", null, delegate { Toggle(); });
         var pause = menu.Items.Add("", null, delegate { TogglePause(); });
@@ -9209,6 +9265,7 @@ class DimmerContext : ApplicationContext
             pause.Text = Paused ? Lang.T("Pause beenden (läuft bis {0})", pauseUntil.ToString("HH:mm")) : Lang.T("1 Stunde nicht von selbst dimmen");
             updates.Text = update != null ? Lang.T("Update auf {0} installieren …", update.Version) : Lang.T("Nach Updates suchen");
             quit.Text = Lang.T("Beenden");
+            menu.Style();
         };
         texts();
         menu.Opening += delegate { texts(); };
