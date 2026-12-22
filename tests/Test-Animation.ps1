@@ -92,7 +92,7 @@ $own=(T 'Settings').GetField('Presets',$f).GetValue([Activator]::CreateInstance(
 $sd=T 'ScreenDevices';$paths=$sd.GetField('Paths',$f).GetValue($null).Invoke()
 foreach($x in $sd.GetField('List',$f).GetValue($null).Invoke()){"Bildschirm: $($x.Id) aktiv=$($x.On)"}
 foreach($x in $paths){"Ausgang: $($x.Key) UID$($x.Value[0]) Art $($x.Value[1]), Id: $((T 'Hardware').GetField('IdOf',$f).GetValue($null).Invoke($x.Key))"}
-$ids=New-Object 'Collections.Generic.List[string]';$ids.Add('DISPLAY\SMTEST0\0&0&0&UID0')
+$ids=[Collections.Generic.List[string]]::new();$ids.Add('DISPLAY\SMTEST0\0&0&0&UID0')
 $cmd=$sd.GetMethod('Script',$f).Invoke($null,@($ids,$false,"$tmp\O'Neil.txt"))
 $h=Start-Process powershell.exe -ArgumentList ('-NoProfile -NonInteractive -ExecutionPolicy Bypass -Command "'+$cmd+'"') -WindowStyle Hidden -PassThru -Wait -RedirectStandardError "$tmp\helfer.txt";"Helfer: Exit $($h.ExitCode), Fehler: '$(Get-Content "$tmp\helfer.txt" -Raw)'"
 "Formular: $((T 'Feedback').GetMethod('Page',$f).Invoke($null,@('bug.yml',$true)))"
