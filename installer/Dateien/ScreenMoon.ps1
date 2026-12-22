@@ -3267,7 +3267,6 @@ class KeepForm : TermForm
         rest = Theme.MakeLabel("", Theme.Muted, 24, y + 4);
         Controls.Add(rest);
         var keep = new TermButton("BEHALTEN", 24, y + 44, 210, 36);
-        keep.Primary = true;
         keep.Click += (s, e) => Answer(true);
         var back = new TermButton("ZURÜCK", 246, y + 44, 210, 36);
         back.Click += (s, e) => Answer(false);
