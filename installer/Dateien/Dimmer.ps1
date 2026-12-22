@@ -3902,6 +3902,22 @@ class LanguagePopup : Form
 class TermMoon : Control
 {
     const int Rows = 13, Cols = 26;
+    internal const double ShadowRight = 0.45, ShadowUp = 0.22, ShadowSize = 0.68;       // Kreis, der die Sichel ausschneidet
+
+    internal static bool Lit(int c, int r, int cols, int rows)
+    {
+        double x = (c + 0.5) / cols * 2 - 1, y = (r + 0.5) / rows * 2 - 1;
+        bool moon = x * x + y * y <= 1.0;
+        bool shadow = (x - ShadowRight) * (x - ShadowRight) + (y + ShadowUp) * (y + ShadowUp) <= ShadowSize;
+        return moon && !shadow;
+    }
+
+    // Breite eines Zeichens in Pixeln
+    internal double CharWidth
+    {
+        get { using (var g = CreateGraphics()) return Theme.Measure(g, new string('0', Cols), Theme.Art) / (double)Cols; }
+    }
+
     public TermMoon(int x, int y, int w, int h)
     {
         SetStyle(ControlStyles.UserPaint | ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer, true);
@@ -3917,15 +3933,280 @@ class TermMoon : Control
         for (int r = 0; r < Rows; r++)
         {
             var sb = new StringBuilder();
-            for (int c = 0; c < Cols; c++)
-            {
-                double x = (c + 0.5) / Cols * 2 - 1, y = (r + 0.5) / Rows * 2 - 1;
-                bool moon = x * x + y * y <= 1.0;
-                bool shadow = (x - 0.45) * (x - 0.45) + (y + 0.22) * (y + 0.22) <= 0.68;
-                sb.Append(moon && !shadow ? '0' : ' ');
-            }
+            for (int c = 0; c < Cols; c++) sb.Append(Lit(c, r, Cols, Rows) ? '0' : ' ');
             Theme.Write(e.Graphics, sb.ToString(), Theme.Art, new Rectangle(0, (int)(r * rowH), Width, (int)rowH + 2), Theme.Fg, TextFormatFlags.Left);
         }
+    }
+}
+
+// ================================================================ Startanimation
+// Liegt über dem ganzen Fenster: Kreis aus Zeichen -> Mond -> Strahlen fahren heraus, dann fährt der Mond
+// an seinen Platz im Kopf, und von dort baut sich das Fenster auf. Klick oder Taste überspringt.
+class TermIntro : TermControl
+{
+    // Ablauf in Sekunden
+    const double RaysAt = 2.8, FlyAt = 4.95, LandAt = 5.95, EndAt = 6.85;
+    const int Rows = 13, Cols = 26, Levels = 16;
+    const double RayFrom = 126, RayTo = 327, RayStart = 15.2;       // Winkel in Grad, Abstand in Zeichenbreiten
+    static readonly int[] RayLength = { 5, 3, 5, 3, 5, 3, 5, 3, 5, 3, 5, 3, 5 };
+    const string Ramp = ".:o0";         // von dunkel nach hell
+
+    // austauschbar für Tests: Sekunden seit dem Start
+    internal static Func<Stopwatch, double> Clock = w => w.Elapsed.TotalSeconds;
+
+    readonly Stopwatch watch = new Stopwatch();
+    readonly System.Windows.Forms.Timer timer = new System.Windows.Forms.Timer();
+    readonly Bitmap window;             // so sieht das fertige Fenster aus
+    readonly TermMoon moon;             // null = kein Mond im Kopf (kleiner Bildschirm)
+    readonly Action done;
+    readonly double[] noise = new double[4096];
+    readonly double glyph;              // Schriftgröße / Zeichenbreite
+    readonly PointF[][] shapes = new PointF[Ramp.Length][];
+    readonly byte[][] shapeTypes = new byte[Ramp.Length][];
+    readonly double left, top, right, bottom;       // Maße des Logos in Zeichenbreiten, Mitte des Mondes = 0
+    readonly List<PointF>[] points = new List<PointF>[Levels + 1];
+    readonly List<byte>[] types = new List<byte>[Levels + 1];
+    readonly SolidBrush[] brushes = new SolidBrush[Levels + 1];
+    bool finished;
+
+    public TermIntro(Size size, Bitmap window, TermMoon moon, Action done) : base(0, 0, size.Width, size.Height)
+    {
+        this.window = window;
+        this.moon = moon;
+        this.done = done;
+        AccessibleName = "Dimmer";
+        var random = new Random(4);
+        for (int i = 0; i < noise.Length; i++) noise[i] = random.NextDouble();
+        for (int i = 0; i <= Levels; i++)
+        {
+            points[i] = new List<PointF>();
+            types[i] = new List<byte>();
+            int v = 255 * i / Levels;
+            brushes[i] = new SolidBrush(Color.FromArgb(v, v, v));
+        }
+
+        // Umrisse der Zeichen, umgerechnet auf Zeichenbreite 1 und Mitte 0
+        const float Em = 100;
+        var zero = Extent("0", Em);
+        float advance = Extent("00", Em).Width - zero.Width;
+        glyph = Em / advance;
+        for (int i = 0; i < Ramp.Length; i++)
+            using (var p = Outline(Ramp.Substring(i, 1), Em))
+            {
+                var b = p.GetBounds();
+                var pts = p.PathPoints;
+                for (int k = 0; k < pts.Length; k++)
+                    pts[k] = new PointF((pts[k].X - b.X - b.Width / 2) / advance, (pts[k].Y - zero.Y - zero.Height / 2) / advance);
+                shapes[i] = pts;
+                shapeTypes[i] = p.PathTypes;
+            }
+
+        left = -13; right = 13; top = -13; bottom = 13;
+        for (int i = 0; i < RayLength.Length; i++)
+        {
+            double a = RayAngle(i), r = RayStart + RayStep(a) * (RayLength[i] - 1);
+            left = Math.Min(left, r * Math.Cos(a));
+            right = Math.Max(right, r * Math.Cos(a));
+            top = Math.Min(top, -r * Math.Sin(a));
+            bottom = Math.Max(bottom, -r * Math.Sin(a));
+        }
+
+        timer.Interval = 15;
+        timer.Tick += (s, e) => { if (Clock(watch) >= EndAt) Finish(); else Invalidate(); };
+    }
+
+    public void Start() { watch.Start(); timer.Start(); }
+
+    void Finish()
+    {
+        if (finished) return;
+        finished = true;
+        timer.Stop();
+        done();
+    }
+
+    protected override void Dispose(bool disposing)
+    {
+        if (disposing)
+        {
+            finished = true;
+            timer.Dispose();
+            window.Dispose();
+            foreach (var b in brushes) b.Dispose();
+        }
+        base.Dispose(disposing);
+    }
+
+    // BeginInvoke: erst den Klick fertig verarbeiten, dann das Steuerelement entfernen
+    void Skip() { timer.Stop(); BeginInvoke((MethodInvoker)Finish); }
+    protected override void OnMouseDown(MouseEventArgs e) { Skip(); }
+    protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
+    {
+        if (keyData == (Keys.Alt | Keys.F4)) return base.ProcessCmdKey(ref msg, keyData);
+        Skip();
+        return true;
+    }
+
+    // ---------- Rechnen
+    static double Clamp(double v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+    static double Smooth(double t) { t = Clamp(t); return t * t * t * (t * (6 * t - 15) + 10); }
+    static double Back(double t) { t = Clamp(t) - 1; return t * t * (1.9 * t + 0.9) + 1; }      // schwingt leicht über
+    static double Mix(double a, double b, double k) { return a + (b - a) * k; }
+    static double RayAngle(int i) { return (RayFrom + (RayTo - RayFrom) * i / (RayLength.Length - 1)) * Math.PI / 180; }
+    static double RayStep(double a) { return 1 / Math.Max(Math.Abs(Math.Cos(a)), Math.Abs(Math.Sin(a)) / 1.55); }
+
+    static GraphicsPath Outline(string s, float em)
+    {
+        var p = new GraphicsPath();
+        p.AddString(s, Theme.Art.FontFamily, (int)FontStyle.Regular, em, PointF.Empty, StringFormat.GenericTypographic);
+        return p;
+    }
+    static RectangleF Extent(string s, float em) { using (var p = Outline(s, em)) return p.GetBounds(); }
+
+    // ---------- Zeichnen
+    // Zeichen mit der Mitte x, y; size = Zeichenbreite in Pixeln; level 0..1 bestimmt Zeichen und Helligkeit
+    void Put(Graphics g, double x, double y, double size, double level, double bright)
+    {
+        if (level <= 0.02) return;
+        int n = Math.Min(Ramp.Length - 1, (int)(level * Ramp.Length));
+        int b = (int)Math.Round(Levels * Clamp((0.35 + 0.65 * level) * bright));
+        var pts = shapes[n];
+        var list = points[b];
+        for (int i = 0; i < pts.Length; i++) list.Add(new PointF((float)(x + pts[i].X * size), (float)(y + pts[i].Y * size)));
+        types[b].AddRange(shapeTypes[n]);
+        if (list.Count > 1500) Flush(g, b);
+    }
+
+    void Flush(Graphics g, int b)
+    {
+        if (points[b].Count == 0) return;
+        using (var p = new GraphicsPath(points[b].ToArray(), types[b].ToArray(), FillMode.Winding)) g.FillPath(brushes[b], p);
+        points[b].Clear();
+        types[b].Clear();
+    }
+
+    protected override void OnPaint(PaintEventArgs e)
+    {
+        var g = e.Graphics;
+        double t = Clock(watch);
+        g.Clear(Theme.Bg);
+        g.SmoothingMode = SmoothingMode.AntiAlias;
+        g.PixelOffsetMode = PixelOffsetMode.Half;
+        if (t < LandAt) DrawLogo(g, t); else DrawWindow(g, t);
+        for (int b = 0; b <= Levels; b++) Flush(g, b);
+        g.SmoothingMode = SmoothingMode.None;
+        g.PixelOffsetMode = PixelOffsetMode.Default;
+        using (var p = new Pen(Theme.Fg)) g.DrawRectangle(p, 0, 0, Width - 1, Height - 1);
+    }
+
+    void DrawLogo(Graphics g, double t)
+    {
+        // Größe und Platz: erst groß in der Mitte, dann genau auf dem Mond im Kopf
+        double cw = Math.Min(Width / (right - left + 1), Height / (bottom - top + 1.5)) * 0.88;
+        double shift = Smooth((t - 1.9) / 1.6);     // Kreis steht mittig, das Logo mit den Strahlen auch
+        double x = Width / 2.0 - (left + right) / 2 * cw * shift, y = Height / 2.0 - (top + bottom) / 2 * cw * shift;
+        double sx = cw, sy = cw, size = cw, fade = 1;
+        if (t > FlyAt)
+        {
+            double k = (t - FlyAt) / (LandAt - FlyAt), ky = Smooth(k), kx = Smooth(Math.Pow(Clamp(k), 1.25));    // leichter Bogen
+            double tx, ty, tsx, tsy, tsize;
+            if (moon != null)
+            {
+                tsx = moon.CharWidth;
+                tsy = moon.Height / (double)Rows / 2;
+                tsize = Theme.Art.SizeInPoints * Theme.Scale * 96 / 72 / glyph;
+                tx = moon.Left + tsx * Cols / 2;
+                ty = moon.Top + moon.Height / 2.0 + 1;
+            }
+            else
+            {
+                tsx = tsy = tsize = Theme.Px(24) / 26.0;
+                tx = Theme.Px(24);
+                ty = Theme.Px(15);
+                fade = 1 - Smooth((k - 0.6) / 0.4);
+            }
+            x = Mix(x, tx, kx);
+            y = Mix(y, ty, ky);
+            sx = Mix(sx, tsx, ky);
+            sy = Mix(sy, tsy, ky);
+            size = Mix(size, tsize, ky);
+        }
+        // einmal dunkler und wieder hell
+        double bright = fade * (1 - 0.6 * (Smooth((t - 4.0) / 0.4) - Smooth((t - 4.4) / 0.55)));
+
+        // Der Kreis wächst aus der Mitte, dann zieht der Schatten von oben rechts herein
+        double grow = 1.75 * Math.Pow(Clamp((t - 0.15) / 0.95), 0.8);
+        double angle = Math.Atan2(-TermMoon.ShadowUp, TermMoon.ShadowRight);
+        double end = Math.Sqrt(TermMoon.ShadowUp * TermMoon.ShadowUp + TermMoon.ShadowRight * TermMoon.ShadowRight);
+        double far = Mix(2.25, end, Smooth((t - 1.75) / 1.15));
+        double soft = 0.42 * (1 - Smooth((t - 2.35) / 0.55));
+        double shx = far * Math.Cos(angle), shy = far * Math.Sin(angle), shr = Math.Sqrt(TermMoon.ShadowSize);
+        for (int r = 0; r < Rows; r++)
+            for (int c = 0; c < Cols; c++)
+            {
+                double u = (c + 0.5) / Cols * 2 - 1, v = (r + 0.5) / Rows * 2 - 1;
+                if (u * u + v * v > 1) continue;
+                double level;
+                if (t >= 2.9) level = TermMoon.Lit(c, r, Cols, Rows) ? 1 : 0;       // ab hier genau der Mond im Kopf
+                else
+                {
+                    level = Clamp((grow - Math.Sqrt(u * u + v * v) - 0.3 * noise[r * Cols + c]) / 0.4);
+                    double edge = Math.Sqrt((u - shx) * (u - shx) + (v - shy) * (v - shy)) - shr;
+                    level *= Clamp(edge / (soft + 0.0001));
+                }
+                Put(g, x + (c + 0.5 - Cols / 2.0) * sx, y + ((r + 0.5) * 2 - Rows) * sy, size, level, bright);
+            }
+
+        // Strahlen: kommen nacheinander hinter dem Mond hervor und ziehen sich beim Flug wieder zurück
+        for (int i = 0; i < RayLength.Length; i++)
+        {
+            double begin = RaysAt + 0.045 * i;
+            if (t < begin) break;
+            double a = RayAngle(i), step = RayStep(a), length = RayLength[i] * step + 1.2;
+            double back = length * (1 - Back((t - begin) / 0.6) + Smooth((t - FlyAt) / 0.5));
+            for (int k = 0; k < RayLength[i]; k++)
+            {
+                double d = RayStart + step * k - back;
+                Put(g, x + d * Math.Cos(a) * sx, y - d * Math.Sin(a) * sy, size, Clamp((d - (RayStart - 1.3)) / 1.1), bright);
+            }
+        }
+    }
+
+    // Vom Mond aus läuft eine Welle aus Zeichen durch das Fenster, dahinter steht der fertige Inhalt
+    void DrawWindow(Graphics g, double t)
+    {
+        double k = Clamp((t - LandAt) / (EndAt - LandAt));
+        int cw = Math.Max(4, Theme.Px(8)), ch = cw * 2, band = Theme.Px(110);
+        double ox = moon != null ? moon.Left + moon.CharWidth * Cols / 2.0 : Theme.Px(24);
+        double oy = moon != null ? moon.Top + moon.Height / 2.0 : Theme.Px(15);
+        double w = Math.Max(ox, Width - ox), h = Math.Max(oy, Height - oy);
+        double front = (Math.Sqrt(w * w + h * h) + band) * (0.35 * k + 0.65 * k * k);
+
+        g.CompositingMode = CompositingMode.SourceCopy;
+        g.InterpolationMode = InterpolationMode.NearestNeighbor;
+        for (int row = 0; row * ch < Height; row++)
+        {
+            double dy = (row + 0.5) * ch - oy;
+            int from = -1;
+            for (int col = 0; ; col++)
+            {
+                bool outside = col * cw >= Width;
+                double dx = (col + 0.5) * cw - ox;
+                double level = outside ? 0 : (front - Math.Sqrt(dx * dx + dy * dy)) / band - 0.35 * noise[(row * 97 + col) % noise.Length];
+                if (level >= 0.65) { if (from < 0) from = col; continue; }
+                if (from >= 0)
+                {
+                    var part = new Rectangle(from * cw, row * ch, Math.Min(Width, col * cw) - from * cw, Math.Min(ch, Height - row * ch));
+                    g.DrawImage(window, part, part, GraphicsUnit.Pixel);
+                    from = -1;
+                }
+                if (outside) break;
+                if (level > 0) Put(g, (col + 0.5) * cw, (row + 0.5) * ch, cw, level / 0.65, 0.6);
+            }
+        }
+        // Der Mond steht schon da
+        if (moon != null) g.DrawImage(window, moon.Bounds, moon.Bounds, GraphicsUnit.Pixel);
+        g.CompositingMode = CompositingMode.SourceOver;
     }
 }
 
@@ -4036,6 +4317,57 @@ class TermForm : Form
         Controls.Add(credit);
     }
 
+    // ---------- Startanimation: einmal pro Start des Dimmers und an jedem neuen Tag
+    protected internal bool WithIntro;
+    static DateTime introDay = DateTime.MinValue;
+    TermIntro intro;
+
+    protected override void OnLoad(EventArgs e)
+    {
+        base.OnLoad(e);
+        if (!WithIntro || introDay == DimmerContext.Now().Date) return;
+        introDay = DimmerContext.Now().Date;
+        var focus = ActiveControl;
+        TermMoon moon = null;
+        foreach (Control c in Controls) if (c is TermMoon && c.Visible) moon = (TermMoon)c;
+        intro = new TermIntro(ClientSize, Snapshot(), moon, () => EndIntro(focus));
+        Controls.Add(intro);
+        intro.BringToFront();
+        ActiveControl = intro;
+    }
+
+    protected override void OnShown(EventArgs e)
+    {
+        base.OnShown(e);
+        if (intro != null) intro.Start();
+    }
+
+    void EndIntro(Control focus)
+    {
+        if (intro == null) return;
+        var old = intro;
+        intro = null;
+        ActiveControl = focus;
+        Controls.Remove(old);
+        old.Dispose();
+        Update();
+    }
+
+    // Bild vom fertigen Fenster
+    Bitmap Snapshot()
+    {
+        var all = ClientRectangle;
+        var b = new Bitmap(all.Width, all.Height, System.Drawing.Imaging.PixelFormat.Format32bppRgb);
+        using (var g = Graphics.FromImage(b))
+        {
+            g.Clear(BackColor);
+            using (var e = new PaintEventArgs(g, all)) OnPaint(e);
+        }
+        for (int i = Controls.Count - 1; i >= 0; i--)
+            if (Controls[i].Visible && Controls[i].Width > 0 && Controls[i].Height > 0) Controls[i].DrawToBitmap(b, Controls[i].Bounds);
+        return b;
+    }
+
     // Einstellungen zeigen dann den Reiter ÜBER, alle anderen Fenster das Profil auf GitHub
     protected virtual void CreditClicked() { Credits.Open(Credits.Owner); }
 
@@ -4124,6 +4456,7 @@ class LanguageForm : TermForm
             next.Focus();
         };
         ActiveControl = next;
+        WithIntro = true;
         Finish();
     }
 
@@ -5994,6 +6327,7 @@ class DimmerContext : ApplicationContext
             using (settingsForm = new SettingsForm(draft, normalIcon))
             {
                 if (place.HasValue) settingsForm.ContinueAt(place.Value);
+                else settingsForm.WithIntro = true;
                 result = settingsForm.ShowDialog();
                 place = settingsForm.Location;
                 draft = settingsForm.S;
