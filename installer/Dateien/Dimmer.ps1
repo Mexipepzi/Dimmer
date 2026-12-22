@@ -3898,84 +3898,45 @@ class LanguagePopup : Form
     }
 }
 
-// Mondsichel aus Zeichen
-class TermMoon : Control
+// Zeichnet Zeichen aus der Terminal-Schrift stufenlos in jeder Größe, damit auch das Logo:
+// Mond aus Nullen mit Sonnenstrahlen. Kopf und Startanimation benutzen es gemeinsam und passen so genau aufeinander.
+class GlyphArt : IDisposable
 {
-    const int Rows = 13, Cols = 26;
-    internal const double ShadowRight = 0.45, ShadowUp = 0.22, ShadowSize = 0.68;       // Kreis, der die Sichel ausschneidet
-
-    internal static bool Lit(int c, int r, int cols, int rows)
-    {
-        double x = (c + 0.5) / cols * 2 - 1, y = (r + 0.5) / rows * 2 - 1;
-        bool moon = x * x + y * y <= 1.0;
-        bool shadow = (x - ShadowRight) * (x - ShadowRight) + (y + ShadowUp) * (y + ShadowUp) <= ShadowSize;
-        return moon && !shadow;
-    }
-
-    // Breite eines Zeichens in Pixeln
-    internal double CharWidth
-    {
-        get { using (var g = CreateGraphics()) return Theme.Measure(g, new string('0', Cols), Theme.Art) / (double)Cols; }
-    }
-
-    public TermMoon(int x, int y, int w, int h)
-    {
-        SetStyle(ControlStyles.UserPaint | ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer, true);
-        SetStyle(ControlStyles.Selectable, false);
-        TabStop = false;
-        Location = new Point(x, y);
-        Size = new Size(w, h);
-        BackColor = Theme.Bg;
-    }
-    protected override void OnPaint(PaintEventArgs e)
-    {
-        float rowH = Height / (float)Rows;
-        for (int r = 0; r < Rows; r++)
-        {
-            var sb = new StringBuilder();
-            for (int c = 0; c < Cols; c++) sb.Append(Lit(c, r, Cols, Rows) ? '0' : ' ');
-            Theme.Write(e.Graphics, sb.ToString(), Theme.Art, new Rectangle(0, (int)(r * rowH), Width, (int)rowH + 2), Theme.Fg, TextFormatFlags.Left);
-        }
-    }
-}
-
-// ================================================================ Startanimation
-// Liegt über dem ganzen Fenster: Kreis aus Zeichen -> Mond -> Strahlen fahren heraus, dann fährt der Mond
-// an seinen Platz im Kopf, und von dort baut sich das Fenster auf. Klick oder Taste überspringt.
-class TermIntro : TermControl
-{
-    // Ablauf in Sekunden
-    const double RaysAt = 2.8, FlyAt = 4.95, LandAt = 5.95, EndAt = 6.85;
-    const int Rows = 13, Cols = 26, Levels = 16;
+    public const int Rows = 13, Cols = 26;      // der Mond
+    const double ShadowRight = 0.45, ShadowUp = 0.22, ShadowSize = 0.68;       // Kreis, der die Sichel ausschneidet
     const double RayFrom = 126, RayTo = 327, RayStart = 15.2;       // Winkel in Grad, Abstand in Zeichenbreiten
     static readonly int[] RayLength = { 5, 3, 5, 3, 5, 3, 5, 3, 5, 3, 5, 3, 5 };
+    const int Levels = 16;
     const string Ramp = ".:o0";         // von dunkel nach hell
 
-    // austauschbar für Tests: Sekunden seit dem Start
-    internal static Func<Stopwatch, double> Clock = w => w.Elapsed.TotalSeconds;
+    // Maße des Logos in Zeichenbreiten, Mitte des Mondes = 0
+    public static readonly double Left, Top, Right, Bottom;
 
-    readonly Stopwatch watch = new Stopwatch();
-    readonly System.Windows.Forms.Timer timer = new System.Windows.Forms.Timer();
-    Bitmap window;                      // so sieht das fertige Fenster aus
-    readonly TermMoon moon;             // null = kein Mond im Kopf (kleiner Bildschirm)
-    readonly Action done;
-    readonly double[] noise = new double[4096];
-    readonly double glyph;              // Schriftgröße / Zeichenbreite
-    readonly PointF[][] shapes = new PointF[Ramp.Length][];
-    readonly byte[][] shapeTypes = new byte[Ramp.Length][];
-    readonly double left, top, right, bottom;       // Maße des Logos in Zeichenbreiten, Mitte des Mondes = 0
+    class Shape { public PointF[] Points; public byte[] Types; }
+    static readonly Dictionary<char, Shape> shapes = new Dictionary<char, Shape>();
+    static readonly double[] noise = new double[4096];
+
     readonly List<PointF>[] points = new List<PointF>[Levels + 1];
     readonly List<byte>[] types = new List<byte>[Levels + 1];
     readonly SolidBrush[] brushes = new SolidBrush[Levels + 1];
-    bool finished;
 
-    public TermIntro(Size size, TermMoon moon, Action done) : base(0, 0, size.Width, size.Height)
+    static GlyphArt()
     {
-        this.moon = moon;
-        this.done = done;
-        AccessibleName = "Dimmer";
         var random = new Random(4);
         for (int i = 0; i < noise.Length; i++) noise[i] = random.NextDouble();
+        Left = -13; Right = 13; Top = -13; Bottom = 13;
+        for (int i = 0; i < RayLength.Length; i++)
+        {
+            double a = RayAngle(i), r = RayStart + RayStep(a) * (RayLength[i] - 1);
+            Left = Math.Min(Left, r * Math.Cos(a));
+            Right = Math.Max(Right, r * Math.Cos(a));
+            Top = Math.Min(Top, -r * Math.Sin(a));
+            Bottom = Math.Max(Bottom, -r * Math.Sin(a));
+        }
+    }
+
+    public GlyphArt()
+    {
         for (int i = 0; i <= Levels; i++)
         {
             points[i] = new List<PointF>();
@@ -3983,33 +3944,193 @@ class TermIntro : TermControl
             int v = 255 * i / Levels;
             brushes[i] = new SolidBrush(Color.FromArgb(v, v, v));
         }
+    }
+    public void Dispose() { foreach (var b in brushes) b.Dispose(); }
 
-        // Umrisse der Zeichen, umgerechnet auf Zeichenbreite 1 und Mitte 0
+    // ---------- Rechnen
+    public static double Clamp(double v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+    public static double Smooth(double t) { t = Clamp(t); return t * t * t * (t * (6 * t - 15) + 10); }
+    public static double Mix(double a, double b, double k) { return a + (b - a) * k; }
+    public static double Noise(int i) { return noise[(i & 0x7FFFFFFF) % noise.Length]; }
+    static double Back(double t) { t = Clamp(t) - 1; return t * t * (1.9 * t + 0.9) + 1; }      // schwingt leicht über
+    static double RayAngle(int i) { return (RayFrom + (RayTo - RayFrom) * i / (RayLength.Length - 1)) * Math.PI / 180; }
+    static double RayStep(double a) { return 1 / Math.Max(Math.Abs(Math.Cos(a)), Math.Abs(Math.Sin(a)) / 1.55); }
+
+    // größte Zeichenbreite, mit der das Logo in w x h passt
+    public static double Fit(double w, double h) { return Math.Min(w / (Right - Left + 1), h / (Bottom - Top + 1.5)); }
+
+    // ---------- Zeichen
+    static GraphicsPath Outline(string s, float em)
+    {
+        var p = new GraphicsPath();
+        p.AddString(s, Theme.Art.FontFamily, (int)FontStyle.Regular, em, PointF.Empty, StringFormat.GenericTypographic);
+        return p;
+    }
+    static RectangleF Extent(string s, float em) { using (var p = Outline(s, em)) return p.GetBounds(); }
+
+    // Umriss, umgerechnet auf Zeichenbreite 1 und die Mitte einer Null = 0
+    static Shape Get(char c)
+    {
+        Shape s;
+        if (shapes.TryGetValue(c, out s)) return s;
         const float Em = 100;
         var zero = Extent("0", Em);
         float advance = Extent("00", Em).Width - zero.Width;
-        glyph = Em / advance;
-        for (int i = 0; i < Ramp.Length; i++)
-            using (var p = Outline(Ramp.Substring(i, 1), Em))
+        using (var p = Outline(c.ToString(), Em))
+        {
+            var b = p.GetBounds();
+            var pts = p.PathPoints;
+            for (int k = 0; k < pts.Length; k++)
+                pts[k] = new PointF((pts[k].X - b.X - b.Width / 2) / advance, (pts[k].Y - zero.Y - zero.Height / 2) / advance);
+            s = new Shape { Points = pts, Types = p.PathTypes };
+        }
+        shapes[c] = s;
+        return s;
+    }
+
+    // Zeichen mit der Mitte x, y; size = Zeichenbreite in Pixeln, bright = 0..1
+    public void Put(Graphics g, char c, double x, double y, double size, double bright)
+    {
+        int b = (int)Math.Round(Levels * Clamp(bright));
+        if (b == 0) return;
+        var s = Get(c);
+        var list = points[b];
+        foreach (var p in s.Points) list.Add(new PointF((float)(x + p.X * size), (float)(y + p.Y * size)));
+        types[b].AddRange(s.Types);
+        if (list.Count > 1500) Flush(g, b);
+    }
+
+    // level 0..1 bestimmt Zeichen und Helligkeit
+    public void PutLevel(Graphics g, double level, double x, double y, double size, double bright)
+    {
+        if (level > 0.02) Put(g, Ramp[Math.Min(Ramp.Length - 1, (int)(level * Ramp.Length))], x, y, size, (0.35 + 0.65 * level) * bright);
+    }
+
+    void Flush(Graphics g, int b)
+    {
+        if (points[b].Count == 0) return;
+        using (var p = new GraphicsPath(points[b].ToArray(), types[b].ToArray(), FillMode.Winding)) g.FillPath(brushes[b], p);
+        points[b].Clear();
+        types[b].Clear();
+    }
+
+    public static void Begin(Graphics g)
+    {
+        g.Clear(Theme.Bg);
+        g.SmoothingMode = SmoothingMode.AntiAlias;
+        g.PixelOffsetMode = PixelOffsetMode.Half;
+    }
+    public void End(Graphics g)
+    {
+        for (int b = 0; b <= Levels; b++) Flush(g, b);
+        g.SmoothingMode = SmoothingMode.None;
+        g.PixelOffsetMode = PixelOffsetMode.Default;
+    }
+
+    // ---------- Logo
+    public const double RaysAt = 2.8, Complete = 4;     // Sekunden: Strahlen fahren aus, alles fertig
+
+    // x, y = Mitte des Mondes, cell = Zeichenbreite, t = Sekunde der Startanimation (ab Complete steht das Logo)
+    public void Logo(Graphics g, double x, double y, double cell, double t, double moonBright, double rayBright)
+    {
+        // Der Kreis wächst aus der Mitte, dann zieht der Schatten von oben rechts herein
+        double grow = 1.75 * Math.Pow(Clamp((t - 0.15) / 0.95), 0.8);
+        double end = Math.Sqrt(ShadowUp * ShadowUp + ShadowRight * ShadowRight);
+        double far = Mix(2.25, end, Smooth((t - 1.75) / 1.15));
+        double soft = 0.42 * (1 - Smooth((t - 2.35) / 0.55));
+        double shx = far * ShadowRight / end, shy = -far * ShadowUp / end, shr = Math.Sqrt(ShadowSize);
+        for (int r = 0; r < Rows; r++)
+            for (int c = 0; c < Cols; c++)
             {
-                var b = p.GetBounds();
-                var pts = p.PathPoints;
-                for (int k = 0; k < pts.Length; k++)
-                    pts[k] = new PointF((pts[k].X - b.X - b.Width / 2) / advance, (pts[k].Y - zero.Y - zero.Height / 2) / advance);
-                shapes[i] = pts;
-                shapeTypes[i] = p.PathTypes;
+                double u = (c + 0.5) / Cols * 2 - 1, v = (r + 0.5) / Rows * 2 - 1;
+                if (u * u + v * v > 1) continue;
+                double level = Clamp((grow - Math.Sqrt(u * u + v * v) - 0.3 * noise[r * Cols + c]) / 0.4);
+                double edge = Math.Sqrt((u - shx) * (u - shx) + (v - shy) * (v - shy)) - shr;
+                PutLevel(g, level * Clamp(edge / (soft + 0.0001)), x + (c + 0.5 - Cols / 2.0) * cell, y + ((r + 0.5) * 2 - Rows) * cell, cell, moonBright);
             }
 
-        left = -13; right = 13; top = -13; bottom = 13;
+        // Strahlen kommen nacheinander hinter dem Mond hervor
         for (int i = 0; i < RayLength.Length; i++)
         {
-            double a = RayAngle(i), r = RayStart + RayStep(a) * (RayLength[i] - 1);
-            left = Math.Min(left, r * Math.Cos(a));
-            right = Math.Max(right, r * Math.Cos(a));
-            top = Math.Min(top, -r * Math.Sin(a));
-            bottom = Math.Max(bottom, -r * Math.Sin(a));
+            double begin = RaysAt + 0.045 * i;
+            if (t < begin) break;
+            double a = RayAngle(i), step = RayStep(a);
+            double back = (RayLength[i] * step + 1.2) * (1 - Back((t - begin) / 0.6));
+            for (int k = 0; k < RayLength[i]; k++)
+            {
+                double d = RayStart + step * k - back;
+                PutLevel(g, Clamp((d - (RayStart - 1.3)) / 1.1), x + d * Math.Cos(a) * cell, y - d * Math.Sin(a) * cell, cell, rayBright);
+            }
         }
+    }
+}
 
+// Logo im Kopf der Fenster. Mit Clickable ist es ein Schalter: gedimmt gehen die Strahlen aus.
+class TermLogo : TermControl
+{
+    internal const double RaysOff = 0.2;
+    readonly GlyphArt art = new GlyphArt();
+    readonly bool clickable;
+    bool dimmed;
+
+    public TermLogo(int x, int y, int w, int h, bool clickable) : base(x, y, w, h)
+    {
+        this.clickable = clickable;
+        AccessibleName = clickable ? Lang.T("Dimmen umschalten") : "Dimmer";
+        AccessibleRole = clickable ? AccessibleRole.PushButton : AccessibleRole.Graphic;
+        TabStop = clickable;
+        if (clickable) Cursor = Cursors.Hand; else SetStyle(ControlStyles.Selectable, false);
+    }
+
+    public bool Dimmed { get { return dimmed; } set { dimmed = value; Invalidate(); } }
+
+    // Zeichenbreite und Mitte des Mondes in diesem Steuerelement
+    internal double Cell { get { return GlyphArt.Fit(Width - Theme.Px(6), Height - Theme.Px(2)); } }
+    internal double MoonX { get { return Width / 2.0 - (GlyphArt.Left + GlyphArt.Right) / 2 * Cell; } }
+    internal double MoonY { get { return Height / 2.0 - (GlyphArt.Top + GlyphArt.Bottom) / 2 * Cell; } }
+
+    protected override void OnPaint(PaintEventArgs e)
+    {
+        var g = e.Graphics;
+        GlyphArt.Begin(g);
+        art.Logo(g, MoonX, MoonY, Cell, GlyphArt.Complete, 1, dimmed ? RaysOff : 1);
+        art.End(g);
+        if (clickable && (Hover || Focused))
+            using (var p = new Pen(Theme.Dots)) g.DrawRectangle(p, 0, 0, Width - 1, Height - 1);
+    }
+    protected override void OnMouseDown(MouseEventArgs e) { if (clickable) base.OnMouseDown(e); }
+    protected override void OnKeyDown(KeyEventArgs e)
+    {
+        base.OnKeyDown(e);
+        if (clickable && (e.KeyCode == Keys.Enter || e.KeyCode == Keys.Space)) { e.Handled = true; OnClick(EventArgs.Empty); }
+    }
+    protected override bool IsInputKey(Keys k) { return (clickable && k == Keys.Enter) || base.IsInputKey(k); }
+    protected override void Dispose(bool disposing) { if (disposing) art.Dispose(); base.Dispose(disposing); }
+}
+
+// ================================================================ Startanimation
+// Liegt über dem ganzen Fenster: Kreis aus Zeichen -> Mond -> Strahlen fahren heraus, dann fährt das Logo
+// an seinen Platz im Kopf, und von dort baut sich das Fenster auf. Klick oder Taste überspringt.
+class TermIntro : TermControl
+{
+    const double FlyAt = 4.95, LandAt = 5.95, EndAt = 6.85;       // Ablauf in Sekunden
+
+    // austauschbar für Tests: Sekunden seit dem Start
+    internal static Func<Stopwatch, double> Clock = w => w.Elapsed.TotalSeconds;
+
+    readonly Stopwatch watch = new Stopwatch();
+    readonly System.Windows.Forms.Timer timer = new System.Windows.Forms.Timer();
+    readonly GlyphArt art = new GlyphArt();
+    Bitmap window;                      // so sieht das fertige Fenster aus
+    readonly TermLogo logo;             // null = kein Logo im Kopf (kleiner Bildschirm)
+    readonly Action done;
+    bool finished;
+
+    public TermIntro(Size size, TermLogo logo, Action done) : base(0, 0, size.Width, size.Height)
+    {
+        this.logo = logo;
+        this.done = done;
+        AccessibleName = "Dimmer";
         timer.Interval = 15;
         timer.Tick += (s, e) => { if (Clock(watch) >= EndAt) Finish(); else Invalidate(); };
     }
@@ -4031,7 +4152,7 @@ class TermIntro : TermControl
             finished = true;
             timer.Dispose();
             if (window != null) window.Dispose();
-            foreach (var b in brushes) b.Dispose();
+            art.Dispose();
         }
         base.Dispose(disposing);
     }
@@ -4046,138 +4167,45 @@ class TermIntro : TermControl
         return true;
     }
 
-    // ---------- Rechnen
-    static double Clamp(double v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
-    static double Smooth(double t) { t = Clamp(t); return t * t * t * (t * (6 * t - 15) + 10); }
-    static double Back(double t) { t = Clamp(t) - 1; return t * t * (1.9 * t + 0.9) + 1; }      // schwingt leicht über
-    static double Mix(double a, double b, double k) { return a + (b - a) * k; }
-    static double RayAngle(int i) { return (RayFrom + (RayTo - RayFrom) * i / (RayLength.Length - 1)) * Math.PI / 180; }
-    static double RayStep(double a) { return 1 / Math.Max(Math.Abs(Math.Cos(a)), Math.Abs(Math.Sin(a)) / 1.55); }
-
-    static GraphicsPath Outline(string s, float em)
-    {
-        var p = new GraphicsPath();
-        p.AddString(s, Theme.Art.FontFamily, (int)FontStyle.Regular, em, PointF.Empty, StringFormat.GenericTypographic);
-        return p;
-    }
-    static RectangleF Extent(string s, float em) { using (var p = Outline(s, em)) return p.GetBounds(); }
-
-    // ---------- Zeichnen
-    // Zeichen mit der Mitte x, y; size = Zeichenbreite in Pixeln; level 0..1 bestimmt Zeichen und Helligkeit
-    void Put(Graphics g, double x, double y, double size, double level, double bright)
-    {
-        if (level <= 0.02) return;
-        int n = Math.Min(Ramp.Length - 1, (int)(level * Ramp.Length));
-        int b = (int)Math.Round(Levels * Clamp((0.35 + 0.65 * level) * bright));
-        var pts = shapes[n];
-        var list = points[b];
-        for (int i = 0; i < pts.Length; i++) list.Add(new PointF((float)(x + pts[i].X * size), (float)(y + pts[i].Y * size)));
-        types[b].AddRange(shapeTypes[n]);
-        if (list.Count > 1500) Flush(g, b);
-    }
-
-    void Flush(Graphics g, int b)
-    {
-        if (points[b].Count == 0) return;
-        using (var p = new GraphicsPath(points[b].ToArray(), types[b].ToArray(), FillMode.Winding)) g.FillPath(brushes[b], p);
-        points[b].Clear();
-        types[b].Clear();
-    }
-
     protected override void OnPaint(PaintEventArgs e)
     {
         var g = e.Graphics;
         double t = window == null ? 0 : Clock(watch);
-        g.Clear(Theme.Bg);
-        g.SmoothingMode = SmoothingMode.AntiAlias;
-        g.PixelOffsetMode = PixelOffsetMode.Half;
+        GlyphArt.Begin(g);
         if (t < LandAt) DrawLogo(g, t); else DrawWindow(g, t);
-        for (int b = 0; b <= Levels; b++) Flush(g, b);
-        g.SmoothingMode = SmoothingMode.None;
-        g.PixelOffsetMode = PixelOffsetMode.Default;
+        art.End(g);
         using (var p = new Pen(Theme.Fg)) g.DrawRectangle(p, 0, 0, Width - 1, Height - 1);
     }
 
     void DrawLogo(Graphics g, double t)
     {
-        // Größe und Platz: erst groß in der Mitte, dann genau auf dem Mond im Kopf
-        double cw = Math.Min(Width / (right - left + 1), Height / (bottom - top + 1.5)) * 0.88;
-        double shift = Smooth((t - 1.9) / 1.6);     // Kreis steht mittig, das Logo mit den Strahlen auch
-        double x = Width / 2.0 - (left + right) / 2 * cw * shift, y = Height / 2.0 - (top + bottom) / 2 * cw * shift;
-        double sx = cw, sy = cw, size = cw, fade = 1;
+        // Größe und Platz: erst groß in der Mitte, dann genau auf dem Logo im Kopf
+        double cell = GlyphArt.Fit(Width, Height) * 0.88;
+        double shift = GlyphArt.Smooth((t - 1.9) / 1.6);        // Kreis steht mittig, das Logo mit den Strahlen auch
+        double x = Width / 2.0 - (GlyphArt.Left + GlyphArt.Right) / 2 * cell * shift;
+        double y = Height / 2.0 - (GlyphArt.Top + GlyphArt.Bottom) / 2 * cell * shift;
+        // einmal dunkler und wieder hell
+        double bright = 1 - 0.6 * (GlyphArt.Smooth((t - 4.0) / 0.4) - GlyphArt.Smooth((t - 4.4) / 0.55)), rays = bright;
         if (t > FlyAt)
         {
-            double k = (t - FlyAt) / (LandAt - FlyAt), ky = Smooth(k), kx = Smooth(Math.Pow(Clamp(k), 1.25));    // leichter Bogen
-            double tx, ty, tsx, tsy, tsize;
-            if (moon != null)
-            {
-                tsx = moon.CharWidth;
-                tsy = moon.Height / (double)Rows / 2;
-                tsize = Theme.Art.SizeInPoints * Theme.Scale * 96 / 72 / glyph;
-                tx = moon.Left + tsx * Cols / 2;
-                ty = moon.Top + moon.Height / 2.0 + 2;       // so sitzt die Schrift im Kopf
-            }
-            else
-            {
-                tsx = tsy = tsize = Theme.Px(24) / 26.0;
-                tx = Theme.Px(24);
-                ty = Theme.Px(15);
-                fade = 1 - Smooth((k - 0.6) / 0.4);
-            }
-            x = Mix(x, tx, kx);
-            y = Mix(y, ty, ky);
-            sx = Mix(sx, tsx, ky);
-            sy = Mix(sy, tsy, ky);
-            size = Mix(size, tsize, ky);
+            double k = (t - FlyAt) / (LandAt - FlyAt);
+            double ky = GlyphArt.Smooth(k), kx = GlyphArt.Smooth(Math.Pow(GlyphArt.Clamp(k), 1.25));    // leichter Bogen
+            if (logo == null) bright = rays = 1 - GlyphArt.Smooth((k - 0.6) / 0.4);
+            else if (logo.Dimmed) rays = GlyphArt.Mix(1, TermLogo.RaysOff, ky);
+            x = GlyphArt.Mix(x, logo != null ? logo.Left + logo.MoonX : Theme.Px(24), kx);
+            y = GlyphArt.Mix(y, logo != null ? logo.Top + logo.MoonY : Theme.Px(15), ky);
+            cell = GlyphArt.Mix(cell, logo != null ? logo.Cell : Theme.Px(24) / 40.0, ky);
         }
-        // einmal dunkler und wieder hell
-        double bright = fade * (1 - 0.6 * (Smooth((t - 4.0) / 0.4) - Smooth((t - 4.4) / 0.55)));
-
-        // Der Kreis wächst aus der Mitte, dann zieht der Schatten von oben rechts herein
-        double grow = 1.75 * Math.Pow(Clamp((t - 0.15) / 0.95), 0.8);
-        double angle = Math.Atan2(-TermMoon.ShadowUp, TermMoon.ShadowRight);
-        double end = Math.Sqrt(TermMoon.ShadowUp * TermMoon.ShadowUp + TermMoon.ShadowRight * TermMoon.ShadowRight);
-        double far = Mix(2.25, end, Smooth((t - 1.75) / 1.15));
-        double soft = 0.42 * (1 - Smooth((t - 2.35) / 0.55));
-        double shx = far * Math.Cos(angle), shy = far * Math.Sin(angle), shr = Math.Sqrt(TermMoon.ShadowSize);
-        for (int r = 0; r < Rows; r++)
-            for (int c = 0; c < Cols; c++)
-            {
-                double u = (c + 0.5) / Cols * 2 - 1, v = (r + 0.5) / Rows * 2 - 1;
-                if (u * u + v * v > 1) continue;
-                double level;
-                if (t >= 2.9) level = TermMoon.Lit(c, r, Cols, Rows) ? 1 : 0;       // ab hier genau der Mond im Kopf
-                else
-                {
-                    level = Clamp((grow - Math.Sqrt(u * u + v * v) - 0.3 * noise[r * Cols + c]) / 0.4);
-                    double edge = Math.Sqrt((u - shx) * (u - shx) + (v - shy) * (v - shy)) - shr;
-                    level *= Clamp(edge / (soft + 0.0001));
-                }
-                Put(g, x + (c + 0.5 - Cols / 2.0) * sx, y + ((r + 0.5) * 2 - Rows) * sy, size, level, bright);
-            }
-
-        // Strahlen: kommen nacheinander hinter dem Mond hervor und ziehen sich beim Flug wieder zurück
-        for (int i = 0; i < RayLength.Length; i++)
-        {
-            double begin = RaysAt + 0.045 * i;
-            if (t < begin) break;
-            double a = RayAngle(i), step = RayStep(a), length = RayLength[i] * step + 1.2;
-            double back = length * (1 - Back((t - begin) / 0.6) + Smooth((t - FlyAt) / 0.5));
-            for (int k = 0; k < RayLength[i]; k++)
-            {
-                double d = RayStart + step * k - back;
-                Put(g, x + d * Math.Cos(a) * sx, y - d * Math.Sin(a) * sy, size, Clamp((d - (RayStart - 1.3)) / 1.1), bright);
-            }
-        }
+        art.Logo(g, x, y, cell, t, bright, rays);
     }
 
-    // Vom Mond aus läuft eine Welle aus Zeichen durch das Fenster, dahinter steht der fertige Inhalt
+    // Vom Logo aus läuft eine Welle aus Zeichen durch das Fenster, dahinter steht der fertige Inhalt
     void DrawWindow(Graphics g, double t)
     {
-        double k = Clamp((t - LandAt) / (EndAt - LandAt));
+        double k = GlyphArt.Clamp((t - LandAt) / (EndAt - LandAt));
         int cw = Math.Max(4, Theme.Px(8)), ch = cw * 2, band = Theme.Px(110);
-        double ox = moon != null ? moon.Left + moon.CharWidth * Cols / 2.0 : Theme.Px(24);
-        double oy = moon != null ? moon.Top + moon.Height / 2.0 : Theme.Px(15);
+        double ox = logo != null ? logo.Left + logo.MoonX : Theme.Px(24);
+        double oy = logo != null ? logo.Top + logo.MoonY : Theme.Px(15);
         double w = Math.Max(ox, Width - ox), h = Math.Max(oy, Height - oy);
         double front = (Math.Sqrt(w * w + h * h) + band) * (0.35 * k + 0.65 * k * k);
 
@@ -4191,7 +4219,7 @@ class TermIntro : TermControl
             {
                 bool outside = col * cw >= Width;
                 double dx = (col + 0.5) * cw - ox;
-                double level = outside ? 0 : (front - Math.Sqrt(dx * dx + dy * dy)) / band - 0.35 * noise[(row * 97 + col) % noise.Length];
+                double level = outside ? 0 : (front - Math.Sqrt(dx * dx + dy * dy)) / band - 0.35 * GlyphArt.Noise(row * 97 + col);
                 if (level >= 0.65) { if (from < 0) from = col; continue; }
                 if (from >= 0)
                 {
@@ -4200,12 +4228,126 @@ class TermIntro : TermControl
                     from = -1;
                 }
                 if (outside) break;
-                if (level > 0) Put(g, (col + 0.5) * cw, (row + 0.5) * ch, cw, level / 0.65, 0.6);
+                art.PutLevel(g, level / 0.65, (col + 0.5) * cw, (row + 0.5) * ch, cw, 0.6);
             }
         }
-        // Der Mond steht schon da
-        if (moon != null) g.DrawImage(window, moon.Bounds, moon.Bounds, GraphicsUnit.Pixel);
+        // Das Logo steht schon da
+        if (logo != null) g.DrawImage(window, logo.Bounds, logo.Bounds, GraphicsUnit.Pixel);
         g.CompositingMode = CompositingMode.SourceOver;
+    }
+}
+
+// ================================================================ Welle beim Reiterwechsel
+// Liegt kurz über dem Reiter: eine Welle aus Nullen wischt durch, dahinter ordnen sich die Zeichen zum neuen Inhalt
+class TermWave : TermControl
+{
+    const double Seconds = 0.38;
+    const string Mix = "0O8:o.=+<>/X1";
+
+    // austauschbar für Tests: Sekunden seit dem Start
+    internal static Func<Stopwatch, double> Clock = w => w.Elapsed.TotalSeconds;
+
+    readonly Stopwatch watch = new Stopwatch();
+    readonly System.Windows.Forms.Timer timer = new System.Windows.Forms.Timer();
+    readonly GlyphArt art = new GlyphArt();
+    readonly bool forward;              // nach rechts
+    readonly Bitmap before;
+    Bitmap after;
+    bool[] filled;                      // Felder, in denen im neuen Reiter etwas steht
+    readonly int cw = Math.Max(4, Theme.Px(8));
+    int ch { get { return cw * 2; } }
+    int cols { get { return (Width + cw - 1) / cw; } }
+
+    public event EventHandler Finished;
+
+    public TermWave(Rectangle place, Bitmap before, bool forward) : base(place.X, place.Y, place.Width, place.Height)
+    {
+        this.before = before;
+        this.forward = forward;
+        SetStyle(ControlStyles.Selectable, false);
+        TabStop = false;
+        timer.Interval = 15;
+        timer.Tick += (s, e) => { if (Clock(watch) >= Seconds) End(); else Invalidate(); };
+    }
+
+    public Bitmap Target { get { return after; } }
+
+    public void Start(Bitmap target)
+    {
+        after = target;
+        var data = target.LockBits(new Rectangle(Point.Empty, target.Size), System.Drawing.Imaging.ImageLockMode.ReadOnly, System.Drawing.Imaging.PixelFormat.Format32bppRgb);
+        var px = new int[target.Width * target.Height];
+        try { Marshal.Copy(data.Scan0, px, 0, px.Length); }
+        finally { target.UnlockBits(data); }
+        filled = new bool[cols * ((Height + ch - 1) / ch)];
+        for (int i = 0; i < px.Length; i++)
+            if ((px[i] & 0xF0F0F0) != 0) filled[i / target.Width / ch * cols + i % target.Width / cw] = true;
+        watch.Start();
+        timer.Start();
+    }
+
+    void End()
+    {
+        timer.Stop();
+        if (Finished != null) Finished(this, EventArgs.Empty);
+    }
+
+    protected override void OnMouseDown(MouseEventArgs e) { timer.Stop(); BeginInvoke((MethodInvoker)End); }
+
+    protected override void Dispose(bool disposing)
+    {
+        if (disposing)
+        {
+            timer.Dispose();
+            art.Dispose();
+            before.Dispose();
+            if (after != null) after.Dispose();
+        }
+        base.Dispose(disposing);
+    }
+
+    protected override void OnPaint(PaintEventArgs e)
+    {
+        var g = e.Graphics;
+        if (after == null) { g.DrawImageUnscaled(before, 0, 0); return; }
+        double t = Clock(watch), k = GlyphArt.Clamp(t / Seconds);
+        int crest = Theme.Px(80), settle = Theme.Px(190), swing = Theme.Px(14);
+        double front = (Width + crest + settle + 2 * swing) * k - swing;     // Abstand vom Rand, an dem die Welle beginnt
+        int tick = (int)(t / 0.045);        // so oft wechseln die Zeichen
+
+        GlyphArt.Begin(g);
+        g.CompositingMode = CompositingMode.SourceCopy;
+        g.InterpolationMode = InterpolationMode.NearestNeighbor;
+        for (int row = 0; row * ch < Height; row++)
+        {
+            double edge = front + swing * Math.Sin(row * 0.55 + t * 9);
+            int from = 0;
+            Bitmap run = null;          // zusammenhängende Felder am Stück kopieren
+            for (int col = 0; col <= cols; col++)
+            {
+                Bitmap image = null;
+                double x = (col + 0.5) * cw, y = (row + 0.5) * ch;
+                double behind = edge - (forward ? x : Width - x);
+                int cell = row * 97 + col;
+                if (col < cols)
+                {
+                    if (behind < 0) image = before;
+                    else if (behind < crest) art.PutLevel(g, 0.25 + behind / crest - 0.3 * GlyphArt.Noise(cell), x, y, cw, 1);
+                    else if (behind - crest > settle * GlyphArt.Noise(cell * 7)) image = after;
+                    else if (filled[row * cols + col]) art.Put(g, Mix[(int)(GlyphArt.Noise(cell * 13 + tick * 31) * Mix.Length)], x, y, cw, 0.75);
+                }
+                if (image == run) continue;
+                if (run != null)
+                {
+                    var part = new Rectangle(from * cw, row * ch, Math.Min(Width, col * cw) - from * cw, Math.Min(ch, Height - row * ch));
+                    g.DrawImage(run, part, part, GraphicsUnit.Pixel);
+                }
+                run = image;
+                from = col;
+            }
+        }
+        g.CompositingMode = CompositingMode.SourceOver;
+        art.End(g);
     }
 }
 
@@ -4327,9 +4469,9 @@ class TermForm : Form
         base.OnLoad(e);
         if (!WithIntro || introDay == DimmerContext.Now().Date) return;
         introDay = DimmerContext.Now().Date;
-        TermMoon moon = null;
-        foreach (Control c in Controls) if (c is TermMoon && c.Visible) moon = (TermMoon)c;
-        intro = new TermIntro(ClientSize, moon, EndIntro);
+        TermLogo logo = null;
+        foreach (Control c in Controls) if (c is TermLogo && c.Visible) logo = (TermLogo)c;
+        intro = new TermIntro(ClientSize, logo, EndIntro);
         Controls.Add(intro);
         intro.BringToFront();
     }
@@ -4438,7 +4580,7 @@ class LanguageForm : TermForm
         TopMost = true;
         Code = preselected;
 
-        Controls.Add(new TermMoon(24, 44, 160, 130));
+        Controls.Add(new TermLogo(12, 34, 184, 162, false));
         Controls.Add(Theme.MakeLabel("◆", Theme.Green, 204, 48));
         Controls.Add(Theme.MakeLabel("SPRACHE / LANGUAGE", Theme.Fg, 222, 48));
         string[] lines = { "WÄHLE DEINE SPRACHE.", "CHOOSE YOUR LANGUAGE.", "CHOISIS TA LANGUE.", "ELIGE TU IDIOMA.", "DİLİNİ SEÇ.", "WYBIERZ JĘZYK." };
@@ -4479,7 +4621,7 @@ class WelcomeForm : TermForm
         StartPosition = FormStartPosition.CenterScreen;
         TopMost = true;      // startet aus einem versteckten Fenster und läge sonst vielleicht dahinter
 
-        Controls.Add(new TermMoon(24, 44, 160, 130));
+        Controls.Add(new TermLogo(12, 34, 184, 162, false));
         Controls.Add(Theme.MakeLabel("◆", Theme.Green, 204, 48));
         Controls.Add(Theme.MakeLabel("WILLKOMMEN BEIM DIMMER", Theme.Fg, 222, 48));
         string[] lines =
@@ -5075,7 +5217,7 @@ class SettingsForm : TermForm
     static readonly int[] IdleMinutes = { 0, 1, 2, 5, 10, 15, 30, 60 };
     static readonly string[] IdleNames = { "AUS", "1 MINUTE", "2 MINUTEN", "5 MINUTEN", "10 MINUTEN", "15 MINUTEN", "30 MINUTEN", "60 MINUTEN" };
 
-    const int W = 760, H = 616, PW = 712;      // Fenster, Breite eines Reiters
+    const int W = 760, H = 646, PW = 712;      // Fenster, Breite eines Reiters
     const string ColorHint = "WIRD SOFORT ANGEZEIGT. GILT FÜR ALLE BILDSCHIRME.";
     const string OwnHint = "WIRD SOFORT ANGEZEIGT. GILT NUR FÜR DIESEN BILDSCHIRM.";
     const string MixedHint = "VERSCHIEDENE SÄTTIGUNG BRAUCHT MEHR STROM UND KANN LEICHT RUCKELN.";
@@ -5084,6 +5226,14 @@ class SettingsForm : TermForm
 
     readonly List<Panel> pages = new List<Panel>();
     readonly TermTabs tabs;
+    TermLogo logo;
+    int shown = -1;             // Reiter, der gerade zu sehen ist
+    TermWave wave;
+    bool previewed;             // zeigt der Bildschirm gerade ungespeicherte Farben?
+
+    // Klick auf das Logo: wie das Tastenkürzel zum Dimmen, liefert den neuen Zustand
+    public Func<bool> DimToggle;
+    public bool Dimmed { set { logo.Dimmed = value; } }
 
     TermList list;
     TermValue method, screen, normalLevel, dimLevel, boost, fade, fullscreen, idle;
@@ -5106,7 +5256,7 @@ class SettingsForm : TermForm
         Text += "   " + Program.Version;
 
         BuildHeader();
-        tabs = new TermTabs(new[] { "HELLIGKEIT", "AUTOMATISCH", "FARBEN", "UHRZEIT", "SYSTEM", "ÜBER" }, 24, 190, PW, 26);
+        tabs = new TermTabs(new[] { "HELLIGKEIT", "AUTOMATISCH", "FARBEN", "UHRZEIT", "SYSTEM", "ÜBER" }, 24, 220, PW, 26);
         tabs.SelectedChanged += (s, e) => ShowPage();
         Controls.Add(tabs);
 
@@ -5138,12 +5288,12 @@ class SettingsForm : TermForm
 
     const int SystemPage = 4, AboutPage = 5;
 
-    // Kleiner Bildschirm (z. B. 1366 x 768 mit 125 %): Kopf mit Mond und Farbtest weglassen, damit alles draufpasst
+    // Kleiner Bildschirm (z. B. 1366 x 768 mit 125 %): Kopf mit Logo und Farbtest weglassen, damit alles draufpasst
     internal static bool ForceCompact = false;      // für Tests (ohne "= false" warnt der Compiler, und Add-Type bricht ab)
     void FitScreen()
     {
         if (!ForceCompact && Height <= Screen.FromPoint(Cursor.Position).WorkingArea.Height) return;
-        int bar = Theme.Px(31), head = Theme.Px(185), shift = Theme.Px(146);
+        int bar = Theme.Px(31), head = Theme.Px(215), shift = Theme.Px(176);
         foreach (Control c in Controls)
         {
             if (c.Top < bar) continue;                  // Titelzeile
@@ -5170,17 +5320,19 @@ class SettingsForm : TermForm
 
     void BuildHeader()
     {
-        Controls.Add(new TermMoon(24, 44, 160, 130));
-        Controls.Add(Theme.MakeLabel("◆", Theme.Green, 204, 66));
-        Controls.Add(Theme.MakeLabel("DIMMER LÄUFT", Theme.Fg, 222, 66));
-        Controls.Add(new ColorTest(W - 24 - 300, 44, 300, 130));
+        logo = new TermLogo(12, 34, 184, 182, true);
+        logo.Click += (s, e) => { if (DimToggle != null) { logo.Dimmed = DimToggle(); if (previewed && !logo.Dimmed) PreviewColors(); } };
+        Controls.Add(logo);
+        Controls.Add(Theme.MakeLabel("◆", Theme.Green, 214, 80));
+        Controls.Add(Theme.MakeLabel("DIMMER LÄUFT", Theme.Fg, 232, 80));
+        Controls.Add(new ColorTest(W - 24 - 300, 60, 300, 130));
         // gefundene Bildschirme und wie sie gedimmt werden können
-        int y = 94;
+        int y = 108;
         foreach (var line in Hardware.Status)
         {
-            if (y > 150) break;
+            if (y > 180) break;
             int cut = line.LastIndexOf('.') + 1;
-            Controls.Add(Theme.MakeLabel(line.Substring(0, cut) + Lang.T(line.Substring(cut)), Theme.Muted, 204, y));
+            Controls.Add(Theme.MakeLabel(line.Substring(0, cut) + Lang.T(line.Substring(cut)), Theme.Muted, 214, y));
             y += 18;
         }
     }
@@ -5188,7 +5340,7 @@ class SettingsForm : TermForm
     Panel NewPage()
     {
         var p = new Panel();
-        p.Location = new Point(24, 230);
+        p.Location = new Point(24, 260);
         p.Size = new Size(PW, 330);
         p.BackColor = Theme.Bg;
         pages.Add(p);
@@ -5199,8 +5351,39 @@ class SettingsForm : TermForm
     void ShowPage()
     {
         StopCapture();
-        for (int i = 0; i < pages.Count; i++) pages[i].Visible = i == tabs.Selected;
-        if (tabs.Selected == AboutPage) Credits.Load();
+        int old = shown;
+        shown = tabs.Selected;
+        bool animate = Visible && old >= 0 && old != shown;
+        if (animate)
+        {
+            // läuft noch eine Welle, geht es von deren Ziel aus weiter
+            var before = wave != null ? new Bitmap(wave.Target) : PageImage(pages[old]);
+            var last = wave;
+            wave = new TermWave(pages[shown].Bounds, before, shown > old);
+            wave.Finished += (s, e) => { if (s == wave) EndWave(); };
+            Controls.Add(wave);
+            wave.BringToFront();
+            wave.Update();
+            if (last != null) last.Dispose();
+        }
+        for (int i = 0; i < pages.Count; i++) pages[i].Visible = i == shown;
+        if (shown == AboutPage) Credits.Load();
+        if (animate) wave.Start(PageImage(pages[shown]));
+    }
+
+    void EndWave()
+    {
+        var old = wave;
+        wave = null;
+        old.Dispose();          // nimmt es auch aus dem Fenster
+        Update();
+    }
+
+    static Bitmap PageImage(Panel p)
+    {
+        var b = new Bitmap(p.Width, p.Height, System.Drawing.Imaging.PixelFormat.Format32bppRgb);
+        p.DrawToBitmap(b, new Rectangle(Point.Empty, p.Size));
+        return b;
     }
 
     // ---------- Reiter: Über
@@ -5444,6 +5627,7 @@ class SettingsForm : TermForm
     // Sofort zeigen; beim Schließen stellt ApplySettings die gespeicherten Werte wieder her
     void PreviewColors()
     {
+        previewed = true;
         bool table, sat;
         ShowColors(S, S.Boost, 0, out table, out sat);
         boostHint.Text = Lang.T(table ? BoostHint : Refused);
@@ -5962,7 +6146,7 @@ class UpdateForm : TermForm
         StartPosition = FormStartPosition.CenterScreen;
         TopMost = true;      // startet aus einem versteckten Fenster und läge sonst vielleicht dahinter
 
-        Controls.Add(new TermMoon(24, 44, 160, 130));
+        Controls.Add(new TermLogo(12, 34, 184, 162, false));
         Controls.Add(Theme.MakeLabel("◆", Theme.Green, 204, 48));
         Controls.Add(Theme.MakeLabel("UPDATE?", Theme.Fg, 222, 48));
         DateTime since;
@@ -5977,8 +6161,8 @@ class UpdateForm : TermForm
         };
         for (int i = 0; i < lines.Length; i++) if (lines[i].Length > 0) Controls.Add(Theme.MakeLabel(lines[i], i == 0 ? Theme.Fg : Theme.Muted, 204, 78 + i * 18));
 
-        Controls.Add(Theme.MakeLabel("WAS IST NEU?", Theme.Fg, 24, 190));
-        var notes = new TermText(24, 214, 672, 216);
+        Controls.Add(Theme.MakeLabel("WAS IST NEU?", Theme.Fg, 24, 202));
+        var notes = new TermText(24, 226, 672, 204);
         notes.Body = r.Notes.Length > 0 ? r.Notes : Lang.T("KEINE BESCHREIBUNG DABEI.");
         Controls.Add(notes);
 
@@ -6330,6 +6514,8 @@ class DimmerContext : ApplicationContext
             {
                 if (place.HasValue) settingsForm.ContinueAt(place.Value);
                 else settingsForm.WithIntro = true;
+                settingsForm.Dimmed = dimmed;
+                settingsForm.DimToggle = ToggleInSettings;
                 result = settingsForm.ShowDialog();
                 place = settingsForm.Location;
                 draft = settingsForm.S;
@@ -6427,6 +6613,27 @@ class DimmerContext : ApplicationContext
             if (onSite) sitePaused = false; else manual = true;
         }
         UpdateDim();
+    }
+
+    // Klick auf das Logo in den Einstellungen. Solange sie offen sind, ruht UpdateDim, und vorne ist
+    // das eigene Fenster statt einer Seite aus der Liste.
+    bool ToggleInSettings()
+    {
+        if (dimmed)
+        {
+            if (!manual) sitePaused = true;     // sonst dimmt die Seite nach dem Schließen gleich wieder
+            manual = false;
+        }
+        else
+        {
+            if (saver) ReadSaverBase();
+            sitePaused = false;
+            manual = true;
+        }
+        dimmed = !dimmed;
+        ApplyLevel(true);
+        UpdateTray();
+        return dimmed;
     }
 
     // Beginn und Ende des Energiesparmodus
