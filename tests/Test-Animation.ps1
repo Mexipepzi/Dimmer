@@ -112,7 +112,7 @@ foreach($d in (T 'Hardware').GetMethod('DetectReal',$f).Invoke($null,@())){$dt=$
 "Laptop-Helligkeit: $((T 'Brightness').GetMethod('Get',$f).Invoke($null,@()))"
 $aw=(T 'BlackScreen').GetField('KeepAwake',$f).GetValue($null);$aw.Invoke($true);$aw.Invoke($false);'Wachhalten: ein und aus ok'
 $hk=[Activator]::CreateInstance((T 'HotkeyWindow'));$keys=[Activator]::CreateInstance((T 'Settings')).Keys
-foreach($i in 5,6){"Taste $((T 'HotkeyWindow').GetMethod('Describe',$f).Invoke($null,@($keys[$i]))) frei: $($hk.Register($i,$keys[$i]))"};$hk.UnregisterAll()
+foreach($i in 5,6){"Taste $((T 'HotkeyWindow').GetMethod('Describe',$f,$null,[type[]]@((T 'Hotkey')),$null).Invoke($null,@($keys[$i]))) frei: $($hk.Register($i,$keys[$i]))"};$hk.UnregisterAll()
 $bf=[Activator]::CreateInstance((T 'BlackForm'),[object[]]@([Drawing.Rectangle]::new(100,100,600,160)))
 (T 'BlackForm').GetField('Hint',$f).SetValue($bf,[string[]]@('DER PC ARBEITET WEITER.','ZURÜCK: ALTGR + F5, ESC ODER KLICK'))
 $bi=New-Object Drawing.Bitmap 600,160;$bf.DrawToBitmap($bi,[Drawing.Rectangle]::new(0,0,600,160));$bi.Save("$PSScriptRoot\bilder\schwarz.png");$bi.Dispose();$bf.Dispose()
