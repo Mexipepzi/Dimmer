@@ -1,0 +1,40 @@
+name: Game preset
+description: Share a resolution preset with everyone who uses ScreenMoon
+title: "Preset: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        In ScreenMoon, select your preset under **Game presets** and click **UPLOAD**. That fills in this form for you.
+        Your preset is checked first. Once it is approved, ScreenMoon shows it to everyone, together with your GitHub name.
+  - type: input
+    id: game
+    attributes:
+      label: Game
+      placeholder: Team Fortress 2
+    validations:
+      required: true
+  - type: input
+    id: resolution
+    attributes:
+      label: Resolution
+      placeholder: 1280 x 960
+    validations:
+      required: true
+  - type: textarea
+    id: note
+    attributes:
+      label: Note
+      description: What has to be set in the game or in the graphics driver?
+  - type: input
+    id: code
+    attributes:
+      label: Preset code
+      description: In ScreenMoon, click SHARE to copy it. It starts with SM1.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: Optional. A link that shows that this resolution is common, for example a list of pro settings.

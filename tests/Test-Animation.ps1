@@ -1,4 +1,5 @@
 ﻿# Test: nutzt die ScreenMoon.ps1 aus der ZIP unverändert, nur ohne den Programmstart. Ändert nichts am installierten ScreenMoon.
+param([string]$Liste)
 $ErrorActionPreference='Stop'
 $here=$PSScriptRoot; $x=Join-Path $here 'entpackt'; $out=Join-Path $here 'bilder'
 if(Test-Path $x){Remove-Item $x -Recurse -Force}
@@ -74,13 +75,30 @@ $an=$false;[void][W.U]::SystemParametersInfo(0x1042,0,[ref]$an,0);"Windows-Anima
 $dev=(T 'Resolutions').GetField('Devices',$f).GetValue($null).Invoke()
 foreach($d in $dev){"$d : jetzt $((T 'Resolutions').GetField('Current',$f).GetValue($null).Invoke($d).Label)";"   angeboten: "+(@((T 'Resolutions').GetField('List',$f).GetValue($null).Invoke($d) | ForEach-Object {$_.Label}) -join ' | ')}
 # Reiter in allen Sprachen und die Rückfrage, beides nur anzeigen. Die Auflösung wird nirgends umgestellt.
-$setFn=(T 'Resolutions').GetField('Set',$f)
+$d=@($dev)[0];$modes=(T 'Resolutions').GetField('List',$f).GetValue($null).Invoke($d);$now=(T 'Resolutions').GetField('Current',$f).GetValue($null).Invoke($d)
+$code='SM1;1280x960;Mein%20%2AZiel%2A%5Fx%3B%20%C3%BC%20%F0%9F%8E%AF;;4BDC'
+$read=(T 'PresetCode').GetMethod('Read',$f);$write=(T 'PresetCode').GetMethod('Write',$f)
+$p=$read.Invoke($null,@($code,$null));"Code gelesen: $($p.Name), wieder gleich: $($write.Invoke($null,@($p)) -ceq $code), verändert abgelehnt: $($null -eq $read.Invoke($null,@($code.Replace('1280','1281'),$null)))"
+$own=(T 'Settings').GetField('Presets',$f).GetValue([Activator]::CreateInstance((T 'Settings')));[void]$own.Add($p)
+# Community-Liste: einmal echt von GitHub laden (-Liste = Adresse), ohne Adresse nur der Fehlerfall
+$c=T 'Community';if($Liste){$c.GetField('Address',$f).SetValue($null,$Liste)}
+[void]$c.GetMethod('Refresh',$f).Invoke($null,@());$q=[Diagnostics.Stopwatch]::StartNew();do{Start-Sleep -Milliseconds 50}while($c.GetField('loading',$f).GetValue($null) -and $q.Elapsed.TotalSeconds -lt 20)
+"Community: $($c.GetProperty('Items',$f).GetValue($null,$null).Count) Presets, gespeichert: $(Test-Path "$tmp\ScreenMoon.presets"), $([math]::Round($q.Elapsed.TotalMilliseconds)) ms"
 foreach($l in 'de','en','fr','es','tr','pl'){
   [void](T 'Lang').GetMethod('Set',$f).Invoke($null,@($l))
   $form=[Activator]::CreateInstance((T 'SettingsForm'),[object[]]@([Activator]::CreateInstance((T 'Settings')),$null));$form.Show()
   (T 'SettingsForm').GetField('tabs',$f).GetValue($form).Selected=4
   for($k=0;$k -lt 40;$k++){Start-Sleep -Milliseconds 20;[Windows.Forms.Application]::DoEvents()}
   (Shot $form "aufloesung-$l").Dispose();$form.Close();$form.Dispose()
+  $forms=[ordered]@{
+    menue=[Activator]::CreateInstance((T 'ModeForm'),[object[]]@('AUFLÖSUNG 2',$modes,$now,$now,$true))
+    presets=[Activator]::CreateInstance((T 'PresetForm'),[object[]]@($own,$modes,$now,'LAPTOP'))
+    code=[Activator]::CreateInstance((T 'CodeDialog'),[object[]]@($modes,$code))
+  }
+  foreach($n in $forms.Keys){$w=$forms[$n];$w.Show();for($k=0;$k -lt 5;$k++){Start-Sleep -Milliseconds 20;[Windows.Forms.Application]::DoEvents()}
+    (Shot $w "$n-$l").Dispose()
+    if($n -eq 'presets'){(T 'PresetForm').GetField('search',$f).GetValue($w).Box.Text='valorant';[Windows.Forms.Application]::DoEvents();(Shot $w "valorant-$l").Dispose()}
+    $w.Close();$w.Dispose()}
   $keep=(T 'KeepForm').GetConstructors($f)[0].Invoke(@([string[]]@('TESTBILD: 1280 X 960, 144 HZ'),[Windows.Forms.Screen]::PrimaryScreen.WorkingArea,[Drawing.SystemIcons]::Application,[Action[bool]]{param($b)}))
   $keep.Show();for($k=0;$k -lt 5;$k++){Start-Sleep -Milliseconds 20;[Windows.Forms.Application]::DoEvents()}
   (Shot $keep "frage-$l").Dispose();$keep.Answer($false);$keep.Dispose()

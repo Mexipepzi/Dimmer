@@ -55,6 +55,7 @@ try {
     [void](New-Item -ItemType Directory -Force -Path $old); Set-Content "$old\Dimmer.ini" 'Sprache=es'
     $out = & powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$files\Setup.ps1" @setup -Update -OldFolder $target 2>&1
     Check ($LASTEXITCODE -eq 0 -and (Get-Content "$target\ScreenMoon.ini") -eq 'Sprache=es' -and -not (Test-Path $old)) "Update, übrig gebliebene Einstellungen aus Programs\Dimmer geholt: Exit $LASTEXITCODE $out"
+    Set-Content "$target\ScreenMoon.presets" '{}'
     $rest = @('-StartMenu', $menu, '-Startup', $startup, '-Desktop', $desk, '-UninstallKey', $un, '-RunKey', $run, '-Mutex', 'MoonTest_Mutex', '-QuitEvent', 'MoonTest_Quit', '-Quiet', '-RemoveSettings')
     $out = & powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$target\Uninstall.ps1" @rest 2>&1
     Check ($LASTEXITCODE -eq 0 -and -not (Test-Path $target) -and -not (Test-Path $un) -and (Names $desk) -eq '' -and (Names $menu) -eq 'Startup') "Deinstallation räumt alles weg: Exit $LASTEXITCODE $out"

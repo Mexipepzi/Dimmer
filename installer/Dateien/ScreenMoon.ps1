@@ -149,7 +149,883 @@ static class Lang
     }
 
     // je 6 Zeilen: Deutsch, Englisch, Französisch, Spanisch, Türkisch, Polnisch
-    const string Table = @"WIRD SOFORT ANGEZEIGT. GILT NUR FÜR DIESEN BILDSCHIRM.
+    const string Table = @"> SUCHE
+> SEARCH
+> RECHERCHE
+> BUSCAR
+> ARA
+> SZUKAJ
+Auflösung suchen
+Search resolution
+Chercher une résolution
+Buscar resolución
+Çözünürlük ara
+Szukaj rozdzielczości
+JETZT
+NOW
+ACTUELLE
+ACTUAL
+ŞİMDİ
+TERAZ
+Z. B. 1280X960, 4:3 ODER 144
+E.G. 1280X960, 4:3 OR 144
+P. EX. 1280X960, 4:3 OU 144
+P. EJ. 1280X960, 4:3 O 144
+ÖRN. 1280X960, 4:3 VEYA 144
+NP. 1280X960, 4:3 LUB 144
+{0} TREFFER
+{0} FOUND
+{0} RÉSULTAT(S)
+{0} RESULTADO(S)
+{0} SONUÇ
+WYNIKI: {0}
+ÜBERNEHMEN
+USE
+UTILISER
+USAR
+KULLAN
+UŻYJ
+NAME
+NAME
+NOM
+NOMBRE
+AD
+NAZWA
+AUFLÖSUNG
+RESOLUTION
+RÉSOLUTION
+RESOLUCIÓN
+ÇÖZÜNÜRLÜK
+ROZDZIELCZ.
+LISTE …
+LIST …
+LISTE …
+LISTA …
+LİSTE …
+LISTA …
+Auflösung wählen
+Choose resolution
+Choisir la résolution
+Elegir resolución
+Çözünürlük seç
+Wybierz rozdzielczość
+NOTIZ
+NOTE
+NOTE
+NOTA
+NOT
+NOTATKA
+Z. B. 1280X960 ODER 1280X960@144
+E.G. 1280X960 OR 1280X960@144
+P. EX. 1280X960 OU 1280X960@144
+P. EJ. 1280X960 O 1280X960@144
+ÖRN. 1280X960 VEYA 1280X960@144
+NP. 1280X960 LUB 1280X960@144
+BITTE EINEN NAMEN EINGEBEN.
+PLEASE ENTER A NAME.
+VEUILLEZ SAISIR UN NOM.
+ESCRIBE UN NOMBRE.
+LÜTFEN BİR AD GİR.
+PODAJ NAZWĘ.
+SO EINGEBEN: 1280X960 ODER 1280X960@144
+ENTER IT LIKE THIS: 1280X960 OR 1280X960@144
+FORMAT : 1280X960 OU 1280X960@144
+ESCRÍBELA ASÍ: 1280X960 O 1280X960@144
+ŞÖYLE GİR: 1280X960 VEYA 1280X960@144
+WPISZ TAK: 1280X960 LUB 1280X960@144
+Presets für Spiele
+Game presets
+Préréglages pour jeux
+Preajustes para juegos
+OYUN ÖN AYARLARI
+Ustawienia dla gier
+> SPIEL SUCHEN
+> FIND A GAME
+> CHERCHER UN JEU
+> BUSCAR JUEGO
+> OYUN ARA
+> ZNAJDŹ GRĘ
+Spiel suchen
+Find a game
+Chercher un jeu
+Buscar juego
+Oyun ara
+Znajdź grę
+Z. B. VALORANT, CS2 ODER 1280X960
+E.G. VALORANT, CS2 OR 1280X960
+P. EX. VALORANT, CS2 OU 1280X960
+P. EJ. VALORANT, CS2 O 1280X960
+ÖRN. VALORANT, CS2 VEYA 1280X960
+NP. VALORANT, CS2 LUB 1280X960
+NICHT GEFUNDEN. LEG EIN EIGENES PRESET AN.
+NOT FOUND. ADD YOUR OWN PRESET.
+INTROUVABLE. CRÉEZ VOTRE PRÉRÉGLAGE.
+NO ENCONTRADO. CREA TU PREAJUSTE.
+BULUNAMADI. KENDİ ÖN AYARINI EKLE.
+BRAK. DODAJ WŁASNE USTAWIENIE.
+AUFLÖSUNGEN FÜR {0}
+RESOLUTIONS FOR {0}
+RÉSOLUTIONS POUR {0}
+RESOLUCIONES PARA {0}
+ÇÖZÜNÜRLÜKLER: {0}
+ROZDZIELCZOŚCI: {0}
+LINKS EIN SPIEL WÄHLEN
+CHOOSE A GAME ON THE LEFT
+CHOISISSEZ UN JEU À GAUCHE
+ELIGE UN JUEGO A LA IZQUIERDA
+SOLDAN BİR OYUN SEÇ
+WYBIERZ GRĘ PO LEWEJ
+NEUES PRESET
+NEW PRESET
+NOUVEAU
+NUEVO
+YENİ ÖN AYAR
+NOWE
+Neues Preset
+New preset
+Nouveau préréglage
+Nuevo preajuste
+Yeni ön ayar
+Nowe ustawienie
+Preset ändern
+Edit preset
+Modifier le préréglage
+Editar preajuste
+Ön ayarı düzenle
+Zmień ustawienie
+Das ist dein eigenes Preset.
+This is your own preset.
+C'est votre propre préréglage.
+Este es tu propio preajuste.
+Bu senin kendi ön ayarın.
+To jest twoje własne ustawienie.
+FEHLT
+MISSING
+ABSENTE
+NO ESTÁ
+YOK
+BRAK
+VERFÜGBAR
+AVAILABLE
+DISPONIBLE
+DISPONIBLE
+VAR
+DOSTĘPNA
+DEIN TREIBER BIETET SIE NICHT AN. SIEHE LINKS: AUFLÖSUNG FEHLT
+YOUR DRIVER DOES NOT OFFER IT. SEE ON THE LEFT: NOT LISTED
+VOTRE PILOTE NE LA PROPOSE PAS. VOIR À GAUCHE : ABSENTE ?
+TU CONTROLADOR NO LA OFRECE. VER A LA IZQUIERDA: ¿NO ESTÁ?
+SÜRÜCÜN BUNU SUNMUYOR. SOLA BAK: LİSTEDE YOK
+STEROWNIK JEJ NIE OFERUJE. ZOBACZ PO LEWEJ: BRAK NA LIŚCIE
+> PRESETS FÜR SPIELE
+> GAME PRESETS
+> PRÉRÉGLAGES POUR JEUX
+> PREAJUSTES PARA JUEGOS
+> OYUN ÖN AYARLARI
+> USTAWIENIA DLA GIER
+ÜBLICHE UND EIGENE AUFLÖSUNGEN
+COMMON AND CUSTOM RESOLUTIONS
+RÉSOLUTIONS COURANTES ET PERSONNELLES
+RESOLUCIONES HABITUALES Y PROPIAS
+YAYGIN VE KENDİ ÇÖZÜNÜRLÜKLERİN
+POPULARNE I WŁASNE ROZDZIELCZOŚCI
+ÖFFNEN …
+OPEN …
+OUVRIR …
+ABRIR …
+AÇ …
+OTWÓRZ …
+DAS IST SCHON DEINE NORMALE AUFLÖSUNG.
+THIS IS ALREADY YOUR NORMAL RESOLUTION.
+C'EST DÉJÀ VOTRE RÉSOLUTION NORMALE.
+YA ES TU RESOLUCIÓN NORMAL.
+BU ZATEN NORMAL ÇÖZÜNÜRLÜĞÜN.
+TO JUŻ TWOJA ZWYKŁA ROZDZIELCZOŚĆ.
+PRESET ÜBERNOMMEN. JETZT NOCH SPEICHERN.
+PRESET APPLIED. NOW SAVE.
+PRÉRÉGLAGE REPRIS. IL RESTE À ENREGISTRER.
+PREAJUSTE APLICADO. AHORA GUARDA.
+ÖN AYAR ALINDI. ŞİMDİ KAYDET.
+USTAWIENIE PRZEJĘTE. TERAZ ZAPISZ.
+Das spielen Profis
+What pros play
+Ce que jouent les pros
+Lo que usan los profesionales
+PROFESYONELLER NE KULLANIYOR
+Na czym grają zawodowcy
+So stellst du es ein
+How to set it up
+Comment le régler
+Cómo configurarlo
+NASIL AYARLANIR
+Jak to ustawić
+Schau, ob dein Grafiktreiber das Bild streckt. Wie das geht, steht links unter *SCHWARZE BALKEN*.
+Check that your graphics driver stretches the picture. See *BLACK BARS* on the left.
+Vérifiez que votre pilote graphique étire l'image. Voir *BANDES NOIRES* à gauche.
+Comprueba que tu controlador gráfico estira la imagen. Mira *BARRAS NEGRAS* a la izquierda.
+Ekran kartı sürücünün görüntüyü esnettiğini kontrol et. Solda *SİYAH ÇUBUKLAR* bölümüne bak.
+Sprawdź, czy sterownik grafiki rozciąga obraz. Zobacz *CZARNE PASY* po lewej.
+Wähle unten eine Auflösung, klick auf *ÜBERNEHMEN* und speichere die Einstellungen.
+Choose a resolution below, click *USE* and save the settings.
+Choisissez une résolution ci-dessous, cliquez sur *UTILISER* et enregistrez les réglages.
+Elige una resolución abajo, haz clic en *USAR* y guarda los ajustes.
+Aşağıdan bir çözünürlük seç, *KULLAN* düğmesine tıkla ve ayarları kaydet.
+Wybierz rozdzielczość poniżej, kliknij *UŻYJ* i zapisz ustawienia.
+Stell im Spiel den Anzeigemodus auf *Vollbild* und wähle dort dieselbe Auflösung.
+In the game, set the display mode to *Fullscreen* and choose the same resolution.
+Dans le jeu, mettez le mode d'affichage sur *Plein écran* et choisissez la même résolution.
+En el juego, pon el modo de pantalla en *Pantalla completa* y elige la misma resolución.
+Oyunda görüntü modunu *Tam ekran* yap ve aynı çözünürlüğü seç.
+W grze ustaw tryb wyświetlania na *Pełny ekran* i wybierz tę samą rozdzielczość.
+Stell im Spiel den Anzeigemodus auf *Fullscreen Exclusive* und wähle dort dieselbe Auflösung.
+In the game, set the display mode to *Fullscreen Exclusive* and choose the same resolution.
+Dans le jeu, mettez le mode d'affichage sur *Fullscreen Exclusive* et choisissez la même résolution.
+En el juego, pon el modo de pantalla en *Fullscreen Exclusive* y elige la misma resolución.
+Oyunda görüntü modunu *Fullscreen Exclusive* yap ve aynı çözünürlüğü seç.
+W grze ustaw tryb wyświetlania na *Fullscreen Exclusive* i wybierz tę samą rozdzielczość.
+Stell im Spiel den Anzeigemodus auf *Exclusive Fullscreen* und wähle dort dieselbe Auflösung.
+In the game, set the display mode to *Exclusive Fullscreen* and choose the same resolution.
+Dans le jeu, mettez le mode d'affichage sur *Exclusive Fullscreen* et choisissez la même résolution.
+En el juego, pon el modo de pantalla en *Exclusive Fullscreen* y elige la misma resolución.
+Oyunda görüntü modunu *Exclusive Fullscreen* yap ve aynı çözünürlüğü seç.
+W grze ustaw tryb wyświetlania na *Exclusive Fullscreen* i wybierz tę samą rozdzielczość.
+Regeln
+Rules
+Règles
+Reglas
+KURALLAR
+Zasady
+REGELN
+RULES
+RÈGLES
+REGLAS
+KURALLAR
+ZASADY
+Eine offizielle Regel dazu haben wir nicht gefunden. Mehr steht links unter *REGELN*.
+We found no official rule on this. More under *RULES* on the left.
+Nous n'avons trouvé aucune règle officielle. Voir *RÈGLES* à gauche.
+No hemos encontrado ninguna regla oficial. Más en *REGLAS*, a la izquierda.
+Bununla ilgili resmî bir kural bulamadık. Ayrıntılar solda *KURALLAR* bölümünde.
+Nie znaleźliśmy oficjalnej zasady w tej sprawie. Więcej po lewej w *ZASADY*.
+Für gestrecktes Bild gibt es hier *keine klare Meta*.
+There is *no clear meta* for a stretched picture here.
+Il n'y a *pas de méta claire* pour l'image étirée ici.
+Aquí *no hay una meta clara* para la imagen estirada.
+Bu oyunda esnetilmiş görüntü için *net bir meta yok*.
+Dla rozciągniętego obrazu *nie ma tu jasnej mety*.
+Quellen, Stand 22.12.2026
+Sources, as of 2026-12-22
+Sources, au 22/12/2026
+Fuentes, a 22/12/2026
+KAYNAKLAR, 22.12.2026
+Źródła, stan na 22.12.2026
+Links stehen Spiele mit den Auflösungen, die dort üblich sind. Unten siehst du, welche davon dein Bildschirm kann.
+On the left are games with the resolutions people usually play. Below you see which of them your screen can show.
+À gauche se trouvent les jeux et leurs résolutions courantes. En bas, vous voyez celles que votre écran peut afficher.
+A la izquierda están los juegos con sus resoluciones habituales. Abajo ves cuáles admite tu pantalla.
+Solda oyunlar ve orada yaygın olan çözünürlükler var. Aşağıda ekranının hangilerini gösterebildiğini görürsün.
+Po lewej są gry i typowe dla nich rozdzielczości. Poniżej widzisz, które z nich obsługuje twój ekran.
+Such dein Spiel und klick es an.
+Find your game and click it.
+Cherchez votre jeu et cliquez dessus.
+Busca tu juego y haz clic en él.
+Oyununu bul ve tıkla.
+Znajdź swoją grę i kliknij ją.
+Wähle unten eine Auflösung.
+Choose a resolution below.
+Choisissez une résolution en bas.
+Elige una resolución abajo.
+Aşağıdan bir çözünürlük seç.
+Wybierz rozdzielczość poniżej.
+Klick auf *ÜBERNEHMEN*. Sie wird zu *AUFLÖSUNG 2*, deine normale bleibt *AUFLÖSUNG 1*.
+Click *USE*. It becomes *RESOLUTION 2*, your normal one stays *RESOLUTION 1*.
+Cliquez sur *UTILISER*. Elle devient *RÉSOLUTION 2*, la normale reste *RÉSOLUTION 1*.
+Haz clic en *USAR*. Pasa a ser *RESOLUCIÓN 2* y la normal sigue siendo *RESOLUCIÓN 1*.
+*KULLAN* düğmesine tıkla. Bu *ÇÖZÜNÜRLÜK 2* olur, normal olan *ÇÖZÜNÜRLÜK 1* kalır.
+Kliknij *UŻYJ*. Będzie to *ROZDZIELCZOŚĆ 2*, a zwykła pozostanie *ROZDZIELCZOŚĆ 1*.
+Speichere die Einstellungen. Ab jetzt wechselt die Taste zwischen beiden.
+Save the settings. From now on the hotkey switches between the two.
+Enregistrez les réglages. La touche passe alors de l'une à l'autre.
+Guarda los ajustes. Desde ahora la tecla cambia entre las dos.
+Ayarları kaydet. Artık tuş ikisi arasında geçiş yapar.
+Zapisz ustawienia. Od teraz klawisz przełącza między nimi.
+Was bringt gestrecktes Bild?
+What does a stretched picture do?
+Que change une image étirée ?
+¿Qué aporta la imagen estirada?
+ESNETİLMİŞ GÖRÜNTÜ NE SAĞLAR?
+Co daje rozciągnięty obraz?
+Gegner wirken breiter, und der PC muss oft weniger rechnen.
+Enemies look wider, and the PC often has less to render.
+Les ennemis paraissent plus larges et le PC a souvent moins à calculer.
+Los enemigos se ven más anchos y el PC suele trabajar menos.
+Düşmanlar daha geniş görünür ve bilgisayar çoğu zaman daha az yorulur.
+Przeciwnicy wydają się szersi, a komputer często ma mniej do liczenia.
+Dafür ist das Bild unschärfer, und in vielen Spielen siehst du an den Seiten weniger.
+But the picture is softer, and in many games you see less at the sides.
+En revanche, l'image est plus floue et, dans beaucoup de jeux, on voit moins sur les côtés.
+A cambio, la imagen es menos nítida y en muchos juegos ves menos a los lados.
+Buna karşılık görüntü daha bulanıktır ve birçok oyunda yanları daha az görürsün.
+Za to obraz jest mniej ostry, a w wielu grach widać mniej po bokach.
+Die Trefferzonen werden nicht größer. Es ist Geschmackssache.
+Hitboxes do not get bigger. It is a matter of taste.
+Les zones de touche ne grandissent pas. C'est une question de goût.
+Las zonas de impacto no crecen. Es cuestión de gustos.
+İsabet alanları büyümez. Bu bir zevk meselesi.
+Strefy trafień się nie powiększają. To kwestia gustu.
+Vollbild oder randlos?
+Fullscreen or borderless?
+Plein écran ou sans bordure ?
+¿Pantalla completa o sin bordes?
+TAM EKRAN MI, KENARLIKSIZ MI?
+Pełny ekran czy bez ramek?
+Im *Vollbild* stellt das Spiel seine Auflösung selbst ein.
+In *fullscreen* the game sets its own resolution.
+En *plein écran*, le jeu règle lui-même sa résolution.
+En *pantalla completa*, el juego ajusta su propia resolución.
+*Tam ekranda* oyun çözünürlüğünü kendisi ayarlar.
+Na *pełnym ekranie* gra sama ustawia swoją rozdzielczość.
+*Randlos* nimmt ein Spiel meist die Auflösung von Windows. Dann reicht die Taste.
+In *borderless* a game usually takes the Windows resolution. Then the hotkey is enough.
+En *sans bordure*, un jeu prend en général la résolution de Windows. La touche suffit alors.
+*Sin bordes*, el juego suele usar la resolución de Windows. Entonces basta con la tecla.
+*Kenarlıksız* modda oyun genelde Windows çözünürlüğünü kullanır. O zaman tuş yeterlidir.
+W trybie *bez ramek* gra zwykle bierze rozdzielczość Windows. Wtedy wystarczy klawisz.
+Eigene Presets
+Your own presets
+Vos préréglages
+Tus preajustes
+KENDİ ÖN AYARLARIN
+Własne ustawienia
+Mit *NEUES PRESET* legst du eigene an. Sie stehen links ganz oben mit einem Stern. Gespeichert werden sie zusammen mit den Einstellungen.
+Use *NEW PRESET* to add your own. They appear at the top left with a star. They are saved together with the settings.
+Avec *NOUVEAU*, vous créez les vôtres. Ils sont en haut à gauche avec une étoile. Ils sont enregistrés avec les réglages.
+Con *NUEVO* creas los tuyos. Aparecen arriba a la izquierda con un asterisco. Se guardan junto con los ajustes.
+*YENİ ÖN AYAR* ile kendininkileri eklersin. Sol üstte yıldızla görünürler. Ayarlarla birlikte kaydedilirler.
+Przyciskiem *NOWE* dodasz własne. Są u góry po lewej z gwiazdką. Zapisują się razem z ustawieniami.
+AUFLÖSUNG FEHLT
+NOT LISTED
+ABSENTE ?
+¿NO ESTÁ?
+LİSTEDE YOK
+BRAK NA LIŚCIE
+Eine Auflösung anlegen
+Add a resolution
+Créer une résolution
+Crear una resolución
+ÇÖZÜNÜRLÜK EKLEME
+Dodawanie rozdzielczości
+Steht unten *FEHLT*, bietet dein Grafiktreiber diese Auflösung nicht an. Du kannst sie dort selbst anlegen.
+If it says *MISSING* below, your graphics driver does not offer this resolution. You can add it there yourself.
+Si *ABSENTE* s'affiche en bas, votre pilote graphique ne propose pas cette résolution. Vous pouvez l'y ajouter.
+Si abajo pone *NO ESTÁ*, tu controlador gráfico no ofrece esa resolución. Puedes crearla allí tú mismo.
+Aşağıda *YOK* yazıyorsa ekran kartı sürücün bu çözünürlüğü sunmuyor. Orada kendin ekleyebilirsin.
+Jeśli poniżej jest *BRAK*, sterownik grafiki nie oferuje tej rozdzielczości. Możesz ją tam dodać.
+Öffne die *NVIDIA Systemsteuerung*. Fehlt sie, gibt es sie kostenlos im Microsoft Store.
+Open the *NVIDIA Control Panel*. If it is missing, get it for free from the Microsoft Store.
+Ouvrez le *Panneau de configuration NVIDIA*. S'il manque, il est gratuit dans le Microsoft Store.
+Abre el *Panel de control de NVIDIA*. Si no lo tienes, está gratis en Microsoft Store.
+*NVIDIA Denetim Masası*'nı aç. Yoksa Microsoft Store'da ücretsizdir.
+Otwórz *Panel sterowania NVIDIA*. Jeśli go nie ma, jest za darmo w Microsoft Store.
+Geh auf *Auflösung ändern*, dann *Anpassen*, dann *Benutzerdefinierte Auflösung erstellen*.
+Go to *Change resolution*, then *Customize*, then *Create Custom Resolution*.
+Allez dans *Modifier la résolution*, puis *Personnaliser*, puis *Créer une résolution personnalisée*.
+Ve a *Cambiar la resolución*, luego *Personalizar* y luego *Crear resolución personalizada*.
+*Çözünürlüğü değiştir*, sonra *Özelleştir*, sonra *Özel çözünürlük oluştur* seç.
+Wejdź w *Zmień rozdzielczość*, potem *Dostosuj*, potem *Utwórz rozdzielczość niestandardową*.
+Trag Breite, Höhe und die Bildrate deines Monitors ein. Klick auf *Test* und speichere.
+Enter width, height and your monitor's refresh rate. Click *Test* and save.
+Saisissez la largeur, la hauteur et la fréquence de votre écran. Cliquez sur *Test* et enregistrez.
+Escribe el ancho, el alto y la frecuencia de tu monitor. Haz clic en *Probar* y guarda.
+Genişliği, yüksekliği ve monitörünün yenileme hızını gir. *Test* düğmesine tıkla ve kaydet.
+Wpisz szerokość, wysokość i częstotliwość odświeżania monitora. Kliknij *Test* i zapisz.
+Öffne *AMD Software: Adrenalin Edition* und such nach *Custom*.
+Open *AMD Software: Adrenalin Edition* and search for *Custom*.
+Ouvrez *AMD Software: Adrenalin Edition* et cherchez *Custom*.
+Abre *AMD Software: Adrenalin Edition* y busca *Custom*.
+*AMD Software: Adrenalin Edition*'ı aç ve *Custom* diye ara.
+Otwórz *AMD Software: Adrenalin Edition* i wyszukaj *Custom*.
+Öffne *Benutzerdefinierte Auflösungen* und klick auf *Neu erstellen*.
+Open *Custom Resolutions* and click *Create New*.
+Ouvrez *Résolutions personnalisées* et cliquez sur *Créer*.
+Abre *Resoluciones personalizadas* y haz clic en *Crear nueva*.
+*Özel çözünürlükler*'i aç ve *Yeni oluştur*'a tıkla.
+Otwórz *Rozdzielczości niestandardowe* i kliknij *Utwórz*.
+Trag Breite, Höhe und Bildrate ein und speichere.
+Enter width, height and refresh rate, then save.
+Saisissez la largeur, la hauteur et la fréquence, puis enregistrez.
+Escribe el ancho, el alto y la frecuencia, y guarda.
+Genişliği, yüksekliği ve yenileme hızını gir ve kaydet.
+Wpisz szerokość, wysokość i częstotliwość, a potem zapisz.
+Laut Intel lassen sich eigene Auflösungen nicht zusammen mit *Strecken* nutzen. Nimm dort eine Auflösung, die schon in der Liste steht.
+Intel says custom resolutions do not work together with *Stretch*. Use a resolution that is already in the list.
+Selon Intel, les résolutions personnalisées ne marchent pas avec *Étirer*. Prenez une résolution déjà dans la liste.
+Según Intel, las resoluciones propias no funcionan junto con *Estirar*. Usa una que ya esté en la lista.
+Intel'e göre özel çözünürlükler *Esnet* ile birlikte çalışmaz. Listede zaten olan bir çözünürlük kullan.
+Według Intela własne rozdzielczości nie działają razem z *rozciąganiem*. Użyj takiej, która już jest na liście.
+Danach
+Afterwards
+Ensuite
+Después
+DAHA SONRA
+Potem
+Öffne die Einstellungen von ScreenMoon neu. Bleibt der Bildschirm beim Testen schwarz, warte kurz: Das alte Bild kommt von selbst zurück.
+Reopen the ScreenMoon settings. If the screen stays black during the test, wait a moment: the old picture comes back by itself.
+Rouvrez les réglages de ScreenMoon. Si l'écran reste noir pendant le test, patientez : l'ancienne image revient seule.
+Vuelve a abrir los ajustes de ScreenMoon. Si la pantalla queda negra al probar, espera un momento: la imagen vuelve sola.
+ScreenMoon ayarlarını yeniden aç. Test sırasında ekran siyah kalırsa biraz bekle: eski görüntü kendiliğinden döner.
+Otwórz ponownie ustawienia ScreenMoon. Jeśli podczas testu ekran jest czarny, poczekaj chwilę: stary obraz wróci sam.
+SCHWARZE BALKEN
+BLACK BARS
+BANDES NOIRES
+BARRAS NEGRAS
+SİYAH ÇUBUKLAR
+CZARNE PASY
+Das Bild füllt den Bildschirm nicht
+The picture does not fill the screen
+L'image ne remplit pas l'écran
+La imagen no llena la pantalla
+GÖRÜNTÜ EKRANI DOLDURMUYOR
+Obraz nie wypełnia ekranu
+Ob gestreckt wird oder Balken bleiben, entscheidet meist der Grafiktreiber.
+The graphics driver usually decides whether the picture is stretched or gets bars.
+C'est en général le pilote graphique qui décide : étirer ou laisser des bandes.
+Normalmente es el controlador gráfico quien decide si se estira o quedan barras.
+Esnetme mi yoksa çubuk mu olacağına genelde ekran kartı sürücüsü karar verir.
+O tym, czy obraz jest rozciągany, czy zostają pasy, zwykle decyduje sterownik grafiki.
+*NVIDIA App:* System, dann Displays, dann Display Scaling. Dort Vollbild wählen.
+*NVIDIA App:* System, then Displays, then Display Scaling. Choose full-screen there.
+*NVIDIA App :* System, puis Displays, puis Display Scaling. Choisissez-y plein écran.
+*NVIDIA App:* System, luego Displays, luego Display Scaling. Elige ahí pantalla completa.
+*NVIDIA App:* System, sonra Displays, sonra Display Scaling. Orada tam ekranı seç.
+*NVIDIA App:* System, potem Displays, potem Display Scaling. Wybierz tam pełny ekran.
+*Systemsteuerung:* Desktop-Größe und -Position anpassen, dann *Vollbild* und Skalierung durch die *GPU*.
+*Control Panel:* Adjust desktop size and position, then *Full-screen* and perform scaling on the *GPU*.
+*Panneau de configuration :* régler la taille et la position du bureau, puis *Plein écran* et mise à l'échelle par le *GPU*.
+*Panel de control:* ajustar tamaño y posición del escritorio, luego *Pantalla completa* y escalado en la *GPU*.
+*Denetim Masası:* masaüstü boyutunu ve konumunu ayarla, sonra *Tam ekran* ve ölçekleme için *GPU*.
+*Panel sterowania:* dopasuj rozmiar i położenie pulpitu, potem *Pełny ekran* i skalowanie przez *GPU*.
+In der *AMD Software* unter Display die *GPU-Skalierung* einschalten und als Modus *Ganzer Bildschirm* wählen (englisch: Full panel).
+In *AMD Software* under Display, turn on *GPU Scaling* and choose the mode *Full panel*.
+Dans *AMD Software*, sous Display, activez la *mise à l'échelle GPU* et choisissez le mode *plein écran* (en anglais : Full panel).
+En *AMD Software*, en Display, activa el *escalado de GPU* y elige el modo *panel completo* (en inglés: Full panel).
+*AMD Software* içinde Display altında *GPU ölçeklemeyi* aç ve *tam panel* modunu seç (İngilizce: Full panel).
+W *AMD Software* w Display włącz *skalowanie GPU* i wybierz tryb *pełny panel* (po angielsku: Full panel).
+In der *Intel Graphics Software* unter Display den Modus *GPU Scaling* und die Methode *Stretch* wählen.
+In *Intel Graphics Software* under Display, choose the mode *GPU Scaling* and the method *Stretch*.
+Dans *Intel Graphics Software*, sous Display, choisissez le mode *GPU Scaling* et la méthode *Stretch*.
+En *Intel Graphics Software*, en Display, elige el modo *GPU Scaling* y el método *Stretch*.
+*Intel Graphics Software* içinde Display altında *GPU Scaling* modunu ve *Stretch* yöntemini seç.
+W *Intel Graphics Software* w Display wybierz tryb *GPU Scaling* i metodę *Stretch*.
+Immer noch Balken?
+Still bars?
+Toujours des bandes ?
+¿Siguen las barras?
+HÂLÂ ÇUBUK MU VAR?
+Nadal są pasy?
+Das Spiel muss im echten *Vollbild* laufen, nicht im Fenster oder randlos.
+The game must run in real *fullscreen*, not windowed or borderless.
+Le jeu doit tourner en vrai *plein écran*, pas en fenêtre ni sans bordure.
+El juego debe ir en *pantalla completa* real, no en ventana ni sin bordes.
+Oyun gerçek *tam ekranda* çalışmalı, pencerede ya da kenarlıksız değil.
+Gra musi działać na prawdziwym *pełnym ekranie*, nie w oknie ani bez ramek.
+Manche Monitore haben im Menü eine eigene Einstellung für das Bildformat. Stell sie auf Vollbild.
+Some monitors have their own aspect ratio setting in the menu. Set it to full.
+Certains écrans ont leur propre réglage de format dans le menu. Mettez-le sur plein écran.
+Algunos monitores tienen su propio ajuste de formato en el menú. Ponlo en completo.
+Bazı monitörlerin menüsünde kendi görüntü oranı ayarı vardır. Onu tam ekran yap.
+Niektóre monitory mają w menu własne ustawienie formatu obrazu. Ustaw je na pełny ekran.
+Nach einem Treiber-Update kann die Einstellung zurückgesetzt sein.
+A driver update may reset this setting.
+Une mise à jour du pilote peut réinitialiser ce réglage.
+Una actualización del controlador puede restablecer este ajuste.
+Sürücü güncellemesi bu ayarı sıfırlayabilir.
+Aktualizacja sterownika może zresetować to ustawienie.
+Ist das erlaubt?
+Is this allowed?
+Est-ce autorisé ?
+¿Está permitido?
+BUNA İZİN VAR MI?
+Czy to dozwolone?
+ScreenMoon ändert nur die Auflösung von Windows. Es liest und verändert keine Spiele.
+ScreenMoon only changes the Windows resolution. It does not read or change any game.
+ScreenMoon ne change que la résolution de Windows. Il ne lit ni ne modifie aucun jeu.
+ScreenMoon solo cambia la resolución de Windows. No lee ni modifica ningún juego.
+ScreenMoon yalnızca Windows çözünürlüğünü değiştirir. Hiçbir oyunu okumaz veya değiştirmez.
+ScreenMoon zmienia tylko rozdzielczość Windows. Nie odczytuje ani nie zmienia gier.
+Das ist dieselbe Einstellung wie in Windows selbst. Einen Fall, in dem jemand nur deshalb gesperrt wurde, haben wir nicht gefunden.
+It is the same setting as in Windows itself. We found no case of someone being banned just for this.
+C'est le même réglage que dans Windows. Nous n'avons trouvé aucun cas de bannissement pour cette seule raison.
+Es el mismo ajuste que en Windows. No hemos encontrado ningún caso de expulsión solo por esto.
+Bu, Windows'taki ayarın aynısıdır. Yalnızca bu yüzden yasaklanan birini bulamadık.
+To to samo ustawienie co w Windows. Nie znaleźliśmy przypadku bana tylko z tego powodu.
+Versprechen kann das nur der Hersteller des Spiels.
+Only the maker of the game can promise that.
+Seul l'éditeur du jeu peut le garantir.
+Solo el creador del juego puede garantizarlo.
+Bunu yalnızca oyunun yapımcısı garanti edebilir.
+Zagwarantować to może tylko twórca gry.
+Lass die Finger von *Mods* und Programmen, die Balken im Spiel entfernen. Dafür kann es Sperren geben.
+Stay away from *mods* and tools that remove bars inside a game. They can get you banned.
+Évitez les *mods* et outils qui retirent les bandes dans le jeu. Ils peuvent mener à un bannissement.
+Evita los *mods* y programas que quitan las barras dentro del juego. Pueden acabar en expulsión.
+Oyundaki çubukları kaldıran *modlardan* ve programlardan uzak dur. Yasaklanmana yol açabilirler.
+Unikaj *modów* i programów usuwających pasy w grze. Można za to dostać bana.
+Bei Turnieren gelten eigene Regeln. Frag vorher nach.
+Tournaments have their own rules. Ask beforehand.
+Les tournois ont leurs propres règles. Renseignez-vous avant.
+Los torneos tienen sus propias reglas. Pregunta antes.
+Turnuvaların kendi kuralları vardır. Önceden sor.
+Turnieje mają własne zasady. Zapytaj wcześniej.
+Die meisten spielen *normal*: 68 % nutzen 1920 x 1080. Wer streckt, nimmt am häufigsten *1280 x 960*, danach *1440 x 1080*.
+Most play *native*: 68% use 1920 x 1080. Those who stretch mostly take *1280 x 960*, then *1440 x 1080*.
+La plupart jouent en *natif* : 68 % utilisent 1920 x 1080. Ceux qui étirent prennent surtout *1280 x 960*, puis *1440 x 1080*.
+La mayoría juega en *nativa*: el 68 % usa 1920 x 1080. Quien estira suele elegir *1280 x 960* y después *1440 x 1080*.
+Çoğu *normal* oynar: %68'i 1920 x 1080 kullanır. Esnetenler en çok *1280 x 960*, sonra *1440 x 1080* seçer.
+Większość gra *natywnie*: 68% używa 1920 x 1080. Kto rozciąga, najczęściej bierze *1280 x 960*, potem *1440 x 1080*.
+Stell unter Video, Allgemein die Option *Aspect Ratio Method* auf *Fill*.
+Under Video, General, set *Aspect Ratio Method* to *Fill*.
+Dans Vidéo, Général, mettez l'option *Aspect Ratio Method* sur *Fill*.
+En Vídeo, General, pon la opción *Aspect Ratio Method* en *Fill*.
+Video, Genel altında *Aspect Ratio Method* seçeneğini *Fill* yap.
+W Wideo, Ogólne ustaw opcję *Aspect Ratio Method* na *Fill*.
+So werden Fadenkreuz, Anzeigen und Waffe breiter. Das Sichtfeld bleibt bei 103 Grad.
+This makes the crosshair, HUD and weapon wider. The field of view stays at 103 degrees.
+Le viseur, l'interface et l'arme s'élargissent. Le champ de vision reste à 103 degrés.
+Así se ensanchan la mira, la interfaz y el arma. El campo de visión sigue en 103 grados.
+Böylece nişangâh, göstergeler ve silah genişler. Görüş alanı 103 derece kalır.
+Celownik, interfejs i broń stają się szersze. Pole widzenia pozostaje 103 stopnie.
+So nennen Spieler einen Trick, bei dem auch die Gegner breiter werden. Er steht in Anleitungen von Spielern, nicht bei Riot:
+Players use this name for a trick that also makes enemies wider. It comes from player guides, not from Riot:
+C'est le nom d'une astuce qui élargit aussi les ennemis. Elle vient de guides de joueurs, pas de Riot :
+Así llaman los jugadores a un truco que también ensancha a los enemigos. Viene de guías de jugadores, no de Riot:
+Oyuncular, düşmanları da genişleten bir numaraya bu adı verir. Riot'tan değil, oyuncu rehberlerinden gelir:
+Tak gracze nazywają sztuczkę, która poszerza też przeciwników. Pochodzi z poradników graczy, nie od Riot:
+Stell Valorant auf *Vollbild im Fenster*.
+Set Valorant to *Windowed Fullscreen*.
+Mettez Valorant en *plein écran fenêtré*.
+Pon Valorant en *pantalla completa en ventana*.
+Valorant'ı *pencereli tam ekran* yap.
+Ustaw Valorant na *pełny ekran w oknie*.
+Drück die Taste von ScreenMoon, damit Windows auf 1280 x 960 geht.
+Press the ScreenMoon hotkey so that Windows goes to 1280 x 960.
+Appuyez sur la touche de ScreenMoon pour passer Windows en 1280 x 960.
+Pulsa la tecla de ScreenMoon para que Windows pase a 1280 x 960.
+ScreenMoon tuşuna bas, Windows 1280 x 960 olsun.
+Naciśnij klawisz ScreenMoon, aby Windows przeszedł na 1280 x 960.
+Stell Valorant wieder auf *Vollbild*, dieselbe Auflösung und *Fill*.
+Set Valorant back to *Fullscreen*, the same resolution and *Fill*.
+Remettez Valorant en *plein écran*, même résolution et *Fill*.
+Vuelve a poner Valorant en *pantalla completa*, la misma resolución y *Fill*.
+Valorant'ı yeniden *tam ekran*, aynı çözünürlük ve *Fill* yap.
+Ustaw Valorant znów na *pełny ekran*, tę samą rozdzielczość i *Fill*.
+*Achtung:* Ob das im aktuellen Patch noch klappt, konnten wir nicht prüfen. Einen ähnlichen Trick hat Riot in Patch 9.09 entfernt und *Exploit* genannt. Du nutzt es auf eigenes Risiko.
+*Careful:* We could not check whether this still works in the current patch. Riot removed a similar trick in patch 9.09 and called it an *exploit*. You use it at your own risk.
+*Attention :* nous n'avons pas pu vérifier que cela marche encore dans le patch actuel. Riot a supprimé une astuce proche au patch 9.09 en la qualifiant d'*exploit*. À vos risques et périls.
+*Ojo:* no hemos podido comprobar si aún funciona en el parche actual. Riot eliminó un truco parecido en el parche 9.09 y lo llamó *exploit*. Lo usas bajo tu propio riesgo.
+*Dikkat:* Güncel yamada hâlâ çalışıp çalışmadığını denetleyemedik. Riot benzer bir numarayı 9.09 yamasında kaldırdı ve ona *exploit* dedi. Risk sana aittir.
+*Uwaga:* Nie mogliśmy sprawdzić, czy to nadal działa w obecnym patchu. Podobną sztuczkę Riot usunął w patchu 9.09 i nazwał ją *exploitem*. Używasz na własne ryzyko.
+Riot führt 4:3 in der Liste der unterstützten Auflösungen, empfiehlt aber 16:9.
+Riot lists 4:3 among the supported resolutions but recommends 16:9.
+Riot liste le 4:3 parmi les résolutions prises en charge, mais recommande le 16:9.
+Riot incluye 4:3 entre las resoluciones compatibles, pero recomienda 16:9.
+Riot 4:3'ü desteklenen çözünürlükler arasında sayar ama 16:9 önerir.
+Riot wymienia 4:3 wśród obsługiwanych rozdzielczości, ale zaleca 16:9.
+Hier ist die Meta klar: *1280 x 960 in 4:3, gestreckt*. 54 % spielen diese Auflösung und 73 % spielen 4:3 gestreckt. Danach kommt 1024 x 768 mit 14 %.
+The meta is clear here: *1280 x 960 in 4:3, stretched*. 54% play this resolution and 73% play 4:3 stretched. Next is 1024 x 768 with 14%.
+Ici, la méta est claire : *1280 x 960 en 4:3, étiré*. 54 % jouent dans cette résolution et 73 % en 4:3 étiré. Vient ensuite 1024 x 768 avec 14 %.
+Aquí la meta es clara: *1280 x 960 en 4:3, estirado*. El 54 % juega con esta resolución y el 73 % en 4:3 estirado. Le sigue 1024 x 768 con un 14 %.
+Burada meta net: *1280 x 960, 4:3, esnetilmiş*. %54'ü bu çözünürlükte, %73'ü 4:3 esnetilmiş oynar. Ardından %14 ile 1024 x 768 gelir.
+Tu meta jest jasna: *1280 x 960 w 4:3, rozciągnięte*. 54% gra w tej rozdzielczości, a 73% w rozciągniętym 4:3. Dalej jest 1024 x 768 z 14%.
+Stell vorher das *Seitenverhältnis* auf 4:3, sonst fehlt die Auflösung in der Liste.
+Set the *aspect ratio* to 4:3 first, otherwise the resolution is not in the list.
+Mettez d'abord le *format d'image* sur 4:3, sinon la résolution n'est pas dans la liste.
+Pon antes la *relación de aspecto* en 4:3; si no, la resolución no sale en la lista.
+Önce *en boy oranını* 4:3 yap, yoksa çözünürlük listede çıkmaz.
+Najpierw ustaw *proporcje obrazu* na 4:3, inaczej tej rozdzielczości nie będzie na liście.
+In 4:3 siehst du an den Seiten weniger als in 16:9.
+In 4:3 you see less at the sides than in 16:9.
+En 4:3, on voit moins sur les côtés qu'en 16:9.
+En 4:3 ves menos a los lados que en 16:9.
+4:3'te yanları 16:9'dan daha az görürsün.
+W 4:3 widzisz po bokach mniej niż w 16:9.
+4:3 ist eine normale Einstellung im Spiel, und die meisten Profis nutzen sie.
+4:3 is a normal setting in the game, and most pros use it.
+Le 4:3 est un réglage normal du jeu, et la plupart des pros l'utilisent.
+4:3 es un ajuste normal del juego y la mayoría de los profesionales lo usa.
+4:3 oyunda normal bir ayardır ve profesyonellerin çoğu onu kullanır.
+4:3 to zwykłe ustawienie w grze i używa go większość zawodowców.
+Fast alle spielen *normal*: 93 % nutzen 1920 x 1080. Wer streckt, nimmt am ehesten *1720 x 1080*.
+Almost all play *native*: 93% use 1920 x 1080. Those who stretch mostly take *1720 x 1080*.
+Presque tous jouent en *natif* : 93 % utilisent 1920 x 1080. Ceux qui étirent prennent plutôt *1720 x 1080*.
+Casi todos juegan en *nativa*: el 93 % usa 1920 x 1080. Quien estira suele elegir *1720 x 1080*.
+Neredeyse hepsi *normal* oynar: %93'ü 1920 x 1080 kullanır. Esnetenler daha çok *1720 x 1080* seçer.
+Prawie wszyscy grają *natywnie*: 93% używa 1920 x 1080. Kto rozciąga, najczęściej bierze *1720 x 1080*.
+In 1440 x 1080 siehst du an den Seiten deutlich weniger, etwa 64 statt 80 Grad.
+In 1440 x 1080 you see clearly less at the sides, about 64 instead of 80 degrees.
+En 1440 x 1080, on voit nettement moins sur les côtés, environ 64 degrés au lieu de 80.
+En 1440 x 1080 ves bastante menos a los lados, unos 64 grados en vez de 80.
+1440 x 1080'de yanları belirgin şekilde az görürsün, 80 yerine yaklaşık 64 derece.
+W 1440 x 1080 widzisz po bokach wyraźnie mniej, około 64 zamiast 80 stopni.
+*In Ranked und Turnieren geht es nicht.* Epic legt dort 16:9 fest, und du bekommst schwarze Balken. Gestreckt klappt nur in normalen Modi.
+*It does not work in Ranked and tournaments.* Epic forces 16:9 there and you get black bars. Stretched only works in regular modes.
+*Impossible en mode classé et en tournoi.* Epic y impose le 16:9 et vous aurez des bandes noires. L'image étirée ne marche que dans les modes normaux.
+*En Ranked y torneos no funciona.* Epic impone allí 16:9 y salen barras negras. Estirado solo va en los modos normales.
+*Ranked ve turnuvalarda çalışmaz.* Epic orada 16:9'u zorunlu tutar ve siyah çubuklar çıkar. Esnetme yalnızca normal modlarda çalışır.
+*W Ranked i turniejach to nie działa.* Epic wymusza tam 16:9 i pojawiają się czarne pasy. Rozciąganie działa tylko w zwykłych trybach.
+Die meisten spielen *normal*: 77 % nutzen 1920 x 1080. Wer streckt, nimmt am häufigsten *1680 x 1050* oder *1728 x 1080*.
+Most play *native*: 77% use 1920 x 1080. Those who stretch mostly take *1680 x 1050* or *1728 x 1080*.
+La plupart jouent en *natif* : 77 % utilisent 1920 x 1080. Ceux qui étirent prennent surtout *1680 x 1050* ou *1728 x 1080*.
+La mayoría juega en *nativa*: el 77 % usa 1920 x 1080. Quien estira suele elegir *1680 x 1050* o *1728 x 1080*.
+Çoğu *normal* oynar: %77'si 1920 x 1080 kullanır. Esnetenler en çok *1680 x 1050* veya *1728 x 1080* seçer.
+Większość gra *natywnie*: 77% używa 1920 x 1080. Kto rozciąga, najczęściej bierze *1680 x 1050* lub *1728 x 1080*.
+Stell vorher das *Seitenverhältnis* passend ein, also 16:10 oder 4:3.
+First set the matching *aspect ratio*, so 16:10 or 4:3.
+Réglez d'abord le *format d'image* correspondant, donc 16:10 ou 4:3.
+Pon antes la *relación de aspecto* que toca, es decir, 16:10 o 4:3.
+Önce uygun *en boy oranını* seç, yani 16:10 veya 4:3.
+Najpierw ustaw pasujące *proporcje obrazu*, czyli 16:10 lub 4:3.
+Bleiben Balken, hilft manchen die Startoption *+mat_letterbox_aspect_min 1.0*. Andere Anleitungen halten sie für überflüssig.
+If bars remain, the launch option *+mat_letterbox_aspect_min 1.0* helps some players. Other guides say it is not needed.
+S'il reste des bandes, l'option de lancement *+mat_letterbox_aspect_min 1.0* aide certains joueurs. D'autres guides la jugent inutile.
+Si quedan barras, a algunos les ayuda la opción de inicio *+mat_letterbox_aspect_min 1.0*. Otras guías la ven innecesaria.
+Çubuklar kalırsa *+mat_letterbox_aspect_min 1.0* başlatma seçeneği bazılarına yardımcı olur. Başka rehberler gereksiz bulur.
+Jeśli zostają pasy, niektórym pomaga opcja uruchamiania *+mat_letterbox_aspect_min 1.0*. Inne poradniki uważają ją za zbędną.
+EA nennt 4:3, 5:4 und 16:10 als unterstützte Formate.
+EA lists 4:3, 5:4 and 16:10 as supported formats.
+EA indique 4:3, 5:4 et 16:10 comme formats pris en charge.
+EA indica 4:3, 5:4 y 16:10 como formatos compatibles.
+EA 4:3, 5:4 ve 16:10'u desteklenen oranlar olarak sayar.
+EA podaje 4:3, 5:4 i 16:10 jako obsługiwane formaty.
+60 von 100 Profis spielen *4:3*. Fast alle bleiben dabei aber auf *1920 x 1080* und stellen nur das Format im Spiel um.
+60 out of 100 pros play *4:3*. But almost all stay on *1920 x 1080* and only change the format in the game.
+60 pros sur 100 jouent en *4:3*. Mais presque tous restent en *1920 x 1080* et ne changent que le format dans le jeu.
+60 de cada 100 profesionales juegan en *4:3*. Pero casi todos siguen en *1920 x 1080* y solo cambian el formato en el juego.
+100 profesyonelden 60'ı *4:3* oynar. Ama neredeyse hepsi *1920 x 1080*'de kalır ve yalnızca oyundaki oranı değiştirir.
+60 na 100 zawodowców gra w *4:3*. Prawie wszyscy zostają jednak przy *1920 x 1080* i zmieniają tylko format w grze.
+Lass die Auflösung normal. Du brauchst dafür *kein Preset*.
+Leave the resolution as it is. You need *no preset* for this.
+Laissez la résolution normale. Il ne faut *aucun préréglage*.
+Deja la resolución normal. *No necesitas preajuste*.
+Çözünürlüğü normal bırak. Bunun için *ön ayar gerekmez*.
+Zostaw zwykłą rozdzielczość. *Nie potrzebujesz* do tego ustawienia.
+Stell im Spiel das *Seitenverhältnis* auf 4:3 und *Widescreen Letterbox* auf Aus.
+In the game, set *Aspect Ratio* to 4:3 and *Widescreen Letterbox* to Off.
+Dans le jeu, mettez le *format d'image* sur 4:3 et désactivez *Widescreen Letterbox*.
+En el juego, pon la *relación de aspecto* en 4:3 y desactiva *Widescreen Letterbox*.
+Oyunda *en boy oranını* 4:3 yap ve *Widescreen Letterbox* ayarını kapat.
+W grze ustaw *proporcje obrazu* na 4:3 i wyłącz *Widescreen Letterbox*.
+Nur wenn dein PC zu langsam ist oder Balken bleiben, nimm unten eine 4:3-Auflösung.
+Only if your PC is too slow or bars remain, take a 4:3 resolution below.
+Seulement si votre PC est trop lent ou s'il reste des bandes, prenez une résolution 4:3 en bas.
+Solo si tu PC va lento o quedan barras, elige abajo una resolución 4:3.
+Yalnızca bilgisayarın yavaşsa veya çubuklar kalırsa aşağıdan 4:3 bir çözünürlük seç.
+Tylko gdy komputer jest za wolny lub zostają pasy, wybierz poniżej rozdzielczość 4:3.
+Hier ist gestreckt üblich: 33 von 60 Profis spielen *1728 x 1080*, 25 spielen normal in 1920 x 1080.
+Stretched is common here: 33 out of 60 pros play *1728 x 1080*, 25 play native 1920 x 1080.
+Ici, l'image étirée est courante : 33 pros sur 60 jouent en *1728 x 1080*, 25 en 1920 x 1080 natif.
+Aquí es habitual estirar: 33 de 60 profesionales juegan en *1728 x 1080* y 25 en 1920 x 1080 nativa.
+Burada esnetme yaygın: 60 profesyonelden 33'ü *1728 x 1080*, 25'i normal 1920 x 1080 oynar.
+Tu rozciąganie jest częste: 33 z 60 zawodowców gra w *1728 x 1080*, a 25 natywnie w 1920 x 1080.
+1728 x 1080 musst du meist erst im Grafiktreiber anlegen. Wie das geht, steht links unter *AUFLÖSUNG FEHLT*.
+You usually have to add 1728 x 1080 in the graphics driver first. See *NOT LISTED* on the left.
+Il faut en général d'abord créer 1728 x 1080 dans le pilote graphique. Voir *ABSENTE ?* à gauche.
+Normalmente antes tienes que crear 1728 x 1080 en el controlador gráfico. Mira *¿NO ESTÁ?* a la izquierda.
+1728 x 1080'i genelde önce ekran kartı sürücüsünde eklemen gerekir. Solda *LİSTEDE YOK* bölümüne bak.
+1728 x 1080 zwykle trzeba najpierw dodać w sterowniku grafiki. Zobacz *BRAK NA LIŚCIE* po lewej.
+Profis spielen meist normal in 16:9. Anleitungen nennen 1728 x 1080 und 1440 x 1080, wenn du es probieren willst.
+Pros mostly play native in 16:9. Guides name 1728 x 1080 and 1440 x 1080 if you want to try it.
+Les pros jouent surtout en 16:9 natif. Les guides citent 1728 x 1080 et 1440 x 1080 si vous voulez essayer.
+Los profesionales suelen jugar en 16:9 nativa. Las guías citan 1728 x 1080 y 1440 x 1080 si quieres probar.
+Profesyoneller çoğunlukla normal 16:9 oynar. Denemek istersen rehberler 1728 x 1080 ve 1440 x 1080 önerir.
+Zawodowcy grają zwykle natywnie w 16:9. Poradniki podają 1728 x 1080 i 1440 x 1080, jeśli chcesz spróbować.
+Stell auch das *Seitenverhältnis* im Spiel passend ein, sonst bleiben Balken.
+Also set the matching *aspect ratio* in the game, otherwise bars remain.
+Réglez aussi le *format d'image* dans le jeu, sinon il reste des bandes.
+Pon también la *relación de aspecto* adecuada en el juego; si no, quedan barras.
+Oyunda *en boy oranını* da uygun ayarla, yoksa çubuklar kalır.
+Ustaw też w grze pasujące *proporcje obrazu*, inaczej zostaną pasy.
+Alle 19 Profis, zu denen wir Zahlen fanden, spielen normal in 16:9. Von den gestreckten Formaten klappt *16:10* am besten, zum Beispiel 1728 x 1080.
+All 19 pros we found numbers for play native in 16:9. Of the stretched formats, *16:10* works best, for example 1728 x 1080.
+Les 19 pros dont nous avons les réglages jouent en 16:9 natif. Parmi les formats étirés, le *16:10* marche le mieux, par exemple 1728 x 1080.
+Los 19 profesionales de los que hay datos juegan en 16:9 nativa. De los formatos estirados, *16:10* va mejor, por ejemplo 1728 x 1080.
+Verisini bulduğumuz 19 profesyonelin hepsi normal 16:9 oynar. Esnetilmiş oranlardan en iyisi *16:10*, örneğin 1728 x 1080.
+Wszystkich 19 zawodowców, o których mamy dane, gra natywnie w 16:9. Z rozciągniętych formatów najlepiej działa *16:10*, na przykład 1728 x 1080.
+In 4:3 setzt das Spiel selbst schwarze Balken. Die bekommst du nur mit Mods weg.
+In 4:3 the game adds black bars itself. Only mods remove them.
+En 4:3, le jeu ajoute lui-même des bandes noires. Seuls des mods les retirent.
+En 4:3 el propio juego pone barras negras. Solo se quitan con mods.
+4:3'te oyun kendisi siyah çubuk ekler. Bunlar yalnızca modlarla kalkar.
+W 4:3 gra sama dodaje czarne pasy. Usuwają je tylko mody.
+*Keine Mods benutzen.* Der Hersteller NetEase hat im Oktober 2026 klargestellt, dass er sie nicht erlaubt.
+*Do not use mods.* The maker NetEase made clear in October 2026 that it does not allow them.
+*N'utilisez pas de mods.* L'éditeur NetEase a précisé en octobre 2026 qu'il ne les autorise pas.
+*No uses mods.* La empresa NetEase aclaró en octubre de 2026 que no los permite.
+*Mod kullanma.* Yapımcı NetEase, Ekim 2026'da bunlara izin vermediğini açıkladı.
+*Nie używaj modów.* Producent NetEase w październiku 2026 jasno napisał, że na nie nie pozwala.
+Zahlen zu Profis haben wir nicht gefunden. Anleitungen nennen am häufigsten *1440 x 1080*.
+We found no numbers on pros. Guides mostly name *1440 x 1080*.
+Nous n'avons trouvé aucun chiffre sur les pros. Les guides citent surtout *1440 x 1080*.
+No hemos encontrado datos de profesionales. Las guías citan sobre todo *1440 x 1080*.
+Profesyonellere dair sayı bulamadık. Rehberler en çok *1440 x 1080* önerir.
+Nie znaleźliśmy danych o zawodowcach. Poradniki najczęściej podają *1440 x 1080*.
+Im Forum von EA melden Spieler, dass das Sichtfeld in 4:3 nicht richtig passt.
+In EA's forum players report that the field of view is wrong in 4:3.
+Sur le forum d'EA, des joueurs signalent un champ de vision incorrect en 4:3.
+En el foro de EA hay jugadores que avisan de que el campo de visión no es correcto en 4:3.
+EA forumunda oyuncular 4:3'te görüş alanının doğru olmadığını bildiriyor.
+Na forum EA gracze zgłaszają, że pole widzenia w 4:3 jest nieprawidłowe.
+Alle 19 bekannten Spieler, zu denen wir Zahlen fanden, spielen in 16:9, die meisten in 2560 x 1440. Anleitungen nennen *1440 x 1080* und *1280 x 960*.
+All 19 well-known players we found numbers for play in 16:9, most in 2560 x 1440. Guides name *1440 x 1080* and *1280 x 960*.
+Les 19 joueurs connus dont nous avons les réglages jouent en 16:9, la plupart en 2560 x 1440. Les guides citent *1440 x 1080* et *1280 x 960*.
+Los 19 jugadores conocidos de los que hay datos juegan en 16:9, la mayoría en 2560 x 1440. Las guías citan *1440 x 1080* y *1280 x 960*.
+Verisini bulduğumuz 19 tanınmış oyuncunun hepsi 16:9, çoğu 2560 x 1440 oynar. Rehberler *1440 x 1080* ve *1280 x 960* önerir.
+Wszystkich 19 znanych graczy, o których mamy dane, gra w 16:9, większość w 2560 x 1440. Poradniki podają *1440 x 1080* i *1280 x 960*.
+Einfacher geht es oft ohne Preset: Tarkov hat ein eigenes *Seitenverhältnis* 4:3, und die Auflösung bleibt normal.
+It is often easier without a preset: Tarkov has its own *aspect ratio* 4:3, and the resolution stays normal.
+C'est souvent plus simple sans préréglage : Tarkov a son propre *format d'image* 4:3, et la résolution reste normale.
+A menudo es más fácil sin preajuste: Tarkov tiene su propia *relación de aspecto* 4:3 y la resolución sigue normal.
+Ön ayar olmadan çoğu zaman daha kolay: Tarkov'un kendi 4:3 *en boy oranı* var ve çözünürlük normal kalır.
+Często łatwiej bez ustawienia: Tarkov ma własne *proporcje obrazu* 4:3, a rozdzielczość pozostaje zwykła.
+SPIEL / NAME
+GAME / NAME
+JEU / NOM
+JUEGO/NOMBRE
+OYUN / AD
+GRA / NAZWA
+KEIN GÜLTIGER CODE.
+NOT A VALID CODE.
+CODE NON VALIDE.
+EL CÓDIGO NO ES VÁLIDO.
+GEÇERLİ BİR KOD DEĞİL.
+TO NIE JEST PRAWIDŁOWY KOD.
+DIESER CODE BRAUCHT EINE NEUERE VERSION VON SCREENMOON.
+THIS CODE NEEDS A NEWER VERSION OF SCREENMOON.
+CE CODE EXIGE UNE VERSION PLUS RÉCENTE DE SCREENMOON.
+ESTE CÓDIGO NECESITA UNA VERSIÓN MÁS NUEVA DE SCREENMOON.
+BU KOD İÇİN DAHA YENİ BİR SCREENMOON SÜRÜMÜ GEREKİR.
+TEN KOD WYMAGA NOWSZEJ WERSJI SCREENMOON.
+DER CODE IST UNVOLLSTÄNDIG ODER VERÄNDERT.
+THE CODE IS INCOMPLETE OR WAS CHANGED.
+LE CODE EST INCOMPLET OU A ÉTÉ MODIFIÉ.
+EL CÓDIGO ESTÁ INCOMPLETO O MODIFICADO.
+KOD EKSİK YA DA DEĞİŞTİRİLMİŞ.
+KOD JEST NIEPEŁNY LUB ZMIENIONY.
+NAME ODER NOTIZ ENTHÄLT UNERLAUBTE ZEICHEN.
+NAME OR NOTE CONTAINS CHARACTERS THAT ARE NOT ALLOWED.
+LE NOM OU LA NOTE CONTIENT DES CARACTÈRES INTERDITS.
+EL NOMBRE O LA NOTA TIENE CARACTERES NO PERMITIDOS.
+AD VEYA NOTTA İZİN VERİLMEYEN KARAKTERLER VAR.
+NAZWA LUB NOTATKA ZAWIERA NIEDOZWOLONE ZNAKI.
+Preset-Code einfügen
+Paste preset code
+Coller un code
+Pegar código
+KOD YAPIŞTIR
+Wklej kod ustawienia
+CODE
+CODE
+CODE
+CÓDIGO
+KOD
+KOD
+FÜGE OBEN DEN CODE EIN, DEN DU BEKOMMEN HAST. ER BEGINNT MIT SM1.
+PASTE THE CODE YOU WERE GIVEN ABOVE. IT STARTS WITH SM1.
+COLLEZ CI-DESSUS LE CODE REÇU. IL COMMENCE PAR SM1.
+PEGA ARRIBA EL CÓDIGO QUE TE HAN DADO. EMPIEZA POR SM1.
+SANA VERİLEN KODU YUKARIYA YAPIŞTIR. SM1 İLE BAŞLAR.
+WKLEJ POWYŻEJ OTRZYMANY KOD. ZACZYNA SIĘ OD SM1.
+DIESE AUFLÖSUNG BIETET DEIN TREIBER NICHT AN.
+YOUR DRIVER DOES NOT OFFER THIS RESOLUTION.
+VOTRE PILOTE NE PROPOSE PAS CETTE RÉSOLUTION.
+TU CONTROLADOR NO OFRECE ESTA RESOLUCIÓN.
+SÜRÜCÜN BU ÇÖZÜNÜRLÜĞÜ SUNMUYOR.
+TWÓJ STEROWNIK NIE OFERUJE TEJ ROZDZIELCZOŚCI.
+DEIN BILDSCHIRM KANN DIESE AUFLÖSUNG.
+YOUR SCREEN CAN SHOW THIS RESOLUTION.
+VOTRE ÉCRAN PREND EN CHARGE CETTE RÉSOLUTION.
+TU PANTALLA ADMITE ESTA RESOLUCIÓN.
+EKRANIN BU ÇÖZÜNÜRLÜĞÜ DESTEKLİYOR.
+TWÓJ EKRAN OBSŁUGUJE TĘ ROZDZIELCZOŚĆ.
+Name und Notiz hat jemand anderes geschrieben. Übernommen wird nur, was hier steht.
+Name and note were written by someone else. Only what you see here is added.
+Le nom et la note viennent de quelqu'un d'autre. Seul ce qui est affiché ici est repris.
+El nombre y la nota los escribió otra persona. Solo se añade lo que ves aquí.
+Adı ve notu başka biri yazdı. Yalnızca burada görünenler eklenir.
+Nazwę i notatkę napisał ktoś inny. Dodane zostanie tylko to, co tu widać.
+CODE EINFÜGEN
+PASTE CODE
+COLLER UN CODE
+PEGAR CÓDIGO
+KOD YAPIŞTIR
+WKLEJ KOD
+TEILEN
+SHARE
+PARTAGER
+COMPARTIR
+PAYLAŞ
+UDOSTĘPNIJ
+HOCHLADEN
+UPLOAD
+PUBLIER
+PUBLICAR
+YÜKLE
+PRZEŚLIJ
+Community-Preset von {0} auf GitHub.
+Community preset by {0} on GitHub.
+Préréglage de la communauté, par {0} sur GitHub.
+Preajuste de la comunidad, de {0} en GitHub.
+Topluluk ön ayarı, GitHub'da {0} tarafından.
+Ustawienie społeczności, autor: {0} na GitHubie.
+CODE KOPIERT. FÜG IHN MIT STRG + V IN EINE NACHRICHT EIN.
+CODE COPIED. PASTE IT INTO A MESSAGE WITH CTRL + V.
+CODE COPIÉ. COLLEZ-LE DANS UN MESSAGE AVEC CTRL + V.
+CÓDIGO COPIADO. PÉGALO EN UN MENSAJE CON CTRL + V.
+KOD KOPYALANDI. CTRL + V İLE BİR MESAJA YAPIŞTIR.
+KOD SKOPIOWANY. WKLEJ GO DO WIADOMOŚCI: CTRL + V.
+KOPIEREN GING NICHT. BITTE NOCH EINMAL VERSUCHEN.
+COPYING FAILED. PLEASE TRY AGAIN.
+LA COPIE A ÉCHOUÉ. VEUILLEZ RÉESSAYER.
+NO SE PUDO COPIAR. INTÉNTALO DE NUEVO.
+KOPYALANAMADI. LÜTFEN TEKRAR DENE.
+KOPIOWANIE NIE POWIODŁO SIĘ. SPRÓBUJ PONOWNIE.
+WEITER IM BROWSER. ERST DORT SCHICKST DU ES AB.
+CONTINUE IN THE BROWSER. NOTHING IS SENT UNTIL YOU SUBMIT IT.
+SUITE DANS LE NAVIGATEUR. C'EST LÀ QUE VOUS L'ENVOYEZ.
+SIGUE EN EL NAVEGADOR. NO SE ENVÍA HASTA QUE LO CONFIRMES.
+TARAYICIDA DEVAM ET. ORADA GÖNDERENE KADAR İLETİLMEZ.
+DALEJ W PRZEGLĄDARCE. WYŚLESZ DOPIERO TAM.
+DER BROWSER LIESS SICH NICHT ÖFFNEN.
+THE BROWSER COULD NOT BE OPENED.
+IMPOSSIBLE D'OUVRIR LE NAVIGATEUR.
+NO SE PUDO ABRIR EL NAVEGADOR.
+TARAYICI AÇILAMADI.
+NIE UDAŁO SIĘ OTWORZYĆ PRZEGLĄDARKI.
+Presets teilen
+Sharing presets
+Partager des préréglages
+Compartir preajustes
+ÖN AYAR PAYLAŞMA
+Udostępnianie ustawień
+*TEILEN* kopiert dein Preset als kurzen Code. Andere fügen ihn mit *CODE EINFÜGEN* ein.
+*SHARE* copies your preset as a short code. Others add it with *PASTE CODE*.
+*PARTAGER* copie votre préréglage sous forme de code court. Les autres l'ajoutent avec *COLLER UN CODE*.
+*COMPARTIR* copia tu preajuste como un código corto. Otros lo añaden con *PEGAR CÓDIGO*.
+*PAYLAŞ* ön ayarını kısa bir kod olarak kopyalar. Başkaları *KOD YAPIŞTIR* ile ekler.
+*UDOSTĘPNIJ* kopiuje ustawienie jako krótki kod. Inni dodają go przez *WKLEJ KOD*.
+*HOCHLADEN* öffnet ein ausgefülltes Formular auf GitHub. Dort schickst du es ab, dafür brauchst du ein kostenloses GitHub-Konto.
+*UPLOAD* opens a filled-in form on GitHub. You submit it there and need a free GitHub account for that.
+*PUBLIER* ouvre un formulaire prérempli sur GitHub. Vous l'envoyez là-bas, avec un compte GitHub gratuit.
+*PUBLICAR* abre un formulario ya rellenado en GitHub. Lo envías allí y necesitas una cuenta gratuita de GitHub.
+*YÜKLE*, GitHub'da doldurulmuş bir form açar. Oradan gönderirsin, bunun için ücretsiz bir GitHub hesabı gerekir.
+*PRZEŚLIJ* otwiera wypełniony formularz na GitHubie. Tam go wysyłasz, potrzebne jest darmowe konto GitHub.
+Nach der Prüfung bekommen es alle. Community-Presets stehen links mit einem Plus.
+After a review, everyone gets it. Community presets are on the left with a plus.
+Après vérification, tout le monde le reçoit. Ceux de la communauté sont à gauche avec un plus.
+Tras la revisión, lo reciben todos. Los de la comunidad están a la izquierda con un signo más.
+İncelemeden sonra herkese ulaşır. Topluluk ön ayarları solda artı işaretiyle durur.
+Po sprawdzeniu dostaną je wszyscy. Ustawienia społeczności są po lewej z plusem.
+WIRD SOFORT ANGEZEIGT. GILT NUR FÜR DIESEN BILDSCHIRM.
 SHOWN RIGHT AWAY. APPLIES TO THIS SCREEN ONLY.
 VISIBLE TOUT DE SUITE. VAUT SEULEMENT POUR CET ÉCRAN.
 SE VE AL MOMENTO. VALE SOLO PARA ESTA PANTALLA.
@@ -2072,6 +2948,8 @@ class Settings
     public bool Proven(string id, ScreenMode m) { return ProvenModes.Contains(id + "|" + m.Key); }
     public void Prove(string id, ScreenMode m) { if (!Proven(id, m)) ProvenModes.Add(id + "|" + m.Key); }
 
+    public List<Preset> Presets = new List<Preset>();       // eigene Auflösungs-Presets
+
     public int Saturation = 100, Contrast = 100, Mid = 100, Temp = 0;      // Farben, siehe Colors
     // eigene Farben je Bildschirm-Id: { Sättigung, Kontrast, Gamma, Farbtemperatur }
     public Dictionary<string, int[]> ScreenColors = new Dictionary<string, int[]>();
@@ -2104,6 +2982,7 @@ class Settings
         c.Levels = new Dictionary<string, int[]>();
         foreach (var l in Levels) c.Levels[l.Key] = (int[])l.Value.Clone();
         c.ProvenModes = new List<string>(ProvenModes);
+        c.Presets = new List<Preset>(Presets);      // die Einträge selbst werden nie verändert, nur ersetzt
         c.Modes = new Dictionary<string, ScreenMode[]>();
         foreach (var l in Modes) c.Modes[l.Key] = (ScreenMode[])l.Value.Clone();
         c.ScreenColors = new Dictionary<string, int[]>();
@@ -2163,6 +3042,7 @@ class Settings
                     var pair = new[] { ScreenMode.Parse(a[1]), ScreenMode.Parse(a[2]) };
                     if (!pair[0].Empty && !pair[1].Empty) s.Modes[a[0]] = pair;
                     break;
+                case "aufloesungspreset": var own = Preset.Parse(val); if (own != null) s.Presets.Add(own); break;
                 case "aufloesungbestaetigt": if (!s.ProvenModes.Contains(val)) s.ProvenModes.Add(val); break;
                 case "saettigung": if (int.TryParse(val, out n)) s.Saturation = Clamp(n, 0, 200); break;
                 case "kontrast": if (int.TryParse(val, out n)) s.Contrast = Clamp(n, 50, 150); break;
@@ -2223,6 +3103,7 @@ class Settings
         sb.Append("TasteDunkler=" + Keys[2].Mods + "," + Keys[2].Key + "\r\n");
         sb.Append("TasteAufloesung=" + Keys[3].Mods + "," + Keys[3].Key + "\r\n");
         foreach (var l in Modes) sb.Append("Aufloesung=" + l.Key + "|" + l.Value[0].Key + "|" + l.Value[1].Key + "\r\n");
+        foreach (var l in Presets) sb.Append("AufloesungsPreset=" + l.Line + "\r\n");
         foreach (var l in ProvenModes) sb.Append("AufloesungBestaetigt=" + l + "\r\n");
         sb.Append("Saettigung=" + Saturation + "\r\n");
         sb.Append("Kontrast=" + Contrast + "\r\n");
@@ -3095,6 +3976,23 @@ struct ScreenMode
     public bool Same(ScreenMode m) { return W == m.W && H == m.H && Hz == m.Hz; }
     public string Key { get { return W + "x" + H + "@" + Hz; } }                // für die ini-Datei
     public string Label { get { return W + " X " + H + (Hz > 1 ? ", " + Hz + " HZ" : ""); } }
+    // Zeile für Listen, Spalten untereinander
+    public string Row { get { return (W + " X " + H).PadRight(13) + Shape.PadRight(7) + (Hz > 1 ? Hz + " HZ" : "").PadLeft(6); } }
+
+    // Seitenverhältnis, leer bei krummen Größen
+    public string Shape
+    {
+        get
+        {
+            if (H == 0) return "";
+            double r = W / (double)H;
+            if (r > 2.3 && r < 2.45) return "21:9";
+            string[] names = { "16:9", "16:10", "4:3", "5:4", "3:2", "5:3", "32:9", "1:1" };
+            double[] values = { 16 / 9.0, 1.6, 4 / 3.0, 1.25, 1.5, 5 / 3.0, 32 / 9.0, 1 };
+            for (int i = 0; i < names.Length; i++) if (Math.Abs(r - values[i]) < 0.009) return names[i];
+            return "";
+        }
+    }
 
     public static ScreenMode Parse(string s)
     {
@@ -3142,29 +4040,29 @@ static class Resolutions
         return EnumDisplaySettingsEx(device, Now, ref d, 0) ? new ScreenMode(d.W, d.H, d.Hz) : new ScreenMode();
     }
 
-    // Was der Grafiktreiber für diesen Bildschirm anbietet: je Größe die höchste Bildrate, größte zuerst.
-    // Die gerade eingestellte Auflösung ist immer dabei.
+    // Alles, was der Grafiktreiber für diesen Bildschirm anbietet, größte zuerst. Die gerade eingestellte Auflösung ist immer dabei.
     static List<ScreenMode> ListReal(string device)
     {
         var all = new List<ScreenMode>();
         var d = Empty();
         for (int i = 0; EnumDisplaySettingsEx(device, i, ref d, 0); i++)
             if (d.Bits == 32 && (d.Flags & 2) == 0) all.Add(new ScreenMode(d.W, d.H, d.Hz));       // 2 = Halbbilder
-        return Best(all, CurrentReal(device));
+        return Sorted(all, CurrentReal(device));
     }
 
-    internal static List<ScreenMode> Best(List<ScreenMode> all, ScreenMode now)
+    internal static List<ScreenMode> Sorted(List<ScreenMode> all, ScreenMode now)
     {
-        var best = new List<ScreenMode>();
-        foreach (var m in all)
-        {
-            if (Math.Min(m.W, m.H) < 600) continue;
-            int i = best.FindIndex(b => b.W == m.W && b.H == m.H);
-            if (i < 0) best.Add(m); else if (m.Hz > best[i].Hz) best[i] = m;
-        }
-        if (!now.Empty && !best.Exists(b => b.Same(now))) best.Add(now);
-        best.Sort((a, b) => a.W * a.H != b.W * b.H ? (b.W * b.H).CompareTo(a.W * a.H) : a.W != b.W ? b.W.CompareTo(a.W) : b.Hz.CompareTo(a.Hz));
-        return best;
+        var list = new List<ScreenMode>();
+        foreach (var m in all) if (Math.Min(m.W, m.H) >= 600 && !list.Exists(b => b.Same(m))) list.Add(m);
+        if (!now.Empty && !list.Exists(b => b.Same(now))) list.Add(now);
+        list.Sort((a, b) => a.W * a.H != b.W * b.H ? (b.W * b.H).CompareTo(a.W * a.H) : a.W != b.W ? b.W.CompareTo(a.W) : b.Hz.CompareTo(a.Hz));
+        return list;
+    }
+
+    // Die passende Auflösung aus der Liste; ohne Bildrate die schnellste. Leer = gibt es nicht.
+    internal static ScreenMode Match(List<ScreenMode> all, ScreenMode want)
+    {
+        return all.Find(m => m.W == want.W && m.H == want.H && (want.Hz <= 1 || want.Hz == m.Hz));
     }
 
     // Stellt nur eine Auflösung ein, die der Treiber selbst gemeldet hat. Nichts davon wird in Windows gespeichert:
@@ -5578,6 +6476,803 @@ class HelpForm : TermForm
     }
 }
 
+// ================================================================ Auflösung wählen: Suche und Übersicht
+class ModeForm : TermForm
+{
+    readonly TermField search;
+    readonly TermList list;
+    readonly Label hint;
+    readonly List<ScreenMode> modes = new List<ScreenMode>(), shown = new List<ScreenMode>();
+    readonly ScreenMode now, start;
+    public ScreenMode Chosen;           // leer = AUS
+
+    // withOff: ganz oben steht AUS zur Wahl
+    public ModeForm(string title, List<ScreenMode> all, ScreenMode now, ScreenMode chosen, bool withOff) : base(title, 520, 540)
+    {
+        this.now = now;
+        start = chosen;
+        ShowInTaskbar = false;
+        StartPosition = FormStartPosition.CenterParent;
+        if (withOff) modes.Add(new ScreenMode());
+        modes.AddRange(all);
+
+        Controls.Add(Theme.MakeLabel("> SUCHE", Theme.Fg, 24, 52));
+        search = new TermField("", 112, 46, 384, 28);
+        search.Box.AccessibleName = Lang.T("Auflösung suchen");
+        search.Box.TextChanged += (s, e) => Filter();
+        Controls.Add(search);
+        hint = Theme.MakeLabel("", Theme.Muted, 24, 84);
+        Controls.Add(hint);
+
+        list = new TermList(24, 110, 472, 364);
+        list.Checks = false;
+        list.EmptyText = "NICHTS GEFUNDEN";
+        list.EditRequested += (s, e) => Take();     // Doppelklick oder Enter
+        Controls.Add(list);
+
+        var cancel = new TermButton("ABBRECHEN", 248, 492, 120, 28);
+        cancel.DialogResult = DialogResult.Cancel;
+        var ok = new TermButton("ÜBERNEHMEN", 376, 492, 120, 28);
+        ok.Primary = true;
+        ok.Click += (s, e) => Take();
+        Controls.Add(cancel);
+        Controls.Add(ok);
+        AcceptButton = ok;
+        CancelButton = cancel;
+        ActiveControl = search.Box;
+        Filter();
+        Finish();
+    }
+
+    void Take()
+    {
+        if (list.Selected < 0) return;
+        Chosen = shown[list.Selected];
+        DialogResult = DialogResult.OK;
+    }
+
+    // Alle Wörter müssen passen: "1280", "1280x960", "4:3", "144" oder "4:3 144"
+    internal static bool Matches(ScreenMode m, string query)
+    {
+        string[] have = { m.W + "x" + m.H, m.H.ToString(), m.Shape, m.Hz + "hz" };
+        foreach (var w in query.ToLowerInvariant().Replace('×', 'x').Replace(" x ", "x").Replace(" hz", "hz").Split(new[] { ' ', ',', '@' }, StringSplitOptions.RemoveEmptyEntries))
+            if (!Array.Exists(have, h => h.StartsWith(w, StringComparison.Ordinal))) return false;
+        return true;
+    }
+
+    void Filter()
+    {
+        string q = search.Box.Text.Trim();
+        shown.Clear();
+        shown.AddRange(modes.FindAll(m => q.Length == 0 || (!m.Empty && Matches(m, q))));
+        list.Items.Clear();
+        foreach (var m in shown)
+            list.Items.Add(new Entry(true, m.Empty ? Lang.T("AUS") : m.Row + (m.Same(now) ? "   " + Lang.T("JETZT") : "")));
+        list.Selected = Math.Max(0, shown.FindIndex(m => m.Same(start)));
+        hint.Text = q.Length == 0 ? Lang.T("Z. B. 1280X960, 4:3 ODER 144") : Lang.T("{0} TREFFER", shown.Count);
+    }
+
+    protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
+    {
+        // aus dem Suchfeld heraus gleich durch die Liste
+        if ((keyData == Keys.Up || keyData == Keys.Down) && ActiveControl == search.Box) { list.MoveBy(keyData == Keys.Down ? 1 : -1); return true; }
+        return base.ProcessCmdKey(ref msg, keyData);
+    }
+}
+
+// ================================================================ Presets für Spiele
+// Eigenes Preset oder eine Auflösung aus der Spieleliste. Hz = 0 heißt: die höchste Bildrate, die es gibt.
+class Preset
+{
+    public const int NameMax = 40, NoteMax = 300;
+    public string Name = "", Note = "", By = "";       // By = GitHub-Name bei Community-Presets
+    public ScreenMode Mode;
+
+    public string Line { get { return Mode.Key + "|" + Name.Replace("|", "/") + "|" + Note.Replace("|", "/"); } }
+    public static Preset Parse(string line)
+    {
+        var f = line.Split('|');
+        if (f.Length != 3) return null;
+        var p = new Preset { Mode = ScreenMode.Parse(f[0]), Name = f[1], Note = f[2] };
+        return p.Valid ? p : null;
+    }
+
+    public bool Valid
+    {
+        get
+        {
+            return ValidMode(Mode) && Name.Trim().Length > 0 && Name.Length <= NameMax && Note.Length <= NoteMax && Printable(Name) && Printable(Note);
+        }
+    }
+
+    public static bool ValidMode(ScreenMode m)
+    {
+        return Math.Min(m.W, m.H) >= 600 && Math.Max(m.W, m.H) <= 16384 && m.Hz >= 0 && m.Hz <= 1000;
+    }
+
+    // keine Steuerzeichen, Zeilenumbrüche oder unsichtbaren Zeichen, die etwas anderes vortäuschen als dasteht
+    static bool Printable(string s)
+    {
+        foreach (char c in s)
+            switch (char.GetUnicodeCategory(c))
+            {
+                case System.Globalization.UnicodeCategory.Control:
+                case System.Globalization.UnicodeCategory.Format:
+                case System.Globalization.UnicodeCategory.LineSeparator:
+                case System.Globalization.UnicodeCategory.ParagraphSeparator:
+                case System.Globalization.UnicodeCategory.PrivateUse:
+                case System.Globalization.UnicodeCategory.OtherNotAssigned: return false;
+            }
+        return true;
+    }
+
+    // Für das Textfenster: fremder Text bekommt keine Hervorhebungen und Vermerke
+    public string Page { get { return "# " + Plain(Name) + "\n" + (Note.Length > 0 ? Plain(Note) + "\n" : ""); } }
+    static string Plain(string s) { return s.Replace("*", "").Replace("{", "(").Replace("}", ")").TrimStart('#', '-', ' '); }
+}
+
+// Preset als Text zum Weitergeben: SM1;1280x960;Name;Notiz;Prüfsumme
+// Codes kommen von Fremden. Sie werden nur als Daten gelesen, und was nicht genau passt, wird abgelehnt.
+static class PresetCode
+{
+    const int Version = 1, MaxLength = 4000;
+
+    public static string Write(Preset p)
+    {
+        string body = "SM" + Version + ";" + p.Mode.W + "x" + p.Mode.H + (p.Mode.Hz > 1 ? "@" + p.Mode.Hz : "") + ";" + Escape(p.Name) + ";" + Escape(p.Note);
+        return body + ";" + Sum(body);
+    }
+
+    // Findet den Code auch in einer kopierten Nachricht. Bei null steht in problem, woran es liegt.
+    public static Preset Read(string text, out string problem)
+    {
+        problem = "KEIN GÜLTIGER CODE.";
+        if (text == null || text.Length > 2 * MaxLength) return null;
+        var m = System.Text.RegularExpressions.Regex.Match(text, @"(?<![A-Za-z0-9])SM([0-9]{1,4});([0-9A-Za-z%.!'();@-]+)", System.Text.RegularExpressions.RegexOptions.CultureInvariant);
+        if (!m.Success || m.Length > MaxLength) return null;
+        if (m.Groups[1].Value != Version.ToString()) { problem = "DIESER CODE BRAUCHT EINE NEUERE VERSION VON SCREENMOON."; return null; }
+        problem = "DER CODE IST UNVOLLSTÄNDIG ODER VERÄNDERT.";
+        var f = m.Value.Split(';');
+        if (f.Length != 5) return null;
+        string sum = f[4].Length > 4 ? f[4].Substring(0, 4) : f[4];     // dahinter darf ein Satzzeichen kleben
+        if (f[4].Length > 4 && char.IsLetterOrDigit(f[4][4])) return null;
+        if (sum != Sum(string.Join(";", f, 0, 4))) return null;
+        var p = new Preset { Mode = ScreenMode.Parse(f[1].Contains("@") ? f[1] : f[1] + "@0") };
+        try { p.Name = Uri.UnescapeDataString(f[2]); p.Note = Uri.UnescapeDataString(f[3]); }
+        catch (UriFormatException) { return null; }
+        if (!p.Valid) return null;
+        problem = "";
+        return p;
+    }
+
+    // auch die Zeichen, aus denen Chatprogramme sonst Fett- oder Schrägschrift machen
+    static string Escape(string s) { return Uri.EscapeDataString(s).Replace("_", "%5F").Replace("*", "%2A").Replace("~", "%7E"); }
+
+    static string Sum(string s)
+    {
+        using (var sha = System.Security.Cryptography.SHA256.Create())
+            return BitConverter.ToString(sha.ComputeHash(Encoding.UTF8.GetBytes(s)), 0, 2).Replace("-", "");
+    }
+}
+
+// Freigegebene Presets anderer Nutzer: eine Liste im GitHub-Projekt, etwa einmal am Tag still geladen.
+// Hochladen heißt: Der Browser öffnet ein ausgefülltes Formular auf GitHub. Von hier wird nichts gesendet.
+static class Community
+{
+    internal static string Address = "https://raw.githubusercontent.com/Mexipepzi/ScreenMoon/main/presets/community.json";
+    const int MaxBytes = 512 * 1024, MaxItems = 1000;
+
+    public static event Action Changed;             // kommt aus dem Hintergrund-Thread
+    internal static Func<string> Fetch = FetchReal; // austauschbar für Tests
+    static List<Preset> items;
+    static DateTime next = DateTime.MinValue;
+    static bool loading;
+
+    static string CachePath { get { return Path.Combine(Program.BaseDir, "ScreenMoon.presets"); } }
+
+    // zuletzt geladene Liste, auch ohne Internet
+    public static List<Preset> Items
+    {
+        get
+        {
+            if (items == null)
+            {
+                List<Preset> old = null;
+                try
+                {
+                    var f = new FileInfo(CachePath);
+                    if (f.Exists && f.Length <= MaxBytes)
+                    {
+                        old = Read(File.ReadAllText(CachePath, Encoding.UTF8));
+                        if (old != null && f.LastWriteTime < DateTime.Now) next = f.LastWriteTime.AddHours(20);
+                    }
+                }
+                catch (Exception) { }
+                items = old ?? new List<Preset>();
+            }
+            return items;
+        }
+    }
+
+    public static void Refresh()
+    {
+        var had = Items;        // liest auch, wann zuletzt geladen wurde
+        if (loading || DateTime.Now < next) return;
+        loading = true;
+        next = DateTime.Now.AddHours(1);        // falls es nicht klappt
+        var t = new Thread(() =>
+        {
+            bool changed = false;
+            try
+            {
+                string json = Fetch();
+                var fresh = Read(json);
+                if (fresh != null)
+                {
+                    next = DateTime.Now.AddHours(20);
+                    changed = string.Join("\n", fresh.ConvertAll(p => p.By + p.Line).ToArray()) != string.Join("\n", had.ConvertAll(p => p.By + p.Line).ToArray());
+                    items = fresh;
+                    File.WriteAllText(CachePath, json, new UTF8Encoding(false));
+                }
+            }
+            catch (Exception) { }       // kein Internet oder kein Platz: die alte Liste gilt weiter
+            finally { loading = false; }
+            var h = Changed;
+            if (changed && h != null) h();
+        });
+        t.IsBackground = true;
+        t.Start();
+    }
+
+    static string FetchReal()
+    {
+        try { System.Net.ServicePointManager.SecurityProtocol |= (System.Net.SecurityProtocolType)3072; } catch (NotSupportedException) { }
+        var req = (System.Net.HttpWebRequest)System.Net.WebRequest.Create(Address);
+        req.UserAgent = "ScreenMoon/" + Program.Version;
+        req.AllowAutoRedirect = false;
+        req.Timeout = 15000;
+        req.ReadWriteTimeout = 15000;
+        using (var resp = (System.Net.HttpWebResponse)req.GetResponse())
+        using (var s = resp.GetResponseStream())
+        using (var ms = new MemoryStream())
+        {
+            if (resp.StatusCode != System.Net.HttpStatusCode.OK) return "";
+            var buffer = new byte[8192];
+            int n;
+            while ((n = s.Read(buffer, 0, buffer.Length)) > 0)
+            {
+                ms.Write(buffer, 0, n);
+                if (ms.Length > MaxBytes) return "";
+            }
+            return Encoding.UTF8.GetString(ms.ToArray());
+        }
+    }
+
+    // { "version": 1, "presets": [ { "code": "SM1;...", "by": "GitHub-Name" } ] }
+    // null = Datei unbrauchbar. Einzelne Einträge, die nicht stimmen, werden übersprungen.
+    internal static List<Preset> Read(string json)
+    {
+        Dictionary<string, object> root;
+        try { root = new System.Web.Script.Serialization.JavaScriptSerializer().DeserializeObject(json) as Dictionary<string, object>; }
+        catch (Exception) { return null; }
+        object version, entries;
+        if (root == null || !root.TryGetValue("version", out version) || !(version is int) || (int)version != 1) return null;
+        if (!root.TryGetValue("presets", out entries) || !(entries is object[])) return null;
+        var list = new List<Preset>();
+        foreach (var o in (object[])entries)
+        {
+            if (list.Count == MaxItems) break;
+            var e = o as Dictionary<string, object>;
+            object code, by;
+            string problem;
+            if (e == null || !e.TryGetValue("code", out code) || !e.TryGetValue("by", out by)) continue;
+            var p = PresetCode.Read(code as string, out problem);
+            if (p == null || !System.Text.RegularExpressions.Regex.IsMatch(by as string ?? "", @"\A[A-Za-z0-9-]{1,39}\z")) continue;
+            p.By = (string)by;
+            list.Add(p);
+        }
+        return list;
+    }
+
+    internal static string UploadPage(Preset p)
+    {
+        // die Notiz steckt auch im Code; mit einer sehr langen in fremder Schrift würde der Link für GitHub zu lang
+        string note = Uri.EscapeDataString(p.Note);
+        return Credits.RepoPage + "/issues/new?template=preset.yml&title=" + Uri.EscapeDataString("Preset: " + p.Name)
+            + "&game=" + Uri.EscapeDataString(p.Name) + "&resolution=" + Uri.EscapeDataString(p.Mode.Label)
+            + (note.Length < 1500 ? "&note=" + note : "") + "&code=" + Uri.EscapeDataString(PresetCode.Write(p));
+    }
+}
+
+class GameTopic : HelpTopic
+{
+    public readonly ScreenMode[] Modes;
+    public GameTopic(string name, string keywords, string modes, string body) : base(name, keywords, body)
+    {
+        Modes = modes.Length == 0 ? new ScreenMode[0] : Array.ConvertAll(modes.Split(' '), m => ScreenMode.Parse(m + "@0"));
+    }
+}
+
+// Recherchiert am 22.12.2026. Prozentzahlen nur dort, wo eine Quelle sie nennt.
+static class GameTexts
+{
+    const string Pros = "\n# Das spielen Profis\n";
+    const string Setup = "\n\n# So stellst du es ein\n1. Schau, ob dein Grafiktreiber das Bild streckt. Wie das geht, steht links unter *SCHWARZE BALKEN*.\n2. Wähle unten eine Auflösung, klick auf *ÜBERNEHMEN* und speichere die Einstellungen.\n";
+    const string Full = "3. Stell im Spiel den Anzeigemodus auf *Vollbild* und wähle dort dieselbe Auflösung.\n";
+    const string Rules = "\n# Regeln\n";
+    const string NoRule = "Eine offizielle Regel dazu haben wir nicht gefunden. Mehr steht links unter *REGELN*.\n";
+    const string NoMeta = "Für gestrecktes Bild gibt es hier *keine klare Meta*.\n";
+    const string Sources = "\n# Quellen, Stand 22.12.2026\n";
+
+    public static readonly HelpTopic[] General =
+    {
+        new HelpTopic("SO GEHT ES", "", @"# Presets für Spiele
+Links stehen Spiele mit den Auflösungen, die dort üblich sind. Unten siehst du, welche davon dein Bildschirm kann.
+
+1. Such dein Spiel und klick es an.
+2. Wähle unten eine Auflösung.
+3. Klick auf *ÜBERNEHMEN*. Sie wird zu *AUFLÖSUNG 2*, deine normale bleibt *AUFLÖSUNG 1*.
+4. Speichere die Einstellungen. Ab jetzt wechselt die Taste zwischen beiden.
+
+# Was bringt gestrecktes Bild?
+- Gegner wirken breiter, und der PC muss oft weniger rechnen.
+- Dafür ist das Bild unschärfer, und in vielen Spielen siehst du an den Seiten weniger.
+- Die Trefferzonen werden nicht größer. Es ist Geschmackssache.
+
+# Vollbild oder randlos?
+- Im *Vollbild* stellt das Spiel seine Auflösung selbst ein.
+- *Randlos* nimmt ein Spiel meist die Auflösung von Windows. Dann reicht die Taste.
+
+# Eigene Presets
+Mit *NEUES PRESET* legst du eigene an. Sie stehen links ganz oben mit einem Stern. Gespeichert werden sie zusammen mit den Einstellungen.
+
+# Presets teilen
+- *TEILEN* kopiert dein Preset als kurzen Code. Andere fügen ihn mit *CODE EINFÜGEN* ein.
+- *HOCHLADEN* öffnet ein ausgefülltes Formular auf GitHub. Dort schickst du es ab, dafür brauchst du ein kostenloses GitHub-Konto.
+- Nach der Prüfung bekommen es alle. Community-Presets stehen links mit einem Plus."),
+
+        new HelpTopic("AUFLÖSUNG FEHLT", "treiber custom nvidia amd intel eigene", @"# Eine Auflösung anlegen
+Steht unten *FEHLT*, bietet dein Grafiktreiber diese Auflösung nicht an. Du kannst sie dort selbst anlegen.
+
+# NVIDIA
+1. Öffne die *NVIDIA Systemsteuerung*. Fehlt sie, gibt es sie kostenlos im Microsoft Store.
+2. Geh auf *Auflösung ändern*, dann *Anpassen*, dann *Benutzerdefinierte Auflösung erstellen*.
+3. Trag Breite, Höhe und die Bildrate deines Monitors ein. Klick auf *Test* und speichere.
+
+# AMD
+1. Öffne *AMD Software: Adrenalin Edition* und such nach *Custom*.
+2. Öffne *Benutzerdefinierte Auflösungen* und klick auf *Neu erstellen*.
+3. Trag Breite, Höhe und Bildrate ein und speichere.
+
+# Intel
+Laut Intel lassen sich eigene Auflösungen nicht zusammen mit *Strecken* nutzen. Nimm dort eine Auflösung, die schon in der Liste steht.
+
+# Danach
+Öffne die Einstellungen von ScreenMoon neu. Bleibt der Bildschirm beim Testen schwarz, warte kurz: Das alte Bild kommt von selbst zurück."),
+
+        new HelpTopic("SCHWARZE BALKEN", "strecken skalierung scaling vollbild balken", @"# Das Bild füllt den Bildschirm nicht
+Ob gestreckt wird oder Balken bleiben, entscheidet meist der Grafiktreiber.
+
+# NVIDIA
+- *NVIDIA App:* System, dann Displays, dann Display Scaling. Dort Vollbild wählen.
+- *Systemsteuerung:* Desktop-Größe und -Position anpassen, dann *Vollbild* und Skalierung durch die *GPU*.
+
+# AMD
+In der *AMD Software* unter Display die *GPU-Skalierung* einschalten und als Modus *Ganzer Bildschirm* wählen (englisch: Full panel).
+
+# Intel
+In der *Intel Graphics Software* unter Display den Modus *GPU Scaling* und die Methode *Stretch* wählen.
+
+# Immer noch Balken?
+- Das Spiel muss im echten *Vollbild* laufen, nicht im Fenster oder randlos.
+- Manche Monitore haben im Menü eine eigene Einstellung für das Bildformat. Stell sie auf Vollbild.
+- Nach einem Treiber-Update kann die Einstellung zurückgesetzt sein."),
+
+        new HelpTopic("REGELN", "anti-cheat anticheat vanguard ban bann erlaubt eac battleye", @"# Ist das erlaubt?
+- ScreenMoon ändert nur die Auflösung von Windows. Es liest und verändert keine Spiele.
+- Das ist dieselbe Einstellung wie in Windows selbst. Einen Fall, in dem jemand nur deshalb gesperrt wurde, haben wir nicht gefunden.
+- Versprechen kann das nur der Hersteller des Spiels.
+- Lass die Finger von *Mods* und Programmen, die Balken im Spiel entfernen. Dafür kann es Sperren geben.
+- Bei Turnieren gelten eigene Regeln. Frag vorher nach.")
+    };
+
+    public static readonly GameTopic[] Games =
+    {
+        new GameTopic("VALORANT", "valo riot true stretch stretched", "1280x960 1440x1080 1680x1050 1920x1440", "# VALORANT" + Pros +
+            "Die meisten spielen *normal*: 68 % nutzen 1920 x 1080. Wer streckt, nimmt am häufigsten *1280 x 960*, danach *1440 x 1080*." + Setup + Full +
+            "4. Stell unter Video, Allgemein die Option *Aspect Ratio Method* auf *Fill*.\nSo werden Fadenkreuz, Anzeigen und Waffe breiter. Das Sichtfeld bleibt bei 103 Grad.\n" +
+            "\n# True Stretch\nSo nennen Spieler einen Trick, bei dem auch die Gegner breiter werden. Er steht in Anleitungen von Spielern, nicht bei Riot:\n" +
+            "1. Stell Valorant auf *Vollbild im Fenster*.\n2. Drück die Taste von ScreenMoon, damit Windows auf 1280 x 960 geht.\n3. Stell Valorant wieder auf *Vollbild*, dieselbe Auflösung und *Fill*.\n" +
+            "*Achtung:* Ob das im aktuellen Patch noch klappt, konnten wir nicht prüfen. Einen ähnlichen Trick hat Riot in Patch 9.09 entfernt und *Exploit* genannt. Du nutzt es auf eigenes Risiko.\n" + Rules +
+            "Riot führt 4:3 in der Liste der unterstützten Auflösungen, empfiehlt aber 16:9.\n" + Sources + "- support.riotgames.com\n- playvalorant.com (Patch 9.09)\n- prosettings.net\n- clip.dor.gg"),
+
+        new GameTopic("COUNTER-STRIKE 2", "cs cs2 csgo counterstrike counter strike valve", "1280x960 1024x768 1440x1080 1280x1024 1680x1050", "# COUNTER-STRIKE 2" + Pros +
+            "Hier ist die Meta klar: *1280 x 960 in 4:3, gestreckt*. 54 % spielen diese Auflösung und 73 % spielen 4:3 gestreckt. Danach kommt 1024 x 768 mit 14 %." + Setup + Full +
+            "4. Stell vorher das *Seitenverhältnis* auf 4:3, sonst fehlt die Auflösung in der Liste.\nIn 4:3 siehst du an den Seiten weniger als in 16:9.\n" + Rules +
+            "4:3 ist eine normale Einstellung im Spiel, und die meisten Profis nutzen sie.\n" + Sources + "- settiny.com (12/2026)\n- csdb.gg"),
+
+        new GameTopic("FORTNITE", "epic fn", "1720x1080 1750x1080 1600x1080 1440x1080", "# FORTNITE" + Pros +
+            "Fast alle spielen *normal*: 93 % nutzen 1920 x 1080. Wer streckt, nimmt am ehesten *1720 x 1080*." + Setup + Full +
+            "In 1440 x 1080 siehst du an den Seiten deutlich weniger, etwa 64 statt 80 Grad.\n" + Rules +
+            "*In Ranked und Turnieren geht es nicht.* Epic legt dort 16:9 fest, und du bekommst schwarze Balken. Gestreckt klappt nur in normalen Modi.\n" + Sources + "- epicgames.com\n- proconfig.net (05/2026)\n- alphares.org (11/2026)"),
+
+        new GameTopic("APEX LEGENDS", "apex ea respawn", "1680x1050 1728x1080 1440x1080 1920x1440", "# APEX LEGENDS" + Pros +
+            "Die meisten spielen *normal*: 77 % nutzen 1920 x 1080. Wer streckt, nimmt am häufigsten *1680 x 1050* oder *1728 x 1080*." + Setup + Full +
+            "4. Stell vorher das *Seitenverhältnis* passend ein, also 16:10 oder 4:3.\nBleiben Balken, hilft manchen die Startoption *+mat_letterbox_aspect_min 1.0*. Andere Anleitungen halten sie für überflüssig.\n" + Rules +
+            "EA nennt 4:3, 5:4 und 16:10 als unterstützte Formate.\n" + Sources + "- prosettings.net\n- setup.gg\n- ea.com"),
+
+        new GameTopic("RAINBOW SIX SIEGE X", "r6 r6s siege ubisoft rainbow", "1440x1080 1280x960 1920x1440", "# RAINBOW SIX SIEGE X" + Pros +
+            "60 von 100 Profis spielen *4:3*. Fast alle bleiben dabei aber auf *1920 x 1080* und stellen nur das Format im Spiel um.\n" +
+            "\n# So stellst du es ein\n1. Lass die Auflösung normal. Du brauchst dafür *kein Preset*.\n2. Stell im Spiel das *Seitenverhältnis* auf 4:3 und *Widescreen Letterbox* auf Aus.\n" +
+            "3. Nur wenn dein PC zu langsam ist oder Balken bleiben, nimm unten eine 4:3-Auflösung.\n" + Rules +
+            "4:3 ist eine normale Einstellung im Spiel, und die meisten Profis nutzen sie.\n" + Sources + "- setupgaming.fr (11/2026)\n- prosettings.net\n- clip.dor.gg"),
+
+        new GameTopic("PUBG", "battlegrounds krafton", "1728x1080 1440x1080 1680x1050", "# PUBG" + Pros +
+            "Hier ist gestreckt üblich: 33 von 60 Profis spielen *1728 x 1080*, 25 spielen normal in 1920 x 1080." + Setup + Full +
+            "1728 x 1080 musst du meist erst im Grafiktreiber anlegen. Wie das geht, steht links unter *AUFLÖSUNG FEHLT*.\n" + Rules + NoRule + Sources + "- prosettings.net (12/2026)\n- steamcommunity.com"),
+
+        new GameTopic("OVERWATCH", "overwatch 2 ow ow2 blizzard", "1728x1080 1440x1080", "# OVERWATCH" + Pros + NoMeta +
+            "Profis spielen meist normal in 16:9. Anleitungen nennen 1728 x 1080 und 1440 x 1080, wenn du es probieren willst." + Setup + Full +
+            "4. Stell auch das *Seitenverhältnis* im Spiel passend ein, sonst bleiben Balken.\n" + Rules + NoRule + Sources + "- nvidiareview.com (11/2026)\n- balltrotter.com (03/2026)"),
+
+        new GameTopic("MARVEL RIVALS", "rivals netease", "1728x1080 1680x1050", "# MARVEL RIVALS" + Pros + NoMeta +
+            "Alle 19 Profis, zu denen wir Zahlen fanden, spielen normal in 16:9. Von den gestreckten Formaten klappt *16:10* am besten, zum Beispiel 1728 x 1080." + Setup + Full +
+            "In 4:3 setzt das Spiel selbst schwarze Balken. Die bekommst du nur mit Mods weg.\n" + Rules +
+            "*Keine Mods benutzen.* Der Hersteller NetEase hat im Oktober 2026 klargestellt, dass er sie nicht erlaubt.\n" + Sources + "- prosettings.net\n- rivalsfps.gg (11/2026)\n- marvelrivals.com (10/2026)"),
+
+        new GameTopic("WARZONE", "call of duty cod black ops bo7 activision", "1440x1080 1728x1080 2304x1440", "# CALL OF DUTY: WARZONE" + Pros + NoMeta +
+            "Zahlen zu Profis haben wir nicht gefunden. Anleitungen nennen am häufigsten *1440 x 1080*." + Setup +
+            "3. Stell im Spiel den Anzeigemodus auf *Fullscreen Exclusive* und wähle dort dieselbe Auflösung.\n" + Rules + NoRule + Sources + "- nvidiareview.com (11/2026)\n- tier1settings.com (05/2026)"),
+
+        new GameTopic("BATTLEFIELD 6", "bf bf6 ea dice", "1440x1080 1680x1050 1920x1440", "# BATTLEFIELD 6" + Pros + NoMeta +
+            "Zahlen zu Profis haben wir nicht gefunden. Anleitungen nennen am häufigsten *1440 x 1080*." + Setup + Full +
+            "Im Forum von EA melden Spieler, dass das Sichtfeld in 4:3 nicht richtig passt.\n" + Rules + NoRule + Sources + "- forums.ea.com\n- tier1settings.com (05/2026)"),
+
+        new GameTopic("THE FINALS", "finals embark", "1440x1080 1728x1080", "# THE FINALS" + Pros + NoMeta +
+            "Zahlen zu Profis haben wir nicht gefunden. Anleitungen nennen am häufigsten *1440 x 1080*." + Setup + Full + Rules + NoRule + Sources + "- tier1settings.com"),
+
+        new GameTopic("RUST", "facepunch", "1440x1080 1280x960 1680x1050", "# RUST" + Pros + NoMeta +
+            "Alle 19 bekannten Spieler, zu denen wir Zahlen fanden, spielen in 16:9, die meisten in 2560 x 1440. Anleitungen nennen *1440 x 1080* und *1280 x 960*." + Setup +
+            "3. Stell im Spiel den Anzeigemodus auf *Exclusive Fullscreen* und wähle dort dieselbe Auflösung.\n" + Rules + NoRule + Sources + "- rustubers.com (12/2026)\n- nvidiareview.com (11/2026)"),
+
+        new GameTopic("ESCAPE FROM TARKOV", "tarkov eft arena battlestate", "1440x1080 1680x1050 1280x960", "# ESCAPE FROM TARKOV" + Pros + NoMeta +
+            "Zahlen zu Profis haben wir nicht gefunden. Anleitungen nennen am häufigsten *1440 x 1080*." + Setup + Full +
+            "Einfacher geht es oft ohne Preset: Tarkov hat ein eigenes *Seitenverhältnis* 4:3, und die Auflösung bleibt normal.\n" + Rules + NoRule + Sources + "- tier1settings.com (06/2026)\n- tarkovguide.com (12/2025)")
+    };
+
+    // Spiele, zu denen alle Suchwörter passen: Name, Kürzel oder Auflösung
+    public static List<GameTopic> Find(string query)
+    {
+        var words = query.ToLowerInvariant().Replace('×', 'x').Replace(" x ", "x").Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+        return new List<GameTopic>(Array.FindAll(Games, g =>
+        {
+            string have = " " + g.Name.ToLowerInvariant() + " " + g.Keywords;
+            foreach (var m in g.Modes) have += " " + m.W + "x" + m.H;
+            return Array.TrueForAll(words, w => have.Contains(" " + w));
+        }));
+    }
+}
+
+class PresetDialog : TermForm
+{
+    readonly TermField name, mode, note;
+    public readonly Preset Value = new Preset();
+
+    public PresetDialog(string title, Preset old, List<ScreenMode> all, ScreenMode now) : base(title, 480, 262)
+    {
+        ShowInTaskbar = false;
+        StartPosition = FormStartPosition.CenterParent;
+        Controls.Add(Theme.MakeLabel("SPIEL / NAME", Theme.Fg, 24, 54));
+        name = new TermField(old.Name, 140, 48, 316, 28);
+        Controls.Add(name);
+        Controls.Add(Theme.MakeLabel("AUFLÖSUNG", Theme.Fg, 24, 94));
+        mode = new TermField(old.Mode.Empty ? "" : Written(old.Mode), 140, 88, 176, 28);
+        Controls.Add(mode);
+        var pick = new TermButton("LISTE …", 324, 88, 132, 28);
+        pick.Click += (s, e) =>
+        {
+            using (var f = new ModeForm("Auflösung wählen", all, now, Read(mode.Box.Text), false))
+                if (f.ShowDialog(this) == DialogResult.OK) mode.Box.Text = Written(f.Chosen);
+        };
+        Controls.Add(pick);
+        Controls.Add(Theme.MakeLabel("NOTIZ", Theme.Fg, 24, 134));
+        note = new TermField(old.Note, 140, 128, 316, 28);
+        Controls.Add(note);
+        var hint = Theme.MakeLabel("Z. B. 1280X960 ODER 1280X960@144", Theme.Muted, 24, 172);
+        Controls.Add(hint);
+
+        var cancel = new TermButton("ABBRECHEN", 208, 214, 120, 28);
+        cancel.DialogResult = DialogResult.Cancel;
+        var ok = new TermButton("OK", 336, 214, 120, 28);
+        ok.Primary = true;
+        ok.Click += (s, e) =>
+        {
+            Value.Name = name.Box.Text.Trim();
+            Value.Mode = Read(mode.Box.Text);
+            Value.Note = note.Box.Text.Trim();
+            if (Value.Name.Length == 0) { hint.Text = Lang.T("BITTE EINEN NAMEN EINGEBEN."); name.Box.Focus(); }
+            else if (!Preset.ValidMode(Value.Mode)) { hint.Text = Lang.T("SO EINGEBEN: 1280X960 ODER 1280X960@144"); mode.Box.Focus(); }
+            else if (!Value.Valid) hint.Text = Lang.T("NAME ODER NOTIZ ENTHÄLT UNERLAUBTE ZEICHEN.");
+            else DialogResult = DialogResult.OK;
+        };
+        Controls.Add(cancel);
+        Controls.Add(ok);
+        AcceptButton = ok;
+        CancelButton = cancel;
+        name.Box.MaxLength = Preset.NameMax;
+        note.Box.MaxLength = Preset.NoteMax;
+        ActiveControl = name.Box;
+        Finish();
+    }
+
+    static string Written(ScreenMode m) { return m.W + "x" + m.H + (m.Hz > 1 ? "@" + m.Hz : ""); }
+
+    internal static ScreenMode Read(string s)
+    {
+        s = s.ToLowerInvariant().Replace(" ", "").Replace('×', 'x').Replace("hz", "").Replace(',', '@');
+        return ScreenMode.Parse(s.Contains("@") ? s : s + "@0");
+    }
+}
+
+// Code eines anderen einfügen: erst ansehen, dann speichern
+class CodeDialog : TermForm
+{
+    readonly TermField field;
+    readonly TermText view;
+    readonly TermButton ok;
+    readonly List<ScreenMode> all;
+    public Preset Value;
+
+    public CodeDialog(List<ScreenMode> all, string start) : base("Preset-Code einfügen", 560, 360)
+    {
+        this.all = all;
+        ShowInTaskbar = false;
+        StartPosition = FormStartPosition.CenterParent;
+        Controls.Add(Theme.MakeLabel("CODE", Theme.Fg, 24, 54));
+        field = new TermField("", 84, 48, 452, 28);
+        field.Box.MaxLength = 8000;
+        field.Box.TextChanged += (s, e) => Check();
+        Controls.Add(field);
+        view = new TermText(24, 92, 512, 204);
+        Controls.Add(view);
+        var cancel = new TermButton("ABBRECHEN", 288, 312, 120, 28);
+        cancel.DialogResult = DialogResult.Cancel;
+        ok = new TermButton("SPEICHERN", 416, 312, 120, 28);
+        ok.Primary = true;
+        ok.Click += (s, e) => { if (Value != null) DialogResult = DialogResult.OK; };
+        Controls.Add(cancel);
+        Controls.Add(ok);
+        AcceptButton = ok;
+        CancelButton = cancel;
+        ActiveControl = field.Box;
+        field.Box.Text = start;
+        Check();
+        Finish();
+    }
+
+    void Check()
+    {
+        string problem = "";
+        Value = field.Box.Text.Trim().Length == 0 ? null : PresetCode.Read(field.Box.Text, out problem);
+        ok.Enabled = Value != null;
+        if (Value == null) { view.Body = Lang.T(problem.Length > 0 ? problem : "FÜGE OBEN DEN CODE EIN, DEN DU BEKOMMEN HAST. ER BEGINNT MIT SM1."); return; }
+        var real = Resolutions.Match(all, Value.Mode);
+        view.Body = Value.Page + "\n" + (real.Empty ? Value.Mode : real).Label + "\n" + Lang.T(real.Empty ? "DIESE AUFLÖSUNG BIETET DEIN TREIBER NICHT AN." : "DEIN BILDSCHIRM KANN DIESE AUFLÖSUNG.")
+            + "\n\n" + Lang.T("Name und Notiz hat jemand anderes geschrieben. Übernommen wird nur, was hier steht.");
+    }
+}
+
+class PresetForm : TermForm
+{
+    readonly TermField search;
+    readonly TermList list, options;
+    readonly TermText view;
+    readonly Label hint, state;
+    readonly TermButton use, edit, remove, share, upload;
+    readonly List<object> shown = new List<object>();       // Preset (eigenes oder Community) oder HelpTopic
+    ScreenMode[] offered = new ScreenMode[0];
+    readonly List<Preset> own;
+    readonly List<ScreenMode> all;
+    readonly ScreenMode now;
+    public ScreenMode Chosen;
+
+    public PresetForm(List<Preset> own, List<ScreenMode> all, ScreenMode now, string screen) : base("Presets für Spiele", 820, 580)
+    {
+        this.own = own;
+        this.all = all;
+        this.now = now;
+        ShowInTaskbar = false;
+        StartPosition = FormStartPosition.CenterParent;
+
+        Controls.Add(Theme.MakeLabel("> SPIEL SUCHEN", Theme.Fg, 24, 52));
+        search = new TermField("", 212, 46, 280, 28);
+        search.Box.AccessibleName = Lang.T("Spiel suchen");
+        search.Box.TextChanged += (s, e) => Filter(null);
+        Controls.Add(search);
+        hint = Theme.MakeLabel("Z. B. VALORANT, CS2 ODER 1280X960", Theme.Muted, 508, 52);
+        Controls.Add(hint);
+
+        list = new TermList(24, 90, 196, 404);
+        list.Checks = false;
+        list.SelectedChanged += (s, e) => ShowTopic();
+        list.EditRequested += (s, e) => EditOwn();
+        list.DeleteRequested += (s, e) => RemoveOwn();
+        Controls.Add(list);
+        view = new TermText(232, 90, 564, 258);
+        Controls.Add(view);
+
+        var head = Theme.MakeLabel("", Theme.Fg, 232, 354);
+        head.Text = "> " + Lang.T("AUFLÖSUNGEN FÜR {0}", screen);
+        Controls.Add(head);
+        options = new TermList(232, 376, 564, 99);
+        options.Checks = false;
+        options.EmptyText = "LINKS EIN SPIEL WÄHLEN";
+        options.SelectedChanged += (s, e) => ShowState();
+        options.EditRequested += (s, e) => Use();
+        Controls.Add(options);
+        state = Theme.MakeLabel("", Theme.Muted, 232, 480);
+        Controls.Add(state);
+
+        var add = new TermButton("NEUES PRESET", 24, 506, 160, 26);
+        add.Click += (s, e) => Add();
+        var paste = new TermButton("CODE EINFÜGEN", 192, 506, 160, 26);
+        paste.Click += (s, e) => Paste();
+        edit = new TermButton("BEARBEITEN", 24, 540, 104, 26);
+        edit.Click += (s, e) => EditOwn();
+        remove = new TermButton("LÖSCHEN", 136, 540, 104, 26);
+        remove.Click += (s, e) => RemoveOwn();
+        share = new TermButton("TEILEN", 248, 540, 104, 26);
+        share.Click += (s, e) => Share();
+        upload = new TermButton("HOCHLADEN", 360, 540, 104, 26);
+        upload.Click += (s, e) => Upload();
+        var cancel = new TermButton("SCHLIESSEN", 546, 540, 114, 26);
+        cancel.DialogResult = DialogResult.Cancel;
+        use = new TermButton("ÜBERNEHMEN", 668, 540, 128, 26);
+        use.Primary = true;
+        use.Click += (s, e) => Use();
+        Controls.AddRange(new Control[] { add, paste, edit, remove, share, upload, cancel, use });
+        CancelButton = cancel;
+        ActiveControl = search.Box;
+        Filter(null);
+        Finish();
+        Community.Changed += Reload;
+    }
+
+    protected override void Dispose(bool disposing) { if (disposing) Community.Changed -= Reload; base.Dispose(disposing); }
+
+    // neue Community-Presets sind da: Auswahl bleibt, wo sie ist
+    void Reload()
+    {
+        try { BeginInvoke((Action)(() => { if (!IsDisposed) Filter(Current); })); }
+        catch (InvalidOperationException) { }       // Fenster ist gerade zu
+    }
+
+    void Filter(object select)
+    {
+        string q = search.Box.Text.Trim();
+        shown.Clear();
+        var mine = new List<Preset>(own);
+        mine.AddRange(Community.Items);
+        foreach (var p in mine)
+            if (q.Length == 0 || (p.Name + " " + p.Note + " " + p.Mode.Key + " " + p.By).IndexOf(q, StringComparison.OrdinalIgnoreCase) >= 0) shown.Add(p);
+        var games = q.Length == 0 ? new List<GameTopic>(GameTexts.Games) : GameTexts.Find(q);
+        int n = shown.Count + games.Count;
+        if (q.Length == 0) shown.Add(GameTexts.General[0]);
+        foreach (var g in games) shown.Add(g);
+        for (int i = q.Length == 0 ? 1 : 0; i < GameTexts.General.Length; i++) shown.Add(GameTexts.General[i]);
+        hint.Text = q.Length == 0 ? Lang.T("Z. B. VALORANT, CS2 ODER 1280X960") : n == 0 ? Lang.T("NICHT GEFUNDEN. LEG EIN EIGENES PRESET AN.") : Lang.T("{0} TREFFER", n);
+
+        list.Items.Clear();
+        foreach (var o in shown) list.Items.Add(new Entry(true, o is Preset ? (((Preset)o).By.Length > 0 ? "+ " : "* ") + ((Preset)o).Name : o is GameTopic ? ((GameTopic)o).Name : Lang.T(((HelpTopic)o).Name)));
+        int at = select != null ? shown.IndexOf(select) : q.Length == 0 ? shown.IndexOf(GameTexts.General[0]) : 0;
+        list.Selected = Math.Max(0, at);
+    }
+
+    object Current { get { return list.Selected >= 0 ? shown[list.Selected] : null; } }
+
+    void ShowTopic()
+    {
+        var p = Current as Preset;
+        var g = Current as GameTopic;
+        if (p != null) view.Body = p.Page + "\n" + (p.By.Length > 0 ? Lang.T("Community-Preset von {0} auf GitHub.", p.By) : Lang.T("Das ist dein eigenes Preset."));
+        else view.Body = Lang.Help(((HelpTopic)Current).Body);
+        offered = p != null ? new[] { p.Mode } : g != null ? g.Modes : new ScreenMode[0];
+        options.Items.Clear();
+        foreach (var m in offered)
+        {
+            var real = Resolutions.Match(all, m);
+            options.Items.Add(new Entry(!real.Empty, (real.Empty ? m : real).Row + "   " + Lang.T(real.Empty ? "FEHLT" : real.Same(now) ? "JETZT" : "VERFÜGBAR")));
+        }
+        options.Selected = offered.Length == 0 ? -1 : Math.Max(0, Array.FindIndex(offered, m => !Resolutions.Match(all, m).Empty));
+        edit.Enabled = remove.Enabled = upload.Enabled = p != null && p.By.Length == 0;
+        share.Enabled = p != null;
+    }
+
+    void ShowState()
+    {
+        int i = options.Selected;
+        bool there = i >= 0 && !Resolutions.Match(all, offered[i]).Empty;
+        use.Enabled = there;
+        state.Text = i < 0 || there ? "" : Lang.T("DEIN TREIBER BIETET SIE NICHT AN. SIEHE LINKS: AUFLÖSUNG FEHLT");
+    }
+
+    void Use()
+    {
+        if (!use.Enabled) return;
+        Chosen = Resolutions.Match(all, offered[options.Selected]);
+        DialogResult = DialogResult.OK;
+    }
+
+    void Add()
+    {
+        var start = new Preset();
+        if (options.Selected >= 0) start.Mode = offered[options.Selected];
+        using (var d = new PresetDialog("Neues Preset", start, all, now))
+        {
+            if (d.ShowDialog(this) != DialogResult.OK) return;
+            own.Add(d.Value);
+            search.Box.Text = "";
+            Filter(d.Value);
+        }
+    }
+
+    void Paste()
+    {
+        string start = "", problem;
+        try { start = Clipboard.GetText(); } catch (Exception) { }
+        if (PresetCode.Read(start, out problem) == null) start = "";        // steht schon ein Code in der Zwischenablage?
+        using (var d = new CodeDialog(all, start))
+        {
+            if (d.ShowDialog(this) != DialogResult.OK) return;
+            own.Add(d.Value);
+            search.Box.Text = "";
+            Filter(d.Value);
+        }
+    }
+
+    void Share()
+    {
+        var p = Current as Preset;
+        if (p == null) return;
+        try { Clipboard.SetDataObject(PresetCode.Write(p), true, 5, 100); state.Text = Lang.T("CODE KOPIERT. FÜG IHN MIT STRG + V IN EINE NACHRICHT EIN."); }
+        catch (Exception) { state.Text = Lang.T("KOPIEREN GING NICHT. BITTE NOCH EINMAL VERSUCHEN."); }
+    }
+
+    void Upload()
+    {
+        var p = Current as Preset;
+        if (p == null || p.By.Length > 0) return;
+        try { Process.Start(Community.UploadPage(p)); state.Text = Lang.T("WEITER IM BROWSER. ERST DORT SCHICKST DU ES AB."); }
+        catch (Exception) { state.Text = Lang.T("DER BROWSER LIESS SICH NICHT ÖFFNEN."); }
+    }
+
+    void EditOwn()
+    {
+        var p = Current as Preset;
+        if (p == null || p.By.Length > 0) return;
+        using (var d = new PresetDialog("Preset ändern", p, all, now))
+        {
+            if (d.ShowDialog(this) != DialogResult.OK) return;
+            own[own.IndexOf(p)] = d.Value;
+            Filter(d.Value);
+        }
+    }
+
+    void RemoveOwn()
+    {
+        var p = Current as Preset;
+        if (p == null || p.By.Length > 0) return;
+        own.Remove(p);
+        Filter(null);
+    }
+
+    protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
+    {
+        if ((keyData == Keys.Up || keyData == Keys.Down) && ActiveControl == search.Box) { list.MoveBy(keyData == Keys.Down ? 1 : -1); return true; }
+        return base.ProcessCmdKey(ref msg, keyData);
+    }
+}
+
 // ================================================================ Einstellungsfenster
 class SettingsForm : TermForm
 {
@@ -6059,32 +7754,46 @@ class SettingsForm : TermForm
     }
 
     // ---------- Reiter: Auflösung
-    class ModeChoice { public string Id, Name; public List<ScreenMode> List; public ScreenMode Now; }
+    class ModeChoice { public string Id, Name; public List<ScreenMode> List; public ScreenMode Now, First; }
     List<ModeChoice> modeScreens;       // erst geladen, wenn der Reiter gebraucht wird: der Treiber lässt sich Zeit
-    TermValue modeScreen, modeFirst, modeSecond;
+    TermValue modeScreen;
+    TermButton modeFirst, modeSecond, presets;
     Label modeHint, noScreen;
 
     void BuildResolution(Panel p)
     {
         p.Controls.Add(Theme.MakeLabel("> AUFLÖSUNG PER TASTE WECHSELN", Theme.Fg, 0, 0));
         modeScreen = Choice(p, "BILDSCHIRM", new[] { "" }, 0, 0, 24, PW);
-        modeFirst = Choice(p, "AUFLÖSUNG 1", new[] { "" }, 0, 0, 52, PW);
-        modeSecond = Choice(p, "AUFLÖSUNG 2", new[] { "AUS" }, 0, 0, 80, PW);
         modeScreen.ValueChanged += (s, e) => ShowModes();
-        modeFirst.ValueChanged += (s, e) => StoreModes();
-        modeSecond.ValueChanged += (s, e) => StoreModes();
+        modeFirst = ModeButton(p, "AUFLÖSUNG 1", 54, false);
+        modeSecond = ModeButton(p, "AUFLÖSUNG 2", 84, true);
         noScreen = Theme.MakeLabel("KEIN BILDSCHIRM GEFUNDEN.", Theme.Muted, 0, 28);
         noScreen.Visible = false;
         p.Controls.Add(noScreen);
 
-        p.Controls.Add(new TermLeader("TASTE: AUFLÖSUNG WECHSELN", 0, 122, 460, 26));
-        KeyButton(p, 3, 122);
-        modeHint = Theme.MakeLabel("", Theme.Muted, 0, 154);
+        p.Controls.Add(new TermLeader("TASTE: AUFLÖSUNG WECHSELN", 0, 114, 460, 26));
+        KeyButton(p, 3, 114);
+        modeHint = Theme.MakeLabel("", Theme.Muted, 0, 144);
         p.Controls.Add(modeHint);
 
-        p.Controls.Add(Theme.MakeLabel("DIE TASTE WECHSELT ZWISCHEN BEIDEN AUFLÖSUNGEN HIN UND HER.", Theme.Muted, 0, 190));
-        p.Controls.Add(Theme.MakeLabel("BEIM ERSTEN MAL MUSST DU SIE BESTÄTIGEN, SONST GEHT ES NACH 10 SEKUNDEN ZURÜCK.", Theme.Muted, 0, 210));
-        p.Controls.Add(Theme.MakeLabel("ZUR WAHL STEHT, WAS DEIN GRAFIKTREIBER FÜR DIESEN BILDSCHIRM ANBIETET.", Theme.Muted, 0, 230));
+        p.Controls.Add(Theme.MakeLabel("DIE TASTE WECHSELT ZWISCHEN BEIDEN AUFLÖSUNGEN HIN UND HER.", Theme.Muted, 0, 170));
+        p.Controls.Add(Theme.MakeLabel("BEIM ERSTEN MAL MUSST DU SIE BESTÄTIGEN, SONST GEHT ES NACH 10 SEKUNDEN ZURÜCK.", Theme.Muted, 0, 190));
+
+        p.Controls.Add(Theme.MakeLabel("> PRESETS FÜR SPIELE", Theme.Fg, 0, 228));
+        p.Controls.Add(new TermLeader("ÜBLICHE UND EIGENE AUFLÖSUNGEN", 0, 252, 460, 26));
+        presets = new TermButton("ÖFFNEN …", 466, 252, 246, 26);
+        presets.Click += (s, e) => OpenPresets();
+        p.Controls.Add(presets);
+    }
+
+    TermButton ModeButton(Panel p, string label, int y, bool second)
+    {
+        p.Controls.Add(new TermLeader(label, 0, y, 460, 26));
+        var b = new TermButton("", 466, y, 246, 26);
+        b.AccessibleName = Lang.T(label);
+        b.Click += (s, e) => PickMode(label, second);
+        p.Controls.Add(b);
+        return b;
     }
 
     void LoadModes()
@@ -6100,35 +7809,68 @@ class SettingsForm : TermForm
             modeScreens.Add(c);
         }
         bool any = modeScreens.Count > 0;
-        modeScreen.Visible = modeFirst.Visible = modeSecond.Visible = any;
+        modeScreen.Visible = any;
+        modeFirst.Enabled = modeSecond.Enabled = presets.Enabled = any;
         noScreen.Visible = !any;
         if (!any) return;
         modeScreen.SetItems(modeScreens.ConvertAll(c => c.Name).ToArray(), 0);
         ShowModes();
     }
 
-    // Auswahl des Bildschirms zeigen; gespeicherte Auflösungen, die es gerade nicht gibt, bleiben in der Liste
-    void ShowModes()
+    // Auflösung 1 und 2 des gewählten Bildschirms, 2 leer = aus
+    ScreenMode[] Pair(ModeChoice c)
     {
-        var c = modeScreens[modeScreen.Value];
         ScreenMode[] pair;
-        bool on = S.Modes.TryGetValue(c.Id, out pair);
-        if (on) foreach (var m in pair) if (!c.List.Exists(x => x.Same(m))) c.List.Add(m);
-        var labels = c.List.ConvertAll(m => m.Label);
-        var start = on ? pair[0] : c.Now;
-        loading = true;
-        modeFirst.SetItems(labels.ToArray(), Math.Max(0, c.List.FindIndex(m => m.Same(start))));
-        labels.Insert(0, "AUS");
-        modeSecond.SetItems(labels.ToArray(), on ? 1 + c.List.FindIndex(m => m.Same(pair[1])) : 0);
-        loading = false;
+        return S.Modes.TryGetValue(c.Id, out pair) ? pair : new[] { c.First.Empty ? c.Now : c.First, new ScreenMode() };
     }
 
-    void StoreModes()
+    void ShowModes()
     {
-        if (loading) return;
+        var pair = Pair(modeScreens[modeScreen.Value]);
+        modeFirst.Text = pair[0].Label;
+        modeSecond.Text = pair[1].Empty ? Lang.T("AUS") : pair[1].Label;
+        modeFirst.Invalidate();
+        modeSecond.Invalidate();
+        modeHint.Text = "";
+    }
+
+    void StoreModes(ScreenMode first, ScreenMode second)
+    {
         var c = modeScreens[modeScreen.Value];
-        if (modeSecond.Value == 0 || modeSecond.Value - 1 == modeFirst.Value) S.Modes.Remove(c.Id);       // aus oder zweimal dieselbe
-        else S.Modes[c.Id] = new[] { c.List[modeFirst.Value], c.List[modeSecond.Value - 1] };
+        c.First = first;
+        if (second.Empty || second.Same(first)) S.Modes.Remove(c.Id);       // aus oder zweimal dieselbe
+        else S.Modes[c.Id] = new[] { first, second };
+        ShowModes();
+    }
+
+    void PickMode(string label, bool second)
+    {
+        var c = modeScreens[modeScreen.Value];
+        var pair = Pair(c);
+        using (var f = new ModeForm(label, c.List, c.Now, pair[second ? 1 : 0], second))
+        {
+            if (f.ShowDialog(this) != DialogResult.OK) return;
+            StoreModes(second ? pair[0] : f.Chosen, second ? f.Chosen : pair[1]);
+        }
+    }
+
+    void OpenPresets()
+    {
+        var c = modeScreens[modeScreen.Value];
+        if (S.UpdateCheck) Community.Refresh();
+        using (var f = new PresetForm(S.Presets, c.List, c.Now, c.Name))
+            if (f.ShowDialog(this) == DialogResult.OK) UsePreset(f.Chosen);
+    }
+
+    // Das Preset wird Auflösung 2, die normale bleibt Auflösung 1
+    internal void UsePreset(ScreenMode m)
+    {
+        var c = modeScreens[modeScreen.Value];
+        var first = Pair(c)[0];
+        if (first.Same(m)) first = c.Now;
+        if (first.Same(m)) first = c.List[0];
+        StoreModes(first, m);
+        modeHint.Text = Lang.T(first.Same(m) ? "DAS IST SCHON DEINE NORMALE AUFLÖSUNG." : "PRESET ÜBERNOMMEN. JETZT NOCH SPEICHERN.");
     }
 
     // ---------- Reiter: System
@@ -6872,6 +8614,7 @@ class DimmerContext : ApplicationContext
     {
         if (!cleaned && updateForm == null) { cleaned = true; Updater.CleanUp(); }
         if (settings.UpdateCheck && (DateTime.Now - lastCheck).TotalHours >= 20) CheckUpdates(false);
+        if (settings.UpdateCheck) Community.Refresh();
     }
 
     void CheckUpdates(bool manual)

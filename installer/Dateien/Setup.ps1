@@ -130,7 +130,7 @@ try {
     [Environment]::CurrentDirectory = $env:TEMP
     foreach ($folder in $old) {
         foreach ($n in 'ScreenMoon', 'Dimmer') {
-            foreach ($e in '.ps1', '.ini', '.farben', '.ico') { Remove-Item -LiteralPath (Join-Path $folder ($n + $e)) -Force -ErrorAction SilentlyContinue }
+            foreach ($e in '.ps1', '.ini', '.farben', '.presets', '.ico') { Remove-Item -LiteralPath (Join-Path $folder ($n + $e)) -Force -ErrorAction SilentlyContinue }
         }
         foreach ($n in 'Uninstall.ps1', 'Common.ps1') {
             $p = Join-Path $folder $n
