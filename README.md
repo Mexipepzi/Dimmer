@@ -1,6 +1,10 @@
-# Dimmer
+![ScreenMoon logo: a crescent moon with rays, made of zeros](docs/images/screenmoon-banner.png)
 
-Dimmer is a small Windows tray program that lowers your screen brightness when you need it. You add window titles or web addresses to a list, such as a video site or a game. While one of them is in front, Dimmer dims the screen. You can also toggle dimming anywhere with a keyboard shortcut (AltGr + F8 by default).
+# ScreenMoon
+
+> ScreenMoon is the new name of Dimmer. The current download, [version 1.1.0](../../releases/latest), still uses the old name: the file is called `Dimmer-Setup.zip`, and the program shows up as "Dimmer" in Windows.
+
+ScreenMoon is a small Windows tray program that lowers your screen brightness when you need it. You add window titles or web addresses to a list, such as a video site or a game. While one of them is in front, ScreenMoon dims the screen. You can also toggle dimming anywhere with a keyboard shortcut (AltGr + F8 by default).
 
 Features:
 
@@ -15,7 +19,7 @@ Installs per user, no administrator rights needed, and can be uninstalled from W
 
 Requirements: Windows 10 or 11, Windows PowerShell (powershell.exe; PowerShell 7 is not supported)
 
-Installation: extract the ZIP, double-click Dimmer-Setup.cmd and confirm. Re-running the setup updates the program and keeps your settings.
+Installation: download [Dimmer-Setup.zip](../../releases/latest), extract it, double-click Dimmer-Setup.cmd and confirm. Re-running the setup updates the program and keeps your settings.
 
 Note: the setup script is not code-signed, so Windows SmartScreen may show a warning.
 
