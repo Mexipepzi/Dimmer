@@ -32,7 +32,7 @@ namespace ScreenMoon
 
 public static class Program
 {
-    public const string Version = "1.2.0";      // muss zu Version.txt passen
+    public const string Version = "1.2.1";      // muss zu Version.txt passen
     internal static string BaseDir;
     internal static string AutostartCommand;
 
@@ -104,6 +104,8 @@ static class Lang
     internal static Action<string> Missing = null;      // für Tests: Text ohne Übersetzung
 
     public static int Index { get { return current; } }
+    // für Großbuchstaben: Türkisch macht aus i ein İ
+    public static System.Globalization.CultureInfo Culture { get { return new System.Globalization.CultureInfo(Codes[current]); } }
     public static void Set(string code) { current = Math.Max(0, Array.IndexOf(Codes, code)); }
 
     // Sprache von Windows, sonst Englisch
@@ -3161,6 +3163,114 @@ LA PREMIÈRE FOIS, CONFIRME-LA, SINON RETOUR APRÈS 10 SECONDES.
 LA PRIMERA VEZ HAY QUE CONFIRMARLA; SI NO, VUELVE ATRÁS A LOS 10 SEGUNDOS.
 İLK SEFERDE ONAYLAMAN GEREKİR, YOKSA 10 SANİYE SONRA GERİ DÖNER.
 ZA PIERWSZYM RAZEM TRZEBA POTWIERDZIĆ, INACZEJ PO 10 SEKUNDACH WRÓCI.
+Ungespeicherte Änderungen
+Unsaved changes
+Modifications non enregistrées
+Cambios sin guardar
+Kaydedilmemiş değişiklikler
+Niezapisane zmiany
+WIRKLICH SCHLIESSEN? DIESE ÄNDERUNGEN SIND NOCH NICHT GESPEICHERT:
+ARE YOU SURE YOU WANT TO QUIT? THESE CHANGES ARE NOT SAVED YET:
+VRAIMENT FERMER ? CES MODIFICATIONS NE SONT PAS ENREGISTRÉES :
+¿SEGURO QUE QUIERES CERRAR? ESTOS CAMBIOS NO ESTÁN GUARDADOS:
+KAPATMAK İSTEDİĞİNE EMİN MİSİN? BU DEĞİŞİKLİKLER KAYDEDİLMEDİ:
+NA PEWNO ZAMKNĄĆ? TE ZMIANY NIE SĄ JESZCZE ZAPISANE:
+LINKS STEHT DER GESPEICHERTE WERT, RECHTS DER NEUE.
+THE SAVED VALUE IS ON THE LEFT, THE NEW ONE ON THE RIGHT.
+À GAUCHE LA VALEUR ENREGISTRÉE, À DROITE LA NOUVELLE.
+A LA IZQUIERDA EL VALOR GUARDADO, A LA DERECHA EL NUEVO.
+SOLDA KAYITLI DEĞER, SAĞDA YENİ DEĞER.
+PO LEWEJ ZAPISANA WARTOŚĆ, PO PRAWEJ NOWA.
+VERWERFEN
+DISCARD
+IGNORER
+DESCARTAR
+KAYDETME
+ODRZUĆ
+TASTE
+KEY
+TOUCHE
+TECLA
+TUŞ
+KLAWISZ
+HELLER
+BRIGHTER
+PLUS CLAIR
+MÁS BRILLO
+DAHA PARLAK
+JAŚNIEJ
+DUNKLER
+DARKER
+PLUS SOMBRE
+MENOS BRILLO
+DAHA KARANLIK
+CIEMNIEJ
+EINTRAG
+ENTRY
+ENTRÉE
+ENTRADA
+KAYIT
+WPIS
+PRESET
+PRESET
+PRÉRÉGLAGE
+PRESET
+PROFİL
+PROFIL
+NICHT DA
+NOT THERE
+ABSENT
+NO ESTÁ
+YOK
+BRAK
+GELÖSCHT
+DELETED
+SUPPRIMÉ
+ELIMINADO
+SİLİNDİ
+USUNIĘTO
+NEU
+NEW
+NOUVEAU
+NUEVO
+YENİ
+NOWY
+NOTIZ GEÄNDERT
+NOTE CHANGED
+NOTE MODIFIÉE
+NOTA CAMBIADA
+NOT DEĞİŞTİ
+NOTATKA ZMIENIONA
+STARTANIMATION
+START ANIMATION
+ANIM. DE DÉPART
+ANIM. DE INICIO
+AÇILIŞ ANİMASYONU
+ANIMACJA STARTU
+EINMAL AM TAG
+ONCE A DAY
+1 FOIS PAR JOUR
+1 VEZ AL DÍA
+GÜNDE BİR KEZ
+RAZ DZIENNIE
+BEI JEDEM ÖFFNEN
+EVERY TIME
+À CHAQUE FOIS
+CADA VEZ
+HER AÇILIŞTA
+ZA KAŻDYM RAZEM
+NEUE AUFLÖSUNG BESTÄTIGEN
+CONFIRM NEW RESOLUTION
+CONFIRMER UNE NOUVELLE RÉSOLUTION
+CONFIRMAR RESOLUCIÓN NUEVA
+YENİ ÇÖZÜNÜRLÜĞÜ ONAYLA
+POTWIERDZAJ NOWĄ ROZDZIELCZOŚĆ
+WECHSELT SOFORT, OHNE FRAGE. BILD SCHWARZ? DIESELBE TASTE BRINGT ES ZURÜCK.
+SWITCHES AT ONCE, NO QUESTION. SCREEN BLACK? THE SAME KEY BRINGS IT BACK.
+CHANGE AUSSITÔT, SANS QUESTION. ÉCRAN NOIR ? LA MÊME TOUCHE LE RÉTABLIT.
+CAMBIA AL INSTANTE, SIN PREGUNTAR. ¿PANTALLA NEGRA? LA MISMA TECLA VUELVE.
+HEMEN DEĞİŞİR, SORMAZ. EKRAN SİYAH MI? AYNI TUŞ GERİ GETİRİR.
+ZMIENIA OD RAZU, BEZ PYTANIA. CZARNY EKRAN? TEN SAM KLAWISZ GO PRZYWRÓCI.
 ZUR WAHL STEHT, WAS DEIN GRAFIKTREIBER FÜR DIESEN BILDSCHIRM ANBIETET.
 YOU CAN CHOOSE WHAT YOUR GRAPHICS DRIVER OFFERS FOR THIS SCREEN.
 TU AS LE CHOIX PARMI CE QUE LE PILOTE GRAPHIQUE PROPOSE POUR CET ÉCRAN.
@@ -3249,6 +3359,7 @@ class Settings
 
     // Auflösung per Taste, je Bildschirm-Id: { 1, 2 }; ohne Eintrag bleibt der Bildschirm, wie er ist
     public Dictionary<string, ScreenMode[]> Modes = new Dictionary<string, ScreenMode[]>();
+    public bool ConfirmModes = true;    // neue Auflösung nach dem Umschalten bestätigen lassen?
     // "Id|Auflösung", die schon einmal sichtbar war: dort muss niemand mehr bestätigen
     public List<string> ProvenModes = new List<string>();
     public bool Proven(string id, ScreenMode m) { return ProvenModes.Contains(id + "|" + m.Key); }
@@ -3278,6 +3389,7 @@ class Settings
         }
     }
 
+    public bool IntroAlways;            // Startanimation bei jedem Öffnen der Einstellungen statt einmal am Tag
     public int Motion = 0;              // Animationen: 0 = voll, 1 = begrenzt (nur eine leichte Welle), 2 = keine
 
     public bool Night = false;          // Nachtmodus: wärmere Farben
@@ -3363,6 +3475,7 @@ class Settings
                 case "pausenminuten": if (int.TryParse(val, out n)) s.PauseMinutes = Clamp(n, 1, PauseTime.Max); break;
                 case "schwarzbekannt": s.BlackKnown = val == "1"; break;
                 case "farbenan": s.ColorsOn = val == "1"; break;
+                case "startanimationimmer": s.IntroAlways = val == "1"; break;
                 case "animationen": if (int.TryParse(val, out n)) s.Motion = Clamp(n, 0, 2); break;
                 case "aufloesung":
                     var a = val.Split('|');
@@ -3371,6 +3484,7 @@ class Settings
                     if (!pair[0].Empty && !pair[1].Empty) s.Modes[a[0]] = pair;
                     break;
                 case "aufloesungspreset": var own = Preset.Parse(val); if (own != null) s.Presets.Add(own); break;
+                case "aufloesungbestaetigen": s.ConfirmModes = val != "0"; break;
                 case "aufloesungbestaetigt": if (!s.ProvenModes.Contains(val)) s.ProvenModes.Add(val); break;
                 case "saettigung": if (int.TryParse(val, out n)) s.Saturation = Clamp(n, 0, 200); break;
                 case "kontrast": if (int.TryParse(val, out n)) s.Contrast = Clamp(n, 50, 150); break;
@@ -3439,9 +3553,11 @@ class Settings
         sb.Append("PausenMinuten=" + PauseMinutes + "\r\n");
         sb.Append("SchwarzBekannt=" + (BlackKnown ? 1 : 0) + "\r\n");
         sb.Append("FarbenAn=" + (ColorsOn ? 1 : 0) + "\r\n");
+        sb.Append("StartanimationImmer=" + (IntroAlways ? 1 : 0) + "\r\n");
         sb.Append("Animationen=" + Motion + "\r\n");
         foreach (var l in Modes) sb.Append("Aufloesung=" + l.Key + "|" + l.Value[0].Key + "|" + l.Value[1].Key + "\r\n");
         foreach (var l in Presets) sb.Append("AufloesungsPreset=" + l.Line + "\r\n");
+        sb.Append("AufloesungBestaetigen=" + (ConfirmModes ? 1 : 0) + "\r\n");
         foreach (var l in ProvenModes) sb.Append("AufloesungBestaetigt=" + l + "\r\n");
         sb.Append("Saettigung=" + Saturation + "\r\n");
         sb.Append("Kontrast=" + Contrast + "\r\n");
@@ -4436,6 +4552,8 @@ struct ScreenMode
     public ScreenMode(int w, int h, int hz) { W = w; H = h; Hz = hz; }
     public bool Empty { get { return W == 0; } }
     public bool Same(ScreenMode m) { return W == m.W && H == m.H && Hz == m.Hz; }
+    // Windows meldet manche Bildraten 1 HZ daneben, z. B. 59 nach dem Einstellen von 60
+    public bool Near(ScreenMode m) { return W == m.W && H == m.H && Math.Abs(Hz - m.Hz) <= 1; }
     public string Key { get { return W + "x" + H + "@" + Hz; } }                // für die ini-Datei
     public string Label { get { return W + " X " + H + (Hz > 1 ? ", " + Hz + " HZ" : ""); } }
     // Zeile für Listen, Spalten untereinander
@@ -4564,8 +4682,9 @@ class ResolutionSwitch
             if (!s.Modes.TryGetValue(id, out pair)) continue;
             var now = Resolutions.Current(device);
             if (now.Empty) continue;
-            if (!now.Same(pair[1])) second.Add(new Step { Device = device, Id = id, From = now, To = pair[1] });
-            if (!now.Same(pair[0])) back.Add(new Step { Device = device, Id = id, From = now, To = pair[0] });
+            bool exact = pair[0].Near(pair[1]);      // die beiden unterscheiden sich nur um 1 HZ
+            if (exact ? !now.Same(pair[1]) : !now.Near(pair[1])) second.Add(new Step { Device = device, Id = id, From = now, To = pair[1] });
+            if (exact ? !now.Same(pair[0]) : !now.Near(pair[0])) back.Add(new Step { Device = device, Id = id, From = now, To = pair[0] });
         }
         return second.Count > 0 ? second : back;
     }
@@ -4599,7 +4718,7 @@ class ResolutionSwitch
         foreach (var f in first)
         {
             var now = Resolutions.Current(f.Key);
-            if (!now.Same(f.Value) && now.Same(last[f.Key])) Resolutions.Set(f.Key, f.Value);
+            if (!now.Same(f.Value) && now.Near(last[f.Key])) Resolutions.Set(f.Key, f.Value);
         }
         first.Clear();
         last.Clear();
@@ -5118,6 +5237,7 @@ static class Icons
 static class Theme
 {
     public static int Motion;           // Settings.Motion
+    public static bool IntroAlways;     // Startanimation bei jedem Öffnen
     public static readonly Color Bg    = Color.Black;
     public static readonly Color Fg    = Color.White;
     public static readonly Color Muted = Color.FromArgb(145, 145, 145);
@@ -5350,6 +5470,7 @@ class TermValue : TermControl
     public void SetRange(int lo, int hi, int start) { min = lo; max = hi; value = Math.Max(lo, Math.Min(hi, start)); }
 
     void Step(int d) { Value = value + d; }
+    protected override void OnEnabledChanged(EventArgs e) { Invalidate(); base.OnEnabledChanged(e); }
 
     int RowH { get { return items != null ? Height : Theme.Px(24); } }
     Rectangle ValueArea { get { int w = Theme.Px(190); return new Rectangle(Width - w, 0, w, RowH); } }
@@ -5373,6 +5494,7 @@ class TermValue : TermControl
         var arrow = active ? Theme.Fg : Theme.Muted;
         Theme.Write(g, "<", Font, v, arrow, TextFormatFlags.Left);
         Theme.Write(g, ">", Font, v, arrow, TextFormatFlags.Right);
+        if (!Enabled) using (var shade = new SolidBrush(Color.FromArgb(170, Theme.Bg))) g.FillRectangle(shade, ClientRectangle);     // gesperrt: grau
 
         if (items != null) return;
         Theme.Blocks(g, BarArea, (value - min) / (double)(max - min), 40, active ? Theme.Fg : Theme.Muted);
@@ -6364,7 +6486,7 @@ class TermForm : Form
     protected override void OnLoad(EventArgs e)
     {
         base.OnLoad(e);
-        if (!WithIntro || Theme.Motion > 0 || introDay == DimmerContext.Now().Date) return;
+        if (!WithIntro || Theme.Motion > 0 || (!Theme.IntroAlways && introDay == DimmerContext.Now().Date)) return;
         introDay = DimmerContext.Now().Date;
         TermLogo logo = null;
         foreach (Control c in Controls) if (c is TermLogo && c.Visible) logo = (TermLogo)c;
@@ -6442,7 +6564,7 @@ class TermForm : Form
             e.Graphics.DrawRectangle(p, 0, 0, ClientSize.Width - 1, ClientSize.Height - 1);
             e.Graphics.DrawLine(p, 0, bar, ClientSize.Width, bar);
         }
-        Theme.Write(e.Graphics, Text.ToUpperInvariant(), Theme.Body, new Rectangle(Theme.Px(12), 1, ClientSize.Width, bar), Theme.Fg, TextFormatFlags.Left);
+        Theme.Write(e.Graphics, Text.ToUpper(Lang.Culture), Theme.Body, new Rectangle(Theme.Px(12), 1, ClientSize.Width, bar), Theme.Fg, TextFormatFlags.Left);
     }
 
     protected override void WndProc(ref Message m)
@@ -8267,6 +8389,34 @@ static class Local
 }
 
 // ================================================================ Einstellungsfenster
+// Beim Schließen der Einstellungen: was noch nicht gespeichert ist. Yes = speichern, No = verwerfen, Cancel = zurück
+class UnsavedForm : TermForm
+{
+    public UnsavedForm(string[] changes) : base("Ungespeicherte Änderungen", 640, 380)
+    {
+        ShowInTaskbar = false;
+        TopMost = true;
+        StartPosition = FormStartPosition.CenterParent;
+        Controls.Add(Theme.MakeLabel("WIRKLICH SCHLIESSEN? DIESE ÄNDERUNGEN SIND NOCH NICHT GESPEICHERT:", Theme.Fg, 24, 46));
+        var text = new TermText(24, 72, 592, 222);
+        text.Body = "- " + string.Join("\n- ", changes);
+        Controls.Add(text);
+        Controls.Add(Theme.MakeLabel("LINKS STEHT DER GESPEICHERTE WERT, RECHTS DER NEUE.", Theme.Muted, 24, 302));
+        var back = new TermButton("ZURÜCK", 24, 332, 130, 28);
+        back.DialogResult = DialogResult.Cancel;
+        var discard = new TermButton("VERWERFEN", 252, 332, 178, 28);
+        discard.DialogResult = DialogResult.No;
+        var save = new TermButton("SPEICHERN", 438, 332, 178, 28);
+        save.DialogResult = DialogResult.Yes;
+        Controls.Add(back);
+        Controls.Add(discard);
+        Controls.Add(save);
+        CancelButton = back;
+        ActiveControl = back;       // ein versehentliches Enter ändert nichts
+        Finish();
+    }
+}
+
 class SettingsForm : TermForm
 {
     public readonly Settings S;
@@ -8274,6 +8424,8 @@ class SettingsForm : TermForm
     static readonly string[] MethodKeys = { "auto", "brightness", "overlay" };
     static readonly string[] MethodNames = { "AUTOMATISCH", "NUR HELLIGKEIT", "NUR ABDUNKELN" };
     static readonly string[] OffOn = { "AUS", "AN" };
+    static readonly string[] IntroNames = { "EINMAL AM TAG", "BEI JEDEM ÖFFNEN" };
+    static readonly string[] MotionNames = { "VOLL", "BEGRENZT", "KEINE" };
     static readonly int[] IdleMinutes = { 0, 1, 2, 5, 10, 15, 30, 60 };
     static readonly string[] IdleNames = { "AUS", "1 MINUTE", "2 MINUTEN", "5 MINUTEN", "10 MINUTEN", "15 MINUTEN", "30 MINUTEN", "60 MINUTEN" };
 
@@ -8308,7 +8460,7 @@ class SettingsForm : TermForm
     TermValue colorScreen, preset, saturation, contrast, mid, temp;
     TermValue night, nightFrom, nightTo, nightWarm, evening, eveningFrom, eveningTo, eveningLevel;
     LanguageBox language;
-    TermValue autostart, ignoreSaver, updates, motion;
+    TermValue autostart, ignoreSaver, updates, motion, intro;
     TermButton sameAsAll, sameColors;
     TermField nameField;
     Label hotHint, boostHint, colorHint;
@@ -8337,6 +8489,8 @@ class SettingsForm : TermForm
         BuildSystem(NewPage());
         BuildAbout(NewPage());
         ShowPage();
+        Collect();                  // gerundete Werte zählen nicht als Änderung
+        Before = S.Clone();
 
         Controls.Add(Theme.MakeLabel("PFEILTASTEN = BEWEGEN   ENTER = WÄHLEN   ESC = ABBRECHEN", Theme.Muted, 24, H - 39));
         var cancel = new TermButton("ABBRECHEN", W - 260, H - 44, 114, 28);
@@ -8681,6 +8835,8 @@ class SettingsForm : TermForm
         list.Selected = i;   // holt die Auswahl in den gültigen Bereich
     }
 
+    static string Temperature(int v) { return v == 0 ? Lang.T("NEUTRAL") : v < 0 ? Lang.T("WÄRMER {0}", -v) : Lang.T("KÄLTER {0}", v); }
+
     // ---------- Reiter: Farben
     void BuildColors(Panel p)
     {
@@ -8697,7 +8853,7 @@ class SettingsForm : TermForm
         contrast = Slider(p, "KONTRAST", 50, 150, S.Contrast, 0, 110, PW);
         mid = Slider(p, "GAMMA (MITTLERE TÖNE)", 50, 150, S.Mid, 0, 162, PW);
         temp = Slider(p, "FARBTEMPERATUR", -100, 100, S.Temp, 0, 214, PW);
-        temp.Format = v => v == 0 ? Lang.T("NEUTRAL") : v < 0 ? Lang.T("WÄRMER {0}", -v) : Lang.T("KÄLTER {0}", v);
+        temp.Format = Temperature;
         colorHint = Theme.MakeLabel(ColorHint, Theme.Muted, 0, 268);
         p.Controls.Add(colorHint);
         p.Controls.Add(new TermLeader("TASTE: FARBEN AN / AUS", 0, 296, 460, 26));
@@ -8832,11 +8988,16 @@ class SettingsForm : TermForm
 
         p.Controls.Add(new TermLeader("TASTE: AUFLÖSUNG WECHSELN", 0, 114, 460, 26));
         KeyButton(p, 3, 114);
-        modeHint = Theme.MakeLabel("", Theme.Muted, 0, 144);
+        var confirm = Choice(p, "NEUE AUFLÖSUNG BESTÄTIGEN", OffOn, S.ConfirmModes ? 1 : 0, 0, 142, PW);
+        modeHint = Theme.MakeLabel(ModeHint, Theme.Muted, 0, 168);
         p.Controls.Add(modeHint);
-
-        p.Controls.Add(Theme.MakeLabel("DIE TASTE WECHSELT ZWISCHEN BEIDEN AUFLÖSUNGEN HIN UND HER.", Theme.Muted, 0, 164));
-        p.Controls.Add(Theme.MakeLabel("BEIM ERSTEN MAL MUSST DU SIE BESTÄTIGEN, SONST GEHT ES NACH 10 SEKUNDEN ZURÜCK.", Theme.Muted, 0, 182));
+        var confirmHint = Theme.MakeLabel(S.ConfirmModes ? AskHint : NoAskHint, Theme.Muted, 0, 186);
+        p.Controls.Add(confirmHint);
+        confirm.ValueChanged += (s, e) =>
+        {
+            S.ConfirmModes = confirm.Value == 1;
+            confirmHint.Text = Lang.T(S.ConfirmModes ? AskHint : NoAskHint);
+        };
 
         p.Controls.Add(Theme.MakeLabel("> PRESETS FÜR SPIELE", Theme.Fg, 0, 208));
         p.Controls.Add(new TermLeader("ÜBLICHE UND EIGENE AUFLÖSUNGEN", 0, 230, 460, 26));
@@ -8850,6 +9011,10 @@ class SettingsForm : TermForm
         p.Controls.Add(Theme.MakeLabel("NUTZUNG AUF EIGENE GEFAHR. PRÜFE DIE REGELN DEINES SPIELS.", Theme.Muted, 0, 291));
         p.Controls.Add(Theme.MakeLabel("DIE MITWIRKENDEN VON SCREENMOON HAFTEN NICHT FÜR SPERREN ODER ANDERE FOLGEN.", Theme.Muted, 0, 309));
     }
+
+    const string ModeHint = "DIE TASTE WECHSELT ZWISCHEN BEIDEN AUFLÖSUNGEN HIN UND HER.";
+    const string AskHint = "BEIM ERSTEN MAL MUSST DU SIE BESTÄTIGEN, SONST GEHT ES NACH 10 SEKUNDEN ZURÜCK.";
+    const string NoAskHint = "WECHSELT SOFORT, OHNE FRAGE. BILD SCHWARZ? DIESELBE TASTE BRINGT ES ZURÜCK.";
 
     TermButton ModeButton(Panel p, string label, int y, bool second)
     {
@@ -8897,7 +9062,7 @@ class SettingsForm : TermForm
         modeSecond.Text = pair[1].Empty ? Lang.T("AUS") : pair[1].Label;
         modeFirst.Invalidate();
         modeSecond.Invalidate();
-        modeHint.Text = "";
+        modeHint.Text = Lang.T(ModeHint);
     }
 
     void StoreModes(ScreenMode first, ScreenMode second)
@@ -8971,8 +9136,14 @@ class SettingsForm : TermForm
         autostart = Choice(p, "MIT WINDOWS STARTEN", OffOn, S.Autostart ? 1 : 0, 0, 27, PW);
         ignoreSaver = Choice(p, "ENERGIESPARMODUS ÜBERSCHREIBEN", OffOn, S.IgnoreSaver ? 1 : 0, 0, 51, PW);
         updates = Choice(p, "NACH UPDATES SUCHEN", OffOn, S.UpdateCheck ? 1 : 0, 0, 75, PW);
-        motion = Choice(p, "ANIMATIONEN", new[] { "VOLL", "BEGRENZT", "KEINE" }, S.Motion, 0, 99, PW);
-        motion.ValueChanged += (s, e) => Theme.Motion = S.Motion = motion.Value;       // gilt gleich beim nächsten Reiterwechsel
+        motion = Choice(p, "ANIMATIONEN", MotionNames, S.Motion, 0, 99, 346);
+        intro = Choice(p, "STARTANIMATION", IntroNames, S.IntroAlways ? 1 : 0, 366, 99, 346);
+        intro.Enabled = S.Motion == 0;
+        motion.ValueChanged += (s, e) =>
+        {
+            Theme.Motion = S.Motion = motion.Value;       // gilt gleich beim nächsten Reiterwechsel
+            intro.Enabled = S.Motion == 0;                // sonst gibt es keine Startanimation
+        };
 
         dimButton = Row(p, "DIMMEN AN / AUS", 125, 0, "");
         dimButton.Click += (s, e) => ToggleDim();
@@ -9101,7 +9272,7 @@ class SettingsForm : TermForm
     {
         if (capturing < 0) return;
         hotButtons[capturing].Text = HotkeyWindow.Describe(S.Keys[capturing]).ToUpperInvariant();
-        if (capturing == 4) ShowColorHint(true, true); else KeyHint.Text = capturing == 3 ? "" : Lang.T(PauseHint);
+        if (capturing == 4) ShowColorHint(true, true); else KeyHint.Text = Lang.T(capturing == 3 ? ModeHint : PauseHint);
         capturing = -1;
     }
 
@@ -9135,6 +9306,176 @@ class SettingsForm : TermForm
         return true;
     }
 
+    // ---------- Ungespeicherte Änderungen
+    public Settings Before;     // Stand beim Öffnen, bleibt über einen Sprachwechsel hinweg gleich
+    public bool Quiet;          // ohne Rückfrage schließen
+    UnsavedForm asking;
+
+    protected override void OnFormClosing(FormClosingEventArgs e)
+    {
+        bool byUser = e.CloseReason == CloseReason.None || e.CloseReason == CloseReason.UserClosing;     // Windows nicht aufhalten
+        if (byUser && !Quiet && DialogResult != DialogResult.OK && DialogResult != DialogResult.Retry)
+        {
+            var choice = AskUnsaved();
+            if (choice == DialogResult.Cancel) e.Cancel = true;
+            else if (choice == DialogResult.Yes) DialogResult = DialogResult.OK;
+        }
+        base.OnFormClosing(e);
+    }
+
+    // Yes = speichern, No = verwerfen oder nichts geändert, Cancel = offen lassen
+    public DialogResult AskUnsaved()
+    {
+        if (asking != null) { asking.Activate(); return DialogResult.Cancel; }
+        StopCapture();
+        Collect();
+        var changes = Changes(Before, S);
+        if (changes.Count == 0) return DialogResult.No;
+        using (asking = new UnsavedForm(changes.ToArray()))
+        {
+            var answer = asking.ShowDialog(this);
+            asking = null;
+            return answer == DialogResult.Yes || answer == DialogResult.No ? answer : DialogResult.Cancel;
+        }
+    }
+
+    // eine Zeile je Unterschied: NAME: alter Wert → neuer Wert
+    internal List<string> Changes(Settings a, Settings b)
+    {
+        var lines = new List<string>();
+        Action<string, string, string> add = (name, old, now) => { if (old != now) lines.Add(Clean(name) + ": " + Clean(old) + " → *" + Clean(now) + "*"); };
+        Func<string, string> t = Lang.T;
+        Func<int, string> percent = v => v + " %";
+        Func<bool, string> on = v => t(v ? "AN" : "AUS");
+        var culture = Local.Culture();
+        Func<int, string> time = v => Local.Time(DateTime.Today.AddMinutes(v), culture);
+        string all = t("WIE ALLE");
+
+        // Helligkeit
+        add(t("METHODE"), t(MethodNames[Math.Max(0, Array.IndexOf(MethodKeys, a.Mode))]), t(MethodNames[Math.Max(0, Array.IndexOf(MethodKeys, b.Mode))]));
+        add(t("NORMAL"), percent(a.NormalLevel), percent(b.NormalLevel));
+        add(t("GEDIMMT"), percent(a.DimLevel), percent(b.DimLevel));
+        foreach (var id in Ids(a.Levels.Keys, b.Levels.Keys))
+        {
+            bool x = a.Levels.ContainsKey(id), y = b.Levels.ContainsKey(id);
+            if (a.Normal(id) != b.Normal(id)) add(ScreenName(id) + ", " + t("NORMAL"), x ? percent(a.Normal(id)) : all, y ? percent(b.Normal(id)) : all);
+            if (a.Dim(id) != b.Dim(id)) add(ScreenName(id) + ", " + t("GEDIMMT"), x ? percent(a.Dim(id)) : all, y ? percent(b.Dim(id)) : all);
+        }
+        add(t("AUFHELLEN"), percent(a.Boost), percent(b.Boost));
+
+        // Automatisch
+        var rest = new List<Entry>(b.Entries);
+        foreach (var e in a.Entries)
+        {
+            var same = rest.Find(o => o.Text == e.Text);
+            if (same != null) rest.Remove(same);
+            add(t("EINTRAG") + " " + e.Text, on(e.On), same == null ? t("GELÖSCHT") : on(same.On));
+        }
+        foreach (var e in rest) add(t("EINTRAG") + " " + e.Text, t("NICHT DA"), t("NEU"));
+        add(t("> DIMMEN, WENN NICHTS PASSIERT").Substring(2), Idle(a), Idle(b));
+        add(t("VOLLBILD"), t(a.SkipFullscreen ? "NICHT DIMMEN" : "TROTZDEM"), t(b.SkipFullscreen ? "NICHT DIMMEN" : "TROTZDEM"));
+        add(t("SANFT"), on(a.Fade), on(b.Fade));
+
+        // Farben
+        add(t("FARBEN"), on(a.ColorsOn), on(b.ColorsOn));
+        string[] names = { "SÄTTIGUNG", "KONTRAST", "GAMMA (MITTLERE TÖNE)", "FARBTEMPERATUR" };
+        for (int i = 0; i < 4; i++)
+        {
+            Func<int, string> show = i == 3 ? (Func<int, string>)Temperature : percent;
+            add(t(names[i]), show(a.ColorsOf(null)[i]), show(b.ColorsOf(null)[i]));
+        }
+        foreach (var id in Ids(a.ScreenColors.Keys, b.ScreenColors.Keys))
+            for (int i = 0; i < 4; i++)
+            {
+                Func<int, string> show = i == 3 ? (Func<int, string>)Temperature : percent;
+                int x = a.ColorsOf(id)[i], y = b.ColorsOf(id)[i];
+                if (x != y) add(ScreenName(id) + ", " + t(names[i]), a.ScreenColors.ContainsKey(id) ? show(x) : all, b.ScreenColors.ContainsKey(id) ? show(y) : all);
+            }
+
+        // Uhrzeit
+        add(t("NACHTMODUS"), on(a.Night), on(b.Night));
+        add(t("NACHTMODUS") + ", " + t("VON"), time(a.NightFrom), time(b.NightFrom));
+        add(t("NACHTMODUS") + ", " + t("BIS"), time(a.NightTo), time(b.NightTo));
+        add(t("NACHTMODUS") + ", " + t("WÄRME"), percent(a.NightWarm), percent(b.NightWarm));
+        add(t("ABENDS DUNKLER"), on(a.Evening), on(b.Evening));
+        add(t("ABENDS DUNKLER") + ", " + t("VON"), time(a.EveningFrom), time(b.EveningFrom));
+        add(t("ABENDS DUNKLER") + ", " + t("BIS"), time(a.EveningTo), time(b.EveningTo));
+        add(t("ABENDS DUNKLER") + ", " + t("HELLIGKEIT (VON NORMAL)"), percent(a.EveningLevel), percent(b.EveningLevel));
+
+        // Auflösung
+        foreach (var id in Ids(a.Modes.Keys, b.Modes.Keys)) add(ScreenName(id) + ", " + t("AUFLÖSUNG"), ModePair(a, id), ModePair(b, id));
+        add(t("NEUE AUFLÖSUNG BESTÄTIGEN"), on(a.ConfirmModes), on(b.ConfirmModes));
+        var left = new List<Preset>(b.Presets);
+        var gone = new List<Preset>();
+        foreach (var p in a.Presets)        // erst die unveränderten, dann nach dem Namen
+        {
+            int i = left.FindIndex(o => o.Line == p.Line);
+            if (i >= 0) left.RemoveAt(i); else gone.Add(p);
+        }
+        foreach (var p in gone)
+        {
+            string name = t("PRESET") + " " + p.Name;
+            int i = left.FindIndex(o => o.Name == p.Name);
+            if (i < 0) { add(name, p.Mode.Label, t("GELÖSCHT")); continue; }
+            add(name, p.Mode.Label, left[i].Mode.Same(p.Mode) ? t("NOTIZ GEÄNDERT") : left[i].Mode.Label);
+            left.RemoveAt(i);
+        }
+        foreach (var p in left) add(t("PRESET") + " " + p.Name, t("NICHT DA"), p.Mode.Label);
+
+        // System
+        add("SPRACHE / LANGUAGE", Lang.Names[Math.Max(0, Array.IndexOf(Lang.Codes, a.Language))], Lang.Names[Math.Max(0, Array.IndexOf(Lang.Codes, b.Language))]);
+        add(t("MIT WINDOWS STARTEN"), on(a.Autostart), on(b.Autostart));
+        add(t("ENERGIESPARMODUS ÜBERSCHREIBEN"), on(a.IgnoreSaver), on(b.IgnoreSaver));
+        add(t("NACH UPDATES SUCHEN"), on(a.UpdateCheck), on(b.UpdateCheck));
+        add(t("ANIMATIONEN"), t(MotionNames[a.Motion]), t(MotionNames[b.Motion]));
+        add(t("STARTANIMATION"), t(IntroNames[a.IntroAlways ? 1 : 0]), t(IntroNames[b.IntroAlways ? 1 : 0]));
+        string[] keys = { "DIMMEN AN / AUS", "HELLER", "DUNKLER", "AUFLÖSUNG", "FARBEN", "PAUSE", "BILDSCHIRM SCHWARZ" };
+        for (int i = 0; i < keys.Length; i++)
+            add(t("TASTE") + " " + t(keys[i]), HotkeyWindow.Describe(a.Keys[i]).ToUpperInvariant(), HotkeyWindow.Describe(b.Keys[i]).ToUpperInvariant());
+        add(t("PAUSE (STD:MIN)"), PauseTime.Write(a.PauseMinutes), PauseTime.Write(b.PauseMinutes));
+        add(t("NAME DES SYMBOLS"), a.TrayName, b.TrayName);
+        AddIcon(lines, "SYMBOL NORMAL", a.IconNormal, b.IconNormal);
+        AddIcon(lines, "SYMBOL GEDIMMT", a.IconDim, b.IconDim);
+        return lines;
+    }
+
+    // zwei Bilder können in verschiedenen Ordnern gleich heißen
+    static void AddIcon(List<string> lines, string label, string old, string now)
+    {
+        if (old == now) return;
+        Func<string, string> name = path => path.Length == 0 ? Lang.T("STANDARD") : path.Substring(path.LastIndexOf('\\') + 1);
+        lines.Add(Lang.T(label) + ": " + Clean(name(old)) + " → *" + Clean(name(now)) + "*");
+    }
+
+    static string Idle(Settings s) { return Lang.T(IdleNames[Math.Max(0, Array.IndexOf(IdleMinutes, s.IdleMinutes))]); }
+
+    static string ModePair(Settings s, string id)
+    {
+        ScreenMode[] pair;
+        return s.Modes.TryGetValue(id, out pair) ? pair[0].Label + " / " + pair[1].Label : Lang.T("AUS");
+    }
+
+    static List<string> Ids(IEnumerable<string> a, IEnumerable<string> b)
+    {
+        var ids = new List<string>(a);
+        foreach (var id in b) if (!ids.Contains(id)) ids.Add(id);
+        return ids;
+    }
+
+    string ScreenName(string id)
+    {
+        foreach (var s in screens) if (s.Key == id) return s.Value;
+        if (modeScreens != null) foreach (var c in modeScreens) if (c.Id == id) return c.Name;
+        return Lang.T("BILDSCHIRM");
+    }
+
+    // Eigene Texte dürfen die Darstellung nicht durcheinanderbringen (* hebt hervor, {B} und {U} sind Platzhalter)
+    static string Clean(string text)
+    {
+        text = text.Replace("*", "").Replace("{", "(").Replace("}", ")").Trim();
+        return text.Length > 56 ? text.Substring(0, 55) + "…" : text;
+    }
+
     // ---------- Übernehmen (Helligkeit, Farben und Tasten stehen schon in S)
     void Collect()
     {
@@ -9158,6 +9499,7 @@ class SettingsForm : TermForm
         S.Language = Lang.Codes[language.Value];
         S.IgnoreSaver = ignoreSaver.Value == 1;
         S.UpdateCheck = updates.Value == 1;
+        S.IntroAlways = intro.Value == 1;
         string name = nameField.Box.Text.Trim();
         S.TrayName = name.Length > 0 ? name : "ScreenMoon";
     }
@@ -9621,7 +9963,7 @@ class TermMenu : ContextMenuStrip
     // Texte in Großbuchstaben der gewählten Sprache (Türkisch macht aus i ein İ)
     public void Style()
     {
-        var upper = new System.Globalization.CultureInfo(Lang.Codes[Lang.Index]).TextInfo;
+        var upper = Lang.Culture.TextInfo;
         foreach (ToolStripItem i in Items)
         {
             if (i is ToolStripSeparator) continue;
@@ -9720,13 +10062,14 @@ class DimmerContext : ApplicationContext
         settings = Settings.Load();
         Lang.Set(settings.Language);
         Theme.Motion = settings.Motion;
+        Theme.IntroAlways = settings.IntroAlways;
 
         var menu = new TermMenu();
         var open = new ToolStripMenuItem("", null, delegate { OpenSettings(); });
         menu.Items.Add(open);
         var updates = menu.Items.Add("", null, delegate { if (update != null) ShowUpdate(); else CheckUpdates(true); });
         menu.Items.Add(new ToolStripSeparator());
-        var quit = menu.Items.Add("", null, delegate { Quit(); });
+        var quit = menu.Items.Add("", null, delegate { QuitByMenu(); });
         Action texts = delegate
         {
             open.Text = Lang.T("Einstellungen …");
@@ -9908,6 +10251,7 @@ class DimmerContext : ApplicationContext
         }
         mode = newMode;
         Theme.Motion = settings.Motion;
+        Theme.IntroAlways = settings.IntroAlways;
 
         normalIcon = Icons.ToIcon(Icons.Normal(settings, Icons.TrayColor()));
         dimIcon = Icons.ToIcon(Icons.Dimmed(settings, Icons.TrayColor()));
@@ -9940,6 +10284,7 @@ class DimmerContext : ApplicationContext
         hotkey.UnregisterAll();   // damit man im Fenster jede Kombination drücken kann
         var draft = settings;
         Point? place = null;
+        Settings opened = null;
         DialogResult result;
         do      // Retry = Sprache gewechselt
         {
@@ -9947,6 +10292,7 @@ class DimmerContext : ApplicationContext
             {
                 if (place.HasValue) settingsForm.ContinueAt(place.Value);
                 else settingsForm.WithIntro = true;
+                if (opened == null) opened = settingsForm.Before; else settingsForm.Before = opened;
                 settingsForm.DimToggle = ToggleInSettings;
                 settingsForm.Pause = PauseInSettings;
                 settingsForm.GoBlack = ToggleBlack;
@@ -9958,7 +10304,8 @@ class DimmerContext : ApplicationContext
                 draft = settingsForm.S;
                 Lang.Set(draft.Language);
             }
-        } while (result == DialogResult.Retry);
+        } while (result == DialogResult.Retry && !quitting);
+        if (quitting) return;       // Quit hat schon alles zurückgestellt
         if (result == DialogResult.OK)
         {
             settings = draft;
@@ -10200,6 +10547,7 @@ class DimmerContext : ApplicationContext
             Balloon(Lang.T("Diese Auflösung lässt sich gerade nicht einstellen. Bitte in den Einstellungen unter AUFLÖSUNG prüfen."), ToolTipIcon.Warning, false);
             return;
         }
+        if (!settings.ConfirmModes) return;      // sofort und ohne Fenster, damit ein Spiel den Fokus behält
         foreach (var s in steps) settings.Prove(s.Id, s.From);         // die war gerade noch zu sehen
         var asked = steps.FindAll(s => !settings.Proven(s.Id, s.To));
         if (asked.Count == 0) { settings.Save(); return; }
@@ -10309,8 +10657,25 @@ class DimmerContext : ApplicationContext
         Hardware.Flush(4000);
     }
 
+    bool quitting;
+
+    // Beenden im Infobereich: erst nach ungespeicherten Einstellungen fragen
+    void QuitByMenu()
+    {
+        if (settingsForm != null)
+        {
+            var choice = settingsForm.AskUnsaved();
+            if (choice == DialogResult.Cancel || settingsForm == null) return;
+            if (choice == DialogResult.Yes) { settings = settingsForm.S; settings.Save(); Autostart.Set(settings.Autostart); }
+        }
+        Quit();
+    }
+
     void Quit()
     {
+        if (quitting) return;
+        quitting = true;
+        if (settingsForm != null) settingsForm.Quiet = true;
         timer.Stop();
         screenTimer.Stop();
         updateTimer.Stop();
