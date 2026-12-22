@@ -4798,7 +4798,7 @@ class SettingsForm : TermForm
     const int SystemPage = 4, AboutPage = 5;
 
     // Kleiner Bildschirm (z. B. 1366 x 768 mit 125 %): Kopf mit Mond und Farbtest weglassen, damit alles draufpasst
-    internal static bool ForceCompact;      // für Tests
+    internal static bool ForceCompact = false;      // für Tests (ohne "= false" warnt der Compiler, und Add-Type bricht ab)
     void FitScreen()
     {
         if (!ForceCompact && Height <= Screen.FromPoint(Cursor.Position).WorkingArea.Height) return;
