@@ -8,6 +8,8 @@ ScreenMoon is a small Windows tray program that lowers your screen brightness wh
 
 - Automatic dimming for listed windows and websites (addresses are read from the browser's address bar)
 - Global hotkeys to toggle dimming, brighten and darken
+- Pause automatic dimming for as long as you like (AltGr + F6)
+- Black screen (AltGr + F5): all screens go completely black while the PC keeps working. The same key, Esc or a click brings everything back
 - Switch between two screen resolutions with a hotkey, set for each monitor (goes back by itself if you do not confirm a new one)
 - Resolution presets for 13 games such as Valorant, Counter-Strike 2 and Fortnite: what the pros play, how to set it up and which resolutions your screen offers
 - Your own presets, shared with others as a short code or uploaded to the community list

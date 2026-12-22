@@ -106,6 +106,16 @@ $h=Start-Process powershell.exe -ArgumentList ('-NoProfile -NonInteractive -Exec
 $c=T 'Community';if($Liste){$c.GetField('Address',$f).SetValue($null,$Liste)}
 [void]$c.GetMethod('Refresh',$f).Invoke($null,@());$q=[Diagnostics.Stopwatch]::StartNew();do{Start-Sleep -Milliseconds 50}while($c.GetField('loading',$f).GetValue($null) -and $q.Elapsed.TotalSeconds -lt 20)
 "Community: $($c.GetProperty('Items',$f).GetValue($null,$null).Count) Presets, gespeichert: $(Test-Path "$tmp\ScreenMoon.presets"), $([math]::Round($q.Elapsed.TotalMilliseconds)) ms"
+# Bildschirm schwarz: hier nur lesen und zeichnen, nichts wird schwarz oder verstellt
+foreach($d in (T 'Hardware').GetMethod('DetectReal',$f).Invoke($null,@())){$dt=$d.GetType();$dials=$dt.GetField('Dials',$f).GetValue($d)
+  "Hintergrundlicht: DDC-Regler $($dials.Count), Werte: $(($dials|%{$_.GetType().GetField('Get',$f).GetValue($_).Invoke()}) -join ' '), eingebaut: $($dt.GetField('Internal',$f).GetValue($d))"}
+"Laptop-Helligkeit: $((T 'Brightness').GetMethod('Get',$f).Invoke($null,@()))"
+$aw=(T 'BlackScreen').GetField('KeepAwake',$f).GetValue($null);$aw.Invoke($true);$aw.Invoke($false);'Wachhalten: ein und aus ok'
+$hk=[Activator]::CreateInstance((T 'HotkeyWindow'));$keys=[Activator]::CreateInstance((T 'Settings')).Keys
+foreach($i in 5,6){"Taste $((T 'HotkeyWindow').GetMethod('Describe',$f).Invoke($null,@($keys[$i]))) frei: $($hk.Register($i,$keys[$i]))"};$hk.UnregisterAll()
+$bf=[Activator]::CreateInstance((T 'BlackForm'),[object[]]@([Drawing.Rectangle]::new(100,100,600,160)))
+(T 'BlackForm').GetField('Hint',$f).SetValue($bf,[string[]]@('DER PC ARBEITET WEITER.','ZURÜCK: ALTGR + F5, ESC ODER KLICK'))
+$bi=New-Object Drawing.Bitmap 600,160;$bf.DrawToBitmap($bi,[Drawing.Rectangle]::new(0,0,600,160));$bi.Save("$PSScriptRoot\bilder\schwarz.png");$bi.Dispose();$bf.Dispose()
 foreach($l in 'de','en','fr','es','tr','pl'){
   [void](T 'Lang').GetMethod('Set',$f).Invoke($null,@($l))
   $form=[Activator]::CreateInstance((T 'SettingsForm'),[object[]]@([Activator]::CreateInstance((T 'Settings')),$null));$form.Show()
@@ -125,7 +135,7 @@ foreach($l in 'de','en','fr','es','tr','pl'){
     if($n -eq 'presets'){(T 'PresetForm').GetField('search',$f).GetValue($w).Box.Text='valorant';[Windows.Forms.Application]::DoEvents();(Shot $w "valorant-$l").Dispose()}
     $w.Close();$w.Dispose()}
   $menu=[Activator]::CreateInstance((T 'TermMenu'))
-  foreach($x in 'Einstellungen …','Dimmen umschalten','1 Stunde nicht von selbst dimmen','Nach Updates suchen','-','Beenden'){if($x -eq '-'){[void]$menu.Items.Add((New-Object Windows.Forms.ToolStripSeparator))}else{[void]$menu.Items.Add((T 'Lang').GetMethod('T',[type[]]@([string])).Invoke($null,@($x)))}}
+  foreach($x in 'Einstellungen …','Nach Updates suchen','-','Beenden'){if($x -eq '-'){[void]$menu.Items.Add((New-Object Windows.Forms.ToolStripSeparator))}else{[void]$menu.Items.Add((T 'Lang').GetMethod('T',[type[]]@([string])).Invoke($null,@($x)))}}
   (T 'TermMenu').GetMethod('Style',$f).Invoke($menu,@());$menu.Show(200,200);$menu.Items[1].Select();[Windows.Forms.Application]::DoEvents();(Shot $menu "infobereich-$l").Dispose();$menu.Close();$menu.Dispose()
   $keep=(T 'KeepForm').GetConstructors($f)[0].Invoke(@([string[]]@('TESTBILD: 1280 X 960, 144 HZ'),[Windows.Forms.Screen]::PrimaryScreen.WorkingArea,[Drawing.SystemIcons]::Application,[Action[bool]]{param($b)}))
   $keep.Show();for($k=0;$k -lt 5;$k++){Start-Sleep -Milliseconds 20;[Windows.Forms.Application]::DoEvents()}

@@ -1865,24 +1865,108 @@ DÉMARRER AVEC WINDOWS
 INICIAR CON WINDOWS
 WINDOWS İLE BAŞLAT
 URUCHAMIAJ Z WINDOWS
-TASTE: DIMMEN AN / AUS
-KEY: DIMMING ON / OFF
-TOUCHE : ASSOMBRIR OUI / NON
-TECLA: ATENUAR SÍ / NO
-TUŞ: KISMA AÇIK / KAPALI
-KLAWISZ: PRZYCIEMNIANIE WŁ. / WYŁ.
-TASTE: HELLER
-KEY: BRIGHTER
-TOUCHE : PLUS CLAIR
-TECLA: MÁS BRILLO
-TUŞ: DAHA PARLAK
-KLAWISZ: JAŚNIEJ
-TASTE: DUNKLER
-KEY: DARKER
-TOUCHE : PLUS SOMBRE
-TECLA: MENOS BRILLO
-TUŞ: DAHA KARANLIK
-KLAWISZ: CIEMNIEJ
+DIMMEN AN / AUS
+DIMMING ON / OFF
+ASSOMBRIR OUI / NON
+ATENUAR SÍ / NO
+KISMA AÇIK / KAPALI
+PRZYCIEMNIANIE WŁ. / WYŁ.
+TASTEN: HELLER / DUNKLER
+KEYS: BRIGHTER / DARKER
+TOUCHES : PLUS CLAIR / SOMBRE
+TECLAS: MÁS / MENOS BRILLO
+TUŞLAR: DAHA PARLAK / KARANLIK
+KLAWISZE: JAŚNIEJ / CIEMNIEJ
+PAUSE (STD:MIN)
+PAUSE (HRS:MIN)
+PAUSE (H:MIN)
+PAUSA (H:MIN)
+MOLA (SAAT:DK)
+PAUZA (GODZ:MIN)
+BILDSCHIRM SCHWARZ
+BLACK SCREEN
+ÉCRAN NOIR
+PANTALLA NEGRA
+SİYAH EKRAN
+CZARNY EKRAN
+DIMMEN EINSCHALTEN
+TURN DIMMING ON
+ASSOMBRIR
+ATENUAR
+KISMAYI AÇ
+PRZYCIEMNIJ
+DIMMEN AUSSCHALTEN
+TURN DIMMING OFF
+RÉTABLIR
+RESTAURAR
+KISMAYI KAPAT
+PRZYWRÓĆ JASNOŚĆ
+PAUSE STARTEN
+START PAUSE
+DÉMARRER LA PAUSE
+INICIAR PAUSA
+MOLAYI BAŞLAT
+ZACZNIJ PAUZĘ
+BEENDEN (BIS {0})
+END (UNTIL {0})
+ARRÊTER (FIN {0})
+TERMINAR ({0})
+BİTİR (BİTİŞ {0})
+ZAKOŃCZ (DO {0})
+JETZT SCHWARZ
+GO BLACK NOW
+PASSER AU NOIR
+PONER EN NEGRO
+ŞİMDİ KARART
+WŁĄCZ CZARNY EKRAN
+IN DER PAUSE DIMMT SCREENMOON NICHT VON SELBST.
+DURING THE PAUSE, SCREENMOON DOES NOT DIM BY ITSELF.
+PENDANT LA PAUSE, SCREENMOON N'ASSOMBRIT PAS TOUT SEUL.
+DURANTE LA PAUSA, SCREENMOON NO ATENÚA POR SÍ SOLO.
+MOLA SIRASINDA SCREENMOON KENDİLİĞİNDEN KISMAZ.
+W CZASIE PAUZY SCREENMOON NIE PRZYCIEMNIA SAM.
+EIGENE DAUER, Z. B. 3:00. ENTER STARTET DIE PAUSE NEU MIT DIESER DAUER.
+YOUR OWN LENGTH, E.G. 3:00. ENTER RESTARTS THE PAUSE WITH IT.
+DURÉE AU CHOIX, P. EX. 3:00. ENTRÉE RELANCE LA PAUSE AVEC CETTE DURÉE.
+DURACIÓN PROPIA, P. EJ. 3:00. ENTER REINICIA LA PAUSA CON ELLA.
+KENDİ SÜREN, ÖRN. 3:00. ENTER MOLAYI BU SÜREYLE YENİDEN BAŞLATIR.
+WŁASNY CZAS, NP. 3:00. ENTER ZACZYNA PAUZĘ OD NOWA Z TYM CZASEM.
+ALLES SCHWARZ, DER PC ARBEITET WEITER. ZURÜCK MIT TASTE, ESC ODER KLICK.
+ALL BLACK, THE PC KEEPS WORKING. BACK WITH THE KEY, ESC OR A CLICK.
+TOUT NOIR, LE PC CONTINUE. RETOUR AVEC LA TOUCHE, ÉCHAP OU UN CLIC.
+TODO NEGRO, EL PC SIGUE. VUELVE CON LA TECLA, ESC O UN CLIC.
+HER ŞEY SİYAH, PC ÇALIŞMAYA DEVAM EDER. DÖNÜŞ: TUŞ, ESC VEYA TIKLAMA.
+WSZYSTKO CZARNE, PC PRACUJE DALEJ. POWRÓT: KLAWISZ, ESC LUB KLIKNIĘCIE.
+DER PC ARBEITET WEITER.
+THE PC KEEPS WORKING.
+LE PC CONTINUE DE TRAVAILLER.
+EL PC SIGUE TRABAJANDO.
+PC ÇALIŞMAYA DEVAM EDİYOR.
+PC PRACUJE DALEJ.
+ZURÜCK: {0}, ESC ODER KLICK
+BACK: {0}, ESC OR CLICK
+RETOUR : {0}, ÉCHAP OU CLIC
+VOLVER: {0}, ESC O CLIC
+DÖNÜŞ: {0}, ESC VEYA TIKLAMA
+POWRÓT: {0}, ESC LUB KLIKNIĘCIE
+ZURÜCK: ESC ODER KLICK
+BACK: ESC OR CLICK
+RETOUR : ÉCHAP OU CLIC
+VOLVER: ESC O CLIC
+DÖNÜŞ: ESC VEYA TIKLAMA
+POWRÓT: ESC LUB KLIKNIĘCIE
+PAUSE
+PAUSE
+PAUSE
+PAUSA
+MOLA
+PAUZA
+BIS {0}
+UNTIL {0}
+JUSQU'À {0}
+HASTA {0}
+BİTİŞ {0}
+DO {0}
 NAME DES SYMBOLS
 ICON NAME
 NOM DE L'ICÔNE
@@ -1961,18 +2045,6 @@ Assombrir / rétablir
 Atenuar / restaurar
 Kısmayı aç / kapat
 Przełącz przyciemnianie
-Pause beenden (läuft bis {0})
-End pause (until {0})
-Terminer la pause (jusqu'à {0})
-Terminar la pausa (hasta las {0})
-Molayı bitir (bitiş {0})
-Zakończ pauzę (trwa do {0})
-1 Stunde nicht von selbst dimmen
-No automatic dimming for 1 hour
-Ne pas assombrir automatiquement pendant 1 heure
-No atenuar automáticamente durante 1 hora
-1 saat boyunca otomatik kısma
-Nie przyciemniaj automatycznie przez 1 godzinę
 Beenden
 Quit
 Quitter
@@ -3157,7 +3229,7 @@ class Settings
     public int Boost = 0;               // Aufhellen, wenn nicht gedimmt, %
     public int IntervalMs = 400;
     // Dimmen an/aus = AltGr+F8, heller = AltGr+F9, dunkler = AltGr+F7, Auflösung = AltGr+F10, Farben = AltGr+F11
-    public Hotkey[] Keys = { new Hotkey(3, 0x77), new Hotkey(3, 0x78), new Hotkey(3, 0x76), new Hotkey(3, 0x79), new Hotkey(3, 0x7A) };
+    public Hotkey[] Keys = { new Hotkey(3, 0x77), new Hotkey(3, 0x78), new Hotkey(3, 0x76), new Hotkey(3, 0x79), new Hotkey(3, 0x7A), new Hotkey(3, 0x75), new Hotkey(3, 0x74) };
     public bool Autostart = true;
     public string Language = "de";
     public bool IgnoreSaver = false;    // auch im Energiesparmodus von selbst dimmen
@@ -3193,6 +3265,8 @@ class Settings
         return id != null && ScreenColors.TryGetValue(id, out v) ? v : new[] { Saturation, Contrast, Mid, Temp };
     }
 
+    public int PauseMinutes = 60;       // so lange dimmt ScreenMoon in der Pause nicht von selbst
+    public bool BlackKnown;             // weiß der Nutzer schon, wie man aus "Bildschirm schwarz" herauskommt?
     public bool ColorsOn = true;        // per Taste abschaltbar, die Werte bleiben gespeichert
     public bool HasColors
     {
@@ -3254,7 +3328,7 @@ class Settings
             return s;
         }
 
-        bool sawEntries = false;
+        bool sawEntries = false, pauseKey = false, blackKey = false;
         foreach (var raw in File.ReadAllLines(FilePath, Encoding.UTF8))
         {
             var line = raw.Trim();
@@ -3284,6 +3358,10 @@ class Settings
                 case "tastedunkler": ReadKey(val, ref s.Keys[2]); break;
                 case "tasteaufloesung": ReadKey(val, ref s.Keys[3]); break;
                 case "tastefarben": ReadKey(val, ref s.Keys[4]); break;
+                case "tastepause": ReadKey(val, ref s.Keys[5]); pauseKey = true; break;
+                case "tasteschwarz": ReadKey(val, ref s.Keys[6]); blackKey = true; break;
+                case "pausenminuten": if (int.TryParse(val, out n)) s.PauseMinutes = Clamp(n, 1, PauseTime.Max); break;
+                case "schwarzbekannt": s.BlackKnown = val == "1"; break;
                 case "farbenan": s.ColorsOn = val == "1"; break;
                 case "animationen": if (int.TryParse(val, out n)) s.Motion = Clamp(n, 0, 2); break;
                 case "aufloesung":
@@ -3331,6 +3409,9 @@ class Settings
                     break;
             }
         }
+        // neue Tasten nicht auf eine Kombination legen, die schon jemand für etwas anderes gewählt hat
+        if (!pauseKey) s.FreeKey(5);
+        if (!blackKey) s.FreeKey(6);
         if (s.TrayName.Length == 0 || s.TrayName == "Dimmer") s.TrayName = "ScreenMoon";      // so hieß das Programm früher
         return s;
     }
@@ -3353,6 +3434,10 @@ class Settings
         sb.Append("TasteDunkler=" + Keys[2].Mods + "," + Keys[2].Key + "\r\n");
         sb.Append("TasteAufloesung=" + Keys[3].Mods + "," + Keys[3].Key + "\r\n");
         sb.Append("TasteFarben=" + Keys[4].Mods + "," + Keys[4].Key + "\r\n");
+        sb.Append("TastePause=" + Keys[5].Mods + "," + Keys[5].Key + "\r\n");
+        sb.Append("TasteSchwarz=" + Keys[6].Mods + "," + Keys[6].Key + "\r\n");
+        sb.Append("PausenMinuten=" + PauseMinutes + "\r\n");
+        sb.Append("SchwarzBekannt=" + (BlackKnown ? 1 : 0) + "\r\n");
         sb.Append("FarbenAn=" + (ColorsOn ? 1 : 0) + "\r\n");
         sb.Append("Animationen=" + Motion + "\r\n");
         foreach (var l in Modes) sb.Append("Aufloesung=" + l.Key + "|" + l.Value[0].Key + "|" + l.Value[1].Key + "\r\n");
@@ -3379,6 +3464,12 @@ class Settings
         try { File.WriteAllText(FilePath, sb.ToString(), new UTF8Encoding(true)); } catch { }
     }
 
+    void FreeKey(int slot)
+    {
+        for (int i = 0; i < Keys.Length; i++)
+            if (i != slot && Keys[i].Key == Keys[slot].Key && Keys[i].Mods == Keys[slot].Mods) { Keys[slot] = new Hotkey(0, 0); return; }
+    }
+
     static void ReadKey(string val, ref Hotkey key)
     {
         var parts = val.Split(',');
@@ -3399,6 +3490,24 @@ class Settings
     }
 
     static int Clamp(int v, int lo, int hi) { return v < lo ? lo : (v > hi ? hi : v); }
+}
+
+// Dauer der Pause als Text: 1:30. Lesen geht auch 3 (Stunden) und 90 (über 24 = Minuten)
+static class PauseTime
+{
+    public const int Max = 24 * 60;
+    public static string Write(int minutes) { return minutes / 60 + ":" + (minutes % 60).ToString("00"); }
+
+    // 0 = nicht lesbar
+    public static int Read(string text)
+    {
+        var m = System.Text.RegularExpressions.Regex.Match(text.Trim(), @"^([0-9]{1,4})(?:[:.,]([0-9]{2}))?$");
+        if (!m.Success) return 0;
+        int a = int.Parse(m.Groups[1].Value), b = m.Groups[2].Success ? int.Parse(m.Groups[2].Value) : 0;
+        if (b > 59) return 0;
+        int minutes = !m.Groups[2].Success && a > 24 ? a : a * 60 + b;
+        return minutes >= 1 && minutes <= Max ? minutes : 0;
+    }
 }
 
 // ================================================================ Windows-Helfer
@@ -3935,7 +4044,15 @@ static class Hardware
         public bool Off, OffLaptop;   // im Geräte-Manager deaktiviert, und ist es der eingebaute?
         public int Internal;          // davon Laptop-Bildschirme
         public readonly List<Func<int, bool>> Setters = new List<Func<int, bool>>();   // je DDC/CI-Monitor
+        public readonly List<Dial> Dials = new List<Dial>();      // dieselben Monitore mit ihrem eigenen Wert
         public bool Covered { get { return Setters.Count + Internal >= Physical; } }
+    }
+
+    // Helligkeitsregler eines Monitors in seiner eigenen Einheit, damit er genau zurückgestellt werden kann
+    internal class Dial
+    {
+        public Func<int?> Get;
+        public Func<int, bool> Set;
     }
 
     class Request
@@ -4000,6 +4117,7 @@ static class Hardware
     static Thread worker;
     static Request pending;
     static bool rescan = true;
+    static volatile bool wantDark, isDark;      // Hintergrundlicht für "Bildschirm schwarz" ganz unten?
     static volatile string[] status = new string[0];
     static volatile KeyValuePair<string, string>[] screens = new KeyValuePair<string, string>[0];
 
@@ -4025,15 +4143,80 @@ static class Hardware
             r.Fade = fade;
             r.Uncovered = uncovered;
             pending = r;
-            idle.Reset();
-            if (worker == null)
-            {
-                worker = new Thread(Work);
-                worker.IsBackground = true;
-                worker.Start();
-            }
+            Start();
         }
         wake.Set();
+    }
+
+    // nur unter lock (gate)
+    static void Start()
+    {
+        idle.Reset();
+        if (worker != null) return;
+        worker = new Thread(Work);
+        worker.IsBackground = true;
+        worker.Start();
+    }
+
+    // ---------- Bildschirm schwarz: Hintergrundlicht auf das Minimum und genau auf die alten Werte zurück.
+    // Die alten Werte stehen vorher in einer Datei, damit sie auch nach einem Absturz wiederkommen.
+    static string DarkPath { get { return Path.Combine(Program.BaseDir, "ScreenMoon.schwarz"); } }
+
+    public static void Dark(bool on)
+    {
+        lock (gate)
+        {
+            if (wantDark == on && isDark == on) return;
+            wantDark = on;
+            Start();
+        }
+        wake.Set();
+    }
+
+    // Beim Programmstart: Ist die Datei noch da, wurde ScreenMoon im schwarzen Zustand beendet
+    public static void RecoverDark()
+    {
+        if (!File.Exists(DarkPath)) return;
+        isDark = true;
+        Dark(false);
+    }
+
+    static void GoDark(List<Display> displays)
+    {
+        var lines = new List<string>();
+        var todo = new List<Action>();
+        bool laptop = false;
+        foreach (var d in displays)
+        {
+            if (d.Internal > 0) laptop = true;
+            for (int i = 0; i < d.Dials.Count; i++)
+            {
+                var dial = d.Dials[i];
+                int? now = dial.Get();
+                if (!now.HasValue) continue;        // ohne alten Wert lieber nicht verstellen
+                lines.Add(d.Id + "|" + i + "|" + now.Value);
+                todo.Add(() => dial.Set(0));
+            }
+        }
+        int? level = laptop ? GetLaptop() : null;
+        if (level.HasValue) { lines.Add("LAPTOP|0|" + level.Value); todo.Add(() => SetLaptop(0)); }
+        if (lines.Count == 0) return;
+        File.WriteAllLines(DarkPath, lines.ToArray(), Encoding.UTF8);       // klappt das nicht, bleibt das Licht an
+        foreach (var set in todo) if (wantDark) set();
+    }
+
+    static void GoBright(List<Display> displays)
+    {
+        if (!File.Exists(DarkPath)) return;
+        foreach (var line in File.ReadAllLines(DarkPath, Encoding.UTF8))
+        {
+            var p = line.Split('|');
+            int i, value;
+            if (p.Length != 3 || !int.TryParse(p[1], out i) || !int.TryParse(p[2], out value) || i < 0 || value < 0) continue;
+            if (p[0] == "LAPTOP") { SetLaptop(Math.Min(100, value)); continue; }
+            foreach (var d in displays) if (d.Id == p[0] && i < d.Dials.Count) d.Dials[i].Set(value);
+        }
+        File.Delete(DarkPath);
     }
 
     // Wartet, bis alles gesetzt ist (vor dem Beenden)
@@ -4047,15 +4230,21 @@ static class Hardware
             wake.WaitOne();
             Request r;
             bool scan;
-            lock (gate) { r = pending; pending = null; scan = rescan; rescan = false; }
-            if (r != null)
-                try
-                {
-                    if (scan) { displays = Detect(); status = Describe(displays); }
-                    Run(r, displays);
-                }
-                catch (Exception ex) { Debug.WriteLine(ex); }   // der Thread muss weiterlaufen
-            lock (gate) { if (pending == null) idle.Set(); else wake.Set(); }
+            lock (gate)
+            {
+                r = pending; pending = null;
+                scan = rescan && (r != null || wantDark != isDark);
+                if (scan) rescan = false;
+            }
+            try
+            {
+                if (scan) { displays = Detect(); status = Describe(displays); }
+                if (isDark && !wantDark) { isDark = false; GoBright(displays); }
+                if (r != null) Run(r, displays);
+                if (wantDark && !isDark) { isDark = true; GoDark(displays); }
+            }
+            catch (Exception ex) { Debug.WriteLine(ex); }   // der Thread muss weiterlaufen
+            lock (gate) { if (pending == null && wantDark == isDark) idle.Set(); else wake.Set(); }
         }
     }
 
@@ -4148,7 +4337,9 @@ static class Hardware
                 handles.Add(p.Handle);
                 if (d.Internal >= d.Physical) continue;   // reiner Laptop-Bildschirm: WMI reicht
                 var set = DdcSetter(p.Handle);
-                if (set != null) d.Setters.Add(set);
+                if (set == null) continue;
+                d.Setters.Add(set);
+                d.Dials.Add(DdcDial(p.Handle));
             }
         }
         return result;
@@ -4161,6 +4352,18 @@ static class Hardware
         if (!Retry(() => GetVCPFeatureAndVCPFeatureReply(h, Luminance, IntPtr.Zero, out current, out max)) || max == 0) return null;
         uint top = max;
         return level => Retry(() => SetVCPFeature(h, Luminance, (uint)Math.Round(top * level / 100.0)));
+    }
+
+    static Dial DdcDial(IntPtr h)
+    {
+        var dial = new Dial();
+        dial.Get = () =>
+        {
+            uint current = 0, max = 0;
+            return Retry(() => GetVCPFeatureAndVCPFeatureReply(h, Luminance, IntPtr.Zero, out current, out max)) ? (int?)current : null;
+        };
+        dial.Set = value => Retry(() => SetVCPFeature(h, Luminance, (uint)value));
+        return dial;
     }
 
     // DDC/CI ist langsam und verschluckt gern einzelne Befehle
@@ -4491,6 +4694,172 @@ class DimOverlay : Form
     }
 }
 
+// ---------- Bildschirm schwarz: je Bildschirm ein Fenster über allem. Der PC bleibt solange wach.
+class BlackForm : Form
+{
+    public Action<bool> Back;           // true = mit der Maus
+    public Hotkey Key;
+    public string[] Hint;               // steht nur beim ersten Mal kurz da
+    bool escape, mouse;
+
+    public BlackForm(Rectangle area)
+    {
+        FormBorderStyle = FormBorderStyle.None;
+        BackColor = Color.Black;
+        Text = "ScreenMoon";
+        TopMost = true;
+        ShowInTaskbar = false;
+        StartPosition = FormStartPosition.Manual;
+        Bounds = area;
+        SetStyle(ControlStyles.UserPaint | ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer, true);
+    }
+
+    protected override CreateParams CreateParams
+    {
+        get { var cp = base.CreateParams; cp.ExStyle |= 0x80; return cp; }      // TOOLWINDOW: nicht in Alt+Tab
+    }
+
+    // Kein Tastendruck kommt weiter. Zurück geht es erst beim Loslassen, sonst bekäme das Programm dahinter den Rest ab.
+    protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
+    {
+        uint m = ((keyData & Keys.Alt) != 0 ? 1u : 0) | ((keyData & Keys.Control) != 0 ? 2u : 0) | ((keyData & Keys.Shift) != 0 ? 4u : 0);
+        var k = keyData & Keys.KeyCode;
+        if (k == Keys.Escape) escape = true;
+        else if (keyData == (Keys.Alt | Keys.F4) || (Key.Key != 0 && (uint)k == Key.Key && m == Key.Mods)) Back(false);
+        return true;
+    }
+    protected override void OnKeyUp(KeyEventArgs e)
+    {
+        base.OnKeyUp(e);
+        if (escape && e.KeyCode == Keys.Escape) Back(false);
+    }
+    protected override void OnMouseDown(MouseEventArgs e) { base.OnMouseDown(e); mouse = true; }
+    protected override void OnMouseUp(MouseEventArgs e) { base.OnMouseUp(e); if (mouse) Back(true); }
+
+    protected override void OnPaint(PaintEventArgs e)
+    {
+        e.Graphics.Clear(Color.Black);
+        if (Hint == null) return;
+        int h = Theme.Px(26), y = (Height - h * Hint.Length) / 2;
+        foreach (var line in Hint)
+        {
+            Theme.Write(e.Graphics, line, Theme.Body, new Rectangle(0, y, Width, h), Theme.Fg, TextFormatFlags.HorizontalCenter);
+            y += h;
+        }
+    }
+}
+
+class BlackScreen
+{
+    [DllImport("kernel32.dll")] static extern uint SetThreadExecutionState(uint flags);
+    [DllImport("user32.dll")] static extern bool SetForegroundWindow(IntPtr h);
+
+    // austauschbar für Tests
+    internal static Func<IntPtr> Foreground = Win.GetForegroundWindow;
+    internal static Action<IntPtr> Focus = h => SetForegroundWindow(h);
+    internal static Action<bool> KeepAwake = on => SetThreadExecutionState(on ? 0x80000003u : 0x80000000u);     // PC und Bildschirm an lassen
+
+    readonly List<BlackForm> forms = new List<BlackForm>();
+    readonly System.Windows.Forms.Timer guard = new System.Windows.Forms.Timer(), hint = new System.Windows.Forms.Timer(), last = new System.Windows.Forms.Timer();
+    readonly IntPtr before = Foreground();
+    readonly bool light;
+    readonly Hotkey key;
+    readonly Action ended;
+    bool leaving, closed;
+
+    // light = auch das Hintergrundlicht senken
+    public BlackScreen(Hotkey key, bool explain, bool light, Action ended)
+    {
+        this.key = key;
+        this.light = light;
+        this.ended = ended;
+        KeepAwake(true);
+        Cover();
+        if (explain)
+        {
+            forms[0].Hint = new[]
+            {
+                Lang.T("DER PC ARBEITET WEITER."),
+                key.Key == 0 ? Lang.T("ZURÜCK: ESC ODER KLICK") : Lang.T("ZURÜCK: {0}, ESC ODER KLICK", HotkeyWindow.Describe(key).ToUpperInvariant())
+            };
+            forms[0].Invalidate();
+        }
+        else if (light) Hardware.Dark(true);
+        Cursor.Hide();
+
+        hint.Interval = 4000;
+        hint.Tick += delegate
+        {
+            hint.Stop();
+            foreach (var f in forms) { f.Hint = null; f.Invalidate(); }
+            if (light) Hardware.Dark(true);
+        };
+        if (explain) hint.Start();
+        guard.Interval = 300;       // Meldungen und andere Fenster nicht darüber lassen
+        guard.Tick += delegate { Front(); };
+        guard.Start();
+        last.Tick += delegate { Close(); };
+    }
+
+    // auch nach dem An- oder Abstecken eines Monitors
+    public void Cover()
+    {
+        if (leaving) return;
+        var screens = Screen.AllScreens;
+        Array.Sort(screens, (a, b) => b.Primary.CompareTo(a.Primary));
+        for (int i = 0; i < screens.Length; i++)
+        {
+            if (i < forms.Count) { forms[i].Bounds = screens[i].Bounds; continue; }
+            var f = new BlackForm(screens[i].Bounds);
+            f.Key = key;
+            f.Back = Leave;
+            f.FormClosing += (s, e) => { if (!closed) { e.Cancel = true; Leave(false); } };
+            forms.Add(f);
+            f.Show();
+        }
+        while (forms.Count > Math.Max(1, screens.Length))
+        {
+            var f = forms[forms.Count - 1];
+            forms.RemoveAt(forms.Count - 1);
+            f.Dispose();
+        }
+        Front();
+    }
+
+    void Front()
+    {
+        var now = Foreground();
+        bool ours = false;
+        foreach (var f in forms) { f.BringToFront(); if (f.Handle == now) ours = true; }
+        if (!ours) { Focus(forms[0].Handle); forms[0].Activate(); }
+    }
+
+    // Die Fenster bleiben noch einen Moment stehen und fangen einen Doppelklick oder zweiten Tastendruck ab
+    public void Leave(bool mouse)
+    {
+        if (leaving) return;
+        leaving = true;
+        hint.Stop();
+        if (light) Hardware.Dark(false);
+        last.Interval = mouse ? Math.Max(100, SystemInformation.DoubleClickTime) : 200;
+        last.Start();
+    }
+
+    // sofort weg, z. B. beim Beenden oder Sperren
+    public void Close()
+    {
+        if (closed) return;
+        leaving = closed = true;
+        guard.Dispose(); hint.Dispose(); last.Dispose();
+        if (light) Hardware.Dark(false);
+        KeepAwake(false);
+        Cursor.Show();
+        if (before != IntPtr.Zero) Focus(before);
+        foreach (var f in forms) f.Dispose();
+        ended();
+    }
+}
+
 // Bereich und Helligkeit, auf die er abgedunkelt werden soll
 struct Area
 {
@@ -4593,7 +4962,7 @@ class LevelPopup : DimOverlay
     }
 }
 
-// Globale Tastenkürzel, je eins pro Platz (0 = umschalten, 1 = heller, 2 = dunkler, 3 = Auflösung, 4 = Farben)
+// Globale Tastenkürzel, je eins pro Platz (0 = umschalten, 1 = heller, 2 = dunkler, 3 = Auflösung, 4 = Farben, 5 = Pause, 6 = schwarz)
 class HotkeyWindow : NativeWindow
 {
     [DllImport("user32.dll")] static extern bool RegisterHotKey(IntPtr h, int id, uint mod, uint vk);
@@ -7924,7 +8293,15 @@ class SettingsForm : TermForm
 
     // Klick auf das Logo: wie das Tastenkürzel zum Dimmen, liefert den neuen Zustand
     public Func<bool> DimToggle;
-    public bool Dimmed { set { logo.Dimmed = value; } }
+    public bool Dimmed { set { dimNow = logo.Dimmed = value; ShowSwitches(); } }
+
+    // wirken sofort, ohne zu speichern
+    public Func<int, DateTime?> Pause;          // startet mit so vielen Minuten, 0 = beenden, -1 = nur fragen; Ende der Pause oder null
+    public Action GoBlack;
+    bool dimNow;
+    TermButton dimButton, pauseButton;
+    TermField pauseField;
+    readonly System.Windows.Forms.Timer pauseTimer = new System.Windows.Forms.Timer();
 
     TermList list;
     TermValue method, screen, normalLevel, dimLevel, boost, fade, fullscreen, idle;
@@ -8014,7 +8391,7 @@ class SettingsForm : TermForm
     void BuildHeader()
     {
         logo = new TermLogo(12, 34, 184, 182, true);
-        logo.Click += (s, e) => { if (DimToggle != null) { logo.Dimmed = DimToggle(); if (previewed && !logo.Dimmed) PreviewColors(); } };
+        logo.Click += (s, e) => ToggleDim();
         Controls.Add(logo);
         Controls.Add(Theme.MakeLabel("◆", Theme.Green, 214, 80));
         Controls.Add(Theme.MakeLabel("SCREENMOON LÄUFT", Theme.Fg, 232, 80));
@@ -8028,6 +8405,41 @@ class SettingsForm : TermForm
             Controls.Add(Theme.MakeLabel(line.Substring(0, cut) + Lang.T(line.Substring(cut)), Theme.Muted, 214, y));
             y += 18;
         }
+    }
+
+    void ToggleDim()
+    {
+        if (DimToggle == null) return;
+        Dimmed = DimToggle();
+        if (previewed && !dimNow) PreviewColors();
+    }
+
+    void SwitchPause(int minutes)
+    {
+        if (Pause == null) return;
+        Pause(minutes);
+        if (minutes > 0 && dimNow)      // die Pause macht wieder hell
+        {
+            Dimmed = false;
+            if (previewed) PreviewColors();
+        }
+        ShowSwitches();
+    }
+
+    void ShowSwitches()
+    {
+        if (dimButton == null) return;
+        dimButton.Text = Lang.T(dimNow ? "DIMMEN AUSSCHALTEN" : "DIMMEN EINSCHALTEN");
+        var until = Pause == null ? null : Pause(-1);
+        pauseButton.Text = until.HasValue ? Lang.T("BEENDEN (BIS {0})", Local.Time(until.Value, Local.Culture())) : Lang.T("PAUSE STARTEN");
+    }
+
+    // Eingabe übernehmen; Unlesbares wird wieder zum alten Wert
+    void ReadPause()
+    {
+        int minutes = PauseTime.Read(pauseField.Box.Text);
+        if (minutes > 0) S.PauseMinutes = minutes;
+        pauseField.Box.Text = PauseTime.Write(S.PauseMinutes);
     }
 
     Panel NewPage()
@@ -8562,27 +8974,74 @@ class SettingsForm : TermForm
         motion = Choice(p, "ANIMATIONEN", new[] { "VOLL", "BEGRENZT", "KEINE" }, S.Motion, 0, 99, PW);
         motion.ValueChanged += (s, e) => Theme.Motion = S.Motion = motion.Value;       // gilt gleich beim nächsten Reiterwechsel
 
-        string[] labels = { "TASTE: DIMMEN AN / AUS", "TASTE: HELLER", "TASTE: DUNKLER" };
-        for (int i = 0; i < 3; i++)
+        dimButton = Row(p, "DIMMEN AN / AUS", 125, 0, "");
+        dimButton.Click += (s, e) => ToggleDim();
+
+        p.Controls.Add(new TermLeader("TASTEN: HELLER / DUNKLER", 0, 152, 300, 26));
+        KeyButton(p, 1, 152, 308, 198);
+        KeyButton(p, 2, 152, 514, 198);
+
+        pauseButton = Row(p, "PAUSE (STD:MIN)", 179, 5, PauseHint);
+        pauseField = new TermField(PauseTime.Write(S.PauseMinutes), 218, 179, 82, 26);
+        pauseField.Box.MaxLength = 5;
+        pauseField.Box.AccessibleName = Lang.T("PAUSE (STD:MIN)");
+        pauseField.Box.Enter += (s, e) => ShowHint(LengthHint);
+        pauseField.Box.Leave += (s, e) => { ReadPause(); ShowHint(PauseHint); };
+        pauseField.Box.KeyDown += (s, e) =>
         {
-            p.Controls.Add(new TermLeader(labels[i], 0, 125 + i * 27, 460, 26));
-            KeyButton(p, i, 125 + i * 27);
-        }
-        hotHint = Theme.MakeLabel("", Theme.Muted, 0, 206);
+            if (e.KeyCode != Keys.Enter) return;
+            e.SuppressKeyPress = true;
+            ReadPause();
+            SwitchPause(S.PauseMinutes);
+        };
+        p.Controls.Add(pauseField);
+        pauseField.BringToFront();
+        pauseButton.Click += (s, e) => { ReadPause(); SwitchPause(Pause != null && Pause(-1).HasValue ? 0 : S.PauseMinutes); };
+        pauseTimer.Interval = 1000;         // die Pause kann ablaufen, während das Fenster offen ist
+        pauseTimer.Tick += (s, e) => ShowSwitches();
+        pauseTimer.Start();
+        FormClosed += (s, e) => pauseTimer.Dispose();
+
+        var black = Row(p, "BILDSCHIRM SCHWARZ", 206, 6, BlackHint);
+        black.Text = Lang.T("JETZT SCHWARZ");
+        black.Click += (s, e) => { if (GoBlack != null) GoBlack(); };
+
+        hotHint = Theme.MakeLabel(PauseHint, Theme.Muted, 0, 233);
         p.Controls.Add(hotHint);
 
-        p.Controls.Add(new TermLeader("NAME DES SYMBOLS", 0, 225, 460, 26));
-        nameField = new TermField(S.TrayName, 466, 225, 246, 26);
+        p.Controls.Add(new TermLeader("NAME DES SYMBOLS", 0, 250, 460, 26));
+        nameField = new TermField(S.TrayName, 466, 250, 246, 26);
         p.Controls.Add(nameField);
 
-        IconRow(p, "SYMBOL NORMAL", 255, true);
-        IconRow(p, "SYMBOL GEDIMMT", 292, false);
+        IconRow(p, "SYMBOL NORMAL", 277, true);
+        IconRow(p, "SYMBOL GEDIMMT", 304, false);
+        ShowSwitches();
+    }
+
+    const string PauseHint = "IN DER PAUSE DIMMT SCREENMOON NICHT VON SELBST.";
+    const string LengthHint = "EIGENE DAUER, Z. B. 3:00. ENTER STARTET DIE PAUSE NEU MIT DIESER DAUER.";
+    const string BlackHint = "ALLES SCHWARZ, DER PC ARBEITET WEITER. ZURÜCK MIT TASTE, ESC ODER KLICK.";
+
+    void ShowHint(string text) { if (capturing < 0 && text.Length > 0) hotHint.Text = Lang.T(text); }
+
+    // Zeile mit einem Knopf, der sofort wirkt, und der Taste dafür
+    TermButton Row(Panel p, string label, int y, int slot, string hint)
+    {
+        p.Controls.Add(new TermLeader(label, 0, y, slot == 5 ? 212 : 300, 26));
+        var b = new TermButton("", 308, y, 198, 26);
+        b.MouseEnter += (s, e) => ShowHint(hint);
+        b.GotFocus += (s, e) => ShowHint(hint);
+        p.Controls.Add(b);
+        KeyButton(p, slot, y, 514, 198);
+        return b;
     }
 
     // Knopf, der das Tastenkürzel dieses Platzes zeigt und aufnimmt
-    void KeyButton(Panel p, int slot, int y)
+    void KeyButton(Panel p, int slot, int y) { KeyButton(p, slot, y, 466, 246); }
+
+    void KeyButton(Panel p, int slot, int y, int x, int w)
     {
-        var b = new TermButton(HotkeyWindow.Describe(S.Keys[slot]).ToUpperInvariant(), 466, y, 246, 26);
+        var b = new TermButton(HotkeyWindow.Describe(S.Keys[slot]).ToUpperInvariant(), x, y, w, 26);
         b.Click += (s, e) => { if (capturing != slot) StartCapture(slot); };
         b.LostFocus += (s, e) => StopCapture();
         hotButtons[slot] = b;
@@ -8591,18 +9050,18 @@ class SettingsForm : TermForm
 
     void IconRow(Panel p, string label, int y, bool normal)
     {
-        p.Controls.Add(new TermLeader(label, 0, y, 412, 36));
+        p.Controls.Add(new TermLeader(label, 0, y, 422, 26));
 
         var pic = new PictureBox();
         pic.SizeMode = PictureBoxSizeMode.Zoom;
-        pic.Location = new Point(420, y);
-        pic.Size = new Size(36, 36);
+        pic.Location = new Point(430, y);
+        pic.Size = new Size(26, 26);
         pic.BackColor = Theme.Bg;
         pic.Image = normal ? Icons.Normal(S, Theme.Fg) : Icons.Dimmed(S, Theme.Fg);
         p.Controls.Add(pic);
 
-        var choose = new TermButton("BILD …", 466, y + 5, 119, 26);
-        var reset = new TermButton("STANDARD", 593, y + 5, 119, 26);
+        var choose = new TermButton("BILD …", 466, y, 119, 26);
+        var reset = new TermButton("STANDARD", 593, y, 119, 26);
         choose.Click += (s, e) =>
         {
             using (var d = new OpenFileDialog())
@@ -8626,7 +9085,7 @@ class SettingsForm : TermForm
     }
 
     // ---------- Tastenkürzel aufnehmen
-    readonly TermButton[] hotButtons = new TermButton[5];
+    readonly TermButton[] hotButtons = new TermButton[7];
     int capturing = -1;      // welches Kürzel gerade aufgenommen wird
     Label KeyHint { get { return capturing == 3 ? modeHint : capturing == 4 ? colorHint : hotHint; } }
 
@@ -8642,7 +9101,7 @@ class SettingsForm : TermForm
     {
         if (capturing < 0) return;
         hotButtons[capturing].Text = HotkeyWindow.Describe(S.Keys[capturing]).ToUpperInvariant();
-        if (capturing == 4) ShowColorHint(true, true); else KeyHint.Text = "";
+        if (capturing == 4) ShowColorHint(true, true); else KeyHint.Text = capturing == 3 ? "" : Lang.T(PauseHint);
         capturing = -1;
     }
 
@@ -8694,6 +9153,7 @@ class SettingsForm : TermForm
         S.EveningFrom = eveningFrom.Value * 30;
         S.EveningTo = eveningTo.Value * 30;
         S.EveningLevel = eveningLevel.Value;
+        ReadPause();
         S.Autostart = autostart.Value == 1;
         S.Language = Lang.Codes[language.Value];
         S.IgnoreSaver = ignoreSaver.Value == 1;
@@ -9264,16 +9724,12 @@ class DimmerContext : ApplicationContext
         var menu = new TermMenu();
         var open = new ToolStripMenuItem("", null, delegate { OpenSettings(); });
         menu.Items.Add(open);
-        var toggle = menu.Items.Add("", null, delegate { Toggle(); });
-        var pause = menu.Items.Add("", null, delegate { TogglePause(); });
         var updates = menu.Items.Add("", null, delegate { if (update != null) ShowUpdate(); else CheckUpdates(true); });
         menu.Items.Add(new ToolStripSeparator());
         var quit = menu.Items.Add("", null, delegate { Quit(); });
         Action texts = delegate
         {
             open.Text = Lang.T("Einstellungen …");
-            toggle.Text = Lang.T("Dimmen umschalten");
-            pause.Text = Paused ? Lang.T("Pause beenden (läuft bis {0})", Local.Time(pauseUntil, Local.Culture())) : Lang.T("1 Stunde nicht von selbst dimmen");
             updates.Text = update != null ? Lang.T("Update auf {0} installieren …", update.Version) : Lang.T("Nach Updates suchen");
             quit.Text = Lang.T("Beenden");
             menu.Style();
@@ -9286,10 +9742,20 @@ class DimmerContext : ApplicationContext
         tray.BalloonTipClicked += delegate { if (balloonUpdate) ShowUpdate(); };
         tray.Visible = true;
 
-        hotkey.Pressed += slot => { if (slot == 0) Toggle(); else if (slot == 3) SwitchResolution(); else if (slot == 4) ToggleColors(); else Nudge(slot == 1 ? 1 : -1); };
+        hotkey.Pressed += slot =>
+        {
+            if (slot == 6) ToggleBlack();
+            else if (black != null) return;         // im Dunkeln nichts verstellen
+            else if (slot == 0) Toggle();
+            else if (slot == 3) SwitchResolution();
+            else if (slot == 4) ToggleColors();
+            else if (slot == 5) PauseByKey();
+            else Nudge(slot == 1 ? 1 : -1);
+        };
         timer.Tick += delegate { UpdateDim(); };
 
         ui.CreateControl();
+        Hardware.RecoverDark();
         ApplySettings();
         timer.Start();
 
@@ -9299,11 +9765,13 @@ class DimmerContext : ApplicationContext
         {
             screenTimer.Stop();
             Hardware.Rescan();
+            if (black != null) { black.Cover(); screensChanged = true; return; }
             ApplyLevel(dimmed || saverTouched);
             if (!saver) saverTouched = false;
         };
         SystemEvents.DisplaySettingsChanged += delegate { RestartScreenTimer(); };
-        SystemEvents.PowerModeChanged += delegate(object s, PowerModeChangedEventArgs e) { if (e.Mode == PowerModes.Resume) RestartScreenTimer(); };
+        SystemEvents.PowerModeChanged += delegate(object s, PowerModeChangedEventArgs e) { if (e.Mode == PowerModes.Resume) RestartScreenTimer(); else if (e.Mode == PowerModes.Suspend) EndBlack(); };
+        SystemEvents.SessionSwitch += delegate(object s, SessionSwitchEventArgs e) { if (e.Reason == SessionSwitchReason.SessionLock) EndBlack(); };    // sonst wäre der Sperrbildschirm dunkel
         SystemEvents.TimeChanged += delegate { TimeZoneInfo.ClearCachedData(); };      // .NET merkt sich sonst die alte Zeitzone
         SystemEvents.SessionEnding += delegate { RestoreNormal(); };
 
@@ -9479,8 +9947,10 @@ class DimmerContext : ApplicationContext
             {
                 if (place.HasValue) settingsForm.ContinueAt(place.Value);
                 else settingsForm.WithIntro = true;
-                settingsForm.Dimmed = dimmed;
                 settingsForm.DimToggle = ToggleInSettings;
+                settingsForm.Pause = PauseInSettings;
+                settingsForm.GoBlack = ToggleBlack;
+                settingsForm.Dimmed = dimmed;
                 settingsForm.BeforeScreensOff = BeforeScreensOff;
                 settingsForm.AfterScreens = AfterScreens;
                 result = settingsForm.ShowDialog();
@@ -9536,13 +10006,57 @@ class DimmerContext : ApplicationContext
     // ---------- Uhrzeit, Pause, Inaktivität
     bool Paused { get { return Now() < pauseUntil; } }
 
-    void TogglePause()
+    void SetPause(int minutes)
     {
-        pauseUntil = Paused ? DateTime.MinValue : Now().AddHours(1);
+        pauseUntil = minutes > 0 ? Now().AddMinutes(minutes) : DateTime.MinValue;
         if (Paused) manual = false;
+    }
+
+    // Tastenkürzel: Pause mit der eingestellten Dauer starten oder beenden
+    void PauseByKey()
+    {
+        SetPause(Paused ? 0 : settings.PauseMinutes);
         UpdateDim();
         UpdateTray();
+        popup.Display("PAUSE", Paused ? Lang.T("BIS {0}", Local.Time(pauseUntil, Local.Culture())) : "AUS");
     }
+
+    // Reiter SYSTEM: Minuten, 0 = beenden, -1 = nur fragen. UpdateDim ruht, solange das Fenster offen ist.
+    DateTime? PauseInSettings(int minutes)
+    {
+        if (minutes >= 0)
+        {
+            SetPause(minutes);
+            if (Paused && dimmed) { dimmed = false; ApplyLevel(true); }
+            UpdateTray();
+        }
+        return Paused ? pauseUntil : (DateTime?)null;
+    }
+
+    // ---------- Bildschirm schwarz
+    BlackScreen black;
+    bool screensChanged;        // Monitor an- oder abgesteckt, während alles schwarz war
+
+    void ToggleBlack()
+    {
+        if (black != null) { black.Leave(false); return; }
+        if (keepForm != null) return;       // die Frage zur Auflösung muss sichtbar bleiben
+        bool explain = !settings.BlackKnown;
+        if (explain)
+        {
+            settings.BlackKnown = true;
+            settings.Save();
+            if (settingsForm != null) settingsForm.S.BlackKnown = true;
+        }
+        var key = settingsForm != null ? settingsForm.S.Keys[6] : settings.Keys[6];
+        black = new BlackScreen(key, explain, mode != "overlay", () =>
+        {
+            black = null;
+            if (screensChanged) { screensChanged = false; RestartScreenTimer(); }
+        });
+    }
+
+    void EndBlack() { if (black != null) black.Close(); }
 
     // von/bis in Minuten seit Mitternacht, darf über Mitternacht gehen
     static bool Between(int from, int to)
@@ -9629,7 +10143,7 @@ class DimmerContext : ApplicationContext
 
     void UpdateDim()
     {
-        if (settingsForm != null) return;   // während die Einstellungen offen sind, nichts ändern
+        if (settingsForm != null || black != null) return;   // während die Einstellungen offen sind, nichts ändern
 
         UpdateSaver();
         bool listed = OnSite();
@@ -9782,6 +10296,8 @@ class DimmerContext : ApplicationContext
 
     void RestoreNormal()
     {
+        EndBlack();
+        Hardware.Flush(4000);
         applyId++;          // späte Antworten ignorieren
         Colors.SetTable(0, 100, 100, 0);
         Colors.SetSaturation(100);

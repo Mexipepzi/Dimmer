@@ -28,7 +28,7 @@ try {
     $run = (Get-ItemProperty -Path $RunKey -ErrorAction SilentlyContinue).ScreenMoon
     if ($run -and (Test-SamePath (Get-ScriptPath $run) (Join-Path $target 'ScreenMoon.ps1'))) { Remove-ItemProperty -Path $RunKey -Name ScreenMoon }
 
-    $names = @('ScreenMoon.ps1', 'ScreenMoon.ico', 'ScreenMoon.farben', 'ScreenMoon.presets', 'Uninstall.ps1', 'Common.ps1')
+    $names = @('ScreenMoon.ps1', 'ScreenMoon.ico', 'ScreenMoon.farben', 'ScreenMoon.schwarz', 'ScreenMoon.presets', 'Uninstall.ps1', 'Common.ps1')
     if ($RemoveSettings) { $names += 'ScreenMoon.ini' }
     $paths = @(Join-Path $StartMenu 'ScreenMoon.lnk') + @($names | ForEach-Object { Join-Path $target $_ })
     foreach ($p in $paths) { if (Test-Path -LiteralPath $p) { Remove-Item -LiteralPath $p -Force } }
