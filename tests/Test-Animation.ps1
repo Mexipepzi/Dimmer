@@ -74,12 +74,28 @@ Add-Type -Namespace W -Name U -MemberDefinition '[DllImport("user32.dll")]public
 $an=$false;[void][W.U]::SystemParametersInfo(0x1042,0,[ref]$an,0);"Windows-Animationseffekte an: $an"
 $dev=(T 'Resolutions').GetField('Devices',$f).GetValue($null).Invoke()
 foreach($d in $dev){"$d : jetzt $((T 'Resolutions').GetField('Current',$f).GetValue($null).Invoke($d).Label)";"   angeboten: "+(@((T 'Resolutions').GetField('List',$f).GetValue($null).Invoke($d) | ForEach-Object {$_.Label}) -join ' | ')}
+foreach($m in 1,2){
+  $set=[Activator]::CreateInstance((T 'Settings'));(T 'Settings').GetField('Motion',$f).SetValue($set,$m);(T 'TermForm').GetField('introDay',$f).SetValue($null,[DateTime]::MinValue)
+  $form=[Activator]::CreateInstance((T 'SettingsForm'),[object[]]@($set,$null));(T 'TermForm').GetField('WithIntro',$f).SetValue($form,$true);$form.Show();[Windows.Forms.Application]::DoEvents()
+  $intro=$form.Controls[0].GetType().Name -eq 'TermIntro';$sw=[Diagnostics.Stopwatch]::StartNew();(T 'SettingsForm').GetField('tabs',$f).GetValue($form).Selected=2;$w=(T 'SettingsForm').GetField('wave',$f).GetValue($form)
+  if($w){Start-Sleep -Milliseconds 90;$w.Refresh();(Shot $w "leichte-welle").Dispose()};while((T 'SettingsForm').GetField('wave',$f).GetValue($form)){[Windows.Forms.Application]::DoEvents()}
+  "Animationen $m : Startanimation $intro, Welle $($null -ne $w), fertig nach $([math]::Round($sw.Elapsed.TotalMilliseconds)) ms";$form.Close();$form.Dispose()
+}
+(T 'Theme').GetField('Motion',$f).SetValue($null,0)
 # Reiter in allen Sprachen und die Rückfrage, beides nur anzeigen. Die Auflösung wird nirgends umgestellt.
 $d=@($dev)[0];$modes=(T 'Resolutions').GetField('List',$f).GetValue($null).Invoke($d);$now=(T 'Resolutions').GetField('Current',$f).GetValue($null).Invoke($d)
 $code='SM1;1280x960;Mein%20%2AZiel%2A%5Fx%3B%20%C3%BC%20%F0%9F%8E%AF;;4BDC'
 $read=(T 'PresetCode').GetMethod('Read',$f);$write=(T 'PresetCode').GetMethod('Write',$f)
 $p=$read.Invoke($null,@($code,$null));"Code gelesen: $($p.Name), wieder gleich: $($write.Invoke($null,@($p)) -ceq $code), verändert abgelehnt: $($null -eq $read.Invoke($null,@($code.Replace('1280','1281'),$null)))"
 $own=(T 'Settings').GetField('Presets',$f).GetValue([Activator]::CreateInstance((T 'Settings')));[void]$own.Add($p)
+# Geräte-Manager: nur lesen. Der Helfer läuft ohne Adminrechte mit einer Id, die es nicht gibt, muss also mit 1 enden und ändert nichts.
+$sd=T 'ScreenDevices';$paths=$sd.GetField('Paths',$f).GetValue($null).Invoke()
+foreach($x in $sd.GetField('List',$f).GetValue($null).Invoke()){"Bildschirm: $($x.Id) aktiv=$($x.On)"}
+foreach($x in $paths){"Ausgang: $($x.Key) UID$($x.Value[0]) Art $($x.Value[1]), Id: $((T 'Hardware').GetField('IdOf',$f).GetValue($null).Invoke($x.Key))"}
+$ids=New-Object 'Collections.Generic.List[string]';$ids.Add('DISPLAY\SMTEST0\0&0&0&UID0')
+$cmd=$sd.GetMethod('Script',$f).Invoke($null,@($ids,$false,"$tmp\O'Neil.txt"))
+$h=Start-Process powershell.exe -ArgumentList ('-NoProfile -NonInteractive -ExecutionPolicy Bypass -Command "'+$cmd+'"') -WindowStyle Hidden -PassThru -Wait -RedirectStandardError "$tmp\helfer.txt";"Helfer: Exit $($h.ExitCode), Fehler: '$(Get-Content "$tmp\helfer.txt" -Raw)'"
+"Formular: $((T 'Feedback').GetMethod('Page',$f).Invoke($null,@('bug.yml',$true)))"
 # Community-Liste: einmal echt von GitHub laden (-Liste = Adresse), ohne Adresse nur der Fehlerfall
 $c=T 'Community';if($Liste){$c.GetField('Address',$f).SetValue($null,$Liste)}
 [void]$c.GetMethod('Refresh',$f).Invoke($null,@());$q=[Diagnostics.Stopwatch]::StartNew();do{Start-Sleep -Milliseconds 50}while($c.GetField('loading',$f).GetValue($null) -and $q.Elapsed.TotalSeconds -lt 20)
@@ -89,10 +105,13 @@ foreach($l in 'de','en','fr','es','tr','pl'){
   $form=[Activator]::CreateInstance((T 'SettingsForm'),[object[]]@([Activator]::CreateInstance((T 'Settings')),$null));$form.Show()
   (T 'SettingsForm').GetField('tabs',$f).GetValue($form).Selected=4
   for($k=0;$k -lt 40;$k++){Start-Sleep -Milliseconds 20;[Windows.Forms.Application]::DoEvents()}
-  (Shot $form "aufloesung-$l").Dispose();$form.Close();$form.Dispose()
+  (Shot $form "aufloesung-$l").Dispose()
+  foreach($t in 2,5,6){(T 'SettingsForm').GetField('tabs',$f).GetValue($form).Selected=$t;for($k=0;$k -lt 30;$k++){Start-Sleep -Milliseconds 20;[Windows.Forms.Application]::DoEvents()};(Shot $form "reiter$t-$l").Dispose()}
+  $form.Close();$form.Dispose()
   $forms=[ordered]@{
     menue=[Activator]::CreateInstance((T 'ModeForm'),[object[]]@('AUFLÖSUNG 2',$modes,$now,$now,$true))
     presets=[Activator]::CreateInstance((T 'PresetForm'),[object[]]@($own,$modes,$now,'LAPTOP'))
+    bildschirme=[Activator]::CreateInstance((T 'ScreensForm'),[object[]]@((T 'Hardware').GetProperty('Screens',$f).GetValue($null,$null),$null,$null))
     code=[Activator]::CreateInstance((T 'CodeDialog'),[object[]]@($modes,$code))
   }
   foreach($n in $forms.Keys){$w=$forms[$n];$w.Show();for($k=0;$k -lt 5;$k++){Start-Sleep -Milliseconds 20;[Windows.Forms.Application]::DoEvents()}

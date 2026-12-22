@@ -6,6 +6,7 @@ body:
     attributes:
       value: |
         In ScreenMoon, select your preset under **Game presets** and click **UPLOAD**. That fills in this form for you.
+        You need a free GitHub account, and this entry is public.
         Your preset is checked first. Once it is approved, ScreenMoon shows it to everyone, together with your GitHub name.
   - type: input
     id: game

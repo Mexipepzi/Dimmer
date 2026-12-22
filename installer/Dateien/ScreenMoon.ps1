@@ -149,7 +149,229 @@ static class Lang
     }
 
     // je 6 Zeilen: Deutsch, Englisch, Französisch, Spanisch, Türkisch, Polnisch
-    const string Table = @"> SUCHE
+    const string Table = @"TASTE: FARBEN AN / AUS
+KEY: COLORS ON / OFF
+TOUCHE : COULEURS OUI/NON
+TECLA: COLORES SÍ / NO
+TUŞ: RENKLER AÇIK / KAPALI
+KLAWISZ: KOLORY WŁ. / WYŁ.
+GERADE PER TASTE AUS. ÄNDERST DU ETWAS, GEHEN SIE WIEDER AN.
+TURNED OFF BY KEY. CHANGE SOMETHING AND THEY COME BACK ON.
+COUPÉES PAR LA TOUCHE. UN CHANGEMENT LES RÉACTIVE.
+APAGADOS CON LA TECLA. SI CAMBIAS ALGO, VUELVEN.
+TUŞLA KAPATILDI. BİR ŞEY DEĞİŞTİRİNCE YENİDEN AÇILIR.
+WYŁĄCZONE KLAWISZEM. ZMIANA WŁĄCZY JE PONOWNIE.
+ANIMATIONEN
+ANIMATIONS
+ANIMATIONS
+ANIMACIONES
+ANİMASYONLAR
+ANIMACJE
+VOLL
+FULL
+COMPLÈTES
+TODAS
+TAM
+PEŁNE
+BEGRENZT
+LIMITED
+LIMITÉES
+LIMITADAS
+SINIRLI
+OGRANICZONE
+KEINE
+NONE
+AUCUNE
+NINGUNA
+YOK
+BRAK
+BILDSCHIRME FÜR TRUE STRETCH
+SCREENS FOR TRUE STRETCH
+ÉCRANS POUR TRUE STRETCH
+PANTALLAS PARA TRUE STRETCH
+TRUE STRETCH İÇİN EKRANLAR
+EKRANY DLA TRUE STRETCH
+Bildschirme für True Stretch
+Screens for true stretch
+Écrans pour true stretch
+Pantallas para true stretch
+TRUE STRETCH İÇİN EKRANLAR
+Ekrany dla true stretch
+ALLE AKTIV …
+ALL ACTIVE …
+TOUS ACTIFS …
+TODAS ACTIVAS …
+HEPSİ ETKİN …
+WSZYSTKIE AKTYWNE …
+{0} VON {1} DEAKTIVIERT …
+{0} OF {1} DISABLED …
+{0} SUR {1} DÉSACTIVÉS …
+{0} DE {1} DESACTIVADAS …
+{0} / {1} DEVRE DIŞI …
+WYŁĄCZONE: {0} Z {1} …
+In *Valorant* werden sonst nur Anzeigen und Waffe breiter. Sind die Bildschirme im Geräte-Manager deaktiviert, kennt das Spiel ihr Seitenverhältnis nicht und streckt alles. So steht es in Anleitungen von Spielern, nicht bei Riot. Du nutzt es auf eigenes Risiko.
+In *Valorant*, normally only the HUD and the weapon get wider. With the screens disabled in Device Manager, the game does not know their aspect ratio and stretches everything. This comes from player guides, not from Riot. You use it at your own risk.
+Dans *Valorant*, seuls l'interface et l'arme s'élargissent d'habitude. Si les écrans sont désactivés dans le Gestionnaire de périphériques, le jeu ignore leur format et étire tout. Cela vient de guides de joueurs, pas de Riot. À vos risques et périls.
+En *Valorant* normalmente solo se ensanchan la interfaz y el arma. Con las pantallas desactivadas en el Administrador de dispositivos, el juego no conoce su formato y lo estira todo. Viene de guías de jugadores, no de Riot. Lo usas bajo tu propio riesgo.
+*Valorant* içinde normalde yalnızca göstergeler ve silah genişler. Ekranlar Aygıt Yöneticisi'nde devre dışıysa oyun en boy oranını bilmez ve her şeyi esnetir. Bu bilgi Riot'tan değil, oyuncu rehberlerinden gelir. Risk sana aittir.
+W *Valorant* zwykle poszerzają się tylko interfejs i broń. Gdy ekrany są wyłączone w Menedżerze urządzeń, gra nie zna ich proporcji i rozciąga wszystko. Tak piszą gracze w poradnikach, nie Riot. Używasz na własne ryzyko.
+Das Bild bleibt normalerweise an. Kannst du nichts mehr sehen, warte einfach: ohne deine Bestätigung geht es nach 15 Sekunden zurück.
+The picture normally stays on. If you cannot see anything, just wait: without your confirmation it goes back after 15 seconds.
+L'image reste normalement allumée. Si vous ne voyez plus rien, attendez : sans confirmation, tout revient après 15 secondes.
+Lo normal es que la imagen siga encendida. Si no ves nada, espera: sin tu confirmación vuelve atrás a los 15 segundos.
+Görüntü normalde açık kalır. Hiçbir şey göremezsen bekle: onaylamazsan 15 saniye sonra eski hâline döner.
+Obraz zwykle pozostaje włączony. Jeśli nic nie widzisz, poczekaj: bez potwierdzenia wszystko wróci po 15 sekundach.
+Windows fragt nach Adminrechten, nur für diesen Schritt.
+Windows asks for administrator rights, only for this step.
+Windows demande les droits d'administrateur, seulement pour cette étape.
+Windows pide permisos de administrador, solo para este paso.
+Windows yalnızca bu adım için yönetici izni ister.
+Windows poprosi o uprawnienia administratora tylko dla tego kroku.
+Nach einem Neustart von Windows sind alle wieder aktiv. *Herunterfahren* reicht dafür oft nicht.
+After a Windows restart, all of them are active again. *Shutting down* is often not enough.
+Après un redémarrage de Windows, tous sont de nouveau actifs. *Arrêter* le PC ne suffit souvent pas.
+Tras reiniciar Windows vuelven a estar activas. *Apagar* el PC a menudo no basta.
+Windows yeniden başlatılınca hepsi yine etkin olur. *Kapatmak* çoğu zaman yetmez.
+Po ponownym uruchomieniu Windows wszystkie są znów aktywne. Samo *zamknięcie* systemu często nie wystarcza.
+Solange kann die Helligkeit nur durch Abdunkeln geregelt werden, und manche Auflösung kann fehlen.
+Until then, brightness may only work by darkening the picture, and some resolutions may be missing.
+D'ici là, la luminosité peut ne se régler qu'en assombrissant l'image, et des résolutions peuvent manquer.
+Mientras tanto, el brillo quizá solo se regule oscureciendo la imagen y pueden faltar resoluciones.
+O zamana kadar parlaklık yalnızca karartarak ayarlanabilir ve bazı çözünürlükler eksik olabilir.
+Do tego czasu jasność może działać tylko przez przyciemnianie, a niektórych rozdzielczości może brakować.
+> WELCHE BILDSCHIRME?
+> WHICH SCREENS?
+> QUELS ÉCRANS ?
+> ¿QUÉ PANTALLAS?
+> HANGİ EKRANLAR?
+> KTÓRE EKRANY?
+ALLE AKTIVIEREN
+ENABLE ALL
+TOUT ACTIVER
+ACTIVAR TODAS
+HEPSİNİ AÇ
+WŁĄCZ WSZYSTKIE
+DEAKTIVIEREN
+DISABLE
+DÉSACTIVER
+DESACTIVAR
+DEVRE DIŞI BIRAK
+WYŁĄCZ
+AKTIV
+ACTIVE
+ACTIF
+ACTIVA
+ETKİN
+AKTYWNY
+DEAKTIVIERT
+DISABLED
+DÉSACTIVÉ
+DESACTIVADA
+DEVRE DIŞI
+WYŁĄCZONY
+BILD IST DA
+I CAN SEE IT
+JE VOIS TOUT
+LO VEO TODO
+GÖRÜYORUM
+WIDZĘ OBRAZ
+BITTE MINDESTENS EINEN AKTIVEN BILDSCHIRM ANKREUZEN.
+PLEASE TICK AT LEAST ONE ACTIVE SCREEN.
+COCHEZ AU MOINS UN ÉCRAN ACTIF.
+MARCA AL MENOS UNA PANTALLA ACTIVA.
+LÜTFEN EN AZ BİR ETKİN EKRAN İŞARETLE.
+ZAZNACZ CO NAJMNIEJ JEDEN AKTYWNY EKRAN.
+BITTE DIE WINDOWS-ABFRAGE BESTÄTIGEN …
+PLEASE CONFIRM THE WINDOWS PROMPT …
+CONFIRMEZ LA DEMANDE DE WINDOWS …
+CONFIRMA EL AVISO DE WINDOWS …
+WINDOWS SORUSUNU ONAYLA …
+POTWIERDŹ MONIT SYSTEMU WINDOWS …
+ABGEBROCHEN. ES WURDE NICHTS GEÄNDERT.
+CANCELED. NOTHING WAS CHANGED.
+ANNULÉ. RIEN N'A ÉTÉ MODIFIÉ.
+CANCELADO. NO SE HA CAMBIADO NADA.
+İPTAL EDİLDİ. HİÇBİR ŞEY DEĞİŞMEDİ.
+ANULOWANO. NIC NIE ZMIENIONO.
+EINEN MOMENT …
+ONE MOMENT …
+UN INSTANT …
+UN MOMENTO …
+BİR SANİYE …
+CHWILECZKĘ …
+ALLE BILDSCHIRME SIND WIEDER AKTIV.
+ALL SCREENS ARE ACTIVE AGAIN.
+TOUS LES ÉCRANS SONT DE NOUVEAU ACTIFS.
+TODAS LAS PANTALLAS VUELVEN A ESTAR ACTIVAS.
+TÜM EKRANLAR YENİDEN ETKİN.
+WSZYSTKIE EKRANY SĄ ZNÓW AKTYWNE.
+HAT NICHT GEKLAPPT. EIN NEUSTART VON WINDOWS AKTIVIERT ALLE WIEDER.
+THAT DID NOT WORK. RESTARTING WINDOWS ENABLES ALL OF THEM AGAIN.
+ÉCHEC. UN REDÉMARRAGE DE WINDOWS LES RÉACTIVE TOUS.
+NO HA FUNCIONADO. AL REINICIAR WINDOWS SE ACTIVAN TODAS.
+OLMADI. WINDOWS YENİDEN BAŞLATILINCA HEPSİ ETKİNLEŞİR.
+NIE UDAŁO SIĘ. PONOWNE URUCHOMIENIE WINDOWS WŁĄCZY WSZYSTKIE.
+HAT NICHT GEKLAPPT. ES BLEIBT ALLES, WIE ES WAR.
+THAT DID NOT WORK. EVERYTHING STAYS AS IT WAS.
+ÉCHEC. TOUT RESTE COMME AVANT.
+NO HA FUNCIONADO. TODO SIGUE COMO ESTABA.
+OLMADI. HER ŞEY ESKİSİ GİBİ KALIR.
+NIE UDAŁO SIĘ. WSZYSTKO ZOSTAJE, JAK BYŁO.
+WIEDER AKTIV, WIE VORHER.
+ACTIVE AGAIN, AS BEFORE.
+DE NOUVEAU ACTIFS, COMME AVANT.
+ACTIVAS OTRA VEZ, COMO ANTES.
+ÖNCEKİ GİBİ YENİDEN ETKİN.
+ZNÓW AKTYWNE, JAK WCZEŚNIEJ.
+SIEHST DU ALLES? SONST GEHT ES IN {0} SEKUNDEN ZURÜCK.
+CAN YOU SEE EVERYTHING? OTHERWISE IT GOES BACK IN {0} SECONDS.
+VOUS VOYEZ TOUT ? SINON, RETOUR DANS {0} SECONDES.
+¿LO VES TODO? SI NO, VUELVE ATRÁS EN {0} SEGUNDOS.
+HER ŞEYİ GÖRÜYOR MUSUN? YOKSA {0} SANİYEDE GERİ DÖNER.
+WIDZISZ WSZYSTKO? INACZEJ POWRÓT ZA {0} S.
+DEAKTIVIERT. STARTE DAS SPIEL JETZT NEU.
+DISABLED. NOW RESTART THE GAME.
+DÉSACTIVÉ. REDÉMARREZ LE JEU MAINTENANT.
+DESACTIVADO. AHORA REINICIA EL JUEGO.
+DEVRE DIŞI. ŞİMDİ OYUNU YENİDEN BAŞLAT.
+WYŁĄCZONE. TERAZ URUCHOM GRĘ PONOWNIE.
+Schließ Valorant und deaktivier hier unter AUFLÖSUNG bei *BILDSCHIRME FÜR TRUE STRETCH* alle Bildschirme.
+Close Valorant and, under RESOLUTION, disable all screens at *SCREENS FOR TRUE STRETCH*.
+Fermez Valorant et, sous RÉSOLUTION, désactivez tous les écrans dans *ÉCRANS POUR TRUE STRETCH*.
+Cierra Valorant y, en RESOLUCIÓN, desactiva todas las pantallas en *PANTALLAS PARA TRUE STRETCH*.
+Valorant'ı kapat ve ÇÖZÜNÜRLÜK altında *TRUE STRETCH İÇİN EKRANLAR* bölümünde tüm ekranları devre dışı bırak.
+Zamknij Valorant i w zakładce ROZDZIELCZOŚĆ wyłącz wszystkie ekrany w *EKRANY DLA TRUE STRETCH*.
+Starte Valorant in deiner normalen Auflösung und stell *Vollbild* und *Fill* ein.
+Start Valorant in your normal resolution and set *Fullscreen* and *Fill*.
+Lancez Valorant dans votre résolution normale et réglez *Plein écran* et *Fill*.
+Inicia Valorant en tu resolución normal y pon *Pantalla completa* y *Fill*.
+Valorant'ı normal çözünürlüğünde başlat, *Tam ekran* ve *Fill* seç.
+Uruchom Valorant w swojej zwykłej rozdzielczości i ustaw *Pełny ekran* oraz *Fill*.
+Drück die Taste erst, wenn du im Match bist. Vor dem nächsten Match drückst du sie wieder.
+Press the hotkey only once you are in the match. Press it again before the next match.
+N'appuyez sur la touche qu'une fois dans le match. Appuyez à nouveau avant le match suivant.
+Pulsa la tecla solo cuando estés en la partida. Púlsala otra vez antes de la siguiente.
+Tuşa ancak maça girince bas. Sonraki maçtan önce yeniden bas.
+Naciśnij klawisz dopiero w meczu. Przed kolejnym meczem naciśnij go ponownie.
+WUNSCH ÄUSSERN
+SUGGEST A FEATURE
+PROPOSER UNE IDÉE
+SUGERIR UNA IDEA
+İSTEK BİLDİR
+ZGŁOŚ POMYSŁ
+FEHLER MELDEN
+REPORT A BUG
+SIGNALER UN BUG
+INFORMAR DE UN ERROR
+HATA BİLDİR
+ZGŁOŚ BŁĄD
+GITHUB-KONTO NÖTIG, ANMELDEN GEHT AUCH MIT GOOGLE. EINTRÄGE SIND ÖFFENTLICH.
+NEEDS A GITHUB ACCOUNT, GOOGLE SIGN-IN WORKS TOO. ENTRIES ARE PUBLIC.
+COMPTE GITHUB REQUIS, CONNEXION GOOGLE POSSIBLE. TOUT EST PUBLIC.
+REQUIERE CUENTA DE GITHUB, TAMBIÉN CON GOOGLE. TODO ES PÚBLICO.
+GITHUB HESABI GEREKİR, GOOGLE İLE GİRİŞ OLUR. KAYITLAR HERKESE AÇIK.
+WYMAGA KONTA GITHUB, MOŻNA PRZEZ GOOGLE. WPISY SĄ PUBLICZNE.
+> SUCHE
 > SEARCH
 > RECHERCHE
 > BUSCAR
@@ -989,12 +1211,12 @@ LA COPIE A ÉCHOUÉ. VEUILLEZ RÉESSAYER.
 NO SE PUDO COPIAR. INTÉNTALO DE NUEVO.
 KOPYALANAMADI. LÜTFEN TEKRAR DENE.
 KOPIOWANIE NIE POWIODŁO SIĘ. SPRÓBUJ PONOWNIE.
-WEITER IM BROWSER. ERST DORT SCHICKST DU ES AB.
-CONTINUE IN THE BROWSER. NOTHING IS SENT UNTIL YOU SUBMIT IT.
-SUITE DANS LE NAVIGATEUR. C'EST LÀ QUE VOUS L'ENVOYEZ.
-SIGUE EN EL NAVEGADOR. NO SE ENVÍA HASTA QUE LO CONFIRMES.
-TARAYICIDA DEVAM ET. ORADA GÖNDERENE KADAR İLETİLMEZ.
-DALEJ W PRZEGLĄDARCE. WYŚLESZ DOPIERO TAM.
+WEITER IM BROWSER. GITHUB-KONTO NÖTIG, DEIN EINTRAG IST ÖFFENTLICH.
+CONTINUE IN THE BROWSER. NEEDS A GITHUB ACCOUNT, ENTRY IS PUBLIC.
+SUITE DANS LE NAVIGATEUR. COMPTE GITHUB REQUIS, TOUT EST PUBLIC.
+SIGUE EN EL NAVEGADOR. REQUIERE CUENTA DE GITHUB, ES PÚBLICO.
+TARAYICIDA DEVAM ET. GITHUB HESABI GEREKİR, KAYIT HERKESE AÇIK.
+DALEJ W PRZEGLĄDARCE. WYMAGA KONTA GITHUB, WPIS JEST PUBLICZNY.
 DER BROWSER LIESS SICH NICHT ÖFFNEN.
 THE BROWSER COULD NOT BE OPENED.
 IMPOSSIBLE D'OUVRIR LE NAVIGATEUR.
@@ -1013,12 +1235,12 @@ Udostępnianie ustawień
 *COMPARTIR* copia tu preajuste como un código corto. Otros lo añaden con *PEGAR CÓDIGO*.
 *PAYLAŞ* ön ayarını kısa bir kod olarak kopyalar. Başkaları *KOD YAPIŞTIR* ile ekler.
 *UDOSTĘPNIJ* kopiuje ustawienie jako krótki kod. Inni dodają go przez *WKLEJ KOD*.
-*HOCHLADEN* öffnet ein ausgefülltes Formular auf GitHub. Dort schickst du es ab, dafür brauchst du ein kostenloses GitHub-Konto.
-*UPLOAD* opens a filled-in form on GitHub. You submit it there and need a free GitHub account for that.
-*PUBLIER* ouvre un formulaire prérempli sur GitHub. Vous l'envoyez là-bas, avec un compte GitHub gratuit.
-*PUBLICAR* abre un formulario ya rellenado en GitHub. Lo envías allí y necesitas una cuenta gratuita de GitHub.
-*YÜKLE*, GitHub'da doldurulmuş bir form açar. Oradan gönderirsin, bunun için ücretsiz bir GitHub hesabı gerekir.
-*PRZEŚLIJ* otwiera wypełniony formularz na GitHubie. Tam go wysyłasz, potrzebne jest darmowe konto GitHub.
+*HOCHLADEN* öffnet ein ausgefülltes Formular auf GitHub. Dort schickst du es ab, dafür brauchst du ein kostenloses GitHub-Konto (Anmelden geht auch mit Google). Der Eintrag ist öffentlich.
+*UPLOAD* opens a filled-in form on GitHub. You submit it there and need a free GitHub account (you can sign in with Google). The entry is public.
+*PUBLIER* ouvre un formulaire prérempli sur GitHub. Vous l'envoyez là-bas, avec un compte GitHub gratuit (connexion Google possible). L'envoi est public.
+*PUBLICAR* abre un formulario ya rellenado en GitHub. Lo envías allí y necesitas una cuenta gratuita de GitHub (puedes entrar con Google). Es público.
+*YÜKLE*, GitHub'da doldurulmuş bir form açar. Oradan gönderirsin, bunun için ücretsiz bir GitHub hesabı gerekir (Google ile giriş olur). Kayıt herkese açıktır.
+*PRZEŚLIJ* otwiera wypełniony formularz na GitHubie. Tam go wysyłasz, potrzebne jest darmowe konto GitHub (można zalogować się przez Google). Wpis jest publiczny.
 Nach der Prüfung bekommen es alle. Community-Presets stehen links mit einem Plus.
 After a review, everyone gets it. Community presets are on the left with a plus.
 Après vérification, tout le monde le reçoit. Ceux de la communauté sont à gauche avec un plus.
@@ -1510,7 +1732,7 @@ DDC/CI MONITORS SWITCH INSTANTLY.
 DDC/CI : CHANGEMENT IMMÉDIAT.
 CON DDC/CI EL CAMBIO ES INMEDIATO.
 DDC/CI MONİTÖRLER ANINDA GEÇER.
-MONITORY Z DDC/CI ZMIENIAJĄ SIĘ OD RAZU.
+MONITORY DDC/CI ZMIENIAJĄ SIĘ OD RAZU.
 Eintrag hinzufügen
 Add entry
 Ajouter une entrée
@@ -2922,8 +3144,8 @@ class Settings
     public int DimLevel = 3;            // Helligkeit gedimmt, %
     public int Boost = 0;               // Aufhellen, wenn nicht gedimmt, %
     public int IntervalMs = 400;
-    // Dimmen an/aus = AltGr+F8, heller = AltGr+F9, dunkler = AltGr+F7, Auflösung = AltGr+F10
-    public Hotkey[] Keys = { new Hotkey(3, 0x77), new Hotkey(3, 0x78), new Hotkey(3, 0x76), new Hotkey(3, 0x79) };
+    // Dimmen an/aus = AltGr+F8, heller = AltGr+F9, dunkler = AltGr+F7, Auflösung = AltGr+F10, Farben = AltGr+F11
+    public Hotkey[] Keys = { new Hotkey(3, 0x77), new Hotkey(3, 0x78), new Hotkey(3, 0x76), new Hotkey(3, 0x79), new Hotkey(3, 0x7A) };
     public bool Autostart = true;
     public string Language = "de";
     public bool IgnoreSaver = false;    // auch im Energiesparmodus von selbst dimmen
@@ -2958,6 +3180,19 @@ class Settings
         int[] v;
         return id != null && ScreenColors.TryGetValue(id, out v) ? v : new[] { Saturation, Contrast, Mid, Temp };
     }
+
+    public bool ColorsOn = true;        // per Taste abschaltbar, die Werte bleiben gespeichert
+    public bool HasColors
+    {
+        get
+        {
+            if (Saturation != 100 || Contrast != 100 || Mid != 100 || Temp != 0) return true;
+            foreach (var v in ScreenColors.Values) if (v[0] != 100 || v[1] != 100 || v[2] != 100 || v[3] != 0) return true;
+            return false;
+        }
+    }
+
+    public int Motion = 0;              // Animationen: 0 = voll, 1 = begrenzt (nur eine leichte Welle), 2 = keine
 
     public bool Night = false;          // Nachtmodus: wärmere Farben
     public int NightFrom = 20 * 60, NightTo = 7 * 60, NightWarm = 50;       // Minuten seit Mitternacht, Stärke in %
@@ -3036,6 +3271,9 @@ class Settings
                 case "tasteheller": ReadKey(val, ref s.Keys[1]); break;
                 case "tastedunkler": ReadKey(val, ref s.Keys[2]); break;
                 case "tasteaufloesung": ReadKey(val, ref s.Keys[3]); break;
+                case "tastefarben": ReadKey(val, ref s.Keys[4]); break;
+                case "farbenan": s.ColorsOn = val == "1"; break;
+                case "animationen": if (int.TryParse(val, out n)) s.Motion = Clamp(n, 0, 2); break;
                 case "aufloesung":
                     var a = val.Split('|');
                     if (a.Length != 3) break;
@@ -3102,6 +3340,9 @@ class Settings
         sb.Append("TasteHeller=" + Keys[1].Mods + "," + Keys[1].Key + "\r\n");
         sb.Append("TasteDunkler=" + Keys[2].Mods + "," + Keys[2].Key + "\r\n");
         sb.Append("TasteAufloesung=" + Keys[3].Mods + "," + Keys[3].Key + "\r\n");
+        sb.Append("TasteFarben=" + Keys[4].Mods + "," + Keys[4].Key + "\r\n");
+        sb.Append("FarbenAn=" + (ColorsOn ? 1 : 0) + "\r\n");
+        sb.Append("Animationen=" + Motion + "\r\n");
         foreach (var l in Modes) sb.Append("Aufloesung=" + l.Key + "|" + l.Value[0].Key + "|" + l.Value[1].Key + "\r\n");
         foreach (var l in Presets) sb.Append("AufloesungsPreset=" + l.Line + "\r\n");
         foreach (var l in ProvenModes) sb.Append("AufloesungBestaetigt=" + l + "\r\n");
@@ -3679,6 +3920,7 @@ static class Hardware
         public string Id = "", Name = "";
         public Rectangle Bounds;
         public int Physical = 1;      // Geräte hinter diesem Bild (mehr als 1 bei "Duplizieren")
+        public bool Off, OffLaptop;   // im Geräte-Manager deaktiviert, und ist es der eingebaute?
         public int Internal;          // davon Laptop-Bildschirme
         public readonly List<Func<int, bool>> Setters = new List<Func<int, bool>>();   // je DDC/CI-Monitor
         public bool Covered { get { return Setters.Count + Internal >= Physical; } }
@@ -3851,9 +4093,9 @@ static class Hardware
         var names = new List<KeyValuePair<string, string>>();
         foreach (var d in displays)
         {
-            bool laptop = d.Internal > 0 && d.Setters.Count == 0;
+            bool laptop = (d.Internal > 0 || d.OffLaptop) && d.Setters.Count == 0;
             d.Name = laptop ? "LAPTOP" : "MONITOR " + ++n;
-            lines.Add(d.Name.PadRight(12, '.') + (laptop ? "HELLIGKEIT" : d.Setters.Count > 0 ? "DDC/CI" : "KEIN DDC/CI"));
+            lines.Add(d.Name.PadRight(12, '.') + (d.Off ? "DEAKTIVIERT" : laptop ? "HELLIGKEIT" : d.Setters.Count > 0 ? "DDC/CI" : "KEIN DDC/CI"));
             names.Add(new KeyValuePair<string, string>(d.Id, d.Name));
         }
         screens = names.ToArray();
@@ -3881,6 +4123,7 @@ static class Hardware
             var d = new Display();
             d.Bounds = Rectangle.FromLTRB(info.Monitor.L, info.Monitor.T, info.Monitor.R, info.Monitor.B);
             d.Internal = CountPanels(info.Device, panels, out d.Id);
+            d.Off = ScreenDevices.Behind(info.Device, out d.OffLaptop) == d.Id;
             result.Add(d);
 
             uint count;
@@ -3950,12 +4193,16 @@ static class Hardware
     {
         int n = 0;
         id = device;
-        bool first = true;
+        bool first = true, laptop;
         for (uint i = 0; ; i++)
         {
             var dd = new DISPLAY_DEVICE();
             dd.Size = Marshal.SizeOf(typeof(DISPLAY_DEVICE));
-            if (!EnumDisplayDevices(device, i, ref dd, 1)) return n;     // 1 = Id als \\?\DISPLAY#...#...#{GUID}
+            if (!EnumDisplayDevices(device, i, ref dd, 1))      // 1 = Id als \\?\DISPLAY#...#...#{GUID}
+            {
+                if (first || id.Contains("DEFAULT_MONITOR")) id = ScreenDevices.Behind(device, out laptop) ?? id;
+                return n;
+            }
             if ((dd.State & 1) == 0 || dd.Id == null) continue;          // nicht aktiv
             string path = dd.Id.ToUpperInvariant().Replace("\\\\?\\", "");
             int cut = path.IndexOf("#{");
@@ -4290,6 +4537,7 @@ class LevelPopup : DimOverlay
 {
     readonly System.Windows.Forms.Timer timer = new System.Windows.Forms.Timer();
     int level;
+    string name, value;         // statt der Helligkeit
 
     public LevelPopup()
     {
@@ -4298,9 +4546,12 @@ class LevelPopup : DimOverlay
         timer.Tick += delegate { timer.Stop(); Hide(); };
     }
 
-    public void Display(int percent)
+    public void Display(int percent) { level = percent; Display("HELLIGKEIT", null); }
+
+    public void Display(string name, string value)
     {
-        level = percent;
+        this.name = name;
+        this.value = value;
         var area = Screen.PrimaryScreen.WorkingArea;
         int w = Theme.Px(300), h = Theme.Px(66);
         ShowCovering(new Rectangle(area.X + (area.Width - w) / 2, area.Bottom - h - Theme.Px(40), w, h));
@@ -4317,13 +4568,20 @@ class LevelPopup : DimOverlay
         using (var p = new Pen(Theme.Fg)) g.DrawRectangle(p, 0, 0, Width - 1, Height - 1);
         int pad = Theme.Px(14);
         var row = new Rectangle(pad, Theme.Px(8), Width - 2 * pad, Theme.Px(22));
-        Theme.Write(g, Lang.T("HELLIGKEIT"), Theme.Body, row, Theme.Fg, TextFormatFlags.Left);
+        if (value != null)
+        {
+            row = new Rectangle(pad, 0, Width - 2 * pad, Height);
+            Theme.Write(g, Lang.T(name), Theme.Body, row, Theme.Fg, TextFormatFlags.Left);
+            Theme.Write(g, Lang.T(value), Theme.Body, row, Theme.Fg, TextFormatFlags.Right);
+            return;
+        }
+        Theme.Write(g, Lang.T(name), Theme.Body, row, Theme.Fg, TextFormatFlags.Left);
         Theme.Write(g, level + " %", Theme.Body, row, Theme.Fg, TextFormatFlags.Right);
         Theme.Blocks(g, new Rectangle(pad, Theme.Px(36), Width - 2 * pad, Theme.Px(16)), level / 100.0, 20, Theme.Muted);
     }
 }
 
-// Globale Tastenkürzel, je eins pro Platz (0 = umschalten, 1 = heller, 2 = dunkler, 3 = Auflösung)
+// Globale Tastenkürzel, je eins pro Platz (0 = umschalten, 1 = heller, 2 = dunkler, 3 = Auflösung, 4 = Farben)
 class HotkeyWindow : NativeWindow
 {
     [DllImport("user32.dll")] static extern bool RegisterHotKey(IntPtr h, int id, uint mod, uint vk);
@@ -4338,7 +4596,7 @@ class HotkeyWindow : NativeWindow
     {
         if (registered.Remove(slot)) UnregisterHotKey(Handle, slot + 1);
         if (key.Key == 0) return true;
-        uint noRepeat = slot == 0 || slot == 3 ? 0x4000u : 0;       // heller/dunkler darf man gedrückt halten
+        uint noRepeat = slot == 0 || slot >= 3 ? 0x4000u : 0;       // heller/dunkler darf man gedrückt halten
         if (!RegisterHotKey(Handle, slot + 1, key.Mods | noRepeat, key.Key)) return false;
         registered.Add(slot);
         return true;
@@ -4478,6 +4736,7 @@ static class Icons
 // ================================================================ Design (Terminal: schwarz, weiß, Festbreite)
 static class Theme
 {
+    public static int Motion;           // Settings.Motion
     public static readonly Color Bg    = Color.Black;
     public static readonly Color Fg    = Color.White;
     public static readonly Color Muted = Color.FromArgb(145, 145, 145);
@@ -5497,7 +5756,8 @@ class TermIntro : TermControl
 // Liegt kurz über dem Reiter: eine Welle aus Nullen wischt durch, dahinter ordnen sich die Zeichen zum neuen Inhalt
 class TermWave : TermControl
 {
-    const double Seconds = 0.38;
+    readonly bool light = Theme.Motion == 1;        // begrenzt: nur ein schmales, blasses Band
+    double Seconds { get { return light ? 0.24 : 0.38; } }
     const string Mix = "0O8:o.=+<>/X1";
 
     // austauschbar für Tests: Sekunden seit dem Start
@@ -5567,7 +5827,7 @@ class TermWave : TermControl
         var g = e.Graphics;
         if (after == null) { g.DrawImageUnscaled(before, 0, 0); return; }
         double t = Clock(watch), k = GlyphArt.Clamp(t / Seconds);
-        int crest = Theme.Px(80), settle = Theme.Px(190), swing = Theme.Px(14);
+        int crest = Theme.Px(light ? 48 : 80), settle = light ? 0 : Theme.Px(190), swing = light ? 0 : Theme.Px(14);
         double front = (Width + crest + settle + 2 * swing) * k - swing;     // Abstand vom Rand, an dem die Welle beginnt
         int tick = (int)(t / 0.045);        // so oft wechseln die Zeichen
 
@@ -5588,7 +5848,7 @@ class TermWave : TermControl
                 if (col < cols)
                 {
                     if (behind < 0) image = before;
-                    else if (behind < crest) art.PutLevel(g, 0.25 + behind / crest - 0.3 * GlyphArt.Noise(cell), x, y, cw, 1);
+                    else if (behind < crest) art.PutLevel(g, light ? 0.3 : 0.25 + behind / crest - 0.3 * GlyphArt.Noise(cell), x, y, cw, light ? 0.5 : 1);
                     else if (behind - crest > settle * GlyphArt.Noise(cell * 7)) image = after;
                     else if (filled[row * cols + col]) art.Put(g, Mix[(int)(GlyphArt.Noise(cell * 13 + tick * 31) * Mix.Length)], x, y, cw, 0.75);
                 }
@@ -5723,7 +5983,7 @@ class TermForm : Form
     protected override void OnLoad(EventArgs e)
     {
         base.OnLoad(e);
-        if (!WithIntro || introDay == DimmerContext.Now().Date) return;
+        if (!WithIntro || Theme.Motion > 0 || introDay == DimmerContext.Now().Date) return;
         introDay = DimmerContext.Now().Date;
         TermLogo logo = null;
         foreach (Control c in Controls) if (c is TermLogo && c.Visible) logo = (TermLogo)c;
@@ -6476,6 +6736,343 @@ class HelpForm : TermForm
     }
 }
 
+// Bildschirme im Geräte-Manager deaktivieren (Einträge unter "Monitore"). Das Bild bleibt dabei an, aber Windows und die
+// Spiele kennen dann Seitenverhältnis und Größe des Monitors nicht mehr. Valorant streckt dadurch wirklich.
+// Lesen darf jeder, ändern nur ein Administrator: das macht ein eigener kurzer Prozess nach der Windows-Abfrage.
+// Es gilt nur bis zum nächsten Neustart, danach schaltet Windows alle Einträge von selbst wieder ein.
+static class ScreenDevices
+{
+    public class Device { public string Id; public bool On; }
+
+    [DllImport("cfgmgr32.dll", CharSet = CharSet.Unicode)] static extern int CM_Get_Device_ID_List_Size(out int length, string filter, uint flags);
+    [DllImport("cfgmgr32.dll", CharSet = CharSet.Unicode)] static extern int CM_Get_Device_ID_List(string filter, [Out] char[] buffer, int length, uint flags);
+    [DllImport("cfgmgr32.dll", CharSet = CharSet.Unicode)] static extern int CM_Locate_DevNode(out uint node, string id, uint flags);
+    [DllImport("cfgmgr32.dll")] static extern int CM_Get_DevNode_Status(out uint status, out uint problem, uint node, uint flags);
+    [DllImport("user32.dll")] static extern int GetDisplayConfigBufferSizes(uint flags, out uint paths, out uint modes);
+    [DllImport("user32.dll")] static extern int QueryDisplayConfig(uint flags, ref uint paths, [Out] byte[] pathList, ref uint modes, [Out] byte[] modeList, IntPtr topology);
+    [DllImport("user32.dll")] static extern int DisplayConfigGetDeviceInfo([In, Out] byte[] info);
+
+    // austauschbar für Tests
+    internal static Func<List<Device>> List = ListReal;
+    internal static Func<List<KeyValuePair<string, int[]>>> Paths = PathsReal;
+    internal static Func<List<string>, bool, string, Process> Change = ChangeReal;
+
+    static List<Device> ListReal()
+    {
+        const string Monitors = "{4d36e96e-e325-11ce-bfc1-08002be10318}";
+        const uint ByClass = 0x200, Present = 0x100, Started = 8;
+        var list = new List<Device>();
+        int length;
+        if (CM_Get_Device_ID_List_Size(out length, Monitors, ByClass | Present) != 0 || length < 2) return list;
+        var buffer = new char[length];
+        if (CM_Get_Device_ID_List(Monitors, buffer, length, ByClass | Present) != 0) return list;
+        foreach (var id in new string(buffer).Split(new[] { '\0' }, StringSplitOptions.RemoveEmptyEntries))
+        {
+            uint node, status, problem;
+            if (CM_Locate_DevNode(out node, id, 0) != 0 || CM_Get_DevNode_Status(out status, out problem, node, 0) != 0) continue;
+            list.Add(new Device { Id = id.ToUpperInvariant(), On = (status & Started) != 0 });
+        }
+        return list;
+    }
+
+    // Aktive Bildausgänge: Gerätename wie \\.\DISPLAY1 -> { Nummer des Ausgangs, Art des Anschlusses }
+    static List<KeyValuePair<string, int[]>> PathsReal()
+    {
+        const uint Active = 2;
+        const int PathSize = 72, ModeSize = 64, NameSize = 84;
+        var list = new List<KeyValuePair<string, int[]>>();
+        uint paths, modes;
+        if (GetDisplayConfigBufferSizes(Active, out paths, out modes) != 0) return list;
+        var p = new byte[paths * PathSize];
+        if (QueryDisplayConfig(Active, ref paths, p, ref modes, new byte[modes * ModeSize], IntPtr.Zero) != 0) return list;
+        for (int i = 0; i < paths; i++)
+        {
+            int at = i * PathSize;
+            var name = new byte[NameSize];
+            BitConverter.GetBytes(1).CopyTo(name, 0);           // 1 = Name der Quelle
+            BitConverter.GetBytes(NameSize).CopyTo(name, 4);
+            Array.Copy(p, at, name, 8, 12);                     // Grafikkarte und Quelle
+            if (DisplayConfigGetDeviceInfo(name) != 0) continue;
+            string device = Encoding.Unicode.GetString(name, 20, 64);
+            int end = device.IndexOf('\0');
+            if (end >= 0) device = device.Substring(0, end);
+            list.Add(new KeyValuePair<string, int[]>(device, new[] { BitConverter.ToInt32(p, at + 28), BitConverter.ToInt32(p, at + 36) }));
+        }
+        return list;
+    }
+
+    // Deaktivierter Bildschirm hinter einem Gerätenamen, sonst null. Windows nennt ihn dort nicht mehr,
+    // aber seine Id endet auf die Nummer des Ausgangs: DISPLAY\BOE0A1B\4&...&UID8388688
+    public static string Behind(string device, out bool laptop)
+    {
+        laptop = false;
+        try
+        {
+            var off = List().FindAll(d => !d.On);
+            if (off.Count == 0) return null;
+            foreach (var p in Paths())
+            {
+                if (p.Key != device) continue;
+                var found = off.Find(d => d.Id.EndsWith("&UID" + (uint)p.Value[0]));
+                if (found == null) continue;
+                int kind = p.Value[1];
+                laptop = kind == int.MinValue || kind == 6 || kind == 11 || kind == 13;     // eingebaut, LVDS, eDP, UDI
+                return found.Id;
+            }
+        }
+        catch (EntryPointNotFoundException) { }
+        return null;
+    }
+
+    // Der Helfer mit Adminrechten. Beim Deaktivieren wartet er auf die Antwort in der Datei: "1" = behalten.
+    // Kommt keine, etwa weil ScreenMoon abgestürzt oder nichts mehr zu sehen ist, schaltet er selbst alles wieder ein.
+    internal static string Script(List<string> ids, bool on, string answer)
+    {
+        foreach (var id in ids)
+            if (!System.Text.RegularExpressions.Regex.IsMatch(id, @"\ADISPLAY\\[A-Z0-9_]+\\[A-Z0-9&_.{}-]+\z")) throw new ArgumentException(id);
+        string import = "'[DllImport('+$q+'cfgmgr32.dll'+$q+',CharSet=CharSet.Unicode)]public static extern int CM_";
+        return "$q=[string][char]34;Add-Type -Namespace SM -Name Dev -MemberDefinition ("
+            + import + "Locate_DevNode(out uint n,string i,uint f);'+" + import + "Disable_DevNode(uint n,uint f);'+" + import + "Enable_DevNode(uint n,uint f);');"
+            + "$ids='" + string.Join("','", ids.ToArray()) + "';"
+            + "function On{foreach($i in $ids){$n=[uint32]0;if([SM.Dev]::CM_Locate_DevNode([ref]$n,$i,0) -eq 0){[void][SM.Dev]::CM_Enable_DevNode($n,0)}}};"
+            + (on ? "On;exit 0" :
+              "$ok=$true;foreach($i in $ids){$n=[uint32]0;if([SM.Dev]::CM_Locate_DevNode([ref]$n,$i,0) -ne 0 -or [SM.Dev]::CM_Disable_DevNode($n,4) -ne 0){$ok=$false}};"
+            + "if(-not $ok){On;exit 1};"
+            + "$f='" + answer.Replace("'", "''") + "';"
+            + "for($k=0;$k -lt 250;$k++){Start-Sleep -Milliseconds 100;if([IO.File]::Exists($f)){Start-Sleep -Milliseconds 100;$a='';try{$a=[IO.File]::ReadAllText($f)}catch{};if($a -eq '1'){exit 0};break}};On;exit 2");
+    }
+
+    // Zeigt die Windows-Abfrage und kehrt erst danach zurück. Wirft, wenn sie abgelehnt wird.
+    static Process ChangeReal(List<string> ids, bool on, string answer)
+    {
+        string shell = Path.Combine(Environment.SystemDirectory, @"WindowsPowerShell\v1.0\powershell.exe");
+        var start = new ProcessStartInfo(Path.Combine(Environment.SystemDirectory, "conhost.exe"),
+            "\"" + shell + "\" -NoProfile -NonInteractive -ExecutionPolicy Bypass -WindowStyle Hidden -Command \"" + Script(ids, on, answer) + "\"");
+        start.UseShellExecute = true;
+        start.Verb = "runas";
+        start.WindowStyle = ProcessWindowStyle.Hidden;
+        start.WorkingDirectory = Environment.SystemDirectory;
+        return Process.Start(start);
+    }
+}
+
+// Bildschirme deaktivieren und wieder aktivieren. Nach dem Deaktivieren fragt das Fenster, ob noch alles zu sehen ist.
+class ScreensForm : TermForm
+{
+    internal const int Seconds = 15;        // der Helfer wartet 25
+    const string Info = @"In *Valorant* werden sonst nur Anzeigen und Waffe breiter. Sind die Bildschirme im Geräte-Manager deaktiviert, kennt das Spiel ihr Seitenverhältnis nicht und streckt alles. So steht es in Anleitungen von Spielern, nicht bei Riot. Du nutzt es auf eigenes Risiko.
+
+- Das Bild bleibt normalerweise an. Kannst du nichts mehr sehen, warte einfach: ohne deine Bestätigung geht es nach 15 Sekunden zurück.
+- Windows fragt nach Adminrechten, nur für diesen Schritt.
+- Nach einem Neustart von Windows sind alle wieder aktiv. *Herunterfahren* reicht dafür oft nicht.
+- Solange kann die Helligkeit nur durch Abdunkeln geregelt werden, und manche Auflösung kann fehlen.";
+
+    readonly TermList list;
+    readonly TermButton off, on, close;
+    readonly Label status;
+    readonly System.Windows.Forms.Timer timer = new System.Windows.Forms.Timer();
+    readonly Stopwatch watch = new Stopwatch();
+    readonly KeyValuePair<string, string>[] names;
+    readonly Action before, after;
+    enum Step { Idle, Asking, Working, Confirm, Back }
+    Step step;
+    bool turnOn;
+    List<string> ids;
+    string answer;
+    Process helper;
+    List<ScreenDevices.Device> devices;
+
+    public ScreensForm(KeyValuePair<string, string>[] names, Action before, Action after) : base("Bildschirme für True Stretch", 640, 470)
+    {
+        this.names = names;
+        this.before = before;
+        this.after = after;
+        ShowInTaskbar = false;
+        StartPosition = FormStartPosition.CenterParent;
+        var text = new TermText(24, 48, 592, 214);
+        text.Body = Lang.Help(Info.Replace("\r", ""));
+        Controls.Add(text);
+        Controls.Add(Theme.MakeLabel("> WELCHE BILDSCHIRME?", Theme.Fg, 24, 274));
+        list = new TermList(24, 298, 592, 99);
+        list.EmptyText = "KEIN BILDSCHIRM GEFUNDEN.";
+        Controls.Add(list);
+        status = Theme.MakeLabel("", Theme.Muted, 24, 402);
+        Controls.Add(status);
+        close = new TermButton("SCHLIESSEN", 24, 426, 130, 28);
+        close.Click += (s, e) => { if (step == Step.Confirm) Answer(false); else DialogResult = DialogResult.Cancel; };
+        on = new TermButton("ALLE AKTIVIEREN", 252, 426, 178, 28);
+        on.Click += (s, e) => Begin(true);
+        off = new TermButton("DEAKTIVIEREN", 438, 426, 178, 28);
+        off.Primary = true;
+        off.Click += (s, e) => { if (step == Step.Confirm) Answer(true); else Begin(false); };
+        Controls.Add(close);
+        Controls.Add(on);
+        Controls.Add(off);
+        CancelButton = close;
+        ActiveControl = list;
+        timer.Interval = 200;
+        timer.Tick += (s, e) => Check();
+        Reload();
+        Finish();
+    }
+
+    void Reload()
+    {
+        devices = ScreenDevices.List();
+        list.Items.Clear();
+        foreach (var d in devices)
+        {
+            string name = d.Id.Split('\\')[1];
+            foreach (var n in names) if (string.Equals(n.Key, d.Id, StringComparison.OrdinalIgnoreCase)) name = n.Value;
+            list.Items.Add(new Entry(true, name.PadRight(16) + Lang.T(d.On ? "AKTIV" : "DEAKTIVIERT")));
+        }
+        list.Selected = Math.Max(0, list.Selected);
+        Buttons();
+    }
+
+    void Buttons()
+    {
+        bool idle = step == Step.Idle, confirm = step == Step.Confirm;
+        list.Enabled = idle;
+        on.Visible = !confirm;
+        on.Enabled = idle && devices.Exists(d => !d.On);
+        off.Enabled = confirm || idle && devices.Exists(d => d.On);
+        close.Enabled = idle || confirm;
+        off.Text = Lang.T(confirm ? "BILD IST DA" : "DEAKTIVIEREN");
+        close.Text = Lang.T(confirm ? "ZURÜCK" : "SCHLIESSEN");
+        off.Invalidate();
+        close.Invalidate();
+    }
+
+    void Say(string text, params object[] values)
+    {
+        status.ForeColor = Theme.Fg;
+        status.Text = Lang.T(text, values);
+    }
+
+    internal void Begin(bool turnOn)
+    {
+        if (step != Step.Idle) return;
+        this.turnOn = turnOn;
+        ids = new List<string>();
+        for (int i = 0; i < devices.Count; i++) if (devices[i].On != turnOn && (turnOn || list.Items[i].On)) ids.Add(devices[i].Id);
+        if (ids.Count == 0) { Say("BITTE MINDESTENS EINEN AKTIVEN BILDSCHIRM ANKREUZEN."); return; }
+        answer = Path.Combine(Path.GetTempPath(), "ScreenMoon-Antwort-" + Guid.NewGuid().ToString("N") + ".txt");
+        helper = null;
+        step = Step.Asking;
+        Buttons();
+        Say("BITTE DIE WINDOWS-ABFRAGE BESTÄTIGEN …");
+        if (!turnOn) before();
+        var t = new Thread(() =>
+        {
+            Process p = null;
+            try { p = ScreenDevices.Change(ids, turnOn, answer); } catch (Exception) { }
+            try { BeginInvoke((MethodInvoker)delegate { Started(p); }); } catch (InvalidOperationException) { }
+        });
+        t.IsBackground = true;
+        t.Start();
+    }
+
+    void Started(Process p)
+    {
+        if (p == null) { End("ABGEBROCHEN. ES WURDE NICHTS GEÄNDERT."); return; }
+        helper = p;
+        step = Step.Working;
+        Say("EINEN MOMENT …");
+        watch.Restart();
+        timer.Start();
+    }
+
+    bool AllAre(bool on)
+    {
+        foreach (var d in ScreenDevices.List()) if (ids.Contains(d.Id) && d.On != on) return false;
+        return true;
+    }
+
+    // Hat ein anderes Konto die Rechte gegeben, darf man den Prozess vielleicht nicht fragen: dann zählt nur die Zeit
+    bool HelperGone() { try { return helper.HasExited; } catch (Exception) { return false; } }
+
+    void Check()
+    {
+        bool over = watch.Elapsed.TotalSeconds > 40;
+        if (step == Step.Working && turnOn)
+        {
+            if (AllAre(true)) End("ALLE BILDSCHIRME SIND WIEDER AKTIV.");
+            else if (over || HelperGone()) End("HAT NICHT GEKLAPPT. EIN NEUSTART VON WINDOWS AKTIVIERT ALLE WIEDER.");
+        }
+        else if (step == Step.Working)
+        {
+            if (AllAre(false))
+            {
+                step = Step.Confirm;
+                watch.Restart();
+                Reload();
+                Activate();
+                ActiveControl = close;      // wer blind Enter drückt, bekommt den alten Zustand
+                Count();
+            }
+            else if (over || HelperGone()) { Write(false); End("HAT NICHT GEKLAPPT. ES BLEIBT ALLES, WIE ES WAR."); }
+        }
+        else if (step == Step.Confirm) Count();
+        else if (step == Step.Back)
+        {
+            if (AllAre(true)) End("WIEDER AKTIV, WIE VORHER.");
+            else if (over) End("HAT NICHT GEKLAPPT. EIN NEUSTART VON WINDOWS AKTIVIERT ALLE WIEDER.");
+        }
+    }
+
+    void Count()
+    {
+        int left = Seconds - (int)watch.Elapsed.TotalSeconds;
+        if (left <= 0) Answer(false); else Say("SIEHST DU ALLES? SONST GEHT ES IN {0} SEKUNDEN ZURÜCK.", left);
+    }
+
+    internal void Answer(bool keep)
+    {
+        if (step != Step.Confirm) return;
+        if (keep && Write(true)) { End("DEAKTIVIERT. STARTE DAS SPIEL JETZT NEU."); return; }
+        Write(false);
+        step = Step.Back;
+        watch.Restart();
+        Buttons();
+        Say("EINEN MOMENT …");
+    }
+
+    bool Write(bool keep)
+    {
+        try { File.WriteAllText(answer, keep ? "1" : "0"); return true; }
+        catch (IOException) { return false; }
+        catch (UnauthorizedAccessException) { return false; }
+    }
+
+    void End(string text)
+    {
+        timer.Stop();
+        step = Step.Idle;
+        after();
+        Reload();
+        Say(text);
+        ActiveControl = close;
+        // der Helfer liest die Antwort noch, danach kann sie weg
+        string file = answer;
+        var p = helper;
+        ThreadPool.QueueUserWorkItem(o =>
+        {
+            Thread.Sleep(p == null ? 0 : 5000);
+            try { File.Delete(file); } catch (IOException) { } catch (UnauthorizedAccessException) { }
+        });
+    }
+
+    protected override void OnFormClosing(FormClosingEventArgs e)
+    {
+        if (step == Step.Confirm) Answer(false);
+        if (step != Step.Idle && e.CloseReason == CloseReason.UserClosing) e.Cancel = true;
+        base.OnFormClosing(e);
+    }
+
+    protected override void Dispose(bool disposing) { if (disposing) timer.Dispose(); base.Dispose(disposing); }
+}
+
 // ================================================================ Auflösung wählen: Suche und Übersicht
 class ModeForm : TermForm
 {
@@ -6828,7 +7425,7 @@ Mit *NEUES PRESET* legst du eigene an. Sie stehen links ganz oben mit einem Ster
 
 # Presets teilen
 - *TEILEN* kopiert dein Preset als kurzen Code. Andere fügen ihn mit *CODE EINFÜGEN* ein.
-- *HOCHLADEN* öffnet ein ausgefülltes Formular auf GitHub. Dort schickst du es ab, dafür brauchst du ein kostenloses GitHub-Konto.
+- *HOCHLADEN* öffnet ein ausgefülltes Formular auf GitHub. Dort schickst du es ab, dafür brauchst du ein kostenloses GitHub-Konto (Anmelden geht auch mit Google). Der Eintrag ist öffentlich.
 - Nach der Prüfung bekommen es alle. Community-Presets stehen links mit einem Plus."),
 
         new HelpTopic("AUFLÖSUNG FEHLT", "treiber custom nvidia amd intel eigene", @"# Eine Auflösung anlegen
@@ -6882,7 +7479,7 @@ In der *Intel Graphics Software* unter Display den Modus *GPU Scaling* und die M
             "Die meisten spielen *normal*: 68 % nutzen 1920 x 1080. Wer streckt, nimmt am häufigsten *1280 x 960*, danach *1440 x 1080*." + Setup + Full +
             "4. Stell unter Video, Allgemein die Option *Aspect Ratio Method* auf *Fill*.\nSo werden Fadenkreuz, Anzeigen und Waffe breiter. Das Sichtfeld bleibt bei 103 Grad.\n" +
             "\n# True Stretch\nSo nennen Spieler einen Trick, bei dem auch die Gegner breiter werden. Er steht in Anleitungen von Spielern, nicht bei Riot:\n" +
-            "1. Stell Valorant auf *Vollbild im Fenster*.\n2. Drück die Taste von ScreenMoon, damit Windows auf 1280 x 960 geht.\n3. Stell Valorant wieder auf *Vollbild*, dieselbe Auflösung und *Fill*.\n" +
+            "1. Schließ Valorant und deaktivier hier unter AUFLÖSUNG bei *BILDSCHIRME FÜR TRUE STRETCH* alle Bildschirme.\n2. Starte Valorant in deiner normalen Auflösung und stell *Vollbild* und *Fill* ein.\n3. Drück die Taste erst, wenn du im Match bist. Vor dem nächsten Match drückst du sie wieder.\n" +
             "*Achtung:* Ob das im aktuellen Patch noch klappt, konnten wir nicht prüfen. Einen ähnlichen Trick hat Riot in Patch 9.09 entfernt und *Exploit* genannt. Du nutzt es auf eigenes Risiko.\n" + Rules +
             "Riot führt 4:3 in der Liste der unterstützten Auflösungen, empfiehlt aber 16:9.\n" + Sources + "- support.riotgames.com\n- playvalorant.com (Patch 9.09)\n- prosettings.net\n- clip.dor.gg"),
 
@@ -7242,7 +7839,7 @@ class PresetForm : TermForm
     {
         var p = Current as Preset;
         if (p == null || p.By.Length > 0) return;
-        try { Process.Start(Community.UploadPage(p)); state.Text = Lang.T("WEITER IM BROWSER. ERST DORT SCHICKST DU ES AB."); }
+        try { Process.Start(Community.UploadPage(p)); state.Text = Lang.T("WEITER IM BROWSER. GITHUB-KONTO NÖTIG, DEIN EINTRAG IST ÖFFENTLICH."); }
         catch (Exception) { state.Text = Lang.T("DER BROWSER LIESS SICH NICHT ÖFFNEN."); }
     }
 
@@ -7307,7 +7904,7 @@ class SettingsForm : TermForm
     TermValue colorScreen, preset, saturation, contrast, mid, temp;
     TermValue night, nightFrom, nightTo, nightWarm, evening, eveningFrom, eveningTo, eveningLevel;
     LanguageBox language;
-    TermValue autostart, ignoreSaver, updates;
+    TermValue autostart, ignoreSaver, updates, motion;
     TermButton sameAsAll, sameColors;
     TermField nameField;
     Label hotHint, boostHint, colorHint;
@@ -7318,6 +7915,7 @@ class SettingsForm : TermForm
     public SettingsForm(Settings current, Icon icon) : base("ScreenMoon – Einstellungen", W, H)
     {
         S = current.Clone();
+        Theme.Motion = S.Motion;
         Icon = icon;
         StartPosition = FormStartPosition.CenterScreen;
         Text += "   " + Program.Version;
@@ -7421,7 +8019,7 @@ class SettingsForm : TermForm
         StopCapture();
         int old = shown;
         shown = tabs.Selected;
-        bool animate = Visible && old >= 0 && old != shown;
+        bool animate = Visible && old >= 0 && old != shown && Theme.Motion < 2;
         if (animate)
         {
             // läuft noch eine Welle, geht es von deren Ziel aus weiter
@@ -7471,7 +8069,7 @@ class SettingsForm : TermForm
     }
 
     // ---------- Reiter: Über
-    readonly PersonRow[] people = new PersonRow[5];
+    readonly PersonRow[] people = new PersonRow[4];
 
     void BuildAbout(Panel p)
     {
@@ -7487,6 +8085,21 @@ class SettingsForm : TermForm
             p.Controls.Add(people[i]);
         }
         ShowPeople();
+        var wish = new TermButton("WUNSCH ÄUSSERN", 0, 280, 350, 26);
+        wish.Click += (s, e) => OpenPage(wish, Feedback.Page("wish.yml", false));
+        var bug = new TermButton("FEHLER MELDEN", 362, 280, 350, 26);
+        bug.Click += (s, e) => OpenPage(bug, Feedback.Page("bug.yml", true));
+        p.Controls.Add(wish);
+        p.Controls.Add(bug);
+        feedbackHint = Theme.MakeLabel("GITHUB-KONTO NÖTIG, ANMELDEN GEHT AUCH MIT GOOGLE. EINTRÄGE SIND ÖFFENTLICH.", Theme.Muted, 0, 311);
+        p.Controls.Add(feedbackHint);
+    }
+
+    Label feedbackHint;
+    void OpenPage(Control from, string url)
+    {
+        try { Process.Start(url); }
+        catch (Exception) { feedbackHint.Text = Lang.T("DER BROWSER LIESS SICH NICHT ÖFFNEN."); }
     }
 
     void ShowPeople()
@@ -7634,7 +8247,7 @@ class SettingsForm : TermForm
     {
         colorScreen = Choice(p, "WERTE FÜR", ScreenNames(), 0, 0, 0, 560);
         sameColors = new TermButton("WIE ALLE", 582, 0, 130, 26);
-        sameColors.Click += (s, e) => { S.ScreenColors.Remove(ColorId()); LoadColors(); PreviewColors(); };
+        sameColors.Click += (s, e) => { S.ScreenColors.Remove(ColorId()); S.ColorsOn = true; LoadColors(); PreviewColors(); };
         p.Controls.Add(sameColors);
 
         var names = new List<string>();
@@ -7648,6 +8261,8 @@ class SettingsForm : TermForm
         temp.Format = v => v == 0 ? Lang.T("NEUTRAL") : v < 0 ? Lang.T("WÄRMER {0}", -v) : Lang.T("KÄLTER {0}", v);
         colorHint = Theme.MakeLabel(ColorHint, Theme.Muted, 0, 268);
         p.Controls.Add(colorHint);
+        p.Controls.Add(new TermLeader("TASTE: FARBEN AN / AUS", 0, 296, 460, 26));
+        KeyButton(p, 4, 296);
 
         preset.ValueChanged += (s, e) =>
         {
@@ -7672,6 +8287,7 @@ class SettingsForm : TermForm
         temp.ValueChanged += changed;
         colorScreen.ValueChanged += (s, e) => { LoadColors(); ShowColorHint(true, true); };
         LoadColors();
+        if (!S.ColorsOn) ShowColorHint(true, true);
     }
 
     // gewählter Bildschirm, null = alle
@@ -7699,6 +8315,7 @@ class SettingsForm : TermForm
 
     void StoreColors()
     {
+        S.ColorsOn = true;          // wer etwas ändert, will es auch sehen
         if (ColorId() == null) { S.Saturation = saturation.Value; S.Contrast = contrast.Value; S.Mid = mid.Value; S.Temp = temp.Value; }
         else
         {
@@ -7720,18 +8337,19 @@ class SettingsForm : TermForm
 
     void ShowColorHint(bool table, bool sat)
     {
-        colorHint.Text = Lang.T(!table ? Refused : !sat ? "SÄTTIGUNG GEHT AUF DIESEM PC NICHT." : Colors.Mixed ? MixedHint : ColorId() == null ? ColorHint : OwnHint);
+        colorHint.Text = Lang.T(!S.ColorsOn ? "GERADE PER TASTE AUS. ÄNDERST DU ETWAS, GEHEN SIE WIEDER AN." : !table ? Refused : !sat ? "SÄTTIGUNG GEHT AUF DIESEM PC NICHT." : Colors.Mixed ? MixedHint : ColorId() == null ? ColorHint : OwnHint);
     }
 
     // Farben aller Bildschirme setzen, jeder mit seinen eigenen Werten
     public static void ShowColors(Settings s, int boost, int warm, out bool table, out bool sat)
     {
+        Func<string, int[]> colors = device => s.ColorsOn ? s.ColorsOf(Hardware.IdOf(device)) : new[] { 100, 100, 100, 0 };
         table = Colors.SetTables(device =>
         {
-            var c = s.ColorsOf(Hardware.IdOf(device));
+            var c = colors(device);
             return new[] { boost, c[1], c[2], Math.Max(-100, c[3] - warm) };
         });
-        sat = Colors.SetSaturations(device => s.ColorsOf(Hardware.IdOf(device))[0]);
+        sat = Colors.SetSaturations(device => colors(device)[0]);
     }
 
     // ---------- Reiter: Uhrzeit
@@ -7757,7 +8375,8 @@ class SettingsForm : TermForm
     class ModeChoice { public string Id, Name; public List<ScreenMode> List; public ScreenMode Now, First; }
     List<ModeChoice> modeScreens;       // erst geladen, wenn der Reiter gebraucht wird: der Treiber lässt sich Zeit
     TermValue modeScreen;
-    TermButton modeFirst, modeSecond, presets;
+    TermButton modeFirst, modeSecond, presets, offScreens;
+    public Action BeforeScreensOff, AfterScreens;
     Label modeHint, noScreen;
 
     void BuildResolution(Panel p)
@@ -7784,6 +8403,10 @@ class SettingsForm : TermForm
         presets = new TermButton("ÖFFNEN …", 466, 252, 246, 26);
         presets.Click += (s, e) => OpenPresets();
         p.Controls.Add(presets);
+        p.Controls.Add(new TermLeader("BILDSCHIRME FÜR TRUE STRETCH", 0, 282, 460, 26));
+        offScreens = new TermButton("ALLE AKTIV …", 466, 282, 246, 26);
+        offScreens.Click += (s, e) => OpenScreens();
+        p.Controls.Add(offScreens);
     }
 
     TermButton ModeButton(Panel p, string label, int y, bool second)
@@ -7799,6 +8422,7 @@ class SettingsForm : TermForm
     void LoadModes()
     {
         if (modeScreens != null) return;
+        ShowScreensState();
         modeScreens = new List<ModeChoice>();
         foreach (var device in Resolutions.Devices())
         {
@@ -7854,6 +8478,27 @@ class SettingsForm : TermForm
         }
     }
 
+    void ShowScreensState()
+    {
+        var all = ScreenDevices.List();
+        int off = all.FindAll(d => !d.On).Count;
+        offScreens.Enabled = all.Count > 0;
+        offScreens.Text = off == 0 ? Lang.T("ALLE AKTIV …") : Lang.T("{0} VON {1} DEAKTIVIERT …", off, all.Count);
+        offScreens.Invalidate();
+    }
+
+    void OpenScreens()
+    {
+        using (var f = new ScreensForm(screens, () => { if (BeforeScreensOff != null) BeforeScreensOff(); }, () => { if (AfterScreens != null) AfterScreens(); }))
+            f.ShowDialog(this);
+        ShowScreensState();
+        // der Treiber bietet jetzt vielleicht andere Auflösungen an
+        int at = modeScreen.Value;
+        modeScreens = null;
+        LoadModes();
+        if (at < modeScreens.Count) modeScreen.Value = at;
+    }
+
     void OpenPresets()
     {
         var c = modeScreens[modeScreen.Value];
@@ -7881,25 +8526,27 @@ class SettingsForm : TermForm
         p.Controls.Add(language);
         // Fenster schließen, DimmerContext öffnet es sofort in der neuen Sprache wieder
         language.ValueChanged += (s, e) => { Collect(); DialogResult = DialogResult.Retry; };
-        autostart = Choice(p, "MIT WINDOWS STARTEN", OffOn, S.Autostart ? 1 : 0, 0, 28, PW);
-        ignoreSaver = Choice(p, "ENERGIESPARMODUS ÜBERSCHREIBEN", OffOn, S.IgnoreSaver ? 1 : 0, 0, 53, PW);
-        updates = Choice(p, "NACH UPDATES SUCHEN", OffOn, S.UpdateCheck ? 1 : 0, 0, 78, PW);
+        autostart = Choice(p, "MIT WINDOWS STARTEN", OffOn, S.Autostart ? 1 : 0, 0, 27, PW);
+        ignoreSaver = Choice(p, "ENERGIESPARMODUS ÜBERSCHREIBEN", OffOn, S.IgnoreSaver ? 1 : 0, 0, 51, PW);
+        updates = Choice(p, "NACH UPDATES SUCHEN", OffOn, S.UpdateCheck ? 1 : 0, 0, 75, PW);
+        motion = Choice(p, "ANIMATIONEN", new[] { "VOLL", "BEGRENZT", "KEINE" }, S.Motion, 0, 99, PW);
+        motion.ValueChanged += (s, e) => Theme.Motion = S.Motion = motion.Value;       // gilt gleich beim nächsten Reiterwechsel
 
         string[] labels = { "TASTE: DIMMEN AN / AUS", "TASTE: HELLER", "TASTE: DUNKLER" };
         for (int i = 0; i < 3; i++)
         {
-            p.Controls.Add(new TermLeader(labels[i], 0, 105 + i * 28, 460, 26));
-            KeyButton(p, i, 105 + i * 28);
+            p.Controls.Add(new TermLeader(labels[i], 0, 125 + i * 27, 460, 26));
+            KeyButton(p, i, 125 + i * 27);
         }
-        hotHint = Theme.MakeLabel("", Theme.Muted, 0, 188);
+        hotHint = Theme.MakeLabel("", Theme.Muted, 0, 206);
         p.Controls.Add(hotHint);
 
-        p.Controls.Add(new TermLeader("NAME DES SYMBOLS", 0, 209, 460, 26));
-        nameField = new TermField(S.TrayName, 466, 209, 246, 26);
+        p.Controls.Add(new TermLeader("NAME DES SYMBOLS", 0, 225, 460, 26));
+        nameField = new TermField(S.TrayName, 466, 225, 246, 26);
         p.Controls.Add(nameField);
 
-        IconRow(p, "SYMBOL NORMAL", 241, true);
-        IconRow(p, "SYMBOL GEDIMMT", 281, false);
+        IconRow(p, "SYMBOL NORMAL", 255, true);
+        IconRow(p, "SYMBOL GEDIMMT", 292, false);
     }
 
     // Knopf, der das Tastenkürzel dieses Platzes zeigt und aufnimmt
@@ -7949,9 +8596,9 @@ class SettingsForm : TermForm
     }
 
     // ---------- Tastenkürzel aufnehmen
-    readonly TermButton[] hotButtons = new TermButton[4];
+    readonly TermButton[] hotButtons = new TermButton[5];
     int capturing = -1;      // welches Kürzel gerade aufgenommen wird
-    Label KeyHint { get { return capturing == 3 ? modeHint : hotHint; } }
+    Label KeyHint { get { return capturing == 3 ? modeHint : capturing == 4 ? colorHint : hotHint; } }
 
     void StartCapture(int slot)
     {
@@ -7965,7 +8612,7 @@ class SettingsForm : TermForm
     {
         if (capturing < 0) return;
         hotButtons[capturing].Text = HotkeyWindow.Describe(S.Keys[capturing]).ToUpperInvariant();
-        KeyHint.Text = "";
+        if (capturing == 4) ShowColorHint(true, true); else KeyHint.Text = "";
         capturing = -1;
     }
 
@@ -8113,6 +8760,27 @@ static class Credits
             web.Headers[System.Net.HttpRequestHeader.UserAgent] = "ScreenMoon/" + Program.Version;
             return web.DownloadData(url);
         }
+    }
+}
+
+// Wünsche und Fehler landen als Eintrag im GitHub-Projekt. Von hier wird nichts gesendet, der Browser öffnet nur das
+// Formular. Darin stehen schon die Version von ScreenMoon und bei Fehlern die von Windows, sonst nichts über den PC.
+static class Feedback
+{
+    internal static string Page(string template, bool windows)
+    {
+        return Credits.RepoPage + "/issues/new?template=" + template + "&version=" + Uri.EscapeDataString(Program.Version)
+            + (windows ? "&windows=" + Uri.EscapeDataString(WindowsVersion()) : "");
+    }
+
+    // z. B. Windows 11 24H2 (26100)
+    static string WindowsVersion()
+    {
+        const string Key = @"HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion";
+        string build = Convert.ToString(Registry.GetValue(Key, "CurrentBuild", "")), name = Convert.ToString(Registry.GetValue(Key, "DisplayVersion", ""));
+        int number;
+        int.TryParse(build, out number);
+        return ("Windows " + (number >= 22000 ? "11 " : "10 ") + name).Trim() + " (" + build + ")";       // Windows 11 nennt sich dort selbst noch 10
     }
 }
 
@@ -8509,6 +9177,7 @@ class DimmerContext : ApplicationContext
     {
         settings = Settings.Load();
         Lang.Set(settings.Language);
+        Theme.Motion = settings.Motion;
 
         var menu = new ContextMenuStrip();
         var open = new ToolStripMenuItem("", null, delegate { OpenSettings(); });
@@ -8535,7 +9204,7 @@ class DimmerContext : ApplicationContext
         tray.BalloonTipClicked += delegate { if (balloonUpdate) ShowUpdate(); };
         tray.Visible = true;
 
-        hotkey.Pressed += slot => { if (slot == 0) Toggle(); else if (slot == 3) SwitchResolution(); else Nudge(slot == 1 ? 1 : -1); };
+        hotkey.Pressed += slot => { if (slot == 0) Toggle(); else if (slot == 3) SwitchResolution(); else if (slot == 4) ToggleColors(); else Nudge(slot == 1 ? 1 : -1); };
         timer.Tick += delegate { UpdateDim(); };
 
         ui.CreateControl();
@@ -8687,6 +9356,7 @@ class DimmerContext : ApplicationContext
             Hardware.Flush(4000);
         }
         mode = newMode;
+        Theme.Motion = settings.Motion;
 
         normalIcon = Icons.ToIcon(Icons.Normal(settings, Icons.TrayColor()));
         dimIcon = Icons.ToIcon(Icons.Dimmed(settings, Icons.TrayColor()));
@@ -8697,7 +9367,7 @@ class DimmerContext : ApplicationContext
 
         var taken = new List<string>();
         for (int i = 0; i < settings.Keys.Length; i++)
-            if (!hotkey.Register(i, i == 3 && settings.Modes.Count == 0 ? new Hotkey(0, 0) : settings.Keys[i])) taken.Add(HotkeyWindow.Describe(settings.Keys[i]));
+            if (!hotkey.Register(i, (i == 3 && settings.Modes.Count == 0) || (i == 4 && !settings.HasColors) ? new Hotkey(0, 0) : settings.Keys[i])) taken.Add(HotkeyWindow.Describe(settings.Keys[i]));
         if (taken.Count > 0)
             Balloon(Lang.T("Schon von einem anderen Programm belegt: {0}. Bitte in den Einstellungen unter SYSTEM eine andere Taste wählen.", string.Join(", ", taken.ToArray())),
                 ToolTipIcon.Warning, false);
@@ -8728,6 +9398,8 @@ class DimmerContext : ApplicationContext
                 else settingsForm.WithIntro = true;
                 settingsForm.Dimmed = dimmed;
                 settingsForm.DimToggle = ToggleInSettings;
+                settingsForm.BeforeScreensOff = BeforeScreensOff;
+                settingsForm.AfterScreens = AfterScreens;
                 result = settingsForm.ShowDialog();
                 place = settingsForm.Location;
                 draft = settingsForm.S;
@@ -8901,6 +9573,22 @@ class DimmerContext : ApplicationContext
         UpdateTray();
     }
 
+    // Einen deaktivierten Laptop-Bildschirm kann Windows nicht mehr regeln, ScreenMoon dunkelt dann das Bild ab.
+    // Damit nicht beides zusammenkommt, geht die echte Helligkeit vorher auf 100 %.
+    void BeforeScreensOff()
+    {
+        applyId++;
+        if (saver || mode == "overlay") return;
+        Hardware.Apply(id => 100, true, true, false, null);
+        Hardware.Flush(4000);
+    }
+
+    void AfterScreens()
+    {
+        Hardware.Rescan();
+        ApplyLevel(true, false);
+    }
+
     // ---------- Auflösung per Taste
     readonly ResolutionSwitch resolution = new ResolutionSwitch();
     KeepForm keepForm;
@@ -8935,6 +9623,15 @@ class DimmerContext : ApplicationContext
         });
         keepForm.Show();
         keepForm.Activate();
+    }
+
+    // Tastenkürzel: Werte aus dem Reiter FARBEN aus- und wieder einschalten. Nachtmodus und Aufhellen bleiben.
+    void ToggleColors()
+    {
+        settings.ColorsOn = !settings.ColorsOn;
+        settings.Save();
+        ApplyColors();
+        popup.Display("FARBEN", settings.ColorsOn ? "AN" : "AUS");
     }
 
     // Tastenkürzel heller / dunkler: verstellt den Zustand, der gerade zu sehen ist
