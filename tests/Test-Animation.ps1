@@ -1,0 +1,88 @@
+﻿# Test: nutzt die ScreenMoon.ps1 aus der ZIP unverändert, nur ohne den Programmstart. Ändert nichts am installierten ScreenMoon.
+$ErrorActionPreference='Stop'
+$here=$PSScriptRoot; $x=Join-Path $here 'entpackt'; $out=Join-Path $here 'bilder'
+if(Test-Path $x){Remove-Item $x -Recurse -Force}
+New-Item -ItemType Directory -Force $out | Out-Null
+Expand-Archive (Join-Path $here 'ScreenMoon-Setup.zip') $x
+$src=[IO.File]::ReadAllText("$x\ScreenMoon\Dateien\ScreenMoon.ps1")
+$errs=$null;[void][Management.Automation.Language.Parser]::ParseInput($src,[ref]$null,[ref]$errs);"Parserfehler: $($errs.Count)"
+$run='[ScreenMoon.Program]::Run($PSScriptRoot, $autostart)'
+if(-not $src.Contains($run)){throw 'Startzeile fehlt'}
+$body=$src.Replace($run,'').Replace('$PSCommandPath',"'x'") -replace '(?s)\r?\ncatch \{.*$',"`r`ncatch { throw }"
+. ([scriptblock]::Create($body)); "Add-Type OK, PS $($PSVersionTable.PSVersion)"
+$asm=[ScreenMoon.Program].Assembly; $f=[Reflection.BindingFlags]'Static,Instance,Public,NonPublic'
+function T($n){$asm.GetType("ScreenMoon.$n")}
+$tmp=Join-Path $here 'daten'; New-Item -ItemType Directory -Force $tmp|Out-Null
+(T 'Program').GetField('BaseDir',$f).SetValue($null,$tmp)
+[void](T 'Lang').GetMethod('Set',$f).Invoke($null,@('de'))
+"Skalierung: $((T 'Theme').GetField('Scale',$f).GetValue($null)), Schrift: $((T 'Theme').GetField('Art',$f).GetValue($null).Name), Arbeitsbereich: $([Windows.Forms.Screen]::PrimaryScreen.WorkingArea)"
+Add-Type -TypeDefinition 'using System;using System.Diagnostics;public static class Uhr{public static double Jetzt;public static Func<Stopwatch,double> F=w=>Jetzt;}'
+$real=(T 'TermIntro').GetField('Clock',$f).GetValue($null)
+function Shot($c,$name){$b=New-Object Drawing.Bitmap $c.Width,$c.Height;$c.DrawToBitmap($b,(New-Object Drawing.Rectangle 0,0,$c.Width,$c.Height));$b.Save("$out\$name.png");$b}
+foreach($case in 'set','compact','lang'){
+  (T 'TermForm').GetField('introDay',$f).SetValue($null,[DateTime]::MinValue)
+  (T 'SettingsForm').GetField('ForceCompact',$f).SetValue($null,($case -eq 'compact'))
+  (T 'TermIntro').GetField('Clock',$f).SetValue($null,[Uhr]::F);[Uhr]::Jetzt=0
+  if($case -eq 'lang'){$form=[Activator]::CreateInstance((T 'LanguageForm'),[object[]]@('de',$null))}
+  else{$form=[Activator]::CreateInstance((T 'SettingsForm'),[object[]]@([Activator]::CreateInstance((T 'Settings')),$null))}
+  (T 'TermForm').GetField('WithIntro',$f).SetValue($form,$true)
+  $form.Show();[Windows.Forms.Application]::DoEvents()
+  $i=$form.Controls[0]; if($i.GetType().Name -ne 'TermIntro'){throw "$case : keine Animation"}
+  foreach($t in 0.7,2.4,3.2,3.9,5.5,5.9499,5.951,6.4,6.8499){[Uhr]::Jetzt=$t;(Shot $i "$case-$t").Dispose()}
+  $sw=[Diagnostics.Stopwatch]::StartNew();$n=0;$max=0
+  for($t=0.2;$t -lt 6.8;$t+=0.05){[Uhr]::Jetzt=$t;$a=$sw.Elapsed.TotalMilliseconds;$i.Refresh();$d=$sw.Elapsed.TotalMilliseconds-$a;if($d -gt $max){$max=$d};$n++}
+  "$case : Bild im Schnitt $([math]::Round($sw.Elapsed.TotalMilliseconds/$n,1)) ms, längstes $([math]::Round($max,1)) ms, Größe $($i.Size)"
+  [Uhr]::Jetzt=99;for($k=0;$k -lt 20;$k++){Start-Sleep -Milliseconds 20;[Windows.Forms.Application]::DoEvents()}
+  "$case : Animation weg: $($form.Controls[0].GetType().Name -ne 'TermIntro'), Fokus: $($form.ActiveControl.GetType().Name)"
+  (Shot $form "$case-fertig").Dispose()
+  if($case -eq 'set'){
+    $wf=(T 'SettingsForm').GetField('wave',$f);$tabs=(T 'SettingsForm').GetField('tabs',$f).GetValue($form);$wreal=(T 'TermWave').GetField('Clock',$f).GetValue($null)
+    (T 'TermWave').GetField('Clock',$f).SetValue($null,[Uhr]::F)
+    $q=[Diagnostics.Stopwatch]::StartNew();while((T 'SettingsForm').GetField('prepared',$f).GetValue($form) -lt 7 -and $q.Elapsed.TotalSeconds -lt 10){Start-Sleep -Milliseconds 5;[Windows.Forms.Application]::DoEvents()};"Reiter vorab angelegt nach $([math]::Round($q.Elapsed.TotalMilliseconds)) ms"
+    foreach($p in 1,2,3,4,5,6,0){[Uhr]::Jetzt=0;$q=[Diagnostics.Stopwatch]::StartNew();$tabs.Selected=$p;$ms=$q.Elapsed.TotalMilliseconds;$w=$wf.GetValue($form)
+      $n=0;$q.Restart();for($t=0.02;$t -lt 0.38;$t+=0.03){[Uhr]::Jetzt=$t;$w.Refresh();$n++};$fr=$q.Elapsed.TotalMilliseconds/$n
+      foreach($t in 0.1,0.18,0.26,0.379){[Uhr]::Jetzt=$t;(Shot $w "welle$p-$t").Dispose()}
+      [Uhr]::Jetzt=9;for($k=0;$k -lt 6;$k++){Start-Sleep -Milliseconds 20;[Windows.Forms.Application]::DoEvents()}
+      (Shot ((T 'SettingsForm').GetField('pages',$f).GetValue($form)[$p]) "welle$p-fertig").Dispose()
+      "Reiter $p : Vorbereitung $([math]::Round($ms,1)) ms, Bild $([math]::Round($fr,1)) ms, Welle weg: $($null -eq $wf.GetValue($form))"}
+    (T 'TermWave').GetField('Clock',$f).SetValue($null,$wreal)
+    $q=[Diagnostics.Stopwatch]::StartNew();foreach($p in 1..14){$tabs.Selected=$tabs.Selected+1;[Windows.Forms.Application]::DoEvents();Start-Sleep -Milliseconds 30};while($wf.GetValue($form)){[Windows.Forms.Application]::DoEvents()}
+    "14 schnelle Wechsel samt letzter Welle: $([math]::Round($q.Elapsed.TotalMilliseconds)) ms, Reiter $($tabs.Selected)"
+    Add-Type -TypeDefinition 'using System;public static class Schalter{public static bool An;public static Func<bool> F=()=>An=!An;}'
+    (T 'SettingsForm').GetField('DimToggle',$f).SetValue($form,[Schalter]::F);$logo=(T 'SettingsForm').GetField('logo',$f).GetValue($form)
+    foreach($k in 1,2){[void][Windows.Forms.Control].GetMethod('OnClick',$f).Invoke($logo,@([EventArgs]::Empty));"Logo geklickt: gedimmt=$($logo.Dimmed)";(Shot $form "logo-klick$k").Dispose()}
+  }
+  $form.Close();$form.Dispose()
+  # zweites Öffnen am selben Tag: keine Animation
+  if($case -eq 'set'){$g=[Activator]::CreateInstance((T 'SettingsForm'),[object[]]@([Activator]::CreateInstance((T 'Settings')),$null));(T 'TermForm').GetField('WithIntro',$f).SetValue($g,$true);$g.Show();[Windows.Forms.Application]::DoEvents();"zweites Öffnen ohne Animation: $($g.Controls[0].GetType().Name -ne 'TermIntro')";$g.Close();$g.Dispose()}
+}
+# einmal in Echtzeit, dann per Taste überspringen
+(T 'TermIntro').GetField('Clock',$f).SetValue($null,$real)
+(T 'SettingsForm').GetField('ForceCompact',$f).SetValue($null,$false)
+foreach($skip in $false,$true){
+  (T 'TermForm').GetField('introDay',$f).SetValue($null,[DateTime]::MinValue)
+  $form=[Activator]::CreateInstance((T 'SettingsForm'),[object[]]@([Activator]::CreateInstance((T 'Settings')),$null))
+  (T 'TermForm').GetField('WithIntro',$f).SetValue($form,$true)
+  $sw=[Diagnostics.Stopwatch]::StartNew();$form.Show()
+  while($form.Controls[0].GetType().Name -eq 'TermIntro' -and $sw.Elapsed.TotalSeconds -lt 12){[Windows.Forms.Application]::DoEvents();Start-Sleep -Milliseconds 2
+    if($skip -and $sw.Elapsed.TotalSeconds -gt 1){(T 'TermIntro').GetMethod('Skip',$f).Invoke($form.Controls[0],@());$skip=$false}}
+  "Echtzeit bis zum Ende: $([math]::Round($sw.Elapsed.TotalSeconds,2)) s"
+  $form.Close();$form.Dispose()
+}
+Add-Type -Namespace W -Name U -MemberDefinition '[DllImport("user32.dll")]public static extern bool SystemParametersInfo(uint a,uint b,ref bool c,uint d);'
+$an=$false;[void][W.U]::SystemParametersInfo(0x1042,0,[ref]$an,0);"Windows-Animationseffekte an: $an"
+$dev=(T 'Resolutions').GetField('Devices',$f).GetValue($null).Invoke()
+foreach($d in $dev){"$d : jetzt $((T 'Resolutions').GetField('Current',$f).GetValue($null).Invoke($d).Label)";"   angeboten: "+(@((T 'Resolutions').GetField('List',$f).GetValue($null).Invoke($d) | ForEach-Object {$_.Label}) -join ' | ')}
+# Reiter in allen Sprachen und die Rückfrage, beides nur anzeigen. Die Auflösung wird nirgends umgestellt.
+$setFn=(T 'Resolutions').GetField('Set',$f)
+foreach($l in 'de','en','fr','es','tr','pl'){
+  [void](T 'Lang').GetMethod('Set',$f).Invoke($null,@($l))
+  $form=[Activator]::CreateInstance((T 'SettingsForm'),[object[]]@([Activator]::CreateInstance((T 'Settings')),$null));$form.Show()
+  (T 'SettingsForm').GetField('tabs',$f).GetValue($form).Selected=4
+  for($k=0;$k -lt 40;$k++){Start-Sleep -Milliseconds 20;[Windows.Forms.Application]::DoEvents()}
+  (Shot $form "aufloesung-$l").Dispose();$form.Close();$form.Dispose()
+  $keep=(T 'KeepForm').GetConstructors($f)[0].Invoke(@([string[]]@('TESTBILD: 1280 X 960, 144 HZ'),[Windows.Forms.Screen]::PrimaryScreen.WorkingArea,[Drawing.SystemIcons]::Application,[Action[bool]]{param($b)}))
+  $keep.Show();for($k=0;$k -lt 5;$k++){Start-Sleep -Milliseconds 20;[Windows.Forms.Application]::DoEvents()}
+  (Shot $keep "frage-$l").Dispose();$keep.Answer($false);$keep.Dispose()
+}
+'FERTIG'
