@@ -50,7 +50,7 @@ try {
     Check ((Names $startup) -eq '') 'alte Autostart-Verknüpfung weg'
     Check ((Names $desk) -eq 'Mein Licht.lnk,ScreenMoon.lnk') ('Desktop: ' + (Names $desk))
     Check ((Test-SamePath (& $goal "$desk\ScreenMoon.lnk") "$target\ScreenMoon.ps1") -and (Test-SamePath (& $goal "$desk\Mein Licht.lnk") "$target\ScreenMoon.ps1")) 'Verknüpfungen zeigen auf ScreenMoon'
-    $u = Get-ItemProperty $un; Check ($u.DisplayName -eq 'ScreenMoon' -and $u.DisplayVersion -eq '1.2.0') "Eintrag unter Apps: $($u.DisplayName) $($u.DisplayVersion)"
+    $u = Get-ItemProperty $un; Check ($u.DisplayName -eq 'ScreenMoon' -and $u.DisplayVersion -eq '1.2.1') "Eintrag unter Apps: $($u.DisplayName) $($u.DisplayVersion)"
     # noch einmal = normales Update; nur alte Einstellungen in Programs\Dimmer
     [void](New-Item -ItemType Directory -Force -Path $old); Set-Content "$old\Dimmer.ini" 'Sprache=es'
     $out = & powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$files\Setup.ps1" @setup -Update -OldFolder $target 2>&1

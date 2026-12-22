@@ -32,7 +32,7 @@ namespace ScreenMoon
 
 public static class Program
 {
-    public const string Version = "1.2.0";      // muss zu Version.txt passen
+    public const string Version = "1.2.1";      // muss zu Version.txt passen
     internal static string BaseDir;
     internal static string AutostartCommand;
 
@@ -3161,6 +3161,18 @@ LA PREMIÈRE FOIS, CONFIRME-LA, SINON RETOUR APRÈS 10 SECONDES.
 LA PRIMERA VEZ HAY QUE CONFIRMARLA; SI NO, VUELVE ATRÁS A LOS 10 SEGUNDOS.
 İLK SEFERDE ONAYLAMAN GEREKİR, YOKSA 10 SANİYE SONRA GERİ DÖNER.
 ZA PIERWSZYM RAZEM TRZEBA POTWIERDZIĆ, INACZEJ PO 10 SEKUNDACH WRÓCI.
+NEUE AUFLÖSUNG BESTÄTIGEN
+CONFIRM NEW RESOLUTION
+CONFIRMER UNE NOUVELLE RÉSOLUTION
+CONFIRMAR RESOLUCIÓN NUEVA
+YENİ ÇÖZÜNÜRLÜĞÜ ONAYLA
+POTWIERDZAJ NOWĄ ROZDZIELCZOŚĆ
+WECHSELT SOFORT, OHNE FRAGE. BILD SCHWARZ? DIESELBE TASTE BRINGT ES ZURÜCK.
+SWITCHES AT ONCE, NO QUESTION. SCREEN BLACK? THE SAME KEY BRINGS IT BACK.
+CHANGE AUSSITÔT, SANS QUESTION. ÉCRAN NOIR ? LA MÊME TOUCHE LE RÉTABLIT.
+CAMBIA AL INSTANTE, SIN PREGUNTAR. ¿PANTALLA NEGRA? LA MISMA TECLA VUELVE.
+HEMEN DEĞİŞİR, SORMAZ. EKRAN SİYAH MI? AYNI TUŞ GERİ GETİRİR.
+ZMIENIA OD RAZU, BEZ PYTANIA. CZARNY EKRAN? TEN SAM KLAWISZ GO PRZYWRÓCI.
 ZUR WAHL STEHT, WAS DEIN GRAFIKTREIBER FÜR DIESEN BILDSCHIRM ANBIETET.
 YOU CAN CHOOSE WHAT YOUR GRAPHICS DRIVER OFFERS FOR THIS SCREEN.
 TU AS LE CHOIX PARMI CE QUE LE PILOTE GRAPHIQUE PROPOSE POUR CET ÉCRAN.
@@ -3250,6 +3262,7 @@ class Settings
     // Auflösung per Taste, je Bildschirm-Id: { 1, 2 }; ohne Eintrag bleibt der Bildschirm, wie er ist
     public Dictionary<string, ScreenMode[]> Modes = new Dictionary<string, ScreenMode[]>();
     // "Id|Auflösung", die schon einmal sichtbar war: dort muss niemand mehr bestätigen
+    public bool ConfirmModes = true;    // neue Auflösung nach dem Umschalten bestätigen lassen?
     public List<string> ProvenModes = new List<string>();
     public bool Proven(string id, ScreenMode m) { return ProvenModes.Contains(id + "|" + m.Key); }
     public void Prove(string id, ScreenMode m) { if (!Proven(id, m)) ProvenModes.Add(id + "|" + m.Key); }
@@ -3371,6 +3384,7 @@ class Settings
                     if (!pair[0].Empty && !pair[1].Empty) s.Modes[a[0]] = pair;
                     break;
                 case "aufloesungspreset": var own = Preset.Parse(val); if (own != null) s.Presets.Add(own); break;
+                case "aufloesungbestaetigen": s.ConfirmModes = val != "0"; break;
                 case "aufloesungbestaetigt": if (!s.ProvenModes.Contains(val)) s.ProvenModes.Add(val); break;
                 case "saettigung": if (int.TryParse(val, out n)) s.Saturation = Clamp(n, 0, 200); break;
                 case "kontrast": if (int.TryParse(val, out n)) s.Contrast = Clamp(n, 50, 150); break;
@@ -3442,6 +3456,7 @@ class Settings
         sb.Append("Animationen=" + Motion + "\r\n");
         foreach (var l in Modes) sb.Append("Aufloesung=" + l.Key + "|" + l.Value[0].Key + "|" + l.Value[1].Key + "\r\n");
         foreach (var l in Presets) sb.Append("AufloesungsPreset=" + l.Line + "\r\n");
+        sb.Append("AufloesungBestaetigen=" + (ConfirmModes ? 1 : 0) + "\r\n");
         foreach (var l in ProvenModes) sb.Append("AufloesungBestaetigt=" + l + "\r\n");
         sb.Append("Saettigung=" + Saturation + "\r\n");
         sb.Append("Kontrast=" + Contrast + "\r\n");
@@ -4436,6 +4451,8 @@ struct ScreenMode
     public ScreenMode(int w, int h, int hz) { W = w; H = h; Hz = hz; }
     public bool Empty { get { return W == 0; } }
     public bool Same(ScreenMode m) { return W == m.W && H == m.H && Hz == m.Hz; }
+    // Windows meldet manche Bildraten 1 HZ daneben, z. B. 59 nach dem Einstellen von 60
+    public bool Near(ScreenMode m) { return W == m.W && H == m.H && Math.Abs(Hz - m.Hz) <= 1; }
     public string Key { get { return W + "x" + H + "@" + Hz; } }                // für die ini-Datei
     public string Label { get { return W + " X " + H + (Hz > 1 ? ", " + Hz + " HZ" : ""); } }
     // Zeile für Listen, Spalten untereinander
@@ -4564,8 +4581,9 @@ class ResolutionSwitch
             if (!s.Modes.TryGetValue(id, out pair)) continue;
             var now = Resolutions.Current(device);
             if (now.Empty) continue;
-            if (!now.Same(pair[1])) second.Add(new Step { Device = device, Id = id, From = now, To = pair[1] });
-            if (!now.Same(pair[0])) back.Add(new Step { Device = device, Id = id, From = now, To = pair[0] });
+            bool exact = pair[0].Near(pair[1]);      // die beiden unterscheiden sich nur um 1 HZ
+            if (exact ? !now.Same(pair[1]) : !now.Near(pair[1])) second.Add(new Step { Device = device, Id = id, From = now, To = pair[1] });
+            if (exact ? !now.Same(pair[0]) : !now.Near(pair[0])) back.Add(new Step { Device = device, Id = id, From = now, To = pair[0] });
         }
         return second.Count > 0 ? second : back;
     }
@@ -4599,7 +4617,7 @@ class ResolutionSwitch
         foreach (var f in first)
         {
             var now = Resolutions.Current(f.Key);
-            if (!now.Same(f.Value) && now.Same(last[f.Key])) Resolutions.Set(f.Key, f.Value);
+            if (!now.Same(f.Value) && now.Near(last[f.Key])) Resolutions.Set(f.Key, f.Value);
         }
         first.Clear();
         last.Clear();
@@ -8832,11 +8850,16 @@ class SettingsForm : TermForm
 
         p.Controls.Add(new TermLeader("TASTE: AUFLÖSUNG WECHSELN", 0, 114, 460, 26));
         KeyButton(p, 3, 114);
-        modeHint = Theme.MakeLabel("", Theme.Muted, 0, 144);
+        var confirm = Choice(p, "NEUE AUFLÖSUNG BESTÄTIGEN", OffOn, S.ConfirmModes ? 1 : 0, 0, 142, PW);
+        modeHint = Theme.MakeLabel(ModeHint, Theme.Muted, 0, 168);
         p.Controls.Add(modeHint);
-
-        p.Controls.Add(Theme.MakeLabel("DIE TASTE WECHSELT ZWISCHEN BEIDEN AUFLÖSUNGEN HIN UND HER.", Theme.Muted, 0, 164));
-        p.Controls.Add(Theme.MakeLabel("BEIM ERSTEN MAL MUSST DU SIE BESTÄTIGEN, SONST GEHT ES NACH 10 SEKUNDEN ZURÜCK.", Theme.Muted, 0, 182));
+        var confirmHint = Theme.MakeLabel(S.ConfirmModes ? AskHint : NoAskHint, Theme.Muted, 0, 186);
+        p.Controls.Add(confirmHint);
+        confirm.ValueChanged += (s, e) =>
+        {
+            S.ConfirmModes = confirm.Value == 1;
+            confirmHint.Text = Lang.T(S.ConfirmModes ? AskHint : NoAskHint);
+        };
 
         p.Controls.Add(Theme.MakeLabel("> PRESETS FÜR SPIELE", Theme.Fg, 0, 208));
         p.Controls.Add(new TermLeader("ÜBLICHE UND EIGENE AUFLÖSUNGEN", 0, 230, 460, 26));
@@ -8850,6 +8873,10 @@ class SettingsForm : TermForm
         p.Controls.Add(Theme.MakeLabel("NUTZUNG AUF EIGENE GEFAHR. PRÜFE DIE REGELN DEINES SPIELS.", Theme.Muted, 0, 291));
         p.Controls.Add(Theme.MakeLabel("DIE MITWIRKENDEN VON SCREENMOON HAFTEN NICHT FÜR SPERREN ODER ANDERE FOLGEN.", Theme.Muted, 0, 309));
     }
+
+    const string ModeHint = "DIE TASTE WECHSELT ZWISCHEN BEIDEN AUFLÖSUNGEN HIN UND HER.";
+    const string AskHint = "BEIM ERSTEN MAL MUSST DU SIE BESTÄTIGEN, SONST GEHT ES NACH 10 SEKUNDEN ZURÜCK.";
+    const string NoAskHint = "WECHSELT SOFORT, OHNE FRAGE. BILD SCHWARZ? DIESELBE TASTE BRINGT ES ZURÜCK.";
 
     TermButton ModeButton(Panel p, string label, int y, bool second)
     {
@@ -8897,7 +8924,7 @@ class SettingsForm : TermForm
         modeSecond.Text = pair[1].Empty ? Lang.T("AUS") : pair[1].Label;
         modeFirst.Invalidate();
         modeSecond.Invalidate();
-        modeHint.Text = "";
+        modeHint.Text = Lang.T(ModeHint);
     }
 
     void StoreModes(ScreenMode first, ScreenMode second)
@@ -9101,7 +9128,7 @@ class SettingsForm : TermForm
     {
         if (capturing < 0) return;
         hotButtons[capturing].Text = HotkeyWindow.Describe(S.Keys[capturing]).ToUpperInvariant();
-        if (capturing == 4) ShowColorHint(true, true); else KeyHint.Text = capturing == 3 ? "" : Lang.T(PauseHint);
+        if (capturing == 4) ShowColorHint(true, true); else KeyHint.Text = Lang.T(capturing == 3 ? ModeHint : PauseHint);
         capturing = -1;
     }
 
@@ -10200,6 +10227,7 @@ class DimmerContext : ApplicationContext
             Balloon(Lang.T("Diese Auflösung lässt sich gerade nicht einstellen. Bitte in den Einstellungen unter AUFLÖSUNG prüfen."), ToolTipIcon.Warning, false);
             return;
         }
+        if (!settings.ConfirmModes) return;      // sofort und ohne Fenster, damit ein Spiel den Fokus behält
         foreach (var s in steps) settings.Prove(s.Id, s.From);         // die war gerade noch zu sehen
         var asked = steps.FindAll(s => !settings.Proven(s.Id, s.To));
         if (asked.Count == 0) { settings.Save(); return; }
