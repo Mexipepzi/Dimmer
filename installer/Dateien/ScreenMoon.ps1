@@ -1,12 +1,12 @@
-﻿# Dimmer.ps1 - kleines Infobereich-Programm für Windows
+﻿# ScreenMoon.ps1 - kleines Infobereich-Programm für Windows
 #
 # - Dimmt automatisch, solange ein Fenster / eine Webadresse aus der Liste im Vordergrund ist
 # - Tastenkürzel (Standard AltGr + F8) schaltet überall um
 # - Symbol im Infobereich: Sonne = normal, Mond = gedimmt
 # - Rechtsklick auf das Symbol -> Einstellungen / Beenden
 #
-# Start:  conhost powershell -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "Dimmer.ps1"
-# Test:   powershell -NoExit -ExecutionPolicy Bypass -File "Dimmer.ps1"
+# Start:  conhost powershell -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "ScreenMoon.ps1"
+# Test:   powershell -NoExit -ExecutionPolicy Bypass -File "ScreenMoon.ps1"
 #
 # Die Datei muss als UTF-8 mit BOM gespeichert bleiben (Umlaute).
 
@@ -27,7 +27,7 @@ using System.Windows.Automation;
 using System.Windows.Forms;
 using Microsoft.Win32;
 
-namespace Dimmer
+namespace ScreenMoon
 {
 
 public static class Program
@@ -42,12 +42,12 @@ public static class Program
         AutostartCommand = autostartCommand;
 
         bool created;
-        using (var mutex = new Mutex(true, "Dimmer_SingleInstance", out created))
+        using (var mutex = new Mutex(true, "ScreenMoon_SingleInstance", out created))
         {
             if (!created)
             {
                 Lang.Set(Settings.SavedLanguage());
-                MessageBox.Show(Lang.T("Der Dimmer läuft schon (Symbol unten rechts im Infobereich)."), "Dimmer");
+                MessageBox.Show(Lang.T("ScreenMoon läuft schon (Symbol unten rechts im Infobereich)."), "ScreenMoon");
                 return;
             }
             Application.EnableVisualStyles();
@@ -179,18 +179,18 @@ CONTINUER
 CONTINUAR
 DEVAM
 DALEJ
-Der Dimmer läuft schon (Symbol unten rechts im Infobereich).
-Dimmer is already running (icon at the bottom right of the taskbar).
-Dimmer est déjà lancé (icône en bas à droite de la barre des tâches).
-Dimmer ya está en marcha (icono abajo a la derecha, en la barra de tareas).
-Dimmer zaten çalışıyor (simgesi görev çubuğunun sağ altında).
-Dimmer już działa (ikona w prawym dolnym rogu paska zadań).
-Einstellungen für den Dimmer – am einfachsten über Rechtsklick auf das Symbol -> Einstellungen ändern
-Dimmer settings – easiest to change by right-clicking the icon -> Settings
-Réglages de Dimmer – le plus simple : clic droit sur l'icône -> Réglages
-Ajustes de Dimmer – lo más fácil es cambiarlos con clic derecho en el icono -> Ajustes
-Dimmer ayarları – en kolayı simgeye sağ tıklayıp Ayarlar'dan değiştirmek
-Ustawienia Dimmera – najłatwiej zmienić je, klikając ikonę prawym przyciskiem -> Ustawienia
+ScreenMoon läuft schon (Symbol unten rechts im Infobereich).
+ScreenMoon is already running (icon at the bottom right of the taskbar).
+ScreenMoon est déjà lancé (icône en bas à droite de la barre des tâches).
+ScreenMoon ya está en marcha (icono abajo a la derecha, en la barra de tareas).
+ScreenMoon zaten çalışıyor (simgesi görev çubuğunun sağ altında).
+ScreenMoon już działa (ikona w prawym dolnym rogu paska zadań).
+Einstellungen für ScreenMoon – am einfachsten über Rechtsklick auf das Symbol -> Einstellungen ändern
+ScreenMoon settings – easiest to change by right-clicking the icon -> Settings
+Réglages de ScreenMoon – le plus simple : clic droit sur l'icône -> Réglages
+Ajustes de ScreenMoon – lo más fácil es cambiarlos con clic derecho en el icono -> Ajustes
+ScreenMoon ayarları – en kolayı simgeye sağ tıklayıp Ayarlar'dan değiştirmek
+Ustawienia ScreenMoon – najłatwiej zmienić je, klikając ikonę prawym przyciskiem -> Ustawienia
 STANDARD
 DEFAULT
 PAR DÉFAUT
@@ -281,18 +281,18 @@ Fermer
 Cerrar
 Kapat
 Zamknij
-Dimmer – Willkommen
-Dimmer – Welcome
-Dimmer – Bienvenue
-Dimmer – Bienvenida
-DIMMER – HOŞ GELDİN
-Dimmer – Witaj
-WILLKOMMEN BEIM DIMMER
-WELCOME TO DIMMER
-BIENVENUE DANS DIMMER
-TE DAMOS LA BIENVENIDA A DIMMER
-DIMMER'A HOŞ GELDİN
-WITAJ W DIMMERZE
+ScreenMoon – Willkommen
+ScreenMoon – Welcome
+ScreenMoon – Bienvenue
+ScreenMoon – Bienvenida
+SCREENMOON – HOŞ GELDİN
+ScreenMoon – Witaj
+WILLKOMMEN BEI SCREENMOON
+WELCOME TO SCREENMOON
+BIENVENUE DANS SCREENMOON
+TE DAMOS LA BIENVENIDA A SCREENMOON
+SCREENMOON'A HOŞ GELDİN
+WITAJ W SCREENMOON
 MACHT DEN BILDSCHIRM DUNKEL, SOBALD EIN
 DARKENS THE SCREEN AS SOON AS A WINDOW
 ASSOMBRIT L'ÉCRAN DÈS QU'UNE FENÊTRE
@@ -461,12 +461,12 @@ LA SATURATION NE MARCHE PAS SUR CE PC.
 LA SATURACIÓN NO FUNCIONA EN ESTE PC.
 DOYGUNLUK BU BİLGİSAYARDA ÇALIŞMIYOR.
 NASYCENIE NIE DZIAŁA NA TYM KOMPUTERZE.
-Dimmer – Einstellungen
-Dimmer – Settings
-Dimmer – Réglages
-Dimmer – Ajustes
-DIMMER – AYARLAR
-Dimmer – Ustawienia
+ScreenMoon – Einstellungen
+ScreenMoon – Settings
+ScreenMoon – Réglages
+ScreenMoon – Ajustes
+SCREENMOON – AYARLAR
+ScreenMoon – Ustawienia
 FARBEN
 COLORS
 COULEURS
@@ -491,12 +491,12 @@ FLÈCHES = BOUGER   ENTRÉE = CHOISIR   ÉCHAP = ANNULER
 FLECHAS = MOVER   ENTER = ELEGIR   ESC = CANCELAR
 OK TUŞLARI = GEZİN   ENTER = SEÇ   ESC = İPTAL
 STRZAŁKI = RUCH   ENTER = WYBÓR   ESC = ANULUJ
-DIMMER LÄUFT
-DIMMER IS RUNNING
-DIMMER EST ACTIF
-DIMMER EN MARCHA
-DIMMER ÇALIŞIYOR
-DIMMER DZIAŁA
+SCREENMOON LÄUFT
+SCREENMOON IS RUNNING
+SCREENMOON EST ACTIF
+SCREENMOON EN MARCHA
+SCREENMOON ÇALIŞIYOR
+SCREENMOON DZIAŁA
 METHODE
 METHOD
 MÉTHODE
@@ -995,18 +995,18 @@ SANS DDC/CI
 SIN DDC/CI
 DDC/CI OLMADAN
 BEZ DDC/CI
-Damit der Dimmer deinen Monitor dimmen kann
-So that Dimmer can dim your monitor
-Pour que Dimmer puisse assombrir ton écran
-Para que Dimmer pueda atenuar tu monitor
-DIMMER'IN MONİTÖRÜNÜ KISABİLMESİ İÇİN
-Aby Dimmer mógł przyciemniać twój monitor
-Der Dimmer stellt deinen Bildschirm heller und dunkler. Bei einem Monitor, der per Kabel am PC hängt, muss der Monitor das erlauben. Diese Erlaubnis heißt *DDC/CI* und wird direkt am Monitor eingeschaltet.
-Dimmer makes your screen brighter and darker. If a monitor is connected to the PC by cable, the monitor has to allow this. That permission is called *DDC/CI* and is turned on directly on the monitor.
-Dimmer rend ton écran plus clair ou plus sombre. Si un écran est branché au PC par câble, il doit l'autoriser. Cette autorisation s'appelle *DDC/CI* et s'active directement sur l'écran.
-Dimmer hace que tu pantalla sea más clara o más oscura. Si un monitor está conectado al PC por cable, el monitor tiene que permitirlo. Ese permiso se llama *DDC/CI* y se activa en el propio monitor.
-Dimmer ekranını daha parlak veya daha karanlık yapar. Monitör bilgisayara kabloyla bağlıysa buna izin vermesi gerekir. Bu iznin adı *DDC/CI*'dır ve doğrudan monitörden açılır.
-Dimmer rozjaśnia i przyciemnia ekran. Jeśli monitor jest podłączony do komputera kablem, musi na to pozwalać. To pozwolenie nazywa się *DDC/CI* i włącza się je bezpośrednio na monitorze.
+Damit ScreenMoon deinen Monitor dimmen kann
+So that ScreenMoon can dim your monitor
+Pour que ScreenMoon puisse assombrir ton écran
+Para que ScreenMoon pueda atenuar tu monitor
+SCREENMOON'UN MONİTÖRÜNÜ KISABİLMESİ İÇİN
+Aby ScreenMoon mógł przyciemniać twój monitor
+ScreenMoon stellt deinen Bildschirm heller und dunkler. Bei einem Monitor, der per Kabel am PC hängt, muss der Monitor das erlauben. Diese Erlaubnis heißt *DDC/CI* und wird direkt am Monitor eingeschaltet.
+ScreenMoon makes your screen brighter and darker. If a monitor is connected to the PC by cable, the monitor has to allow this. That permission is called *DDC/CI* and is turned on directly on the monitor.
+ScreenMoon rend ton écran plus clair ou plus sombre. Si un écran est branché au PC par câble, il doit l'autoriser. Cette autorisation s'appelle *DDC/CI* et s'active directement sur l'écran.
+ScreenMoon hace que tu pantalla sea más clara o más oscura. Si un monitor está conectado al PC por cable, el monitor tiene que permitirlo. Ese permiso se llama *DDC/CI* y se activa en el propio monitor.
+ScreenMoon ekranını daha parlak veya daha karanlık yapar. Monitör bilgisayara kabloyla bağlıysa buna izin vermesi gerekir. Bu iznin adı *DDC/CI*'dır ve doğrudan monitörden açılır.
+ScreenMoon rozjaśnia i przyciemnia ekran. Jeśli monitor jest podłączony do komputera kablem, musi na to pozwalać. To pozwolenie nazywa się *DDC/CI* i włącza się je bezpośrednio na monitorze.
 Such die *Marke* deines Monitors. Sie steht meist vorne am Rahmen.
 Find the *brand* of your monitor. It is usually on the front of the frame.
 Cherche la *marque* de ton écran. Elle est le plus souvent sur le devant du cadre.
@@ -1025,12 +1025,12 @@ Suis les étapes affichées ici avec les boutons de l'écran.
 Sigue los pasos que aparecen aquí con los botones del monitor.
 Burada çıkan adımları monitördeki tuşlarla uygula.
 Wykonaj pokazane tu kroki przyciskami na monitorze.
-Klick in den Dimmer-Einstellungen auf *SPEICHERN*. Dann sucht der Dimmer neu.
-Click *SAVE* in the Dimmer settings. Dimmer then searches again.
-Clique sur *ENREGISTRER* dans les réglages de Dimmer. Dimmer refait alors une recherche.
-Haz clic en *GUARDAR* en los ajustes de Dimmer. Dimmer volverá a buscar.
-Dimmer ayarlarında *KAYDET*'e tıkla. Dimmer yeniden arar.
-Kliknij *ZAPISZ* w ustawieniach Dimmera. Dimmer poszuka wtedy ponownie.
+Klick in den ScreenMoon-Einstellungen auf *SPEICHERN*. Dann sucht ScreenMoon neu.
+Click *SAVE* in the ScreenMoon settings. ScreenMoon then searches again.
+Clique sur *ENREGISTRER* dans les réglages de ScreenMoon. ScreenMoon refait alors une recherche.
+Haz clic en *GUARDAR* en los ajustes de ScreenMoon. ScreenMoon volverá a buscar.
+ScreenMoon ayarlarında *KAYDET*'e tıkla. ScreenMoon yeniden arar.
+Kliknij *ZAPISZ* w ustawieniach ScreenMoon. ScreenMoon poszuka wtedy ponownie.
 Öffne die Einstellungen nochmal. Oben links steht jetzt *DDC/CI* neben deinem Monitor. Fertig.
 Open the settings again. *DDC/CI* now appears next to your monitor at the top left. Done.
 Ouvre encore une fois les réglages. En haut à gauche, *DDC/CI* s'affiche à côté de ton écran. C'est fini.
@@ -1289,12 +1289,12 @@ Si l'assombrissement ne marche pas : désactive *Eco Saving Plus*, *Eye Saver M
 Si no se atenúa: desactiva *Eco Saving Plus*, *Eye Saver Mode*, *Dynamic Brightness* o *MagicBright* en el menú del monitor.
 Kısma çalışmıyorsa: monitör menüsünde *Eco Saving Plus*, *Eye Saver Mode*, *Dynamic Brightness* veya *MagicBright*'ı kapat.
 Jeśli przyciemnianie nie działa: wyłącz w menu monitora *Eco Saving Plus*, *Eye Saver Mode*, *Dynamic Brightness* lub *MagicBright*.
-*Smart Monitor M5, M7, M8, M9*, *ViewFinity S9* und *Odyssey OLED G9 / Ark* können nach Berichten von Nutzern kein DDC/CI. Nimm dort im Dimmer die Methode *NUR ABDUNKELN*.
-According to user reports, *Smart Monitor M5, M7, M8, M9*, *ViewFinity S9* and *Odyssey OLED G9 / Ark* do not support DDC/CI. Use the *DARKEN ONLY* method in Dimmer there.
-D'après des utilisateurs, *Smart Monitor M5, M7, M8, M9*, *ViewFinity S9* et *Odyssey OLED G9 / Ark* ne gèrent pas DDC/CI. Choisis alors la méthode *ASSOMBRIR SEUL* dans Dimmer.
-Según algunos usuarios, *Smart Monitor M5, M7, M8, M9*, *ViewFinity S9* y *Odyssey OLED G9 / Ark* no admiten DDC/CI. Usa ahí en Dimmer el método *SOLO OSCURECER*.
-Kullanıcılara göre *Smart Monitor M5, M7, M8, M9*, *ViewFinity S9* ve *Odyssey OLED G9 / Ark* DDC/CI desteklemiyor. Bunlarda Dimmer'da *SADECE KARARTMA* yöntemini kullan.
-Według użytkowników *Smart Monitor M5, M7, M8, M9*, *ViewFinity S9* i *Odyssey OLED G9 / Ark* nie obsługują DDC/CI. Wybierz wtedy w Dimmerze metodę *TYLKO ZACIEMNIANIE*.
+*Smart Monitor M5, M7, M8, M9*, *ViewFinity S9* und *Odyssey OLED G9 / Ark* können nach Berichten von Nutzern kein DDC/CI. Nimm dort in ScreenMoon die Methode *NUR ABDUNKELN*.
+According to user reports, *Smart Monitor M5, M7, M8, M9*, *ViewFinity S9* and *Odyssey OLED G9 / Ark* do not support DDC/CI. Use the *DARKEN ONLY* method in ScreenMoon there.
+D'après des utilisateurs, *Smart Monitor M5, M7, M8, M9*, *ViewFinity S9* et *Odyssey OLED G9 / Ark* ne gèrent pas DDC/CI. Choisis alors la méthode *ASSOMBRIR SEUL* dans ScreenMoon.
+Según algunos usuarios, *Smart Monitor M5, M7, M8, M9*, *ViewFinity S9* y *Odyssey OLED G9 / Ark* no admiten DDC/CI. Usa ahí en ScreenMoon el método *SOLO OSCURECER*.
+Kullanıcılara göre *Smart Monitor M5, M7, M8, M9*, *ViewFinity S9* ve *Odyssey OLED G9 / Ark* DDC/CI desteklemiyor. Bunlarda ScreenMoon'da *SADECE KARARTMA* yöntemini kullan.
+Według użytkowników *Smart Monitor M5, M7, M8, M9*, *ViewFinity S9* i *Odyssey OLED G9 / Ark* nie obsługują DDC/CI. Wybierz wtedy w ScreenMoon metodę *TYLKO ZACIEMNIANIE*.
 Menü-Taste oder Joystick drücken
 Press the menu button or joystick
 Appuie sur le bouton de menu ou le joystick
@@ -1469,12 +1469,12 @@ Les modèles OMEN peuvent être différents.
 Los modelos OMEN pueden ser distintos.
 OMEN modelleri farklı olabilir.
 Modele OMEN mogą się różnić.
-Viele ThinkVision haben dafür keinen Punkt im Menü, sondern eine Taste. Ab Werk ist DDC/CI an. Mach das also nur, wenn der Dimmer den Monitor nicht dimmen kann.
-Many ThinkVision monitors have no menu item for this, but a button. DDC/CI is on from the factory. So only do this if Dimmer cannot dim the monitor.
-Beaucoup de ThinkVision n'ont pas d'option dans le menu, mais un bouton. DDC/CI est activé d'usine. Ne fais donc ceci que si Dimmer ne peut pas assombrir l'écran.
-Muchos ThinkVision no tienen esta opción en el menú, sino un botón. De fábrica, DDC/CI está activado. Haz esto solo si Dimmer no puede atenuar el monitor.
-Birçok ThinkVision'da bunun için menü maddesi değil, bir tuş vardır. DDC/CI fabrika çıkışında açıktır. Bunu yalnızca Dimmer monitörü kısamıyorsa yap.
-Wiele monitorów ThinkVision nie ma tej pozycji w menu, tylko przycisk. Fabrycznie DDC/CI jest włączone. Zrób to więc tylko wtedy, gdy Dimmer nie może przyciemnić monitora.
+Viele ThinkVision haben dafür keinen Punkt im Menü, sondern eine Taste. Ab Werk ist DDC/CI an. Mach das also nur, wenn ScreenMoon den Monitor nicht dimmen kann.
+Many ThinkVision monitors have no menu item for this, but a button. DDC/CI is on from the factory. So only do this if ScreenMoon cannot dim the monitor.
+Beaucoup de ThinkVision n'ont pas d'option dans le menu, mais un bouton. DDC/CI est activé d'usine. Ne fais donc ceci que si ScreenMoon ne peut pas assombrir l'écran.
+Muchos ThinkVision no tienen esta opción en el menú, sino un botón. De fábrica, DDC/CI está activado. Haz esto solo si ScreenMoon no puede atenuar el monitor.
+Birçok ThinkVision'da bunun için menü maddesi değil, bir tuş vardır. DDC/CI fabrika çıkışında açıktır. Bunu yalnızca ScreenMoon monitörü kısamıyorsa yap.
+Wiele monitorów ThinkVision nie ma tej pozycji w menu, tylko przycisk. Fabrycznie DDC/CI jest włączone. Zrób to więc tylko wtedy, gdy ScreenMoon nie może przyciemnić monitora.
 Taste für *Eingang wechseln* (Input) *10 Sekunden gedrückt halten*
 Hold the *switch input* button (Input) *for 10 seconds*
 Garde le bouton *changer d'entrée* (Input) *enfoncé 10 secondes*
@@ -1685,24 +1685,24 @@ DDC/CI jest włączone, ale nie działa
 *Ajustes de fábrica:* tras restablecer, DDC/CI puede quedar otra vez desactivado.
 *Fabrika ayarları:* sıfırlamadan sonra DDC/CI yeniden kapalı olabilir.
 *Ustawienia fabryczne:* po zresetowaniu DDC/CI może być znów wyłączone.
-*Neu starten:* Dimmer beenden und neu öffnen. Hilft das nicht, den Monitor am Netzschalter aus- und einschalten.
-*Restart:* quit Dimmer and open it again. If that does not help, turn the monitor off and on with its power switch.
-*Redémarrer :* quitte Dimmer et rouvre-le. Si ça n'aide pas, éteins puis rallume l'écran avec son interrupteur.
-*Reiniciar:* cierra Dimmer y ábrelo de nuevo. Si no ayuda, apaga y enciende el monitor con su interruptor.
-*Yeniden başlat:* Dimmer'ı kapatıp yeniden aç. Bu işe yaramazsa monitörü güç düğmesinden kapatıp aç.
-*Uruchom ponownie:* zamknij Dimmera i otwórz go znowu. Jeśli to nie pomoże, wyłącz i włącz monitor wyłącznikiem zasilania.
+*Neu starten:* ScreenMoon beenden und neu öffnen. Hilft das nicht, den Monitor am Netzschalter aus- und einschalten.
+*Restart:* quit ScreenMoon and open it again. If that does not help, turn the monitor off and on with its power switch.
+*Redémarrer :* quitte ScreenMoon et rouvre-le. Si ça n'aide pas, éteins puis rallume l'écran avec son interrupteur.
+*Reiniciar:* cierra ScreenMoon y ábrelo de nuevo. Si no ayuda, apaga y enciende el monitor con su interruptor.
+*Yeniden başlat:* ScreenMoon'u kapatıp yeniden aç. Bu işe yaramazsa monitörü güç düğmesinden kapatıp aç.
+*Uruchom ponownie:* zamknij ScreenMoon i otwórz go znowu. Jeśli to nie pomoże, wyłącz i włącz monitor wyłącznikiem zasilania.
 Wenn der Monitor kein DDC/CI kann
 If the monitor does not support DDC/CI
 Si l'écran ne gère pas DDC/CI
 Si el monitor no admite DDC/CI
 MONİTÖR DDC/CI DESTEKLEMİYORSA
 Gdy monitor nie obsługuje DDC/CI
-Bei der Methode *AUTOMATISCH* legt der Dimmer dann von selbst eine schwarze, durchsichtige Ebene über diesen Monitor. Du musst nichts einstellen.
-With the *AUTOMATIC* method, Dimmer then places a black, see-through layer over this monitor by itself. You do not have to set anything.
-Avec la méthode *AUTOMATIQUE*, Dimmer pose alors de lui-même un voile noir transparent sur cet écran. Tu n'as rien à régler.
-Con el método *AUTOMÁTICO*, Dimmer pone entonces por sí solo una capa negra transparente sobre ese monitor. No tienes que ajustar nada.
-*OTOMATİK* yönteminde Dimmer bu monitörün üzerine kendiliğinden siyah, saydam bir katman koyar. Bir şey ayarlaman gerekmez.
-Przy metodzie *AUTOMATYCZNIE* Dimmer sam nakłada wtedy na ten monitor czarną, przezroczystą warstwę. Nie musisz nic ustawiać.
+Bei der Methode *AUTOMATISCH* legt ScreenMoon dann von selbst eine schwarze, durchsichtige Ebene über diesen Monitor. Du musst nichts einstellen.
+With the *AUTOMATIC* method, ScreenMoon then places a black, see-through layer over this monitor by itself. You do not have to set anything.
+Avec la méthode *AUTOMATIQUE*, ScreenMoon pose alors de lui-même un voile noir transparent sur cet écran. Tu n'as rien à régler.
+Con el método *AUTOMÁTICO*, ScreenMoon pone entonces por sí solo una capa negra transparente sobre ese monitor. No tienes que ajustar nada.
+*OTOMATİK* yönteminde ScreenMoon bu monitörün üzerine kendiliğinden siyah, saydam bir katman koyar. Bir şey ayarlaman gerekmez.
+Przy metodzie *AUTOMATYCZNIE* ScreenMoon sam nakłada wtedy na ten monitor czarną, przezroczystą warstwę. Nie musisz nic ustawiać.
 Mit *NUR ABDUNKELN* liegt die Ebene immer über allen Bildschirmen. Das hilft, wenn ein Monitor auch bei niedriger Helligkeit noch zu hell ist.
 With *DARKEN ONLY* the layer always lies over all screens. This helps if a monitor is still too bright even at low brightness.
 Avec *ASSOMBRIR SEUL*, le voile couvre toujours tous les écrans. C'est utile si un écran reste trop clair même à faible luminosité.
@@ -1739,12 +1739,12 @@ CHERCHER DES MISES À JOUR
 BUSCAR ACTUALIZACIONES
 GÜNCELLEMELERİ DENETLE
 SZUKAJ AKTUALIZACJI
-Dimmer – Update
-Dimmer – Update
-Dimmer – Mise à jour
-Dimmer – Actualización
-DIMMER – GÜNCELLEME
-Dimmer – Aktualizacja
+ScreenMoon – Update
+ScreenMoon – Update
+ScreenMoon – Mise à jour
+ScreenMoon – Actualización
+SCREENMOON – GÜNCELLEME
+ScreenMoon – Aktualizacja
 UPDATE?
 UPDATE?
 METTRE À JOUR ?
@@ -1793,12 +1793,12 @@ TES RÉGLAGES SONT CONSERVÉS.
 TUS AJUSTES SE CONSERVAN.
 AYARLARIN KORUNUR.
 TWOJE USTAWIENIA ZOSTANĄ ZACHOWANE.
-DER DIMMER STARTET DANACH VON SELBST NEU.
-DIMMER RESTARTS BY ITSELF AFTERWARDS.
-DIMMER REDÉMARRE TOUT SEUL ENSUITE.
-DIMMER SE REINICIA SOLO DESPUÉS.
-DIMMER ARDINDAN KENDİLİĞİNDEN YENİDEN BAŞLAR.
-DIMMER POTEM SAM URUCHOMI SIĘ PONOWNIE.
+SCREENMOON STARTET DANACH VON SELBST NEU.
+SCREENMOON RESTARTS BY ITSELF AFTERWARDS.
+SCREENMOON REDÉMARRE TOUT SEUL ENSUITE.
+SCREENMOON SE REINICIA SOLO DESPUÉS.
+SCREENMOON ARDINDAN KENDİLİĞİNDEN YENİDEN BAŞLAR.
+SCREENMOON POTEM SAM URUCHOMI SIĘ PONOWNIE.
 JETZT AKTUALISIEREN
 UPDATE NOW
 METTRE À JOUR
@@ -1871,18 +1871,18 @@ La version {0} est disponible. Clique ici pour mettre à jour.
 La versión {0} está disponible. Haz clic aquí para actualizar.
 {0} sürümü çıktı. Güncellemek için buraya tıkla.
 Wersja {0} jest dostępna. Kliknij tutaj, aby zaktualizować.
-Der Dimmer ist jetzt auf Version {0}.
-Dimmer is now on version {0}.
-Dimmer est maintenant en version {0}.
-Dimmer ya está en la versión {0}.
-Dimmer artık {0} sürümünde.
-Dimmer ma teraz wersję {0}.
-BITTE DEN DIMMER OHNE ADMINRECHTE STARTEN.
-PLEASE START DIMMER WITHOUT ADMIN RIGHTS.
-LANCE DIMMER SANS DROITS D'ADMINISTRATEUR.
-INICIA DIMMER SIN DERECHOS DE ADMINISTRADOR.
-DIMMER'I YÖNETİCİ HAKLARI OLMADAN BAŞLAT.
-URUCHOM DIMMER BEZ UPRAWNIEŃ ADMINISTRATORA.
+ScreenMoon ist jetzt auf Version {0}.
+ScreenMoon is now on version {0}.
+ScreenMoon est maintenant en version {0}.
+ScreenMoon ya está en la versión {0}.
+ScreenMoon artık {0} sürümünde.
+ScreenMoon ma teraz wersję {0}.
+BITTE SCREENMOON OHNE ADMINRECHTE STARTEN.
+PLEASE START SCREENMOON WITHOUT ADMIN RIGHTS.
+LANCE SCREENMOON SANS DROITS D'ADMINISTRATEUR.
+INICIA SCREENMOON SIN DERECHOS DE ADMINISTRADOR.
+SCREENMOON'U YÖNETİCİ HAKLARI OLMADAN BAŞLAT.
+URUCHOM SCREENMOON BEZ UPRAWNIEŃ ADMINISTRATORA.
 ÜBER
 ABOUT
 À PROPOS
@@ -1895,12 +1895,12 @@ CONTRIBUTEURS
 COLABORADORES
 KATKIDA BULUNANLAR
 WSPÓŁTWÓRCY
-HAT DEN DIMMER GEMACHT
-MADE DIMMER
-A CRÉÉ DIMMER
-CREÓ DIMMER
-DIMMER'I YAPTI
-STWORZYŁ DIMMERA
+HAT SCREENMOON GEMACHT
+MADE SCREENMOON
+A CRÉÉ SCREENMOON
+CREÓ SCREENMOON
+SCREENMOON'U YAPTI
+STWORZYŁ SCREENMOON
 HILFT BEIM PROGRAMMIEREN
 HELPS WITH THE CODE
 AIDE À PROGRAMMER
@@ -1930,7 +1930,97 @@ BY {0}
 PAR {0}
 POR {0}
 YAPAN: {0}
-AUTOR: {0}";
+AUTOR: {0}
+AUFLÖSUNG
+RESOLUTION
+RÉSOLUTION
+RESOLUCIÓN
+ÇÖZÜNÜRLÜK
+ROZDZIELCZOŚĆ
+> AUFLÖSUNG PER TASTE WECHSELN
+> SWITCH RESOLUTION WITH A KEY
+> CHANGER DE RÉSOLUTION AVEC UNE TOUCHE
+> CAMBIAR LA RESOLUCIÓN CON UNA TECLA
+> ÇÖZÜNÜRLÜĞÜ TUŞLA DEĞİŞTİR
+> ZMIANA ROZDZIELCZOŚCI KLAWISZEM
+BILDSCHIRM
+SCREEN
+ÉCRAN
+PANTALLA
+EKRAN
+EKRAN
+AUFLÖSUNG 1
+RESOLUTION 1
+RÉSOLUTION 1
+RESOLUCIÓN 1
+ÇÖZÜNÜRLÜK 1
+ROZDZIELCZOŚĆ 1
+AUFLÖSUNG 2
+RESOLUTION 2
+RÉSOLUTION 2
+RESOLUCIÓN 2
+ÇÖZÜNÜRLÜK 2
+ROZDZIELCZOŚĆ 2
+TASTE: AUFLÖSUNG WECHSELN
+KEY: SWITCH RESOLUTION
+TOUCHE : CHANGER DE RÉSOLUTION
+TECLA: CAMBIAR RESOLUCIÓN
+TUŞ: ÇÖZÜNÜRLÜĞÜ DEĞİŞTİR
+KLAWISZ: ZMIANA ROZDZIELCZOŚCI
+DIE TASTE WECHSELT ZWISCHEN BEIDEN AUFLÖSUNGEN HIN UND HER.
+THE KEY SWITCHES BACK AND FORTH BETWEEN THE TWO RESOLUTIONS.
+LA TOUCHE PASSE D'UNE RÉSOLUTION À L'AUTRE.
+LA TECLA CAMBIA ENTRE LAS DOS RESOLUCIONES.
+TUŞ İKİ ÇÖZÜNÜRLÜK ARASINDA GEÇİŞ YAPAR.
+KLAWISZ PRZEŁĄCZA MIĘDZY OBIEMA ROZDZIELCZOŚCIAMI.
+BEIM ERSTEN MAL MUSST DU SIE BESTÄTIGEN, SONST GEHT ES NACH 10 SEKUNDEN ZURÜCK.
+THE FIRST TIME YOU HAVE TO CONFIRM IT, OTHERWISE IT GOES BACK AFTER 10 SECONDS.
+LA PREMIÈRE FOIS, CONFIRME-LA, SINON RETOUR APRÈS 10 SECONDES.
+LA PRIMERA VEZ HAY QUE CONFIRMARLA; SI NO, VUELVE ATRÁS A LOS 10 SEGUNDOS.
+İLK SEFERDE ONAYLAMAN GEREKİR, YOKSA 10 SANİYE SONRA GERİ DÖNER.
+ZA PIERWSZYM RAZEM TRZEBA POTWIERDZIĆ, INACZEJ PO 10 SEKUNDACH WRÓCI.
+ZUR WAHL STEHT, WAS DEIN GRAFIKTREIBER FÜR DIESEN BILDSCHIRM ANBIETET.
+YOU CAN CHOOSE WHAT YOUR GRAPHICS DRIVER OFFERS FOR THIS SCREEN.
+TU AS LE CHOIX PARMI CE QUE LE PILOTE GRAPHIQUE PROPOSE POUR CET ÉCRAN.
+PUEDES ELEGIR LO QUE TU CONTROLADOR GRÁFICO OFRECE PARA ESTA PANTALLA.
+EKRAN KARTI SÜRÜCÜNÜN BU EKRAN İÇİN SUNDUKLARI ARASINDAN SEÇEBİLİRSİN.
+DO WYBORU JEST TO, CO STEROWNIK GRAFIKI OFERUJE DLA TEGO EKRANU.
+KEIN BILDSCHIRM GEFUNDEN.
+NO SCREEN FOUND.
+AUCUN ÉCRAN TROUVÉ.
+NO SE ENCONTRÓ NINGUNA PANTALLA.
+EKRAN BULUNAMADI.
+NIE ZNALEZIONO EKRANU.
+Auflösung behalten?
+Keep this resolution?
+Garder cette résolution ?
+¿Mantener esta resolución?
+ÇÖZÜNÜRLÜK KALSIN MI?
+Zachować tę rozdzielczość?
+BEHALTEN
+KEEP
+GARDER
+MANTENER
+KALSIN
+ZACHOWAJ
+ZURÜCK
+GO BACK
+REVENIR
+VOLVER
+GERİ DÖN
+WRÓĆ
+SONST GEHT ES IN {0} SEKUNDEN ZURÜCK.
+OTHERWISE IT GOES BACK IN {0} SECONDS.
+SINON RETOUR DANS {0} SECONDES.
+SI NO, VUELVE ATRÁS EN {0} SEGUNDOS.
+YOKSA {0} SANİYE SONRA GERİ DÖNER.
+INACZEJ WRÓCI ZA {0} S.
+Diese Auflösung lässt sich gerade nicht einstellen. Bitte in den Einstellungen unter AUFLÖSUNG prüfen.
+This resolution cannot be set right now. Please check RESOLUTION in the settings.
+Impossible d'appliquer cette résolution pour le moment. Vérifie RÉSOLUTION dans les réglages.
+Ahora no se puede aplicar esta resolución. Compruébalo en los ajustes, en RESOLUCIÓN.
+Bu çözünürlük şu anda ayarlanamıyor. Ayarlarda ÇÖZÜNÜRLÜK bölümüne bak.
+Nie można teraz ustawić tej rozdzielczości. Sprawdź ustawienia w zakładce ROZDZIELCZOŚĆ.";
 }
 
 // ================================================================ Einstellungen
@@ -1956,16 +2046,16 @@ class Settings
     public int DimLevel = 3;            // Helligkeit gedimmt, %
     public int Boost = 0;               // Aufhellen, wenn nicht gedimmt, %
     public int IntervalMs = 400;
-    // Dimmen an/aus = AltGr+F8, heller = AltGr+F9, dunkler = AltGr+F7
-    public Hotkey[] Keys = { new Hotkey(3, 0x77), new Hotkey(3, 0x78), new Hotkey(3, 0x76) };
+    // Dimmen an/aus = AltGr+F8, heller = AltGr+F9, dunkler = AltGr+F7, Auflösung = AltGr+F10
+    public Hotkey[] Keys = { new Hotkey(3, 0x77), new Hotkey(3, 0x78), new Hotkey(3, 0x76), new Hotkey(3, 0x79) };
     public bool Autostart = true;
     public string Language = "de";
     public bool IgnoreSaver = false;    // auch im Energiesparmodus von selbst dimmen
-    public bool FirstRun;               // es gab noch keine Dimmer.ini, wird nicht gespeichert
+    public bool FirstRun;               // es gab noch keine ScreenMoon.ini, wird nicht gespeichert
     public bool UpdateCheck = true;     // regelmäßig auf GitHub nach einer neuen Version suchen
-    public string SeenVersion = "";     // Version, die die Dimmer.ini zuletzt geschrieben hat
+    public string SeenVersion = "";     // Version, die die ScreenMoon.ini zuletzt geschrieben hat
     public string UpdatedOn = "";       // yyyy-MM-dd: wann diese Version hier zuerst lief
-    public string TrayName = "Dimmer";
+    public string TrayName = "ScreenMoon";
     public string IconNormal = "";
     public string IconDim = "";
     public List<Entry> Entries = new List<Entry>();
@@ -1974,6 +2064,13 @@ class Settings
     public Dictionary<string, int[]> Levels = new Dictionary<string, int[]>();
     public int Normal(string id) { int[] v; return id != null && Levels.TryGetValue(id, out v) ? v[0] : NormalLevel; }
     public int Dim(string id) { int[] v; return id != null && Levels.TryGetValue(id, out v) ? v[1] : DimLevel; }
+
+    // Auflösung per Taste, je Bildschirm-Id: { 1, 2 }; ohne Eintrag bleibt der Bildschirm, wie er ist
+    public Dictionary<string, ScreenMode[]> Modes = new Dictionary<string, ScreenMode[]>();
+    // "Id|Auflösung", die schon einmal sichtbar war: dort muss niemand mehr bestätigen
+    public List<string> ProvenModes = new List<string>();
+    public bool Proven(string id, ScreenMode m) { return ProvenModes.Contains(id + "|" + m.Key); }
+    public void Prove(string id, ScreenMode m) { if (!Proven(id, m)) ProvenModes.Add(id + "|" + m.Key); }
 
     public int Saturation = 100, Contrast = 100, Mid = 100, Temp = 0;      // Farben, siehe Colors
     // eigene Farben je Bildschirm-Id: { Sättigung, Kontrast, Gamma, Farbtemperatur }
@@ -1995,7 +2092,7 @@ class Settings
 
     public static string FilePath
     {
-        get { return Path.Combine(Program.BaseDir, "Dimmer.ini"); }
+        get { return Path.Combine(Program.BaseDir, "ScreenMoon.ini"); }
     }
 
     public Settings Clone()
@@ -2006,12 +2103,15 @@ class Settings
         c.Keys = (Hotkey[])Keys.Clone();
         c.Levels = new Dictionary<string, int[]>();
         foreach (var l in Levels) c.Levels[l.Key] = (int[])l.Value.Clone();
+        c.ProvenModes = new List<string>(ProvenModes);
+        c.Modes = new Dictionary<string, ScreenMode[]>();
+        foreach (var l in Modes) c.Modes[l.Key] = (ScreenMode[])l.Value.Clone();
         c.ScreenColors = new Dictionary<string, int[]>();
         foreach (var l in ScreenColors) c.ScreenColors[l.Key] = (int[])l.Value.Clone();
         return c;
     }
 
-    // ohne eine neue Dimmer.ini anzulegen
+    // ohne eine neue ScreenMoon.ini anzulegen
     public static string SavedLanguage() { return File.Exists(FilePath) ? Load().Language : Lang.FromWindows(); }
 
     public static Settings Load()
@@ -2056,6 +2156,14 @@ class Settings
                 case "tastenkuerzel": ReadKey(val, ref s.Keys[0]); break;
                 case "tasteheller": ReadKey(val, ref s.Keys[1]); break;
                 case "tastedunkler": ReadKey(val, ref s.Keys[2]); break;
+                case "tasteaufloesung": ReadKey(val, ref s.Keys[3]); break;
+                case "aufloesung":
+                    var a = val.Split('|');
+                    if (a.Length != 3) break;
+                    var pair = new[] { ScreenMode.Parse(a[1]), ScreenMode.Parse(a[2]) };
+                    if (!pair[0].Empty && !pair[1].Empty) s.Modes[a[0]] = pair;
+                    break;
+                case "aufloesungbestaetigt": if (!s.ProvenModes.Contains(val)) s.ProvenModes.Add(val); break;
                 case "saettigung": if (int.TryParse(val, out n)) s.Saturation = Clamp(n, 0, 200); break;
                 case "kontrast": if (int.TryParse(val, out n)) s.Contrast = Clamp(n, 50, 150); break;
                 case "gamma": if (int.TryParse(val, out n)) s.Mid = Clamp(n, 50, 150); break;
@@ -2093,14 +2201,14 @@ class Settings
                     break;
             }
         }
-        if (s.TrayName.Length == 0) s.TrayName = "Dimmer";
+        if (s.TrayName.Length == 0 || s.TrayName == "Dimmer") s.TrayName = "ScreenMoon";      // so hieß das Programm früher
         return s;
     }
 
     public void Save()
     {
         var sb = new StringBuilder();
-        sb.Append("# " + Lang.T("Einstellungen für den Dimmer – am einfachsten über Rechtsklick auf das Symbol -> Einstellungen ändern") + "\r\n\r\n");
+        sb.Append("# " + Lang.T("Einstellungen für ScreenMoon – am einfachsten über Rechtsklick auf das Symbol -> Einstellungen ändern") + "\r\n\r\n");
         sb.Append("Version=" + Program.Version + "\r\n");
         if (UpdatedOn.Length > 0) sb.Append("Aktualisiert=" + UpdatedOn + "\r\n");
         sb.Append("Sprache=" + Language + "\r\n");
@@ -2113,6 +2221,9 @@ class Settings
         sb.Append("Tastenkuerzel=" + Keys[0].Mods + "," + Keys[0].Key + "\r\n");
         sb.Append("TasteHeller=" + Keys[1].Mods + "," + Keys[1].Key + "\r\n");
         sb.Append("TasteDunkler=" + Keys[2].Mods + "," + Keys[2].Key + "\r\n");
+        sb.Append("TasteAufloesung=" + Keys[3].Mods + "," + Keys[3].Key + "\r\n");
+        foreach (var l in Modes) sb.Append("Aufloesung=" + l.Key + "|" + l.Value[0].Key + "|" + l.Value[1].Key + "\r\n");
+        foreach (var l in ProvenModes) sb.Append("AufloesungBestaetigt=" + l + "\r\n");
         sb.Append("Saettigung=" + Saturation + "\r\n");
         sb.Append("Kontrast=" + Contrast + "\r\n");
         sb.Append("Gamma=" + Mid + "\r\n");
@@ -2237,8 +2348,8 @@ static class Autostart
             using (var k = Registry.CurrentUser.OpenSubKey(RunKey, true))
             {
                 if (k == null) return;
-                if (on) k.SetValue("Dimmer", Program.AutostartCommand);
-                else k.DeleteValue("Dimmer", false);
+                if (on) k.SetValue("ScreenMoon", Program.AutostartCommand);
+                else k.DeleteValue("ScreenMoon", false);
             }
         }
         catch { }
@@ -2284,7 +2395,7 @@ static class Colors
     // Tabelle (3 x 256 Werte) je Bildschirm, bevor wir sie verändert haben - enthält evtl. eine Farbkalibrierung.
     // Liegt zusätzlich in einer Datei, damit nach einem Absturz das Original wiederkommt.
     static Dictionary<string, ushort[]> originals;
-    static string BackupPath { get { return Path.Combine(Program.BaseDir, "Dimmer.farben"); } }
+    static string BackupPath { get { return Path.Combine(Program.BaseDir, "ScreenMoon.farben"); } }
 
     static bool magReady;
 
@@ -2975,6 +3086,225 @@ static class Hardware
     }
 }
 
+// ================================================================ Auflösung per Taste
+struct ScreenMode
+{
+    public int W, H, Hz;
+    public ScreenMode(int w, int h, int hz) { W = w; H = h; Hz = hz; }
+    public bool Empty { get { return W == 0; } }
+    public bool Same(ScreenMode m) { return W == m.W && H == m.H && Hz == m.Hz; }
+    public string Key { get { return W + "x" + H + "@" + Hz; } }                // für die ini-Datei
+    public string Label { get { return W + " X " + H + (Hz > 1 ? ", " + Hz + " HZ" : ""); } }
+
+    public static ScreenMode Parse(string s)
+    {
+        var m = System.Text.RegularExpressions.Regex.Match(s, @"^(\d{3,5})x(\d{3,5})@(\d{1,4})$");
+        return m.Success ? new ScreenMode(int.Parse(m.Groups[1].Value), int.Parse(m.Groups[2].Value), int.Parse(m.Groups[3].Value)) : new ScreenMode();
+    }
+}
+
+static class Resolutions
+{
+    [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
+    struct DEVMODE
+    {
+        [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 32)] public string DeviceName;
+        public short SpecVersion, DriverVersion, Size, DriverExtra;
+        public int Fields, X, Y, Orientation, FixedOutput;
+        public short Color, Duplex, YResolution, TTOption, Collate;
+        [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 32)] public string FormName;
+        public short LogPixels;
+        public int Bits, W, H, Flags, Hz, IcmMethod, IcmIntent, MediaType, DitherType, Reserved1, Reserved2, PanningW, PanningH;
+    }
+
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern bool EnumDisplaySettingsEx(string device, int index, ref DEVMODE mode, uint flags);
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern int ChangeDisplaySettingsEx(string device, ref DEVMODE mode, IntPtr hwnd, uint flags, IntPtr param);
+
+    const int Now = -1;                         // die gerade eingestellte Auflösung
+    const int FieldBits = 0x40000, FieldW = 0x80000, FieldH = 0x100000, FieldHz = 0x400000;
+
+    // austauschbar für Tests ohne echte Bildschirme
+    internal static Func<List<string>> Devices = () => new List<string>(Array.ConvertAll(Screen.AllScreens, s => s.DeviceName));
+    internal static Func<string, ScreenMode> Current = CurrentReal;
+    internal static Func<string, List<ScreenMode>> List = ListReal;
+    internal static Func<string, ScreenMode, bool> Set = SetReal;
+
+    static DEVMODE Empty()
+    {
+        var d = new DEVMODE();
+        d.Size = (short)Marshal.SizeOf(typeof(DEVMODE));
+        return d;
+    }
+
+    static ScreenMode CurrentReal(string device)
+    {
+        var d = Empty();
+        return EnumDisplaySettingsEx(device, Now, ref d, 0) ? new ScreenMode(d.W, d.H, d.Hz) : new ScreenMode();
+    }
+
+    // Was der Grafiktreiber für diesen Bildschirm anbietet: je Größe die höchste Bildrate, größte zuerst.
+    // Die gerade eingestellte Auflösung ist immer dabei.
+    static List<ScreenMode> ListReal(string device)
+    {
+        var all = new List<ScreenMode>();
+        var d = Empty();
+        for (int i = 0; EnumDisplaySettingsEx(device, i, ref d, 0); i++)
+            if (d.Bits == 32 && (d.Flags & 2) == 0) all.Add(new ScreenMode(d.W, d.H, d.Hz));       // 2 = Halbbilder
+        return Best(all, CurrentReal(device));
+    }
+
+    internal static List<ScreenMode> Best(List<ScreenMode> all, ScreenMode now)
+    {
+        var best = new List<ScreenMode>();
+        foreach (var m in all)
+        {
+            if (Math.Min(m.W, m.H) < 600) continue;
+            int i = best.FindIndex(b => b.W == m.W && b.H == m.H);
+            if (i < 0) best.Add(m); else if (m.Hz > best[i].Hz) best[i] = m;
+        }
+        if (!now.Empty && !best.Exists(b => b.Same(now))) best.Add(now);
+        best.Sort((a, b) => a.W * a.H != b.W * b.H ? (b.W * b.H).CompareTo(a.W * a.H) : a.W != b.W ? b.W.CompareTo(a.W) : b.Hz.CompareTo(a.Hz));
+        return best;
+    }
+
+    // Stellt nur eine Auflösung ein, die der Treiber selbst gemeldet hat. Nichts davon wird in Windows gespeichert:
+    // nach dem Abmelden oder einem Neustart gilt wieder die normale Auflösung.
+    static bool SetReal(string device, ScreenMode mode)
+    {
+        var d = Empty();
+        for (int i = 0; EnumDisplaySettingsEx(device, i, ref d, 0); i++)
+        {
+            if (d.Bits != 32 || (d.Flags & 2) != 0 || !mode.Same(new ScreenMode(d.W, d.H, d.Hz))) continue;
+            d.Fields = FieldBits | FieldW | FieldH | FieldHz;
+            const uint Test = 2;
+            return ChangeDisplaySettingsEx(device, ref d, IntPtr.Zero, Test, IntPtr.Zero) == 0
+                && ChangeDisplaySettingsEx(device, ref d, IntPtr.Zero, 0, IntPtr.Zero) == 0;
+        }
+        return false;
+    }
+}
+
+// Wechselt alle Bildschirme zwischen ihren beiden Auflösungen
+class ResolutionSwitch
+{
+    public class Step { public string Device, Id; public ScreenMode From, To; }
+
+    readonly Dictionary<string, ScreenMode> first = new Dictionary<string, ScreenMode>();     // Auflösung vor dem ersten Wechsel, je Gerät
+    readonly Dictionary<string, ScreenMode> last = new Dictionary<string, ScreenMode>();      // zuletzt von hier eingestellt
+
+    // Was ein Tastendruck jetzt ändern würde. Steht irgendein Bildschirm noch nicht auf Auflösung 2, wechseln alle dorthin.
+    public static List<Step> Plan(Settings s)
+    {
+        var second = new List<Step>();
+        var back = new List<Step>();
+        foreach (var device in Resolutions.Devices())
+        {
+            string id = Hardware.IdOf(device);
+            ScreenMode[] pair;
+            if (!s.Modes.TryGetValue(id, out pair)) continue;
+            var now = Resolutions.Current(device);
+            if (now.Empty) continue;
+            if (!now.Same(pair[1])) second.Add(new Step { Device = device, Id = id, From = now, To = pair[1] });
+            if (!now.Same(pair[0])) back.Add(new Step { Device = device, Id = id, From = now, To = pair[0] });
+        }
+        return second.Count > 0 ? second : back;
+    }
+
+    // false = ein Bildschirm macht nicht mit, dann bleibt alles, wie es war
+    public bool Run(List<Step> steps)
+    {
+        for (int i = 0; i < steps.Count; i++)
+        {
+            var s = steps[i];
+            if (Resolutions.Set(s.Device, s.To))
+            {
+                if (!first.ContainsKey(s.Device)) first[s.Device] = s.From;
+                last[s.Device] = s.To;
+                continue;
+            }
+            Undo(steps.GetRange(0, i));
+            return false;
+        }
+        return true;
+    }
+
+    public void Undo(List<Step> steps)
+    {
+        foreach (var s in steps) if (Resolutions.Set(s.Device, s.From)) last[s.Device] = s.From;
+    }
+
+    // Beim Beenden: zurück, falls noch die hier eingestellte Auflösung gilt
+    public void Restore()
+    {
+        foreach (var f in first)
+        {
+            var now = Resolutions.Current(f.Key);
+            if (!now.Same(f.Value) && now.Same(last[f.Key])) Resolutions.Set(f.Key, f.Value);
+        }
+        first.Clear();
+        last.Clear();
+    }
+}
+
+// "Auflösung behalten?" Ohne Antwort geht es zurück, falls das Bild schwarz geblieben ist.
+class KeepForm : TermForm
+{
+    internal const int Seconds = 10;
+    readonly System.Windows.Forms.Timer timer = new System.Windows.Forms.Timer();
+    readonly Stopwatch watch = Stopwatch.StartNew();
+    readonly Label rest;
+    readonly Action<bool> answer;
+    bool answered;
+
+    public KeepForm(string[] lines, Rectangle screen, Icon icon, Action<bool> answer) : base("Auflösung behalten?", 480, 150 + 20 * lines.Length)
+    {
+        this.answer = answer;
+        Icon = icon;
+        TopMost = true;
+        ShowInTaskbar = false;
+        int y = 46;
+        foreach (var l in lines) { Controls.Add(Theme.MakeLabel(l, Theme.Fg, 24, y)); y += 20; }
+        rest = Theme.MakeLabel("", Theme.Muted, 24, y + 4);
+        Controls.Add(rest);
+        var keep = new TermButton("BEHALTEN", 24, y + 44, 210, 36);
+        keep.Primary = true;
+        keep.Click += (s, e) => Answer(true);
+        var back = new TermButton("ZURÜCK", 246, y + 44, 210, 36);
+        back.Click += (s, e) => Answer(false);
+        Controls.Add(keep);
+        Controls.Add(back);
+        CancelButton = back;
+        Controls[0].Click += (s, e) => Answer(false);       // das X schließt sonst nur modale Fenster
+        ActiveControl = back;       // wer blind Enter drückt, landet bei der alten Auflösung
+        Finish();
+        StartPosition = FormStartPosition.Manual;
+        Location = new Point(screen.X + (screen.Width - Width) / 2, screen.Y + (screen.Height - Height) / 2);
+        timer.Interval = 200;
+        timer.Tick += (s, e) => Count();
+        Count();
+        timer.Start();
+    }
+
+    void Count()
+    {
+        int left = Seconds - (int)watch.Elapsed.TotalSeconds;
+        if (left <= 0) Answer(false); else rest.Text = Lang.T("SONST GEHT ES IN {0} SEKUNDEN ZURÜCK.", left);
+    }
+
+    public void Answer(bool keep)
+    {
+        if (answered) return;
+        answered = true;
+        timer.Stop();
+        Hide();
+        answer(keep);
+        Close();
+    }
+
+    protected override void OnFormClosing(FormClosingEventArgs e) { if (!answered) { e.Cancel = true; Answer(false); } base.OnFormClosing(e); }
+    protected override void Dispose(bool disposing) { if (disposing) timer.Dispose(); base.Dispose(disposing); }
+}
+
 // Schwarzes, durchklickbares Fenster über einem Bereich, das nie den Fokus nimmt
 class DimOverlay : Form
 {
@@ -3096,7 +3426,7 @@ class LevelPopup : DimOverlay
     }
 }
 
-// Globale Tastenkürzel, je eins pro Platz (0 = umschalten, 1 = heller, 2 = dunkler)
+// Globale Tastenkürzel, je eins pro Platz (0 = umschalten, 1 = heller, 2 = dunkler, 3 = Auflösung)
 class HotkeyWindow : NativeWindow
 {
     [DllImport("user32.dll")] static extern bool RegisterHotKey(IntPtr h, int id, uint mod, uint vk);
@@ -3111,7 +3441,7 @@ class HotkeyWindow : NativeWindow
     {
         if (registered.Remove(slot)) UnregisterHotKey(Handle, slot + 1);
         if (key.Key == 0) return true;
-        uint noRepeat = slot == 0 ? 0x4000u : 0;       // heller/dunkler darf man gedrückt halten
+        uint noRepeat = slot == 0 || slot == 3 ? 0x4000u : 0;       // heller/dunkler darf man gedrückt halten
         if (!RegisterHotKey(Handle, slot + 1, key.Mods | noRepeat, key.Key)) return false;
         registered.Add(slot);
         return true;
@@ -3450,7 +3780,7 @@ class TermLeader : Control
 // Zeile "BESCHRIFTUNG......<  WERT  >", mit Auswahl-Liste oder 0-100 % samt Balken
 class TermValue : TermControl
 {
-    readonly string[] items;     // null = Zahl mit Balken
+    string[] items;              // null = Zahl mit Balken
     readonly System.Windows.Forms.Timer repeat = new System.Windows.Forms.Timer();
     int value, direction, min = 0, max = 100;
     public Func<int, string> Format = v => v + " %";
@@ -3479,6 +3809,7 @@ class TermValue : TermControl
         }
     }
 
+    public void SetItems(string[] names, int start) { items = Lang.T(names); value = start; Invalidate(); }
     public void SetRange(int lo, int hi, int start) { min = lo; max = hi; value = Math.Max(lo, Math.Min(hi, start)); }
 
     void Step(int d) { Value = value + d; }
@@ -3560,7 +3891,28 @@ class TermTabs : TermControl
         }
     }
 
-    Rectangle Tab(int i) { int w = Width / names.Length; return new Rectangle(i * w, 0, i == names.Length - 1 ? Width - i * w : w, Height); }
+    int[] edges;        // linke Ränder, dazu der rechte Rand; jeder Reiter bekommt seinen Text und gleich viel Luft
+
+    Rectangle Tab(int i)
+    {
+        if (edges == null || edges[names.Length] != Width)
+        {
+            var text = new int[names.Length];
+            int sum = 0;
+            using (var g = CreateGraphics())
+                for (int k = 0; k < names.Length; k++) sum += text[k] = Theme.Measure(g, names[k], Font);
+            var x = new int[names.Length + 1];
+            int before = 0;
+            for (int k = 0; k < names.Length; k++)
+            {
+                x[k] = before + (Width - sum) * k / names.Length;
+                before += text[k];
+            }
+            x[names.Length] = Width;
+            edges = x;
+        }
+        return new Rectangle(edges[i], 0, edges[i + 1] - edges[i], Height);
+    }
 
     protected override void OnPaint(PaintEventArgs e)
     {
@@ -4076,7 +4428,7 @@ class TermLogo : TermControl
     public TermLogo(int x, int y, int w, int h, bool clickable) : base(x, y, w, h)
     {
         this.clickable = clickable;
-        AccessibleName = clickable ? Lang.T("Dimmen umschalten") : "Dimmer";
+        AccessibleName = clickable ? Lang.T("Dimmen umschalten") : "ScreenMoon";
         AccessibleRole = clickable ? AccessibleRole.PushButton : AccessibleRole.Graphic;
         TabStop = clickable;
         if (clickable) Cursor = Cursors.Hand; else SetStyle(ControlStyles.Selectable, false);
@@ -4126,13 +4478,20 @@ class TermIntro : TermControl
     readonly Action done;
     bool finished;
 
-    public TermIntro(Size size, TermLogo logo, Action done) : base(0, 0, size.Width, size.Height)
+    public TermIntro(Size size, TermLogo logo, Func<bool> prepare, Action done) : base(0, 0, size.Width, size.Height)
     {
         this.logo = logo;
         this.done = done;
-        AccessibleName = "Dimmer";
+        AccessibleName = "ScreenMoon";
         timer.Interval = 15;
-        timer.Tick += (s, e) => { if (Clock(watch) >= EndAt) Finish(); else Invalidate(); };
+        timer.Tick += (s, e) =>
+        {
+            double t = Clock(watch);
+            if (t >= EndAt) { Finish(); return; }
+            Invalidate();
+            // solange im Bild nichts passiert (voller Kreis, fertige Strahlen), stört Arbeit im Hintergrund nicht
+            if ((t > 1.2 && t < 1.65) || (t > 3.65 && t < 3.9)) prepare();
+        };
     }
 
     public void Start(Bitmap finishedWindow) { window = finishedWindow; watch.Start(); timer.Start(); }
@@ -4450,7 +4809,7 @@ class TermForm : Form
         close.DialogResult = DialogResult.Cancel;
         Controls.Add(close);
 
-        // Wasserzeichen: wer den Dimmer gemacht hat
+        // Wasserzeichen: wer ScreenMoon gemacht hat
         var credit = new TermLink(Lang.T("VON {0}", Credits.Owner.ToUpperInvariant()), w - 27 - 8 - 150, 5, 150, 21);
         credit.TabStop = false;
         credit.AccessibleName = "GitHub: " + Credits.Owner;
@@ -4458,7 +4817,7 @@ class TermForm : Form
         Controls.Add(credit);
     }
 
-    // ---------- Startanimation: einmal pro Start des Dimmers und an jedem neuen Tag
+    // ---------- Startanimation: einmal pro Start ScreenMoon und an jedem neuen Tag
     protected internal bool WithIntro;
     static DateTime introDay = DateTime.MinValue;
     TermIntro intro;
@@ -4471,7 +4830,7 @@ class TermForm : Form
         introDay = DimmerContext.Now().Date;
         TermLogo logo = null;
         foreach (Control c in Controls) if (c is TermLogo && c.Visible) logo = (TermLogo)c;
-        intro = new TermIntro(ClientSize, logo, EndIntro);
+        intro = new TermIntro(ClientSize, logo, PrepareNext, EndIntro);
         Controls.Add(intro);
         intro.BringToFront();
     }
@@ -4479,7 +4838,7 @@ class TermForm : Form
     protected override void OnShown(EventArgs e)
     {
         base.OnShown(e);
-        if (intro == null) return;
+        if (intro == null) { PrepareLater(); return; }
         var window = Snapshot();            // jetzt hat das richtige Feld den Fokus und sieht auch so aus
         introFocus = ActiveControl;
         ActiveControl = intro;
@@ -4495,7 +4854,21 @@ class TermForm : Form
         Controls.Remove(old);
         old.Dispose();
         Update();
+        PrepareLater();
     }
+
+    // Aufwendiges in kleinen Stücken vorab erledigen, liefert false, wenn nichts mehr zu tun ist
+    protected internal virtual bool PrepareNext() { return false; }
+    System.Windows.Forms.Timer prepare;
+    void PrepareLater()
+    {
+        if (!PrepareNext()) return;
+        prepare = new System.Windows.Forms.Timer();
+        prepare.Interval = 60;
+        prepare.Tick += (s, e) => { if (!PrepareNext()) prepare.Stop(); };
+        prepare.Start();
+    }
+    protected override void Dispose(bool disposing) { if (disposing && prepare != null) prepare.Dispose(); base.Dispose(disposing); }
 
     // Bild vom fertigen Fenster
     Bitmap Snapshot()
@@ -4573,7 +4946,7 @@ class LanguageForm : TermForm
 {
     public string Code;
 
-    public LanguageForm(string preselected, Icon icon) : base("Dimmer", 600, 316)
+    public LanguageForm(string preselected, Icon icon) : base("ScreenMoon", 600, 316)
     {
         Icon = icon;
         StartPosition = FormStartPosition.CenterScreen;
@@ -4615,7 +4988,7 @@ class LanguageForm : TermForm
 // DialogResult.Yes = selbst einstellen, alles andere = Standard
 class WelcomeForm : TermForm
 {
-    public WelcomeForm(Settings s, Icon icon) : base("Dimmer – Willkommen", 600, 316)
+    public WelcomeForm(Settings s, Icon icon) : base("ScreenMoon – Willkommen", 600, 316)
     {
         Icon = icon;
         StartPosition = FormStartPosition.CenterScreen;
@@ -4623,7 +4996,7 @@ class WelcomeForm : TermForm
 
         Controls.Add(new TermLogo(12, 34, 184, 162, false));
         Controls.Add(Theme.MakeLabel("◆", Theme.Green, 204, 48));
-        Controls.Add(Theme.MakeLabel("WILLKOMMEN BEIM DIMMER", Theme.Fg, 222, 48));
+        Controls.Add(Theme.MakeLabel("WILLKOMMEN BEI SCREENMOON", Theme.Fg, 222, 48));
         string[] lines =
         {
             "MACHT DEN BILDSCHIRM DUNKEL, SOBALD EIN",
@@ -4701,13 +5074,13 @@ static class HelpTexts
 {
     public static readonly HelpTopic[] General =
     {
-        new HelpTopic("SO GEHT ES", "", @"# Damit der Dimmer deinen Monitor dimmen kann
-Der Dimmer stellt deinen Bildschirm heller und dunkler. Bei einem Monitor, der per Kabel am PC hängt, muss der Monitor das erlauben. Diese Erlaubnis heißt *DDC/CI* und wird direkt am Monitor eingeschaltet.
+        new HelpTopic("SO GEHT ES", "", @"# Damit ScreenMoon deinen Monitor dimmen kann
+ScreenMoon stellt deinen Bildschirm heller und dunkler. Bei einem Monitor, der per Kabel am PC hängt, muss der Monitor das erlauben. Diese Erlaubnis heißt *DDC/CI* und wird direkt am Monitor eingeschaltet.
 
 1. Such die *Marke* deines Monitors. Sie steht meist vorne am Rahmen.
 2. Tipp sie oben ins Feld, zum Beispiel *Samsung*. Das Modell geht auch.
 3. Mach die Schritte, die dann hier stehen, mit den Tasten am Monitor.
-4. Klick in den Dimmer-Einstellungen auf *SPEICHERN*. Dann sucht der Dimmer neu.
+4. Klick in den ScreenMoon-Einstellungen auf *SPEICHERN*. Dann sucht ScreenMoon neu.
 5. Öffne die Einstellungen nochmal. Oben links steht jetzt *DDC/CI* neben deinem Monitor. Fertig.
 
 # Gut zu wissen
@@ -4777,7 +5150,7 @@ Die deutschen Menünamen können je nach Übersetzung leicht abweichen.")
 
 - Du findest den Punkt nicht? Viele Samsung-Monitore haben keinen Schalter. DDC/CI ist dort immer an, du musst nichts tun.
 - Wenn das Dimmen nicht geht: im Monitormenü *Eco Saving Plus*, *Eye Saver Mode*, *Dynamic Brightness* oder *MagicBright* ausschalten.
-- *Smart Monitor M5, M7, M8, M9*, *ViewFinity S9* und *Odyssey OLED G9 / Ark* können nach Berichten von Nutzern kein DDC/CI. Nimm dort im Dimmer die Methode *NUR ABDUNKELN*."),
+- *Smart Monitor M5, M7, M8, M9*, *ViewFinity S9* und *Odyssey OLED G9 / Ark* können nach Berichten von Nutzern kein DDC/CI. Nimm dort in ScreenMoon die Methode *NUR ABDUNKELN*."),
 
         new HelpTopic("ASUS", "asus,rog,tuf,proart,strix,swift,vg24,vg27,vg32,vg34,vp24,vp27,va24,va27,pa24,pa27,pa32,pg27,pg32,pg34,pg38,xg27,xg32,be24,be27", @"# ASUS, ROG, TUF, ProArt
 1. Menü-Taste oder Joystick drücken
@@ -4852,7 +5225,7 @@ Die deutschen Menünamen können je nach Übersetzung leicht abweichen.")
 - OMEN-Modelle können abweichen."),
 
         new HelpTopic("LENOVO THINKVISION", "lenovo,thinkvision,t24,t27,t32,t34,e22,e24,e27,p24,p27,p32,s24,s27", @"# Lenovo ThinkVision
-Viele ThinkVision haben dafür keinen Punkt im Menü, sondern eine Taste. Ab Werk ist DDC/CI an. Mach das also nur, wenn der Dimmer den Monitor nicht dimmen kann.
+Viele ThinkVision haben dafür keinen Punkt im Menü, sondern eine Taste. Ab Werk ist DDC/CI an. Mach das also nur, wenn ScreenMoon den Monitor nicht dimmen kann.
 
 1. Taste für *Eingang wechseln* (Input) *10 Sekunden gedrückt halten*
 2. Auf dem Bild erscheint *DDC/CI enable* (an) oder *DDC/CI disable* (aus)
@@ -4925,10 +5298,10 @@ Viele ThinkVision haben dafür keinen Punkt im Menü, sondern eine Taste. Ab Wer
 - *HDR in Windows:* Ist HDR an, ist die Helligkeit oft gesperrt. HDR in den Anzeigeeinstellungen testweise ausschalten.
 - *Bildmodus:* Spar-, Augenschutz- und Automatik-Modi im Monitor ausschalten (Eco, Dynamic Brightness, SmartImage, Lichtsensor).
 - *Werkseinstellungen:* Nach dem Zurücksetzen kann DDC/CI wieder aus sein.
-- *Neu starten:* Dimmer beenden und neu öffnen. Hilft das nicht, den Monitor am Netzschalter aus- und einschalten."),
+- *Neu starten:* ScreenMoon beenden und neu öffnen. Hilft das nicht, den Monitor am Netzschalter aus- und einschalten."),
 
         new HelpTopic("OHNE DDC/CI", "", @"# Wenn der Monitor kein DDC/CI kann
-Bei der Methode *AUTOMATISCH* legt der Dimmer dann von selbst eine schwarze, durchsichtige Ebene über diesen Monitor. Du musst nichts einstellen.
+Bei der Methode *AUTOMATISCH* legt ScreenMoon dann von selbst eine schwarze, durchsichtige Ebene über diesen Monitor. Du musst nichts einstellen.
 
 Mit *NUR ABDUNKELN* liegt die Ebene immer über allen Bildschirmen. Das hilft, wenn ein Monitor auch bei niedriger Helligkeit noch zu hell ist.
 
@@ -5248,7 +5621,7 @@ class SettingsForm : TermForm
 
     readonly KeyValuePair<string, string>[] screens = Hardware.Screens;      // Id, Name
 
-    public SettingsForm(Settings current, Icon icon) : base("Dimmer – Einstellungen", W, H)
+    public SettingsForm(Settings current, Icon icon) : base("ScreenMoon – Einstellungen", W, H)
     {
         S = current.Clone();
         Icon = icon;
@@ -5256,7 +5629,7 @@ class SettingsForm : TermForm
         Text += "   " + Program.Version;
 
         BuildHeader();
-        tabs = new TermTabs(new[] { "HELLIGKEIT", "AUTOMATISCH", "FARBEN", "UHRZEIT", "SYSTEM", "ÜBER" }, 24, 220, PW, 26);
+        tabs = new TermTabs(new[] { "HELLIGKEIT", "AUTOMATISCH", "FARBEN", "UHRZEIT", "AUFLÖSUNG", "SYSTEM", "ÜBER" }, 24, 220, PW, 26);
         tabs.SelectedChanged += (s, e) => ShowPage();
         Controls.Add(tabs);
 
@@ -5264,6 +5637,7 @@ class SettingsForm : TermForm
         BuildAutomatic(NewPage());
         BuildColors(NewPage());
         BuildTimes(NewPage());
+        BuildResolution(NewPage());
         BuildSystem(NewPage());
         BuildAbout(NewPage());
         ShowPage();
@@ -5286,7 +5660,7 @@ class SettingsForm : TermForm
         FormClosed += (s, e) => Credits.Changed -= changed;
     }
 
-    const int SystemPage = 4, AboutPage = 5;
+    const int ResolutionPage = 4, SystemPage = 5, AboutPage = 6;
 
     // Kleiner Bildschirm (z. B. 1366 x 768 mit 125 %): Kopf mit Logo und Farbtest weglassen, damit alles draufpasst
     internal static bool ForceCompact = false;      // für Tests (ohne "= false" warnt der Compiler, und Add-Type bricht ab)
@@ -5324,7 +5698,7 @@ class SettingsForm : TermForm
         logo.Click += (s, e) => { if (DimToggle != null) { logo.Dimmed = DimToggle(); if (previewed && !logo.Dimmed) PreviewColors(); } };
         Controls.Add(logo);
         Controls.Add(Theme.MakeLabel("◆", Theme.Green, 214, 80));
-        Controls.Add(Theme.MakeLabel("DIMMER LÄUFT", Theme.Fg, 232, 80));
+        Controls.Add(Theme.MakeLabel("SCREENMOON LÄUFT", Theme.Fg, 232, 80));
         Controls.Add(new ColorTest(W - 24 - 300, 60, 300, 130));
         // gefundene Bildschirme und wie sie gedimmt werden können
         int y = 108;
@@ -5368,7 +5742,23 @@ class SettingsForm : TermForm
         }
         for (int i = 0; i < pages.Count; i++) pages[i].Visible = i == shown;
         if (shown == AboutPage) Credits.Load();
+        if (shown == ResolutionPage) LoadModes();
         if (animate) wave.Start(PageImage(pages[shown]));
+    }
+
+    // Fensterelemente eines Reiters anzulegen dauert um die 100 ms. Vorab erledigt, startet die Welle sofort.
+    int prepared;
+    protected internal override bool PrepareNext()
+    {
+        while (prepared < pages.Count && prepared == shown) prepared++;
+        if (prepared >= pages.Count || wave != null) return prepared < pages.Count;
+        var p = pages[prepared];
+        if (prepared == ResolutionPage) LoadModes();
+        p.SendToBack();         // liegt unsichtbar hinter dem gewählten Reiter
+        p.Visible = true;
+        p.Visible = false;
+        prepared++;
+        return prepared < pages.Count;
     }
 
     void EndWave()
@@ -5391,8 +5781,8 @@ class SettingsForm : TermForm
 
     void BuildAbout(Panel p)
     {
-        p.Controls.Add(new TermLeader("DIMMER " + Program.Version, 0, 0, 460, 26));
-        var site = new TermButton("GITHUB.COM/MEXIPEPZI/DIMMER", 466, 0, 246, 26);
+        p.Controls.Add(new TermLeader("SCREENMOON " + Program.Version, 0, 0, 430, 26));
+        var site = new TermButton("GITHUB.COM/MEXIPEPZI/SCREENMOON", 440, 0, 272, 26);
         site.AccessibleName = Lang.T("PROJEKT AUF GITHUB");
         site.Click += (s, e) => { try { Process.Start(Credits.RepoPage); } catch (Exception) { } };
         p.Controls.Add(site);
@@ -5669,6 +6059,79 @@ class SettingsForm : TermForm
         eveningLevel = Slider(p, "HELLIGKEIT (VON NORMAL)", 5, 100, S.EveningLevel, 0, 232, PW);
     }
 
+    // ---------- Reiter: Auflösung
+    class ModeChoice { public string Id, Name; public List<ScreenMode> List; public ScreenMode Now; }
+    List<ModeChoice> modeScreens;       // erst geladen, wenn der Reiter gebraucht wird: der Treiber lässt sich Zeit
+    TermValue modeScreen, modeFirst, modeSecond;
+    Label modeHint, noScreen;
+
+    void BuildResolution(Panel p)
+    {
+        p.Controls.Add(Theme.MakeLabel("> AUFLÖSUNG PER TASTE WECHSELN", Theme.Fg, 0, 0));
+        modeScreen = Choice(p, "BILDSCHIRM", new[] { "" }, 0, 0, 24, PW);
+        modeFirst = Choice(p, "AUFLÖSUNG 1", new[] { "" }, 0, 0, 52, PW);
+        modeSecond = Choice(p, "AUFLÖSUNG 2", new[] { "AUS" }, 0, 0, 80, PW);
+        modeScreen.ValueChanged += (s, e) => ShowModes();
+        modeFirst.ValueChanged += (s, e) => StoreModes();
+        modeSecond.ValueChanged += (s, e) => StoreModes();
+        noScreen = Theme.MakeLabel("KEIN BILDSCHIRM GEFUNDEN.", Theme.Muted, 0, 28);
+        noScreen.Visible = false;
+        p.Controls.Add(noScreen);
+
+        p.Controls.Add(new TermLeader("TASTE: AUFLÖSUNG WECHSELN", 0, 122, 460, 26));
+        KeyButton(p, 3, 122);
+        modeHint = Theme.MakeLabel("", Theme.Muted, 0, 154);
+        p.Controls.Add(modeHint);
+
+        p.Controls.Add(Theme.MakeLabel("DIE TASTE WECHSELT ZWISCHEN BEIDEN AUFLÖSUNGEN HIN UND HER.", Theme.Muted, 0, 190));
+        p.Controls.Add(Theme.MakeLabel("BEIM ERSTEN MAL MUSST DU SIE BESTÄTIGEN, SONST GEHT ES NACH 10 SEKUNDEN ZURÜCK.", Theme.Muted, 0, 210));
+        p.Controls.Add(Theme.MakeLabel("ZUR WAHL STEHT, WAS DEIN GRAFIKTREIBER FÜR DIESEN BILDSCHIRM ANBIETET.", Theme.Muted, 0, 230));
+    }
+
+    void LoadModes()
+    {
+        if (modeScreens != null) return;
+        modeScreens = new List<ModeChoice>();
+        foreach (var device in Resolutions.Devices())
+        {
+            var c = new ModeChoice { Id = Hardware.IdOf(device), Now = Resolutions.Current(device), List = Resolutions.List(device) };
+            if (c.List.Count == 0) continue;
+            c.Name = "MONITOR " + (modeScreens.Count + 1);
+            foreach (var s in screens) if (s.Key == c.Id) c.Name = s.Value;      // gleicher Name wie im Reiter HELLIGKEIT
+            modeScreens.Add(c);
+        }
+        bool any = modeScreens.Count > 0;
+        modeScreen.Visible = modeFirst.Visible = modeSecond.Visible = any;
+        noScreen.Visible = !any;
+        if (!any) return;
+        modeScreen.SetItems(modeScreens.ConvertAll(c => c.Name).ToArray(), 0);
+        ShowModes();
+    }
+
+    // Auswahl des Bildschirms zeigen; gespeicherte Auflösungen, die es gerade nicht gibt, bleiben in der Liste
+    void ShowModes()
+    {
+        var c = modeScreens[modeScreen.Value];
+        ScreenMode[] pair;
+        bool on = S.Modes.TryGetValue(c.Id, out pair);
+        if (on) foreach (var m in pair) if (!c.List.Exists(x => x.Same(m))) c.List.Add(m);
+        var labels = c.List.ConvertAll(m => m.Label);
+        var start = on ? pair[0] : c.Now;
+        loading = true;
+        modeFirst.SetItems(labels.ToArray(), Math.Max(0, c.List.FindIndex(m => m.Same(start))));
+        labels.Insert(0, "AUS");
+        modeSecond.SetItems(labels.ToArray(), on ? 1 + c.List.FindIndex(m => m.Same(pair[1])) : 0);
+        loading = false;
+    }
+
+    void StoreModes()
+    {
+        if (loading) return;
+        var c = modeScreens[modeScreen.Value];
+        if (modeSecond.Value == 0 || modeSecond.Value - 1 == modeFirst.Value) S.Modes.Remove(c.Id);       // aus oder zweimal dieselbe
+        else S.Modes[c.Id] = new[] { c.List[modeFirst.Value], c.List[modeSecond.Value - 1] };
+    }
+
     // ---------- Reiter: System
     void BuildSystem(Panel p)
     {
@@ -5684,13 +6147,8 @@ class SettingsForm : TermForm
         string[] labels = { "TASTE: DIMMEN AN / AUS", "TASTE: HELLER", "TASTE: DUNKLER" };
         for (int i = 0; i < 3; i++)
         {
-            int slot = i;
             p.Controls.Add(new TermLeader(labels[i], 0, 105 + i * 28, 460, 26));
-            var b = new TermButton(HotkeyWindow.Describe(S.Keys[i]).ToUpperInvariant(), 466, 105 + i * 28, 246, 26);
-            b.Click += (s, e) => { if (capturing != slot) StartCapture(slot); };
-            b.LostFocus += (s, e) => StopCapture();
-            hotButtons[i] = b;
-            p.Controls.Add(b);
+            KeyButton(p, i, 105 + i * 28);
         }
         hotHint = Theme.MakeLabel("", Theme.Muted, 0, 188);
         p.Controls.Add(hotHint);
@@ -5701,6 +6159,16 @@ class SettingsForm : TermForm
 
         IconRow(p, "SYMBOL NORMAL", 241, true);
         IconRow(p, "SYMBOL GEDIMMT", 281, false);
+    }
+
+    // Knopf, der das Tastenkürzel dieses Platzes zeigt und aufnimmt
+    void KeyButton(Panel p, int slot, int y)
+    {
+        var b = new TermButton(HotkeyWindow.Describe(S.Keys[slot]).ToUpperInvariant(), 466, y, 246, 26);
+        b.Click += (s, e) => { if (capturing != slot) StartCapture(slot); };
+        b.LostFocus += (s, e) => StopCapture();
+        hotButtons[slot] = b;
+        p.Controls.Add(b);
     }
 
     void IconRow(Panel p, string label, int y, bool normal)
@@ -5725,7 +6193,7 @@ class SettingsForm : TermForm
                 d.Filter = Lang.T("Bilder") + " (*.png;*.ico;*.jpg;*.jpeg;*.bmp;*.gif)|*.png;*.ico;*.jpg;*.jpeg;*.bmp;*.gif";
                 if (d.ShowDialog(this) != DialogResult.OK) return;
                 var bmp = Icons.FromFile(d.FileName);
-                if (bmp == null) { MessageBox.Show(this, Lang.T("Dieses Bild konnte nicht geladen werden."), "Dimmer"); return; }
+                if (bmp == null) { MessageBox.Show(this, Lang.T("Dieses Bild konnte nicht geladen werden."), "ScreenMoon"); return; }
                 if (normal) S.IconNormal = d.FileName; else S.IconDim = d.FileName;
                 pic.Image = bmp;
             }
@@ -5740,22 +6208,23 @@ class SettingsForm : TermForm
     }
 
     // ---------- Tastenkürzel aufnehmen
-    readonly TermButton[] hotButtons = new TermButton[3];
+    readonly TermButton[] hotButtons = new TermButton[4];
     int capturing = -1;      // welches Kürzel gerade aufgenommen wird
+    Label KeyHint { get { return capturing == 3 ? modeHint : hotHint; } }
 
     void StartCapture(int slot)
     {
         StopCapture();
         capturing = slot;
         hotButtons[slot].Text = Lang.T("DRÜCKEN …");
-        hotHint.Text = Lang.T("NEUE KOMBINATION DRÜCKEN. ENTF = KEINE TASTE, ESC = ZURÜCK");
+        KeyHint.Text = Lang.T("NEUE KOMBINATION DRÜCKEN. ENTF = KEINE TASTE, ESC = ZURÜCK");
     }
 
     void StopCapture()
     {
         if (capturing < 0) return;
         hotButtons[capturing].Text = HotkeyWindow.Describe(S.Keys[capturing]).ToUpperInvariant();
-        hotHint.Text = "";
+        KeyHint.Text = "";
         capturing = -1;
     }
 
@@ -5775,13 +6244,13 @@ class SettingsForm : TermForm
         bool fkey = k >= Keys.F1 && k <= Keys.F24;
         if ((m & 3) == 0 && !fkey)
         {
-            hotHint.Text = Lang.T("BITTE MIT STRG, ALT ODER ALTGR KOMBINIEREN");
+            KeyHint.Text = Lang.T("BITTE MIT STRG, ALT ODER ALTGR KOMBINIEREN");
             return true;
         }
-        for (int i = 0; i < 3; i++)
+        for (int i = 0; i < S.Keys.Length; i++)
             if (i != capturing && S.Keys[i].Mods == m && S.Keys[i].Key == (uint)k)
             {
-                hotHint.Text = Lang.T("DIESE KOMBINATION IST HIER SCHON VERGEBEN");
+                KeyHint.Text = Lang.T("DIESE KOMBINATION IST HIER SCHON VERGEBEN");
                 return true;
             }
         S.Keys[capturing] = new Hotkey(m, (uint)k);
@@ -5812,11 +6281,11 @@ class SettingsForm : TermForm
         S.IgnoreSaver = ignoreSaver.Value == 1;
         S.UpdateCheck = updates.Value == 1;
         string name = nameField.Box.Text.Trim();
-        S.TrayName = name.Length > 0 ? name : "Dimmer";
+        S.TrayName = name.Length > 0 ? name : "ScreenMoon";
     }
 }
 
-// ================================================================ Über: wer am Dimmer mitmacht
+// ================================================================ Über: wer an ScreenMoon mitmacht
 class Person
 {
     public string Login, Role;
@@ -5827,13 +6296,13 @@ class Person
 static class Credits
 {
     public const string Owner = "Mexipepzi";
-    const string Repo = "Mexipepzi/Dimmer";
+    const string Repo = "Mexipepzi/ScreenMoon";
     public const string RepoPage = "https://github.com/" + Repo;
 
     // fest dabei, auch ohne Internet; weitere Mitwirkende kommen von GitHub dazu
     public static List<Person> People = new List<Person>
     {
-        new Person(Owner, "HAT DEN DIMMER GEMACHT"),
+        new Person(Owner, "HAT SCREENMOON GEMACHT"),
         new Person("claude", "HILFT BEIM PROGRAMMIEREN")
     };
     public static event Action Changed;     // kommt aus dem Hintergrund-Thread
@@ -5900,7 +6369,7 @@ static class Credits
     {
         using (var web = new System.Net.WebClient())
         {
-            web.Headers[System.Net.HttpRequestHeader.UserAgent] = "Dimmer/" + Program.Version;
+            web.Headers[System.Net.HttpRequestHeader.UserAgent] = "ScreenMoon/" + Program.Version;
             return web.DownloadData(url);
         }
     }
@@ -5957,7 +6426,7 @@ class Release
 {
     public string Version;      // ohne "v", z. B. 1.2.0
     public string Page;         // Seite des Release mit der Beschreibung
-    public string Zip;          // Dimmer-Setup.zip, null = keine Datei dabei
+    public string Zip;          // ScreenMoon-Setup.zip, null = keine Datei dabei
     public string Sha256;       // Prüfsumme laut GitHub, null = unbekannt
     public DateTime? Published; // wann das Release erschienen ist
     public string Notes = "";   // Beschreibung des Release, für TermText aufbereitet
@@ -5965,11 +6434,11 @@ class Release
 
 static class Updater
 {
-    const string Repo = "Mexipepzi/Dimmer";
+    const string Repo = "Mexipepzi/ScreenMoon";
     const string Api = "https://api.github.com/repos/" + Repo + "/releases/latest";
     const string Site = "https://github.com/" + Repo + "/";
     public const string LatestPage = Site + "releases/latest";
-    const string TempPrefix = "Dimmer-Update-";
+    const string TempPrefix = "ScreenMoon-Update-";
     internal static string SetupArgs = "";      // für Tests: weitere Parameter fürs Setup
 
     // austauschbar für Tests
@@ -5985,7 +6454,7 @@ static class Updater
     static string FetchReal()
     {
         var req = (System.Net.HttpWebRequest)System.Net.WebRequest.Create(Api);
-        req.UserAgent = "Dimmer/" + Program.Version;
+        req.UserAgent = "ScreenMoon/" + Program.Version;
         req.Accept = "application/vnd.github+json";
         req.Timeout = 15000;
         req.ReadWriteTimeout = 15000;
@@ -6021,7 +6490,7 @@ static class Updater
             foreach (var o in (object[])list)
             {
                 var a = o as Dictionary<string, object>;
-                if (a == null || !string.Equals(Str(a, "name"), "Dimmer-Setup.zip", StringComparison.OrdinalIgnoreCase)) continue;
+                if (a == null || !string.Equals(Str(a, "name"), "ScreenMoon-Setup.zip", StringComparison.OrdinalIgnoreCase)) continue;
                 string url = Str(a, "browser_download_url");
                 if (!url.StartsWith(Site + "releases/download/", StringComparison.OrdinalIgnoreCase)) continue;    // nur aus diesem Repository
                 r.Zip = url;
@@ -6070,7 +6539,7 @@ static class Updater
         return Version.TryParse(t, out v);
     }
 
-    // Das Setup installiert nur ohne Administratorrechte (sonst landet der Dimmer beim Administrator)
+    // Das Setup installiert nur ohne Administratorrechte (sonst landet ScreenMoon beim Administrator)
     public static bool Elevated()
     {
         try
@@ -6082,7 +6551,7 @@ static class Updater
     }
 
     // Lädt das Setup, prüft es und startet es. Läuft im Hintergrund. Wirft bei Fehlern.
-    // Das Setup wartet, bis sich der Dimmer beendet hat, und startet danach die neue Version.
+    // Das Setup wartet, bis sich ScreenMoon beendet hat, und startet danach die neue Version.
     internal static void Install(Release r)
     {
         string safe = System.Text.RegularExpressions.Regex.Replace(r.Version, @"[^0-9A-Za-z.\-]", "");
@@ -6090,10 +6559,10 @@ static class Updater
         if (Directory.Exists(dir)) Directory.Delete(dir, true);
         Directory.CreateDirectory(dir);
 
-        string zip = Path.Combine(dir, "Dimmer-Setup.zip");
+        string zip = Path.Combine(dir, "ScreenMoon-Setup.zip");
         using (var web = new System.Net.WebClient())
         {
-            web.Headers[System.Net.HttpRequestHeader.UserAgent] = "Dimmer/" + Program.Version;
+            web.Headers[System.Net.HttpRequestHeader.UserAgent] = "ScreenMoon/" + Program.Version;
             web.DownloadFile(r.Zip, zip);
         }
         if (r.Sha256 != null && Hash(zip) != r.Sha256) throw new InvalidDataException("SHA-256");
@@ -6102,7 +6571,7 @@ static class Updater
         System.IO.Compression.ZipFile.ExtractToDirectory(zip, unpacked);
         string setup = null;
         foreach (var f in Directory.GetFiles(unpacked, "Setup.ps1", SearchOption.AllDirectories))
-            if (File.Exists(Path.Combine(Path.GetDirectoryName(f), "Dimmer.ps1"))) { setup = f; break; }
+            if (File.Exists(Path.Combine(Path.GetDirectoryName(f), "ScreenMoon.ps1"))) { setup = f; break; }
         if (setup == null) throw new FileNotFoundException("Setup.ps1");
 
         var start = new ProcessStartInfo(Path.Combine(Environment.SystemDirectory, "conhost.exe"),
@@ -6131,7 +6600,7 @@ static class Updater
     }
 }
 
-// Hinweis auf eine neue Version. DialogResult.OK = das Setup läuft, der Dimmer soll sich beenden.
+// Hinweis auf eine neue Version. DialogResult.OK = das Setup läuft, ScreenMoon soll sich beenden.
 class UpdateForm : TermForm
 {
     readonly Release release;
@@ -6139,7 +6608,7 @@ class UpdateForm : TermForm
     readonly Label status;
     bool busy;
 
-    public UpdateForm(Release r, string updatedOn, Icon icon) : base("Dimmer – Update", 720, 524)
+    public UpdateForm(Release r, string updatedOn, Icon icon) : base("ScreenMoon – Update", 720, 524)
     {
         release = r;
         Icon = icon;
@@ -6157,7 +6626,7 @@ class UpdateForm : TermForm
             known ? Lang.T("DEINE VERSION: {0}, AKTUALISIERT AM {1}", Program.Version, Day(since)) : Lang.T("DEINE VERSION: {0}", Program.Version),
             "",
             "DEINE EINSTELLUNGEN BLEIBEN ERHALTEN.",
-            "DER DIMMER STARTET DANACH VON SELBST NEU."
+            "SCREENMOON STARTET DANACH VON SELBST NEU."
         };
         for (int i = 0; i < lines.Length; i++) if (lines[i].Length > 0) Controls.Add(Theme.MakeLabel(lines[i], i == 0 ? Theme.Fg : Theme.Muted, 204, 78 + i * 18));
 
@@ -6202,7 +6671,7 @@ class UpdateForm : TermForm
         if (Updater.Elevated())
         {
             status.ForeColor = Theme.Fg;
-            status.Text = Lang.T("BITTE DEN DIMMER OHNE ADMINRECHTE STARTEN.");
+            status.Text = Lang.T("BITTE SCREENMOON OHNE ADMINRECHTE STARTEN.");
             return;
         }
         busy = true;
@@ -6282,9 +6751,9 @@ class DimmerContext : ApplicationContext
     IntPtr lastHwnd = IntPtr.Zero;
     string lastTitle = null, lastUrl = null;
 
-    // Energiesparmodus: Windows regelt die Helligkeit, der Dimmer ändert sie nur noch auf Tastendruck oder Klick
+    // Energiesparmodus: Windows regelt die Helligkeit, ScreenMoon ändert sie nur noch auf Tastendruck oder Klick
     bool saver;             // gilt gerade?
-    bool saverTouched;      // hat der Dimmer die Helligkeit seitdem selbst gesetzt?
+    bool saverTouched;      // hat ScreenMoon die Helligkeit seitdem selbst gesetzt?
     double saverFactor;     // so viel der normalen Helligkeit lässt Windows übrig
     int? saverBase;         // Helligkeit vor dem Dimmen von Hand, dorthin geht es zurück
     int lastApply;          // Environment.TickCount der letzten Änderung
@@ -6325,7 +6794,7 @@ class DimmerContext : ApplicationContext
         tray.BalloonTipClicked += delegate { if (balloonUpdate) ShowUpdate(); };
         tray.Visible = true;
 
-        hotkey.Pressed += slot => { if (slot == 0) Toggle(); else Nudge(slot == 1 ? 1 : -1); };
+        hotkey.Pressed += slot => { if (slot == 0) Toggle(); else if (slot == 3) SwitchResolution(); else Nudge(slot == 1 ? 1 : -1); };
         timer.Tick += delegate { UpdateDim(); };
 
         ui.CreateControl();
@@ -6345,10 +6814,10 @@ class DimmerContext : ApplicationContext
         SystemEvents.PowerModeChanged += delegate(object s, PowerModeChangedEventArgs e) { if (e.Mode == PowerModes.Resume) RestartScreenTimer(); };
         SystemEvents.SessionEnding += delegate { RestoreNormal(); };
 
-        // Setup und Deinstallation bitten so ums Beenden; nur dann stellt der Dimmer Helligkeit und Farben zurück
+        // Setup und Deinstallation bitten so ums Beenden; nur dann stellt ScreenMoon Helligkeit und Farben zurück
         try
         {
-            var quitSignal = new EventWaitHandle(false, EventResetMode.AutoReset, "Dimmer_Quit");
+            var quitSignal = new EventWaitHandle(false, EventResetMode.AutoReset, "ScreenMoon_Quit");
             var waiter = new Thread(() =>
             {
                 quitSignal.WaitOne();
@@ -6375,7 +6844,7 @@ class DimmerContext : ApplicationContext
             settings.SeenVersion = Program.Version;
             settings.UpdatedOn = DateTime.Now.ToString("yyyy-MM-dd");
             settings.Save();
-            Balloon(Lang.T("Der Dimmer ist jetzt auf Version {0}.", Program.Version), ToolTipIcon.Info, false);
+            Balloon(Lang.T("ScreenMoon ist jetzt auf Version {0}.", Program.Version), ToolTipIcon.Info, false);
         }
     }
 
@@ -6486,7 +6955,7 @@ class DimmerContext : ApplicationContext
 
         var taken = new List<string>();
         for (int i = 0; i < settings.Keys.Length; i++)
-            if (!hotkey.Register(i, settings.Keys[i])) taken.Add(HotkeyWindow.Describe(settings.Keys[i]));
+            if (!hotkey.Register(i, i == 3 && settings.Modes.Count == 0 ? new Hotkey(0, 0) : settings.Keys[i])) taken.Add(HotkeyWindow.Describe(settings.Keys[i]));
         if (taken.Count > 0)
             Balloon(Lang.T("Schon von einem anderen Programm belegt: {0}. Bitte in den Einstellungen unter SYSTEM eine andere Taste wählen.", string.Join(", ", taken.ToArray())),
                 ToolTipIcon.Warning, false);
@@ -6504,6 +6973,7 @@ class DimmerContext : ApplicationContext
         if (welcome != null) { welcome.Activate(); return; }
         if (languageForm != null) { languageForm.Activate(); return; }
         if (updateForm != null) { updateForm.Activate(); return; }
+        if (keepForm != null) { keepForm.Activate(); return; }
         hotkey.UnregisterAll();   // damit man im Fenster jede Kombination drücken kann
         var draft = settings;
         Point? place = null;
@@ -6595,7 +7065,7 @@ class DimmerContext : ApplicationContext
         return (int)(unchecked((uint)Environment.TickCount - info.Time) / 1000);
     }
 
-    // Darf der Dimmer gerade von selbst dimmen?
+    // Darf ScreenMoon gerade von selbst dimmen?
     bool AutoAllowed() { return !saver && !Paused && !(settings.SkipFullscreen && IsFullscreen()); }
 
     // ---------- Umschalten (Tastenkürzel / Klick auf das Symbol)
@@ -6689,6 +7159,42 @@ class DimmerContext : ApplicationContext
         UpdateTray();
     }
 
+    // ---------- Auflösung per Taste
+    readonly ResolutionSwitch resolution = new ResolutionSwitch();
+    KeepForm keepForm;
+
+    void SwitchResolution()
+    {
+        if (keepForm != null) { keepForm.Answer(false); return; }      // noch einmal gedrückt = zurück
+        var steps = ResolutionSwitch.Plan(settings);
+        if (steps.Count == 0) return;
+        if (!resolution.Run(steps))
+        {
+            Balloon(Lang.T("Diese Auflösung lässt sich gerade nicht einstellen. Bitte in den Einstellungen unter AUFLÖSUNG prüfen."), ToolTipIcon.Warning, false);
+            return;
+        }
+        foreach (var s in steps) settings.Prove(s.Id, s.From);         // die war gerade noch zu sehen
+        var asked = steps.FindAll(s => !settings.Proven(s.Id, s.To));
+        if (asked.Count == 0) { settings.Save(); return; }
+
+        var lines = asked.ConvertAll(s =>
+        {
+            foreach (var screen in Hardware.Screens) if (screen.Key == s.Id) return screen.Value + ": " + s.To.Label;
+            return s.To.Label;
+        });
+        var place = Screen.PrimaryScreen.Bounds;
+        foreach (var screen in Screen.AllScreens) if (screen.DeviceName == asked[0].Device) place = screen.Bounds;
+        keepForm = new KeepForm(lines.ToArray(), place, normalIcon, keep =>
+        {
+            keepForm = null;
+            if (keep) foreach (var s in asked) settings.Prove(s.Id, s.To);
+            else resolution.Undo(steps);
+            settings.Save();
+        });
+        keepForm.Show();
+        keepForm.Activate();
+    }
+
     // Tastenkürzel heller / dunkler: verstellt den Zustand, der gerade zu sehen ist
     void Nudge(int direction)
     {
@@ -6770,6 +7276,8 @@ class DimmerContext : ApplicationContext
         timer.Stop();
         screenTimer.Stop();
         updateTimer.Stop();
+        if (keepForm != null) keepForm.Answer(false);
+        resolution.Restore();
         RestoreNormal();
         hotkey.UnregisterAll();
         tray.Visible = false;
@@ -6796,11 +7304,11 @@ try {
 
     # conhost.exe davor: sonst öffnet Windows Terminal ein Fenster, das trotz "Hidden" stehen bleibt
     $autostart = 'conhost.exe powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "{0}"' -f $PSCommandPath
-    [Dimmer.Program]::Run($PSScriptRoot, $autostart)
+    [ScreenMoon.Program]::Run($PSScriptRoot, $autostart)
 }
 catch {
     # Das PowerShell-Fenster ist meist versteckt, deshalb Fehler als Meldung zeigen
-    [void][System.Windows.Forms.MessageBox]::Show("Der Dimmer konnte nicht starten / Dimmer could not start:`r`n`r`n$($_ | Out-String)", 'Dimmer',
+    [void][System.Windows.Forms.MessageBox]::Show("ScreenMoon konnte nicht starten / ScreenMoon could not start:`r`n`r`n$($_ | Out-String)", 'ScreenMoon',
         [System.Windows.Forms.MessageBoxButtons]::OK, [System.Windows.Forms.MessageBoxIcon]::Error)
     exit 1
 }
