@@ -1924,7 +1924,13 @@ PROJECT ON GITHUB
 PROJET SUR GITHUB
 PROYECTO EN GITHUB
 GITHUB'DAKİ PROJE
-PROJEKT NA GITHUBIE";
+PROJEKT NA GITHUBIE
+VON {0}
+BY {0}
+PAR {0}
+POR {0}
+YAPAN: {0}
+AUTOR: {0}";
 }
 
 // ================================================================ Einstellungen
@@ -4023,7 +4029,7 @@ class TermForm : Form
         Controls.Add(close);
 
         // Wasserzeichen: wer den Dimmer gemacht hat
-        var credit = new TermLink(Credits.Owner.ToUpperInvariant(), w - 27 - 8 - 110, 5, 110, 21);
+        var credit = new TermLink(Lang.T("VON {0}", Credits.Owner.ToUpperInvariant()), w - 27 - 8 - 150, 5, 150, 21);
         credit.TabStop = false;
         credit.AccessibleName = "GitHub: " + Credits.Owner;
         credit.Click += (s, e) => CreditClicked();
