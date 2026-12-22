@@ -28,6 +28,10 @@ Is your game missing? Create a preset for it under Settings > Resolution > Game 
 
 ScreenMoon loads [the list](presets/community.json) about once a day. If you turn off the update check, the list is not loaded either.
 
+## Use at your own risk
+
+Stretched resolutions and disabled screens are not welcome in every game. Check the rules of your game before you use them. The contributors to ScreenMoon are not liable for bans or other consequences.
+
 ## Ideas and bugs
 
 In ScreenMoon, open Settings > About and click SUGGEST A FEATURE or REPORT A BUG, or use the forms here: [feature](../../issues/new?template=wish.yml), [bug](../../issues/new?template=bug.yml). You need a free GitHub account (signing in with Google works too), and entries are public.

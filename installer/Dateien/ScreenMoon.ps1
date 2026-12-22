@@ -149,7 +149,19 @@ static class Lang
     }
 
     // je 6 Zeilen: Deutsch, Englisch, Französisch, Spanisch, Türkisch, Polnisch
-    const string Table = @"TASTE: FARBEN AN / AUS
+    const string Table = @"NUTZUNG AUF EIGENE GEFAHR. PRÜFE DIE REGELN DEINES SPIELS.
+USE AT YOUR OWN RISK. CHECK THE RULES OF YOUR GAME.
+À VOS RISQUES ET PÉRILS. VÉRIFIEZ LES RÈGLES DE VOTRE JEU.
+USO BAJO TU PROPIO RIESGO. CONSULTA LAS REGLAS DE TU JUEGO.
+KULLANIM RİSKİ SANA AİTTİR. OYUNUNUN KURALLARINI KONTROL ET.
+UŻYWASZ NA WŁASNE RYZYKO. SPRAWDŹ ZASADY SWOJEJ GRY.
+DIE MITWIRKENDEN VON SCREENMOON HAFTEN NICHT FÜR SPERREN ODER ANDERE FOLGEN.
+SCREENMOON'S CONTRIBUTORS ARE NOT LIABLE FOR BANS OR OTHER CONSEQUENCES.
+LES CONTRIBUTEURS DE SCREENMOON NE RÉPONDENT PAS DES BANS NI D'AUTRES SUITES.
+LOS COLABORADORES DE SCREENMOON NO RESPONDEN DE BANEOS NI OTRAS CONSECUENCIAS.
+SCREENMOON'A KATKIDA BULUNANLAR BAN VEYA BAŞKA SONUÇLARDAN SORUMLU DEĞİLDİR.
+TWÓRCY SCREENMOON NIE ODPOWIADAJĄ ZA BANY ANI INNE SKUTKI.
+TASTE: FARBEN AN / AUS
 KEY: COLORS ON / OFF
 TOUCHE : COULEURS OUI/NON
 TECLA: COLORES SÍ / NO
@@ -8395,18 +8407,20 @@ class SettingsForm : TermForm
         modeHint = Theme.MakeLabel("", Theme.Muted, 0, 144);
         p.Controls.Add(modeHint);
 
-        p.Controls.Add(Theme.MakeLabel("DIE TASTE WECHSELT ZWISCHEN BEIDEN AUFLÖSUNGEN HIN UND HER.", Theme.Muted, 0, 170));
-        p.Controls.Add(Theme.MakeLabel("BEIM ERSTEN MAL MUSST DU SIE BESTÄTIGEN, SONST GEHT ES NACH 10 SEKUNDEN ZURÜCK.", Theme.Muted, 0, 190));
+        p.Controls.Add(Theme.MakeLabel("DIE TASTE WECHSELT ZWISCHEN BEIDEN AUFLÖSUNGEN HIN UND HER.", Theme.Muted, 0, 164));
+        p.Controls.Add(Theme.MakeLabel("BEIM ERSTEN MAL MUSST DU SIE BESTÄTIGEN, SONST GEHT ES NACH 10 SEKUNDEN ZURÜCK.", Theme.Muted, 0, 182));
 
-        p.Controls.Add(Theme.MakeLabel("> PRESETS FÜR SPIELE", Theme.Fg, 0, 228));
-        p.Controls.Add(new TermLeader("ÜBLICHE UND EIGENE AUFLÖSUNGEN", 0, 252, 460, 26));
-        presets = new TermButton("ÖFFNEN …", 466, 252, 246, 26);
+        p.Controls.Add(Theme.MakeLabel("> PRESETS FÜR SPIELE", Theme.Fg, 0, 208));
+        p.Controls.Add(new TermLeader("ÜBLICHE UND EIGENE AUFLÖSUNGEN", 0, 230, 460, 26));
+        presets = new TermButton("ÖFFNEN …", 466, 230, 246, 26);
         presets.Click += (s, e) => OpenPresets();
         p.Controls.Add(presets);
-        p.Controls.Add(new TermLeader("BILDSCHIRME FÜR TRUE STRETCH", 0, 282, 460, 26));
-        offScreens = new TermButton("ALLE AKTIV …", 466, 282, 246, 26);
+        p.Controls.Add(new TermLeader("BILDSCHIRME FÜR TRUE STRETCH", 0, 259, 460, 26));
+        offScreens = new TermButton("ALLE AKTIV …", 466, 259, 246, 26);
         offScreens.Click += (s, e) => OpenScreens();
         p.Controls.Add(offScreens);
+        p.Controls.Add(Theme.MakeLabel("NUTZUNG AUF EIGENE GEFAHR. PRÜFE DIE REGELN DEINES SPIELS.", Theme.Muted, 0, 291));
+        p.Controls.Add(Theme.MakeLabel("DIE MITWIRKENDEN VON SCREENMOON HAFTEN NICHT FÜR SPERREN ODER ANDERE FOLGEN.", Theme.Muted, 0, 309));
     }
 
     TermButton ModeButton(Panel p, string label, int y, bool second)
