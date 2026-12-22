@@ -104,6 +104,8 @@ static class Lang
     internal static Action<string> Missing = null;      // für Tests: Text ohne Übersetzung
 
     public static int Index { get { return current; } }
+    // für Großbuchstaben: Türkisch macht aus i ein İ
+    public static System.Globalization.CultureInfo Culture { get { return new System.Globalization.CultureInfo(Codes[current]); } }
     public static void Set(string code) { current = Math.Max(0, Array.IndexOf(Codes, code)); }
 
     // Sprache von Windows, sonst Englisch
@@ -3183,7 +3185,7 @@ VERWERFEN
 DISCARD
 IGNORER
 DESCARTAR
-VAZGEÇ
+KAYDETME
 ODRZUĆ
 TASTE
 KEY
@@ -6562,7 +6564,7 @@ class TermForm : Form
             e.Graphics.DrawRectangle(p, 0, 0, ClientSize.Width - 1, ClientSize.Height - 1);
             e.Graphics.DrawLine(p, 0, bar, ClientSize.Width, bar);
         }
-        Theme.Write(e.Graphics, Text.ToUpperInvariant(), Theme.Body, new Rectangle(Theme.Px(12), 1, ClientSize.Width, bar), Theme.Fg, TextFormatFlags.Left);
+        Theme.Write(e.Graphics, Text.ToUpper(Lang.Culture), Theme.Body, new Rectangle(Theme.Px(12), 1, ClientSize.Width, bar), Theme.Fg, TextFormatFlags.Left);
     }
 
     protected override void WndProc(ref Message m)
@@ -8406,7 +8408,6 @@ class UnsavedForm : TermForm
         discard.DialogResult = DialogResult.No;
         var save = new TermButton("SPEICHERN", 438, 332, 178, 28);
         save.DialogResult = DialogResult.Yes;
-        save.Primary = true;
         Controls.Add(back);
         Controls.Add(discard);
         Controls.Add(save);
@@ -9962,7 +9963,7 @@ class TermMenu : ContextMenuStrip
     // Texte in Großbuchstaben der gewählten Sprache (Türkisch macht aus i ein İ)
     public void Style()
     {
-        var upper = new System.Globalization.CultureInfo(Lang.Codes[Lang.Index]).TextInfo;
+        var upper = Lang.Culture.TextInfo;
         foreach (ToolStripItem i in Items)
         {
             if (i is ToolStripSeparator) continue;

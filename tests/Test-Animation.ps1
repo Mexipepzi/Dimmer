@@ -12,7 +12,7 @@ if(-not $src.Contains($run)){throw 'Startzeile fehlt'}
 $body=$src.Replace($run,'').Replace('$PSCommandPath',"'x'") -replace '(?s)\r?\ncatch \{.*$',"`r`ncatch { throw }"
 . ([scriptblock]::Create($body)); "Add-Type OK, PS $($PSVersionTable.PSVersion)"
 $asm=[ScreenMoon.Program].Assembly; $f=[Reflection.BindingFlags]'Static,Instance,Public,NonPublic'
-function Still($w){(T 'SettingsForm').GetField('Quiet',$f).SetValue($w,$true);$w}      # Einstellungen ohne Frage nach Ungespeichertem schließen
+function Still($w){if($w.GetType().Name -eq 'SettingsForm'){(T 'SettingsForm').GetField('Quiet',$f).SetValue($w,$true)};$w}      # Einstellungen ohne Frage nach Ungespeichertem schließen
 function T($n){$asm.GetType("ScreenMoon.$n")}
 $tmp=Join-Path $here 'daten'; New-Item -ItemType Directory -Force $tmp|Out-Null
 (T 'Program').GetField('BaseDir',$f).SetValue($null,$tmp)
@@ -118,10 +118,10 @@ $bf=[Activator]::CreateInstance((T 'BlackForm'),[object[]]@([Drawing.Rectangle]:
 (T 'BlackForm').GetField('Hint',$f).SetValue($bf,[string[]]@('DER PC ARBEITET WEITER.','ZURÜCK: ALTGR + F5, ESC ODER KLICK'))
 $bi=New-Object Drawing.Bitmap 600,160;$bf.DrawToBitmap($bi,[Drawing.Rectangle]::new(0,0,600,160));$bi.Save("$PSScriptRoot\bilder\schwarz.png");$bi.Dispose();$bf.Dispose()
 # Ungespeicherte Änderungen: echte Fenster, die Antwort gibt ein Zeitgeber
-$SF=T 'SettingsForm'
+$SFTyp=T 'SettingsForm'
 foreach($case in @('nichts','Cancel',0),@('zurück','Cancel',1),@('verwerfen','No',1),@('speichern','Yes',1)){
-  $script:asked=0;$script:n=0;$script:answer=$case[1];$script:sf=[Activator]::CreateInstance($SF,[object[]]@([Activator]::CreateInstance((T 'Settings')),$null))
-  if($case[2]){$SF.GetField('S',$f).GetValue($script:sf).DimLevel=10}
+  $script:asked=0;$script:n=0;$script:answer=$case[1];$script:sf=[Activator]::CreateInstance($SFTyp,[object[]]@([Activator]::CreateInstance((T 'Settings')),$null))
+  if($case[2]){$SFTyp.GetField('S',$f).GetValue($script:sf).DimLevel=10}
   $tick=New-Object Windows.Forms.Timer;$tick.Interval=150
   $tick.add_Tick({$script:n++
     $u=@([Windows.Forms.Application]::OpenForms)|?{$_.GetType().Name -eq 'UnsavedForm'}
