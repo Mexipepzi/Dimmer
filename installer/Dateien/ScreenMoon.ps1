@@ -5953,7 +5953,8 @@ class BlackScreen
 
     void AskPassword()
     {
-        if (leaving || forms[0].Asking) return;
+        if (leaving) return;
+        if (forms[0].Asking) { forms[0].Activate(); return; }       // Klick auf einem anderen Bildschirm: weiter im Feld tippen
         lastInput = Environment.TickCount;
         forms[0].ShowPanel(pass, () => { unlocked = true; forms[0].HidePanel(); Leave(true); });
         forms[0].Activate();
