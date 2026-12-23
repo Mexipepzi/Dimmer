@@ -13314,6 +13314,8 @@ class DimmerContext : ApplicationContext
             else lastCheck = DateTime.Now.AddHours(-19);      // in einer Stunde nochmal
             return;
         }
+        // Ein Fenster mit ShowDialog würde den Bildschirmschoner sperren: weder Taste noch Klick käme mehr an
+        if (black != null) { afterBlack = () => Checked(found, false, manual); return; }
         update = found;
         if (found == null)
         {
@@ -13490,6 +13492,7 @@ class DimmerContext : ApplicationContext
 
     // ---------- Bildschirm schwarz
     BlackScreen black;
+    Action afterBlack;          // Ergebnis der Update-Suche, die währenddessen fertig wurde
     bool screensChanged;        // Monitor an- oder abgesteckt, während alles schwarz war
 
     void ToggleBlack()
@@ -13514,6 +13517,9 @@ class DimmerContext : ApplicationContext
         black = new BlackScreen(key, explain, scene == null && mode != "overlay", scene, others, auto, pass, () =>
         {
             black = null;
+            var next = afterBlack;
+            afterBlack = null;
+            if (next != null) ui.BeginInvoke((MethodInvoker)delegate { if (!quitting) next(); });
             if (screensChanged) { screensChanged = false; RestartScreenTimer(); }
         });
     }
