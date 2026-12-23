@@ -9,9 +9,9 @@ What is different from the version on GitHub:
 - *Start with Windows* is off until the user turns it on.
 - Settings are stored in the folder of the package. On the first start, the settings of an installed version from GitHub are copied.
 
-## Set up once
+## Identity
 
-Reserve the name in Partner Center and copy the three values under *Product identity* into [identity.json](../installer/Store/identity.json). The ones in there now are placeholders, and the Store rejects a package with the wrong values.
+[identity.json](../installer/Store/identity.json) holds the three values from Partner Center under *Product identity*. They are not secret and must not change, the Store rejects a package with other values.
 
 ## Every version
 
