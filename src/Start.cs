@@ -17,14 +17,20 @@ static class Start
     {
         try
         {
+#if STORE
+            string folder = StoreData.Folder();
+#else
             string folder = Path.GetDirectoryName(Application.ExecutablePath);
+#endif
             // Ein angeklickter Link kommt von Fremden, deshalb zuerst: Neben -Link zählt kein anderer Parameter.
             if (Array.Exists(args, a => string.Equals(a, "-Link", StringComparison.OrdinalIgnoreCase)))
             {
                 if (args.Length != 2 || !TakeLink(args[1], folder)) return 0;
             }
+#if !STORE
             else if (Setup.Has(args, "-Uninstall")) { Application.EnableVisualStyles(); return Setup.Uninstall(args); }
             else if (Setup.IsSetup(args)) { Application.EnableVisualStyles(); return Setup.Install(args); }
+#endif
 
             Program.Run(folder);
             return 0;

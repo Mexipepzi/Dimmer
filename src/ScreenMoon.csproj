@@ -23,7 +23,17 @@
     <GenerateSupportedRuntime>false</GenerateSupportedRuntime>
     <AutoGenerateBindingRedirects>false</AutoGenerateBindingRedirects>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- Fassung für den Microsoft Store: dotnet build src -c Release -p:Store=true -o build-store, danach installer/Store/Pack-Store.ps1.
+         Eigener Zwischenordner, sonst mischen sich beide Fassungen. -->
+    <DefineConstants Condition="'$(Store)' == 'true'">$(DefineConstants);STORE</DefineConstants>
+    <IntermediateOutputPath Condition="'$(Store)' == 'true'">obj/store/</IntermediateOutputPath>
   </PropertyGroup>
+
+  <ItemGroup Condition="'$(Store)' == 'true'">
+    <Compile Remove="Setup.cs" />
+    <!-- nur Beschreibungen der Windows-Funktionen für den Compiler -->
+    <PackageReference Include="Microsoft.Windows.SDK.Contracts" Version="10.0.17134.1000" PrivateAssets="all" />
+  </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />

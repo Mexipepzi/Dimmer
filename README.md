@@ -65,7 +65,7 @@ All features listed here are included in the [latest version](../../releases/lat
 
 ## Community presets
 
-Is your game missing? Create a preset for it under Settings > Resolution > Game presets and click UPLOAD. Your browser opens a [filled-in form](../../issues/new?template=preset.yml) here on GitHub, you only have to submit it (this needs a free GitHub account). Every preset is checked first. Once it is approved, ScreenMoon shows it to everyone together with your GitHub name, without a new version.
+Is your game missing? Create a preset for it under Settings > Resolution > Game presets and click UPLOAD. Your browser opens a [filled-in form](../../issues/new?template=preset.yml) here on GitHub, you only have to submit it (this needs a free GitHub account). Every preset is checked first. These are [the rules](https://mexipepzi.github.io/ScreenMoon/community.html). Once it is approved, ScreenMoon shows it to everyone together with your GitHub name, without a new version.
 
 ScreenMoon loads [the list](presets/community.json) about once a day. If you turn off the update check, the list is not loaded either.
 
@@ -117,7 +117,7 @@ Releases are not signed yet. ScreenMoon plans to apply for free code signing pro
 
 ## Privacy
 
-ScreenMoon has no account, no ads and no usage statistics. It connects to these services only:
+ScreenMoon has no account, no ads and no usage statistics. The full [privacy policy](https://mexipepzi.github.io/ScreenMoon/privacy.html) is also available in German. It connects to these services only:
 
 | Service | When | What is sent | Turn it off |
 | --- | --- | --- | --- |
