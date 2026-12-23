@@ -5616,7 +5616,7 @@ class BlackForm : Form
     public Action<bool> Back;           // true = mit der Maus
     public Hotkey Key;
     string[] hint;                      // steht nur beim ersten Mal kurz da
-    public bool MoveEnds;               // von selbst gestartet: schon eine Mausbewegung beendet
+    public bool MoveEnds;               // von selbst gestartet: schon eine Mausbewegung oder jede Taste beendet
     readonly Stage stage;
     Point? first;
     Rectangle desktop;                  // alle Bildschirme zusammen, als first gemerkt wurde
@@ -5716,14 +5716,14 @@ class BlackForm : Form
         }
         uint m = ((keyData & Keys.Alt) != 0 ? 1u : 0) | ((keyData & Keys.Control) != 0 ? 2u : 0) | ((keyData & Keys.Shift) != 0 ? 4u : 0);
         var k = keyData & Keys.KeyCode;
-        if (k == Keys.Escape) escape = true;
+        if (k == Keys.Escape || MoveEnds) escape = true;
         else if (keyData == (Keys.Alt | Keys.F4) || (Key.Key != 0 && (uint)k == Key.Key && m == Key.Mods)) Back(false);
         return true;
     }
     protected override void OnKeyUp(KeyEventArgs e)
     {
         base.OnKeyUp(e);
-        if (escape && e.KeyCode == Keys.Escape) Back(false);
+        if (escape && (MoveEnds || e.KeyCode == Keys.Escape)) Back(false);
     }
     protected override void OnMouseDown(MouseEventArgs e) { base.OnMouseDown(e); mouse = true; }
     protected override void OnMouseUp(MouseEventArgs e) { base.OnMouseUp(e); if (mouse) Back(true); }
