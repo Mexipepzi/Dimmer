@@ -50,7 +50,7 @@ foreach($case in @('bild',"$tmp\bild.png"),@('video',"$here\video-test.mp4"),@('
 # Fenster
 foreach($l in 'de','en','fr'){
   [void](T 'Lang').GetMethod('Set',$f).Invoke($null,@($l))
-  $e=(T 'SceneForm').GetConstructors($f)|?{$_.GetParameters().Count -eq 2}|%{$_.Invoke(@($preset.Invoke($null,@(1)),$null))}
+  $e=(T 'SceneForm').GetConstructors($f)|?{$_.GetParameters()[2].ParameterType -eq [bool]}|%{$_.Invoke(@($preset.Invoke($null,@(1)),$null,$false))}
   $e.Show();Wait 800;Shot $e "gestalten-$l";"Gestalten $l : $($e.Size)"
   $st=(T 'SceneForm').GetField('stage',$f).GetValue($e);$st.Pick(4);Wait 200;Shot $e "gestalten-wetter-$l";$st.Pick(-1);Wait 200;Shot $e "gestalten-hintergrund-$l";$e.Dispose()
   $sf=New 'SettingsForm' @([Activator]::CreateInstance((T 'Settings')),$null);$sf.Show();(T 'SettingsForm').GetField('tabs',$f).GetValue($sf).Selected=5;Wait 900;Shot $sf "reiter-$l"

@@ -5619,6 +5619,7 @@ class BlackForm : Form
     public bool MoveEnds;               // von selbst gestartet: schon eine Mausbewegung beendet
     readonly Stage stage;
     Point? first;
+    Rectangle desktop;                  // alle Bildschirme zusammen, als first gemerkt wurde
     bool escape, mouse;
 
     // mit Passwort: Taste, Klick oder Mausbewegung fragt erst danach
@@ -5690,8 +5691,11 @@ class BlackForm : Form
     {
         base.OnMouseMove(e);
         if (!MoveEnds) return;
-        if (!first.HasValue) first = e.Location;
-        if (Math.Abs(e.X - first.Value.X) + Math.Abs(e.Y - first.Value.Y) > 12) Back(true);
+        // Beim An- und Abstecken eines Monitors versetzt Windows Fenster und Zeiger: Das ist keine Mausbewegung.
+        var now = PointToScreen(e.Location);
+        var desk = SystemInformation.VirtualScreen;
+        if (!first.HasValue || desk != desktop) { first = now; desktop = desk; }
+        if (Math.Abs(now.X - first.Value.X) + Math.Abs(now.Y - first.Value.Y) > 12) Back(true);
     }
 
     protected override CreateParams CreateParams
@@ -11017,17 +11021,19 @@ class SceneForm : TermForm
     TermButton file;
     bool loading;
 
-    // so groß, wie der Bildschirm es zulässt, im Format des Bildschirms
-    static Size StageSize()
+    // so groß, wie der Bildschirm es zulässt, im Format des Bildschirms, für den gestaltet wird
+    static Size StageSize(bool others)
     {
         var screen = Screen.FromPoint(Cursor.Position);
-        double shape = SceneItem.Within(screen.Bounds.Width / (double)screen.Bounds.Height, 0.5, 3.6);
+        var shown = Array.Find(Screen.AllScreens, s => s.Primary != others) ?? screen;
+        double shape = SceneItem.Within(shown.Bounds.Width / (double)shown.Bounds.Height, 0.5, 3.6);
         double w = SceneItem.Within(screen.WorkingArea.Width / Theme.Scale - Side - 92, 560, 960), h = w / shape, most = Math.Max(340, screen.WorkingArea.Height / Theme.Scale - 196);
         if (h > most) { h = most; w = h * shape; }
         return new Size((int)w, (int)h);
     }
 
-    public SceneForm(Scene scene, Icon icon) : this(scene, icon, StageSize()) { }
+    // others = für die anderen Bildschirme statt für den Hauptbildschirm
+    public SceneForm(Scene scene, Icon icon, bool others) : this(scene, icon, StageSize(others)) { if (others) Text = Lang.T("Andere Bildschirme gestalten"); }
 
     internal SceneForm(Scene scene, Icon icon, Size view) : base("Bildschirmschoner gestalten", Math.Max(560, view.Width) + Side + 72, Math.Max(340, view.Height) + 166)
     {
@@ -12182,7 +12188,7 @@ class SettingsForm : TermForm
 
     void EditScene()
     {
-        using (var f = new SceneForm(S.Scene, Icon))
+        using (var f = new SceneForm(S.Scene, Icon, false))
         {
             f.Test = scene =>
             {
@@ -12202,7 +12208,7 @@ class SettingsForm : TermForm
     void EditOthers()
     {
         var now = S.OtherScene ?? S.Scene;
-        using (var f = new SceneForm(now, Icon) { Text = Lang.T("Andere Bildschirme gestalten") })
+        using (var f = new SceneForm(now, Icon, true))
         {
             // mit nur einem Bildschirm dort zeigen, sonst sähe man nichts davon
             f.Test = scene => { if (TestScene != null) TestScene(Screen.AllScreens.Length > 1 ? S.Scene.Clone() : scene, scene); };
@@ -13208,7 +13214,11 @@ class DimmerContext : ApplicationContext
             ApplyLevel(dimmed || saverTouched);
             if (!saver) saverTouched = false;
         };
-        SystemEvents.DisplaySettingsChanged += delegate { RestartScreenTimer(); };
+        SystemEvents.DisplaySettingsChanged += delegate
+        {
+            if (black != null) black.Cover();       // sofort, sonst liegt der Desktop auf einem neuen Monitor 2 Sekunden offen
+            RestartScreenTimer();
+        };
         SystemEvents.PowerModeChanged += delegate(object s, PowerModeChangedEventArgs e) { if (e.Mode == PowerModes.Resume) RestartScreenTimer(); else if (e.Mode == PowerModes.Suspend && (black == null || !black.Locked)) EndBlack(); };
         SystemEvents.SessionSwitch += delegate(object s, SessionSwitchEventArgs e) { if (e.Reason == SessionSwitchReason.SessionLock) EndBlack(); };    // sonst wäre der Sperrbildschirm dunkel
         SystemEvents.TimeChanged += delegate { TimeZoneInfo.ClearCachedData(); };      // .NET merkt sich sonst die alte Zeitzone
