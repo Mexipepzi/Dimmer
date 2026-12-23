@@ -17,6 +17,7 @@ try {
     Out "Adminrechte: $((New-Object Security.Principal.WindowsPrincipal ([Security.Principal.WindowsIdentity]::GetCurrent())).IsInRole('Administrators'))"
     $target = Join-Path $env:LOCALAPPDATA 'Programs\ScreenMoon'; $app = "$target\ScreenMoon.exe"; $ini = "$target\ScreenMoon.ini"
     $run = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'
+    if (-not (Test-Path $run)) { [void](New-Item $run) }      # fehlt auf dem frischen Windows von GitHub
     [Net.ServicePointManager]::SecurityProtocol = 'Tls12'
 
     # die veröffentlichte Skript-Version installieren, mit eigenen Einstellungen

@@ -13,7 +13,7 @@ function Run($file, $list) {
 $shell = New-Object -ComObject WScript.Shell
 function Link($path, $program, $list = '') { $l = $shell.CreateShortcut($path); $l.TargetPath = $program; $l.Arguments = $list; $l.Save() }
 function Goal($path) { if (Test-Path -LiteralPath $path) { $l = $shell.CreateShortcut($path); ($l.TargetPath + ' ' + $l.Arguments).Trim() } }
-function Real { (Names (Join-Path $env:LOCALAPPDATA 'Programs\ScreenMoon')) + '|' + (Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run').ScreenMoon }
+function Real { (Names (Join-Path $env:LOCALAPPDATA 'Programs\ScreenMoon')) + '|' + (Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run' -ErrorAction SilentlyContinue).ScreenMoon }
 $realBefore = Real
 # mit Leerzeichen, Umlaut und Apostroph im Pfad
 $sb = Join-Path (Get-Item $env:TEMP).FullName ("Moon Tést O'Neil " + [guid]::NewGuid().ToString('N').Substring(0, 8))

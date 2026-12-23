@@ -69,6 +69,7 @@ jobs:
           Copy-Item signed/ScreenMoon.exe build/ScreenMoon.exe -Force
 
       - name: Pack
+        id: pack
         shell: pwsh
         run: ./installer/Pack.ps1 -Exe build/ScreenMoon.exe -Out dist
 
@@ -78,6 +79,7 @@ jobs:
 
       # runas: ohne Adminrechte, so wie bei normalen Benutzern
       - name: Test update from the script version
+        if: ${{ !cancelled() && steps.pack.outcome == 'success' }}
         shell: powershell
         run: |
           $work = Join-Path $env:RUNNER_TEMP 'weg'
