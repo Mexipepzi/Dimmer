@@ -47,6 +47,20 @@ foreach($case in @('bild',"$tmp\bild.png"),@('video',"$here\video-test.mp4"),@('
   "$($case[0]) : Videoebene $($null -ne (T 'Stage').GetField('video',$f).GetValue($st)), Meldung '$((T 'Stage').GetField('problem',$f).GetValue($st))', geänderte Punkte $diff von 2040, $([math]::Round(($me.TotalProcessorTime.TotalMilliseconds-$c)/15)) % eines Kerns"
   $a.Dispose();$b.Dispose();$form.Dispose()}
 
+# Passwortfrage in einem kleinen Fenster, mit echten Tastennachrichten
+Add-Type 'using System;using System.Runtime.InteropServices;public static class Msg{[DllImport("user32.dll")]public static extern bool PostMessage(IntPtr h,uint m,IntPtr w,IntPtr l);}'
+function Key($h,$vk){[void][Msg]::PostMessage($h,0x100,[IntPtr]$vk,[IntPtr]1);[void][Msg]::PostMessage($h,0x101,[IntPtr]$vk,[IntPtr]0xC0000001L);Wait 150}
+$make=(T 'Password').GetMethod('Make',$f);$q=[Diagnostics.Stopwatch]::StartNew();$stored=$make.Invoke($null,@('abcd'));"Prüfwert: $($q.ElapsedMilliseconds) ms, Länge $($stored.Length)"
+foreach($pic in '',"$here\video-test.mp4"){
+  $s=$preset.Invoke($null,@(1));if($pic){$s.Kind=1;$s.File=$pic}
+  $bf=New 'BlackForm' @((New-Object Drawing.Rectangle 20,20,960,540),$s);$script:open=0
+  $bf.Ask=[Action]{$bf.ShowPanel($stored,[Action]{$script:open++})};$bf.Show();$bf.Activate();Wait 1500
+  $before=$bf.Asking;Key $bf.Handle 65;$panel=(T 'BlackForm').GetField('panel',$f).GetValue($bf);$box=$panel.Field.Box
+  $first=$box.Text;foreach($k in 66,67){Key $box.Handle $k};$typed=$box.Text;Key $box.Handle 13;$wrong=$script:open;(Screenshot $bf "passwort$(if($pic){'-video'})").Dispose()
+  foreach($k in 65,66,67,68){Key $box.Handle $k};Key $box.Handle 13;$right=$script:open;Key $box.Handle 27
+  "Passwortfrage $(if($pic){'über Video'}else{'über Uhren'}) : vorher $before, erste Taste '$first', getippt '$typed', falsch öffnet $wrong, richtig öffnet $right, nach Esc sichtbar $($bf.Asking)"
+  $bf.Dispose()}
+
 # Fenster
 foreach($l in 'de','en','fr'){
   [void](T 'Lang').GetMethod('Set',$f).Invoke($null,@($l))
@@ -55,6 +69,7 @@ foreach($l in 'de','en','fr'){
   $st=(T 'SceneForm').GetField('stage',$f).GetValue($e);$st.Pick(4);Wait 200;Shot $e "gestalten-wetter-$l";$st.Pick(-1);Wait 200;Shot $e "gestalten-hintergrund-$l";$e.Dispose()
   $sf=New 'SettingsForm' @([Activator]::CreateInstance((T 'Settings')),$null);$sf.Show();(T 'SettingsForm').GetField('tabs',$f).GetValue($sf).Selected=5;Wait 900;Shot $sf "reiter-$l"
   (T 'SettingsForm').GetField('tabs',$f).GetValue($sf).Selected=6;Wait 900;Shot $sf "system-$l";(T 'SettingsForm').GetField('Quiet',$f).SetValue($sf,$true);$sf.Dispose()
+  $v=New 'PasswordForm' @($true);$v.Show();Wait 300;Shot $v "passwort-$l";$v.Dispose()
   $v=New 'GalleryForm' @();$v.Show();Wait 300;Shot $v "vorlagen-$l";$v.Dispose()
 }
 'FERTIG'

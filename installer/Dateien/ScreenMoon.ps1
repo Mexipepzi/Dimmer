@@ -12157,16 +12157,16 @@ class SettingsForm : TermForm
         p.Controls.Add(editMain);
         p.Controls.Add(editOthers);
         sceneOthers = Choice(p, "ANDERE BILDSCHIRME", OthersNames, S.SceneOthers, X, 208, CW);
-        Action split = () => { editMain.Visible = editOthers.Visible = sceneOthers.Value == 3; edit.Visible = !editMain.Visible; };
+        Action split = () => { bool own = sceneOthers.Value == 3; editMain.Visible = editOthers.Visible = own; edit.Visible = !own; };
         sceneOthers.ValueChanged += (s, e) => split();
         split();
         string[] lines = { "UHREN UND WETTER FÜR MEHRERE ORTE,", "FARBE, BILD ODER VIDEO DAHINTER." };
         for (int i = 0; i < lines.Length; i++) p.Controls.Add(Theme.MakeLabel(lines[i], Theme.Muted, X, 172 + i * 16));
         sceneAfter = Choice(p, "VON SELBST NACH", IdleNames, Math.Max(0, Array.IndexOf(IdleMinutes, S.SceneMinutes)), X, 233, CW);
-        p.Controls.Add(Theme.MakeLabel("ENDET, SOBALD DU DIE MAUS BEWEGST.", Theme.Muted, X, 257));
-        p.Controls.Add(Theme.MakeLabel("NICHT IN DER PAUSE.", Theme.Muted, X, 272));
-        p.Controls.Add(new TermLeader("PASSWORT", X, 289, 122, 24));
-        scenePass = new TermButton("", X + 128, 289, CW - 128, 24);
+        p.Controls.Add(Theme.MakeLabel("ENDET, SOBALD DU DIE MAUS BEWEGST.", Theme.Muted, X, 255));
+        p.Controls.Add(Theme.MakeLabel("NICHT IN DER PAUSE.", Theme.Muted, X, 270));
+        p.Controls.Add(new TermLeader("PASSWORT", X, 291, 122, 23));
+        scenePass = new TermButton("", X + 128, 291, CW - 128, 23);
         scenePass.Click += (s, e) =>
         {
             using (var f = new PasswordForm(S.ScenePass.Length > 0)) if (f.ShowDialog(this) == DialogResult.OK) S.ScenePass = f.Stored;
@@ -12174,7 +12174,7 @@ class SettingsForm : TermForm
         };
         p.Controls.Add(scenePass);
         ShowPass();
-        p.Controls.Add(Theme.MakeLabel("ERSETZT NICHT DIE WINDOWS-SPERRE (WIN + L).", Theme.Muted, X, 314));
+        p.Controls.Add(Theme.MakeLabel("ERSETZT NICHT DIE WINDOWS-SPERRE (WIN + L).", Theme.Muted, X, 315));
     }
 
     TermButton scenePass;
