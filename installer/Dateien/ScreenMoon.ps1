@@ -9599,6 +9599,13 @@ static class AtomTime
     public static long UtcTicks { get { return PcTicks() + Interlocked.Read(ref offset); } }
     public static double OffsetMs { get { return Interlocked.Read(ref offset) / 10000.0; } }
 
+    // Die Uhr dieses PCs wurde gestellt: die alte Abweichung stimmt nicht mehr
+    public static void ClockChanged()
+    {
+        Interlocked.Exchange(ref offset, 0);
+        next = DateTime.MinValue;
+    }
+
     // höchstens einmal in der Stunde
     public static void Refresh()
     {
@@ -10194,6 +10201,7 @@ class Stage : Control
     long lastFrame;
     string problem;             // Bild oder Video geht nicht
     string[] hint;
+    bool atomic;                // zeigt Sekunden oder feiner
     readonly bool still;        // kleines Vorschaubild ohne Bewegung
     public bool Framed;
 
@@ -10228,7 +10236,8 @@ class Stage : Control
         foreach (var i in scene.Items) if (!i.Weather) finest = Math.Max(finest, i.Precision);
         timer.Interval = finest >= 4 ? 15 : finest == 3 || Moving ? 40 : 100;
         timer.Enabled = Visible && IsHandleCreated;
-        if (timer.Enabled && finest >= 2) AtomTime.Refresh();
+        atomic = finest >= 2;
+        if (timer.Enabled && atomic) AtomTime.Refresh();
     }
 
     protected override void OnHandleCreated(EventArgs e) { base.OnHandleCreated(e); SetPace(); LoadVideo(); }
@@ -10247,6 +10256,7 @@ class Stage : Control
     void Step()
     {
         if (!Visible || ClientSize.Height <= 0) return;
+        if (atomic) AtomTime.Refresh();         // läuft er lange, veraltet die Abweichung sonst
         var old = blocks;
         blocks = BuildAll();
         if (Moving && watch.ElapsedMilliseconds - lastFrame >= 60)
@@ -13222,7 +13232,7 @@ class DimmerContext : ApplicationContext
         };
         SystemEvents.PowerModeChanged += delegate(object s, PowerModeChangedEventArgs e) { if (e.Mode == PowerModes.Resume) RestartScreenTimer(); else if (e.Mode == PowerModes.Suspend && (black == null || !black.Locked)) EndBlack(); };
         SystemEvents.SessionSwitch += delegate(object s, SessionSwitchEventArgs e) { SessionChanged(e.Reason); };
-        SystemEvents.TimeChanged += delegate { TimeZoneInfo.ClearCachedData(); };      // .NET merkt sich sonst die alte Zeitzone
+        SystemEvents.TimeChanged += delegate { TimeZoneInfo.ClearCachedData(); AtomTime.ClockChanged(); };      // .NET merkt sich sonst die alte Zeitzone
         SystemEvents.SessionEnding += delegate { RestoreNormal(); };
 
         // Setup und Deinstallation bitten so ums Beenden; nur dann stellt ScreenMoon Helligkeit und Farben zurück
