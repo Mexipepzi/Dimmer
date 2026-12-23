@@ -13221,7 +13221,7 @@ class DimmerContext : ApplicationContext
             RestartScreenTimer();
         };
         SystemEvents.PowerModeChanged += delegate(object s, PowerModeChangedEventArgs e) { if (e.Mode == PowerModes.Resume) RestartScreenTimer(); else if (e.Mode == PowerModes.Suspend && (black == null || !black.Locked)) EndBlack(); };
-        SystemEvents.SessionSwitch += delegate(object s, SessionSwitchEventArgs e) { if (e.Reason == SessionSwitchReason.SessionLock) EndBlack(); };    // sonst wäre der Sperrbildschirm dunkel
+        SystemEvents.SessionSwitch += delegate(object s, SessionSwitchEventArgs e) { SessionChanged(e.Reason); };
         SystemEvents.TimeChanged += delegate { TimeZoneInfo.ClearCachedData(); };      // .NET merkt sich sonst die alte Zeitzone
         SystemEvents.SessionEnding += delegate { RestoreNormal(); };
 
@@ -13526,6 +13526,14 @@ class DimmerContext : ApplicationContext
 
     void EndBlack() { if (black != null) black.Close(); }
 
+    bool sessionLocked;         // Windows ist gesperrt: dann nicht von selbst starten, sonst läge er nach der Anmeldung noch darüber
+
+    void SessionChanged(SessionSwitchReason reason)
+    {
+        if (reason == SessionSwitchReason.SessionLock) { sessionLocked = true; EndBlack(); }       // sonst wäre der Sperrbildschirm dunkel
+        else if (reason == SessionSwitchReason.SessionUnlock) sessionLocked = false;
+    }
+
     // von/bis in Minuten seit Mitternacht, darf über Mitternacht gehen
     static bool Between(int from, int to)
     {
@@ -13637,7 +13645,7 @@ class DimmerContext : ApplicationContext
         }
         UpdateTray();
 
-        if (settings.SceneMinutes > 0 && !Paused && IdleSeconds() >= settings.SceneMinutes * 60 && !(settings.SkipFullscreen && IsFullscreen()))
+        if (settings.SceneMinutes > 0 && !sessionLocked && !Paused && IdleSeconds() >= settings.SceneMinutes * 60 && !(settings.SkipFullscreen && IsFullscreen()))
             StartBlack(settings.Scene.Clone(), settings.ForOthers(), true, settings.ScenePass);
     }
 
