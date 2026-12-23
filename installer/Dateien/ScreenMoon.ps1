@@ -9911,7 +9911,8 @@ static class ItemPainter
     public static Block Build(SceneItem it, Size stage, long utc)
     {
         var block = new Block();
-        float em = (float)(it.Size * stage.Height), small = em * (it.Weather ? 0.36f : 0.3f);
+        // schmaler als 16:10, zum Beispiel hochkant: alles kleiner, sonst ragt es links und rechts hinaus
+        float em = (float)(it.Size * Math.Min(stage.Height, stage.Width / 1.6)), small = em * (it.Weather ? 0.36f : 0.3f);
         int plain = it.Font;
         var lines = new List<Part[]>();
         Action<string, float> text = (s, size) => { if (s.Length > 0) lines.Add(new[] { new Part { Kind = 'T', Text = s, Em = size } }); };
