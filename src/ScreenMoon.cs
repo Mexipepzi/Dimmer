@@ -1,30 +1,14 @@
-﻿# ScreenMoon.ps1 - kleines Infobereich-Programm für Windows
-#
-# - Dimmt automatisch, solange ein Fenster / eine Webadresse aus der Liste im Vordergrund ist
-# - Tastenkürzel (Standard AltGr + F8) schaltet überall um
-# - Symbol im Infobereich: Sonne = normal, Mond = gedimmt
-# - Rechtsklick auf das Symbol -> Einstellungen / Beenden
-#
-# Start:  conhost powershell -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "ScreenMoon.ps1"
-# Test:   powershell -NoExit -ExecutionPolicy Bypass -File "ScreenMoon.ps1"
-#
-# Die Datei muss als UTF-8 mit BOM gespeichert bleiben (Umlaute).
+﻿// ScreenMoon - kleines Infobereich-Programm für Windows
+// Copyright (C) 2026 Mexipepzi and contributors
+// SPDX-License-Identifier: GPL-3.0-only
+//
+// - Dimmt automatisch, solange ein Fenster / eine Webadresse aus der Liste im Vordergrund ist
+// - Tastenkürzel (Standard AltGr + F8) schaltet überall um
+// - Symbol im Infobereich: Sonne = normal, Mond = gedimmt
+// - Rechtsklick auf das Symbol -> Einstellungen / Beenden
+//
+// Einstieg ist Start.cs, Installation und Deinstallation stehen in Setup.cs. Diese Datei als UTF-8 mit BOM speichern.
 
-# -Link: Windows übergibt so einen angeklickten Link (screenmoon://import/...), eingetragen vom Setup
-param([string]$Link = '')
-
-$ErrorActionPreference = 'Stop'
-
-# Der Link kommt von Fremden: nur ein Code wird weitergereicht, sonst nichts. ScreenMoon zeigt ihn erst an und fragt.
-if ($Link) {
-    $found = [regex]::Match($Link, '^(?i:screenmoon):(?://)?(?:import/)?(SMP[0-9]{1,4}[;/][0-9A-Za-z.-]{1,16000}[;/][0-9A-F]{4})/?$')
-    if (-not $found.Success) { exit }
-    [IO.File]::WriteAllText((Join-Path $PSScriptRoot 'ScreenMoon.link'), $found.Groups[1].Value)
-    $signal = $null
-    if ([Threading.EventWaitHandle]::TryOpenExisting('ScreenMoon_Link', [ref]$signal)) { [void]$signal.Set(); exit }
-}
-
-$code = @'
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -45,14 +29,13 @@ namespace ScreenMoon
 
 public static class Program
 {
-    public const string Version = "1.3.0";      // muss zu Version.txt passen
+    public static readonly string Version = typeof(Program).Assembly.GetName().Version.ToString(3);      // steht in ScreenMoon.csproj
     internal static string BaseDir;
-    internal static string AutostartCommand;
+    internal static string AutostartCommand { get { return "\"" + Application.ExecutablePath + "\""; } }
 
-    public static void Run(string baseDir, string autostartCommand)
+    public static void Run(string baseDir)
     {
         BaseDir = baseDir;
-        AutostartCommand = autostartCommand;
 
         bool created;
         using (var mutex = new Mutex(true, "ScreenMoon_SingleInstance", out created))
@@ -65,8 +48,7 @@ public static class Program
                 return;
             }
             Application.EnableVisualStyles();
-            // Schlägt fehl, wenn in dieser PowerShell schon ein Fenster offen war - dann egal
-            try { Application.SetCompatibleTextRenderingDefault(false); } catch (InvalidOperationException) { }
+            Application.SetCompatibleTextRenderingDefault(false);
             Application.Run(new DimmerContext());
         }
     }
@@ -11534,7 +11516,7 @@ class Package
     }
 }
 
-// Angeklickter Link: Der zweite Start von ScreenMoon legt den Code hier ab (siehe Ende der ScreenMoon.ps1) und weckt den laufenden
+// Angeklickter Link: Der zweite Start von ScreenMoon legt den Code hier ab (siehe Start.cs) und weckt den laufenden
 static class LinkFile
 {
     public static string FilePath { get { return Path.Combine(Program.BaseDir, "ScreenMoon.link"); } }
@@ -13633,7 +13615,7 @@ class Release
 {
     public string Version;      // ohne "v", z. B. 1.2.0
     public string Page;         // Seite des Release mit der Beschreibung
-    public string Zip;          // ScreenMoon-Setup.zip, null = keine Datei dabei
+    public string Setup;        // Adresse der ScreenMoon-Setup.exe, null = keine Datei dabei
     public string Sha256;       // Prüfsumme laut GitHub, null = unbekannt
     public DateTime? Published; // wann das Release erschienen ist
     public string Notes = "";   // Beschreibung des Release, für TermText aufbereitet
@@ -13653,7 +13635,7 @@ static class Updater
 
     static Updater()
     {
-        // Windows PowerShell nimmt TLS 1.2 nicht überall von selbst, GitHub verlangt es
+        // GitHub verlangt TLS 1.2, nicht jedes Windows nimmt es von selbst
         try { System.Net.ServicePointManager.SecurityProtocol |= (System.Net.SecurityProtocolType)3072; }
         catch (NotSupportedException) { }
     }
@@ -13697,10 +13679,10 @@ static class Updater
             foreach (var o in (object[])list)
             {
                 var a = o as Dictionary<string, object>;
-                if (a == null || !string.Equals(Str(a, "name"), "ScreenMoon-Setup.zip", StringComparison.OrdinalIgnoreCase)) continue;
+                if (a == null || !string.Equals(Str(a, "name"), "ScreenMoon-Setup.exe", StringComparison.OrdinalIgnoreCase)) continue;
                 string url = Str(a, "browser_download_url");
                 if (!url.StartsWith(Site + "releases/download/", StringComparison.OrdinalIgnoreCase)) continue;    // nur aus diesem Repository
-                r.Zip = url;
+                r.Setup = url;
                 string digest = Str(a, "digest");
                 if (digest.StartsWith("sha256:", StringComparison.OrdinalIgnoreCase)) r.Sha256 = digest.Substring(7).ToLowerInvariant();
                 break;
@@ -13766,25 +13748,17 @@ static class Updater
         if (Directory.Exists(dir)) Directory.Delete(dir, true);
         Directory.CreateDirectory(dir);
 
-        string zip = Path.Combine(dir, "ScreenMoon-Setup.zip");
+        string setup = Path.Combine(dir, "ScreenMoon-Setup.exe");
         using (var web = new System.Net.WebClient())
         {
             web.Headers[System.Net.HttpRequestHeader.UserAgent] = "ScreenMoon/" + Program.Version;
-            web.DownloadFile(r.Zip, zip);
+            web.DownloadFile(r.Setup, setup);
         }
-        if (r.Sha256 != null && Hash(zip) != r.Sha256) throw new InvalidDataException("SHA-256");
+        if (r.Sha256 != null && Hash(setup) != r.Sha256) throw new InvalidDataException("SHA-256");
 
-        string unpacked = Path.Combine(dir, "Setup");
-        System.IO.Compression.ZipFile.ExtractToDirectory(zip, unpacked);
-        string setup = null;
-        foreach (var f in Directory.GetFiles(unpacked, "Setup.ps1", SearchOption.AllDirectories))
-            if (File.Exists(Path.Combine(Path.GetDirectoryName(f), "ScreenMoon.ps1"))) { setup = f; break; }
-        if (setup == null) throw new FileNotFoundException("Setup.ps1");
-
-        var start = new ProcessStartInfo(Path.Combine(Environment.SystemDirectory, "conhost.exe"),
-            "powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File \"" + setup + "\" -Update -OldFolder \"" + Program.BaseDir.TrimEnd('\\') + "\"" + SetupArgs);
+        var start = new ProcessStartInfo(setup, "-Update -OldFolder \"" + Program.BaseDir.TrimEnd('\\') + "\"" + SetupArgs);
         start.UseShellExecute = false;
-        start.WorkingDirectory = Path.GetDirectoryName(setup);
+        start.WorkingDirectory = dir;
         Process.Start(start);
     }
 
@@ -13842,7 +13816,7 @@ class UpdateForm : TermForm
         notes.Body = r.Notes.Length > 0 ? r.Notes : Lang.T("KEINE BESCHREIBUNG DABEI.");
         Controls.Add(notes);
 
-        now = new TermButton(r.Zip != null ? "JETZT AKTUALISIEREN" : "ZUR DOWNLOAD-SEITE", 24, 444, 280, 40);
+        now = new TermButton(r.Setup != null ? "JETZT AKTUALISIEREN" : "ZUR DOWNLOAD-SEITE", 24, 444, 280, 40);
         now.Primary = true;
         now.Click += (s, e) => Start();
         later = new TermButton("SPÄTER", 316, 444, 180, 40);
@@ -13869,7 +13843,7 @@ class UpdateForm : TermForm
     void Start()
     {
         if (busy) return;
-        if (release.Zip == null) { OpenPage(); DialogResult = DialogResult.Cancel; return; }
+        if (release.Setup == null) { OpenPage(); DialogResult = DialogResult.Cancel; return; }
         if (Updater.Elevated())
         {
             status.ForeColor = Theme.Fg;
@@ -14732,30 +14706,4 @@ class DimmerContext : ApplicationContext
     }
 }
 
-}
-'@
-
-try {
-    Add-Type -AssemblyName System.Windows.Forms
-
-    if ($PSVersionTable.PSEdition -eq 'Core') {
-        throw 'Bitte mit Windows PowerShell (powershell.exe) starten, nicht mit PowerShell 7 (pwsh). / Please use Windows PowerShell (powershell.exe), not PowerShell 7 (pwsh).'
-    }
-
-    Add-Type -TypeDefinition $code -ReferencedAssemblies @(
-        'System.Windows.Forms', 'System.Drawing', 'System.Management',
-        'UIAutomationClient', 'UIAutomationTypes', 'WindowsBase',
-        'PresentationCore', 'PresentationFramework', 'WindowsFormsIntegration', 'System.Xaml',
-        'System.Web.Extensions', 'System.IO.Compression', 'System.IO.Compression.FileSystem'
-    )
-
-    # conhost.exe davor: sonst öffnet Windows Terminal ein Fenster, das trotz "Hidden" stehen bleibt
-    $autostart = 'conhost.exe powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "{0}"' -f $PSCommandPath
-    [ScreenMoon.Program]::Run($PSScriptRoot, $autostart)
-}
-catch {
-    # Das PowerShell-Fenster ist meist versteckt, deshalb Fehler als Meldung zeigen
-    [void][System.Windows.Forms.MessageBox]::Show("ScreenMoon konnte nicht starten / ScreenMoon could not start:`r`n`r`n$($_ | Out-String)", 'ScreenMoon',
-        [System.Windows.Forms.MessageBoxButtons]::OK, [System.Windows.Forms.MessageBoxIcon]::Error)
-    exit 1
 }

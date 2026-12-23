@@ -1,16 +1,11 @@
-﻿# Test: nutzt die ScreenMoon.ps1 aus der ZIP unverändert, nur ohne den Programmstart. Ändert nichts am installierten ScreenMoon.
-param([string]$Liste)
+﻿# Test: nutzt die fertige ScreenMoon.exe unverändert, nur ohne den Programmstart. Ändert nichts am installierten ScreenMoon.
+param([string]$Liste,[string]$Exe)
 $ErrorActionPreference='Stop'
-$here=$PSScriptRoot; $x=Join-Path $here 'entpackt'; $out=Join-Path $here 'bilder'
-if(Test-Path $x){Remove-Item $x -Recurse -Force}
+$here=$PSScriptRoot; $out=Join-Path $here 'bilder'
 New-Item -ItemType Directory -Force $out | Out-Null
-Expand-Archive (Join-Path $here 'ScreenMoon-Setup.zip') $x
-$src=[IO.File]::ReadAllText("$x\ScreenMoon\Dateien\ScreenMoon.ps1")
-$errs=$null;[void][Management.Automation.Language.Parser]::ParseInput($src,[ref]$null,[ref]$errs);"Parserfehler: $($errs.Count)"
-$run='[ScreenMoon.Program]::Run($PSScriptRoot, $autostart)'
-if(-not $src.Contains($run)){throw 'Startzeile fehlt'}
-$body=$src.Replace($run,'').Replace('$PSCommandPath',"'x'") -replace '(?s)\r?\ncatch \{.*$',"`r`ncatch { throw }"
-. ([scriptblock]::Create($body)); "Add-Type OK, PS $($PSVersionTable.PSVersion)"
+if(-not $Exe){$Exe=Join-Path $here 'ScreenMoon.exe'}
+Add-Type -AssemblyName System.Windows.Forms,System.Drawing
+[void][Reflection.Assembly]::LoadFrom((Resolve-Path $Exe).Path); "PS $($PSVersionTable.PSVersion), Version $([ScreenMoon.Program]::Version)"
 $asm=[ScreenMoon.Program].Assembly; $f=[Reflection.BindingFlags]'Static,Instance,Public,NonPublic'
 function Still($w){if($w.GetType().Name -eq 'SettingsForm'){(T 'SettingsForm').GetField('Quiet',$f).SetValue($w,$true)};$w}      # Einstellungen ohne Frage nach Ungespeichertem schließen
 function T($n){$asm.GetType("ScreenMoon.$n")}
