@@ -11,7 +11,7 @@ $sb = Join-Path $env:TEMP ('MoonTest-' + [guid]::NewGuid().ToString('N').Substri
 $reg = 'HKCU:\Software\MoonTest'
 try {
     $target = "$sb\Programs\ScreenMoon"; $old = "$sb\Programs\Dimmer"; $menu = "$sb\StartMenu"; $startup = "$menu\Startup"; $desk = "$sb\Desktop"; $tools = "$sb\Tools"
-    $un = "$reg\ScreenMoon"; $oldUn = "$reg\Dimmer"; $run = "$reg\Run"; $app = "$reg\Approved"; $link = "$reg\screenmoon"
+    $un = "$reg\ScreenMoon"; $oldUn = "$reg\Dimmer"; $run = "$reg\Run"; $app = "$reg\Approved"; $link = "$reg\Link"
     foreach ($d in $old, $startup, $desk, $tools) { [void](New-Item -ItemType Directory -Force -Path $d) }
     foreach ($d in $old, $tools) { Set-Content "$d\Dimmer.ps1" '# Dimmer_SingleInstance'; Set-Content "$d\Dimmer.ico" 'x' }
     Set-Content "$old\Uninstall.ps1" '# Entfernt den Dimmer'; Set-Content "$old\Common.ps1" '# Wait-DimmerClosed'

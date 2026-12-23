@@ -48,7 +48,7 @@ foreach($case in @('bild',"$tmp\bild.png"),@('video',"$here\video-test.mp4"),@('
   $a.Dispose();$b.Dispose();$form.Dispose()}
 
 # Export und Import: hin und zurück, Passwort und Dateipfad bleiben draußen, Verändertes wird abgelehnt
-$write=(T 'Package').GetMethod('Write',$f);$read=(T 'Package').GetMethod('Read',$f);$all=(T 'Part').GetField('All',$f).GetValue($null);$design=(T 'Part').GetField('Design',$f).GetValue($null)
+$write=(T 'Package').GetMethod('Write',$f);$read=(T 'Package').GetMethod('Read',$f);$all=(T 'Part').GetField('All',$f).GetValue($null);$design=(T 'Part').GetProperty('Design',$f).GetValue($null,$null)
 $only=[Activator]::CreateInstance($all.GetType());[void]$only.Add($design)
 function Read($text){$a=New-Object object[] 2;$a[0]=[string]$text;$read.Invoke($null,$a)}
 function Write-Package($name,$settings,$parts){$a=New-Object object[] 3;$a[0]=[string]$name;$a[1]=$settings.PSObject.BaseObject;$a[2]=$parts.PSObject.BaseObject;$write.Invoke($null,$a)}
