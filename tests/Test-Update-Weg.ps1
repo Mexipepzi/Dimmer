@@ -10,7 +10,7 @@ function Until([scriptblock]$test, $seconds = 60) { $q = [Diagnostics.Stopwatch]
 function Running { $m = $null; if ([Threading.Mutex]::TryOpenExisting('ScreenMoon_SingleInstance', [ref]$m)) { $m.Dispose(); $true } else { $false } }
 function Names($folder) { @(Get-ChildItem -LiteralPath $folder -Force -ErrorAction SilentlyContinue | Sort-Object Name | ForEach-Object Name) -join ',' }
 Add-Type -AssemblyName System.Windows.Forms, System.Drawing
-function Photo($name) { $b = [Windows.Forms.Screen]::PrimaryScreen.Bounds; $p = New-Object Drawing.Bitmap $b.Width, $b.Height; $g = [Drawing.Graphics]::FromImage($p); $g.CopyFromScreen(0, 0, 0, 0, $p.Size); $p.Save("$Work\$name.png"); $t = New-Object Drawing.Bitmap $p, 1024, ([int](1024 * $b.Height / $b.Width)); $m = New-Object IO.MemoryStream; $t.Save($m, [Drawing.Imaging.ImageFormat]::Jpeg); Out "BILD $name $([Convert]::ToBase64String($m.ToArray()))"; $g.Dispose(); $p.Dispose() }
+function Photo($name) { $b = [Windows.Forms.Screen]::PrimaryScreen.Bounds; $p = New-Object Drawing.Bitmap $b.Width, $b.Height; $g = [Drawing.Graphics]::FromImage($p); $g.CopyFromScreen(0, 0, 0, 0, $p.Size); $p.Save("$Work\$name.png"); $g.Dispose(); $p.Dispose() }
 Add-Type -Namespace T -Name Dpi -MemberDefinition '[DllImport("shcore.dll")] public static extern int GetProcessDpiAwareness(IntPtr p, out int v);'
 Add-Type 'using System;using System.Collections.Generic;using System.Text;using System.Runtime.InteropServices;namespace T{public static class Win{
     delegate bool Each(IntPtr h, IntPtr l); [DllImport("user32.dll")] static extern bool EnumWindows(Each e, IntPtr l); [DllImport("user32.dll")] static extern bool IsWindowVisible(IntPtr h);

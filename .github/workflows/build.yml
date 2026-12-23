@@ -106,9 +106,34 @@ jobs:
           path: dist
           if-no-files-found: error
 
+  # Alle Fenster in allen Sprachen öffnen, Bildschirmschoner, Video, Codes und Links lesen
+  windows:
+    needs: build
+    runs-on: windows-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        test: [Animation, Bildschirmschoner]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: unsigned
+          path: build
+      - name: Test ${{ matrix.test }}
+        shell: powershell
+        run: ./tests/Test-${{ matrix.test }}.ps1 -Exe build/ScreenMoon.exe
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: pictures-${{ matrix.test }}
+          path: tests/bilder
+          if-no-files-found: ignore
+
   draft:
     if: inputs.release
-    needs: build
+    needs: [build, windows]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
