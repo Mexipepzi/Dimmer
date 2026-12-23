@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self'">
+<meta name="referrer" content="no-referrer">
+<title>ScreenMoon</title>
+<meta name="description" content="Import ScreenMoon settings">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 16px; background: #000; color: #fff; font: 15px/1.6 "Cascadia Mono", Consolas, Menlo, monospace; }
+  main { width: 100%; max-width: 620px; border: 1px solid #fff; }
+  header { padding: 8px 14px; border-bottom: 1px solid #fff; }
+  section { padding: 20px 14px; }
+  p { margin: 0 0 14px; }
+  .name { color: #00c853; font-size: 1.25em; overflow-wrap: anywhere; }
+  .muted { color: #999; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0; }
+  a, button { font: inherit; }
+  .button { flex: 1 1 200px; padding: 9px 14px; border: 1px solid #fff; background: #000; color: #fff; text-align: center; text-decoration: none; cursor: pointer; }
+  .button.primary, .button:hover { background: #fff; color: #000; }
+  .button:focus-visible { outline: 2px solid #00c853; outline-offset: 3px; }
+  .link { color: #fff; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <header>SCREENMOON</header>
+  <section>
+    <p id="title"></p>
+    <p id="name" class="name" hidden></p>
+    <p id="info" class="muted"></p>
+    <div class="row" id="actions" hidden>
+      <a class="button primary" id="open"></a>
+      <button class="button" id="copy" type="button"></button>
+    </div>
+    <p id="state" role="status"></p>
+    <p><span id="none" class="muted"></span> <a class="link" id="get" href="https://github.com/Mexipepzi/ScreenMoon/releases/latest"></a></p>
+  </section>
+</main>
+<script>
+"use strict";
+// Der Code steht hinter dem # und bleibt im Browser. Diese Seite ändert nichts, sie reicht ihn nur an ScreenMoon weiter.
+var texts = {
+  de: ["Jemand teilt Einstellungen mit dir:", "ScreenMoon zeigt dir zuerst, was sich ändert, und fragt nach.", "IN SCREENMOON ÖFFNEN", "CODE KOPIEREN", "Code kopiert. In ScreenMoon: SYSTEM, IMPORTIEREN.", "Kopieren ging nicht.", "Noch kein ScreenMoon ab Version 1.3.0?", "Herunterladen", "In diesem Link ist kein gültiger Code."],
+  en: ["Someone is sharing settings with you:", "ScreenMoon first shows you what would change and asks.", "OPEN IN SCREENMOON", "COPY CODE", "Code copied. In ScreenMoon: SYSTEM, IMPORT.", "Copying failed.", "No ScreenMoon 1.3.0 or newer yet?", "Download", "This link does not contain a valid code."],
+  fr: ["Quelqu'un partage des réglages avec toi :", "ScreenMoon montre d'abord ce qui change et te demande.", "OUVRIR DANS SCREENMOON", "COPIER LE CODE", "Code copié. Dans ScreenMoon : SYSTÈME, IMPORTER.", "La copie a échoué.", "Pas encore ScreenMoon 1.3.0 ou plus récent ?", "Télécharger", "Ce lien ne contient pas de code valide."],
+  es: ["Alguien comparte ajustes contigo:", "ScreenMoon primero muestra qué cambia y te pregunta.", "ABRIR EN SCREENMOON", "COPIAR CÓDIGO", "Código copiado. En ScreenMoon: SISTEMA, IMPORTAR.", "No se pudo copiar.", "¿Aún no tienes ScreenMoon 1.3.0 o posterior?", "Descargar", "Este enlace no contiene un código válido."],
+  tr: ["Biri seninle ayar paylaşıyor:", "ScreenMoon önce neyin değişeceğini gösterir ve sorar.", "SCREENMOON'DA AÇ", "KODU KOPYALA", "Kod kopyalandı. ScreenMoon'da: SİSTEM, İÇE AKTAR.", "Kopyalanamadı.", "ScreenMoon 1.3.0 veya üstü yok mu?", "İndir", "Bu bağlantıda geçerli bir kod yok."],
+  pl: ["Ktoś udostępnia ci ustawienia:", "ScreenMoon najpierw pokaże, co się zmieni, i zapyta.", "OTWÓRZ W SCREENMOON", "KOPIUJ KOD", "Kod skopiowany. W ScreenMoon: SYSTEM, IMPORTUJ.", "Nie udało się skopiować.", "Nie masz jeszcze ScreenMoon 1.3.0 lub nowszego?", "Pobierz", "Ten link nie zawiera prawidłowego kodu."]
+};
+var lang = (navigator.language || "en").slice(0, 2).toLowerCase();
+if (!texts[lang]) lang = "en";
+var t = texts[lang], $ = function (id) { return document.getElementById(id); };
+document.documentElement.lang = lang;
+
+function show() {
+  var m = /^#(SMP[0-9]{1,4})[;\/]([0-9A-Za-z.-]{1,16000})[;\/]([0-9A-F]{4})$/.exec(location.hash);
+  $("state").textContent = "";
+  $("name").hidden = true;
+  $("actions").hidden = $("info").hidden = !m;
+  $("title").textContent = m ? t[0] : location.hash.length > 1 ? t[8] : "ScreenMoon";
+  $("info").textContent = t[1];
+  $("open").textContent = t[2];
+  $("copy").textContent = t[3];
+  $("none").textContent = t[6];
+  $("get").textContent = t[7];
+  if (!m) return;
+  $("open").href = "screenmoon://import/" + m[1] + "/" + m[2] + "/" + m[3];
+  $("copy").onclick = function () {
+    navigator.clipboard.writeText(m[1] + ";" + m[2] + ";" + m[3]).then(function () { $("state").textContent = t[4]; }, function () { $("state").textContent = t[5]; });
+  };
+  readName(m[2]);
+}
+
+// Name des Pakets: erste Zeile des gepackten Texts. Geht das nicht, bleibt er einfach weg.
+async function readName(data) {
+  try {
+    var bytes = Uint8Array.from(atob(data.replace(/-/g, "+").replace(/\./g, "/")), function (c) { return c.charCodeAt(0); });
+    var reader = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate-raw")).getReader();
+    var text = "", decoder = new TextDecoder();
+    while (text.indexOf("\n") < 0 && text.length < 2000) {
+      var part = await reader.read();
+      if (part.done) break;
+      text += decoder.decode(part.value, { stream: true });
+    }
+    reader.cancel().catch(function () { });
+    var line = /^Paket=([^\n]{1,600})/.exec(text), name = line ? decodeURIComponent(line[1]) : "";
+    if (!name || name.length > 40 || /[\p{C}\p{Zl}\p{Zp}]/u.test(name)) return;
+    $("name").textContent = name;
+    $("name").hidden = false;
+  } catch (e) { }
+}
+
+window.addEventListener("hashchange", show);
+show();
+</script>
+</body>
+</html>

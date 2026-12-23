@@ -10,7 +10,19 @@
 #
 # Die Datei muss als UTF-8 mit BOM gespeichert bleiben (Umlaute).
 
+# -Link: Windows übergibt so einen angeklickten Link (screenmoon://import/...), eingetragen vom Setup
+param([string]$Link = '')
+
 $ErrorActionPreference = 'Stop'
+
+# Der Link kommt von Fremden: nur ein Code wird weitergereicht, sonst nichts. ScreenMoon zeigt ihn erst an und fragt.
+if ($Link) {
+    $found = [regex]::Match($Link, '^(?i:screenmoon):(?://)?(?:import/)?(SMP[0-9]{1,4}[;/][0-9A-Za-z.-]{1,16000}[;/][0-9A-F]{4})/?$')
+    if (-not $found.Success) { exit }
+    [IO.File]::WriteAllText((Join-Path $PSScriptRoot 'ScreenMoon.link'), $found.Groups[1].Value)
+    $signal = $null
+    if ([Threading.EventWaitHandle]::TryOpenExisting('ScreenMoon_Link', [ref]$signal)) { [void]$signal.Set(); exit }
+}
 
 $code = @'
 using System;
@@ -47,6 +59,7 @@ public static class Program
         {
             if (!created)
             {
+                if (File.Exists(LinkFile.FilePath)) return;        // der laufende ScreenMoon startet selbst gerade erst und nimmt den Link gleich
                 Lang.Set(Settings.SavedLanguage());
                 MessageBox.Show(Lang.T("ScreenMoon läuft schon (Symbol unten rechts im Infobereich)."), "ScreenMoon");
                 return;
@@ -152,42 +165,216 @@ static class Lang
     }
 
     // je 6 Zeilen: Deutsch, Englisch, Französisch, Spanisch, Türkisch, Polnisch
-    const string Table = @"Gestaltung einfügen
+    const string Table = @"Einstellungen exportieren
+Export settings
+Exporter les réglages
+Exportar ajustes
+Ayarları dışa aktar
+Eksport ustawień
+Gestaltung teilen
+Share design
+Partager le design
+Compartir diseño
+Tasarımı paylaş
+Udostępnij wygląd
+Einstellungen importieren
+Import settings
+Importer des réglages
+Importar ajustes
+Ayarları içe aktar
+Import ustawień
+EXPORT UND IMPORT
+EXPORT AND IMPORT
+EXPORT ET IMPORT
+EXPORTAR E IMPORTAR
+DIŞA / İÇE AKTAR
+EKSPORT I IMPORT
+EXPORTIEREN …
+EXPORT …
+EXPORTER …
+EXPORTAR …
+DIŞA AKTAR …
+EKSPORTUJ …
+IMPORTIEREN …
+IMPORT …
+IMPORTER …
+IMPORTAR …
+İÇE AKTAR …
+IMPORTUJ …
+IMPORTIEREN
+IMPORT
+IMPORTER
+IMPORTAR
+İÇE AKTAR
+IMPORTUJ
+Mein ScreenMoon
+My ScreenMoon
+Mon ScreenMoon
+Mi ScreenMoon
+ScreenMoon'um
+Mój ScreenMoon
+Mein Bildschirmschoner
+My screensaver
+Mon écran de veille
+Mi salvapantallas
+Ekran koruyucum
+Mój wygaszacz
+NAME DES PAKETS
+PACKAGE NAME
+NOM DU PAQUET
+NOMBRE DEL PAQUETE
+PAKETİN ADI
+NAZWA PAKIETU
+CODE KOPIEREN
+COPY CODE
+COPIER LE CODE
+COPIAR CÓDIGO
+KODU KOPYALA
+KOPIUJ KOD
+LINK KOPIEREN
+COPY LINK
+COPIER LE LIEN
+COPIAR ENLACE
+BAĞLANTIYI KOPYALA
+KOPIUJ LINK
+WÄHLE, WAS IN DAS PAKET SOLL.
+CHOOSE WHAT GOES INTO THE PACKAGE.
+CHOISIS CE QUI VA DANS LE PAQUET.
+ELIGE QUÉ VA EN EL PAQUETE.
+PAKETE NELERİN GİRECEĞİNİ SEÇ.
+WYBIERZ, CO MA TRAFIĆ DO PAKIETU.
+NIE DABEI: PASSWORT, BILDDATEIEN, WERTE EINZELNER BILDSCHIRME.
+NEVER INCLUDED: PASSWORD, PICTURE FILES, PER-SCREEN VALUES.
+JAMAIS INCLUS : MOT DE PASSE, IMAGES, VALEURS PAR ÉCRAN.
+NUNCA INCLUYE: CONTRASEÑA, IMÁGENES, VALORES POR PANTALLA.
+ASLA DAHİL DEĞİL: PAROLA, RESİMLER, EKRANA ÖZEL DEĞERLER.
+NIGDY: HASŁO, PLIKI OBRAZÓW, WARTOŚCI JEDNEGO EKRANU.
+CODE KOPIERT.
+CODE COPIED.
+CODE COPIÉ.
+CÓDIGO COPIADO.
+KOD KOPYALANDI.
+KOD SKOPIOWANY.
+LINK KOPIERT.
+LINK COPIED.
+LIEN COPIÉ.
+ENLACE COPIADO.
+BAĞLANTI KOPYALANDI.
+LINK SKOPIOWANY.
+DEINE ORTE SIND DABEI.
+YOUR PLACES ARE INCLUDED.
+TES LIEUX Y SONT.
+INCLUYE TUS LUGARES.
+YERLERİN DAHİL.
+SĄ W NIM TWOJE MIEJSCA.
+DEIN BILD ODER VIDEO FEHLT.
+YOUR PICTURE OR VIDEO IS NOT.
+SANS TON IMAGE OU TA VIDÉO.
+SIN TU IMAGEN O VÍDEO.
+RESMİN VEYA VİDEON YOK.
+BEZ OBRAZU ANI WIDEO.
+ZU LANG FÜR EINEN LINK. NIMM DEN CODE ODER WÄHLE WENIGER.
+TOO LONG FOR A LINK. USE THE CODE OR CHOOSE LESS.
+TROP LONG POUR UN LIEN. PRENDS LE CODE OU CHOISIS MOINS.
+DEMASIADO LARGO PARA UN ENLACE. USA EL CÓDIGO O ELIGE MENOS.
+BAĞLANTI İÇİN ÇOK UZUN. KODU KULLAN VEYA DAHA AZ SEÇ.
+ZA DŁUGIE NA LINK. UŻYJ KODU ALBO WYBIERZ MNIEJ.
+ZU VIEL FÜR EINEN CODE. WÄHLE WENIGER AUS.
+TOO MUCH FOR ONE CODE. CHOOSE LESS.
+TROP POUR UN SEUL CODE. CHOISIS MOINS.
+DEMASIADO PARA UN CÓDIGO. ELIGE MENOS.
+TEK KOD İÇİN ÇOK FAZLA. DAHA AZ SEÇ.
+ZA DUŻO NA JEDEN KOD. WYBIERZ MNIEJ.
+NICHTS AUSGEWÄHLT.
+NOTHING SELECTED.
+RIEN N'EST CHOISI.
+NO HAS ELEGIDO NADA.
+HİÇBİR ŞEY SEÇİLMEDİ.
+NIC NIE WYBRANO.
+CODE / LINK
+CODE / LINK
+CODE / LIEN
+CÓDIGO/ENLACE
+KOD / BAĞLANTI
+KOD / LINK
+FÜGE OBEN DEN CODE ODER LINK EIN, DEN DU BEKOMMEN HAST.
+PASTE THE CODE OR LINK YOU WERE GIVEN ABOVE.
+COLLE CI-DESSUS LE CODE OU LE LIEN REÇU.
+PEGA ARRIBA EL CÓDIGO O ENLACE QUE TE HAN DADO.
+SANA VERİLEN KODU VEYA BAĞLANTIYI YUKARIYA YAPIŞTIR.
+WKLEJ POWYŻEJ OTRZYMANY KOD LUB LINK.
+NIMM HERAUS, WAS DU NICHT WILLST. GILT ERST NACH DEM SPEICHERN.
+UNTICK WHAT YOU DO NOT WANT. APPLIES AFTER SAVING.
+DÉCOCHE CE QUE TU NE VEUX PAS. ACTIF APRÈS ENREGISTREMENT.
+QUITA LO QUE NO QUIERAS. SE APLICA AL GUARDAR.
+İSTEMEDİKLERİNİ KALDIR. KAYDEDİNCE GEÇERLİ OLUR.
+ODZNACZ, CZEGO NIE CHCESZ. DZIAŁA PO ZAPISANIU.
+SCHON GLEICH: {0}
+ALREADY THE SAME: {0}
+DÉJÀ IDENTIQUES : {0}
+YA IGUALES: {0}
+ZATEN AYNI: {0}
+JUŻ TAKIE SAME: {0}
+DAS IST BEI DIR SCHON ALLES SO EINGESTELLT.
+YOU ALREADY HAVE ALL OF THIS.
+TOUT EST DÉJÀ RÉGLÉ AINSI CHEZ TOI.
+YA LO TIENES TODO ASÍ.
+SENDE ZATEN HEPSİ BÖYLE.
+WSZYSTKO JEST JUŻ TAK USTAWIONE.
+PAKET: {0}
+PACKAGE: {0}
+PAQUET : {0}
+PAQUETE: {0}
+PAKET: {0}
+PAKIET: {0}
+IN DIESEM CODE IST KEINE GESTALTUNG.
+THIS CODE CONTAINS NO DESIGN.
+CE CODE NE CONTIENT PAS DE DESIGN.
+ESTE CÓDIGO NO CONTIENE NINGÚN DISEÑO.
+BU KODDA TASARIM YOK.
+TEN KOD NIE ZAWIERA WYGLĄDU.
+IMPORTIERT. JETZT NOCH SPEICHERN.
+IMPORTED. NOW SAVE.
+IMPORTÉ. IL RESTE À ENREGISTRER.
+IMPORTADO. AHORA GUARDA.
+İÇE AKTARILDI. ŞİMDİ KAYDET.
+ZAIMPORTOWANO. TERAZ ZAPISZ.
+LISTE DER PROGRAMME UND SEITEN
+LIST OF PROGRAMS AND SITES
+LISTE DES PROGRAMMES ET SITES
+LISTA DE PROGRAMAS Y SITIOS
+PROGRAM VE SİTE LİSTESİ
+LISTA PROGRAMÓW I STRON
+EIGENE PRESETS
+OWN PRESETS
+PRÉRÉGLAGES PERSO
+PREAJUSTES PROPIOS
+KENDİ ÖN AYARLARIN
+WŁASNE USTAWIENIA
+UHREN: {0}, WETTER: {1}
+CLOCKS: {0}, WEATHER: {1}
+HORLOGES : {0}, MÉTÉO : {1}
+RELOJES: {0}, TIEMPO: {1}
+SAAT: {0}, HAVA: {1}
+ZEGARY: {0}, POGODA: {1}
+GESTALTUNG
+DESIGN
+DESIGN
+DISEÑO
+TASARIM
+WYGLĄD
+Gestaltung einfügen
 Paste a design
 Coller un design
 Pegar diseño
 Tasarım yapıştır
 Wklej wygląd
-FÜGE OBEN DEN CODE EIN, DEN DU BEKOMMEN HAST. ER BEGINNT MIT SMS1.
-PASTE THE CODE YOU WERE GIVEN ABOVE. IT STARTS WITH SMS1.
-COLLEZ CI-DESSUS LE CODE REÇU. IL COMMENCE PAR SMS1.
-PEGA ARRIBA EL CÓDIGO QUE TE HAN DADO. EMPIEZA POR SMS1.
-SANA VERİLEN KODU YUKARIYA YAPIŞTIR. SMS1 İLE BAŞLAR.
-WKLEJ POWYŻEJ OTRZYMANY KOD. ZACZYNA SIĘ OD SMS1.
 ERSETZT DEINE GESTALTUNG. STRG + Z HOLT SIE ZURÜCK.
 REPLACES YOUR DESIGN. CTRL + Z BRINGS IT BACK.
 REMPLACE VOTRE DESIGN. CTRL + Z LE RÉTABLIT.
 SUSTITUYE TU DISEÑO. CTRL + Z LO RECUPERA.
 TASARIMININ YERİNE GEÇER. CTRL + Z GERİ GETİRİR.
 ZASTĄPI TWÓJ WYGLĄD. CTRL + Z GO PRZYWRÓCI.
-CODE KOPIERT. DEIN BILD ODER VIDEO IST NICHT DABEI.
-CODE COPIED. YOUR PICTURE OR VIDEO IS NOT INCLUDED.
-CODE COPIÉ. TON IMAGE OU TA VIDÉO N'Y EST PAS.
-CÓDIGO COPIADO. TU IMAGEN O VÍDEO NO VA INCLUIDO.
-KOD KOPYALANDI. RESMİN VEYA VİDEON DAHİL DEĞİL.
-KOD SKOPIOWANY. OBRAZU ANI WIDEO W NIM NIE MA.
-CODE KOPIERT. WER IHN BEKOMMT, SIEHT AUCH DEINE ORTE.
-CODE COPIED. WHOEVER GETS IT ALSO SEES YOUR PLACES.
-CODE COPIÉ. QUI LE REÇOIT VOIT AUSSI TES LIEUX.
-CÓDIGO COPIADO. QUIEN LO RECIBA VERÁ TUS LUGARES.
-KOD KOPYALANDI. ALAN KİŞİ YERLERİNİ DE GÖRÜR.
-KOD SKOPIOWANY. ODBIORCA ZOBACZY TEŻ TWOJE MIEJSCA.
-CODE KOPIERT. DEINE ORTE SIND DABEI, BILD ODER VIDEO NICHT.
-CODE COPIED. INCLUDES YOUR PLACES, NOT PICTURE OR VIDEO.
-CODE COPIÉ. AVEC TES LIEUX, SANS IMAGE NI VIDÉO.
-CÓDIGO COPIADO. CON TUS LUGARES, SIN IMAGEN NI VÍDEO.
-KOD KOPYALANDI. YERLERİN VAR, RESİM VEYA VİDEO YOK.
-KOD SKOPIOWANY. SĄ TWOJE MIEJSCA, NIE MA OBRAZU ANI WIDEO.
 PASSWORT
 PASSWORD
 MOT DE PASSE
@@ -4252,9 +4439,15 @@ class Settings
             return s;
         }
 
+        return Parse(File.ReadAllLines(FilePath, Encoding.UTF8));
+    }
+
+    internal static Settings Parse(IEnumerable<string> lines)
+    {
+        var s = new Settings();
         bool sawEntries = false, pauseKey = false, blackKey = false;
         Scene scene = null;
-        foreach (var raw in File.ReadAllLines(FilePath, Encoding.UTF8))
+        foreach (var raw in lines)
         {
             var line = raw.Trim();
             if (line.Length == 0 || line.StartsWith("#") || line.StartsWith(";")) continue;
@@ -4354,6 +4547,11 @@ class Settings
 
     public void Save()
     {
+        try { File.WriteAllText(FilePath, Text(), new UTF8Encoding(true)); } catch { }
+    }
+
+    internal string Text()
+    {
         var sb = new StringBuilder();
         sb.Append("# " + Lang.T("Einstellungen für ScreenMoon – am einfachsten über Rechtsklick auf das Symbol -> Einstellungen ändern") + "\r\n\r\n");
         sb.Append("Version=" + Program.Version + "\r\n");
@@ -4410,7 +4608,7 @@ class Settings
         sb.Append("BildGedimmt=" + IconDim + "\r\n\r\n");
         sb.Append("# Eintrag=1|Text  (1 = an, 0 = aus; Text = Fenstertitel oder Webadresse)\r\n");
         foreach (var e in Entries) sb.Append("Eintrag=" + (e.On ? "1" : "0") + "|" + e.Text + "\r\n");
-        try { File.WriteAllText(FilePath, sb.ToString(), new UTF8Encoding(true)); } catch { }
+        return sb.ToString();
     }
 
     void FreeKey(int slot)
@@ -6665,7 +6863,9 @@ class TermList : TermControl
 {
     public readonly List<Entry> Items = new List<Entry>();
     public event EventHandler EditRequested, DeleteRequested, SelectedChanged;
-    public bool Checks = true;
+    public bool Checks = true, WholeRow;       // WholeRow: ein Klick irgendwo in der Zeile setzt den Haken
+    public Action<int> Toggled;
+    public Predicate<int> Detail = i => false;        // Zeile ohne Haken, gehört zur Zeile darüber
     public string EmptyText = "KEINE EINTRÄGE";
     int selected = -1, top;
     DateTime lastDown;
@@ -6708,7 +6908,7 @@ class TermList : TermControl
             bool sel = i == selected;
             if (sel) using (var b = new SolidBrush(Focused ? Theme.Fg : Theme.Off)) g.FillRectangle(b, r);
             var c = sel && Focused ? Theme.Bg : (Items[i].On ? Theme.Fg : Theme.Muted);
-            if (Checks) Theme.Write(g, Items[i].On ? "[X]" : "[ ]", Font, new Rectangle(r.X + pad, r.Y, box, r.Height), c, TextFormatFlags.Left);
+            if (Checks && !Detail(i)) Theme.Write(g, Items[i].On ? "[X]" : "[ ]", Font, new Rectangle(r.X + pad, r.Y, box, r.Height), c, TextFormatFlags.Left);
             Theme.Write(g, Items[i].Text, Font, new Rectangle(r.X + pad + box, r.Y, r.Width - 2 * pad - box, r.Height), c, TextFormatFlags.EndEllipsis);
         }
         if (scroll)
@@ -6720,7 +6920,13 @@ class TermList : TermControl
             }
     }
 
-    void ToggleItem(int i) { if (Checks && i >= 0) { Items[i].On = !Items[i].On; Invalidate(); } }
+    void ToggleItem(int i)
+    {
+        if (!Checks || i < 0 || Detail(i)) return;
+        Items[i].On = !Items[i].On;
+        if (Toggled != null) Toggled(i);
+        Invalidate();
+    }
 
     protected override void OnMouseDown(MouseEventArgs e)
     {
@@ -6730,7 +6936,7 @@ class TermList : TermControl
         bool again = i == selected && (DateTime.UtcNow - lastDown).TotalMilliseconds <= SystemInformation.DoubleClickTime;
         lastDown = DateTime.UtcNow;
         Selected = i;
-        if (Checks && e.X < Theme.Px(42)) ToggleItem(i);
+        if (Checks && (WholeRow || e.X < Theme.Px(42))) ToggleItem(i);
         else if (again && EditRequested != null) EditRequested(this, EventArgs.Empty);
     }
 
@@ -11061,26 +11267,182 @@ class GalleryForm : TermForm
     }
 }
 
-// Gestaltung als Text zum Weitergeben: SMS1;gepackter Text der Scene;Prüfsumme
-// Codes kommen von Fremden. Sie werden nur als Daten gelesen. Ein Dateipfad steht nie darin und wird nie übernommen:
-// Er verrät den Benutzernamen, und ein fremder könnte auf einen anderen Rechner zeigen.
-static class SceneCode
+// ================================================================ Einstellungen weitergeben
+// Ein Teil der Einstellungen, der sich einzeln exportieren und importieren lässt.
+// Nicht dabei sind das Passwort, Dateipfade (Symbole, Bild, Video) und alles, was an einem bestimmten Bildschirm hängt.
+class Part
 {
-    const int Version = 1, MaxLength = 8000, MaxText = 32768;
+    public int Tab;
+    public string[] Keys;               // so heißen die Zeilen in der ScreenMoon.ini
+    public Func<string> Name;
+    public Func<Settings, string> Show;
+    public Action<Settings, Settings> Copy;     // von, nach
+    public Func<Settings, bool> Good;   // Prüfung für fremde Werte, null = Settings.Parse genügt
+    public bool Private;                // erst auf Wunsch im Paket
 
-    public static string Write(Scene scene)
+    public static readonly string[] Tabs = { "HELLIGKEIT", "AUTOMATISCH", "FARBEN", "UHRZEIT", "AUFLÖSUNG", "BILDSCHIRMSCHONER", "SYSTEM" };
+    public static readonly List<Part> All = Build();
+    public static Part Design { get { return All.Find(p => p.Keys[0] == "SchonerHintergrund"); } }
+    public static Part OtherDesign { get { return All.Find(p => p.Keys[0] == "SchonerHintergrund2"); } }
+
+    static List<Part> Build()
     {
-        byte[] raw = Encoding.UTF8.GetBytes(Shareable(scene).Text);
+        var all = new List<Part>();
+        Func<string, string> t = s => Lang.T(s);
+        Func<bool, string> on = v => t(v ? "AN" : "AUS");
+        Func<int, string> time = v => Local.Time(DateTime.Today.AddMinutes(v), Local.Culture());
+        Action<int, string, string, Func<Settings, string>, Action<Settings, Settings>> add = (tab, key, name, show, copy) =>
+            all.Add(new Part { Tab = tab, Keys = key.Split(','), Name = () => t(name), Show = show, Copy = copy });
+
+        add(0, "Methode", "METHODE", s => t(SettingsForm.MethodNames[Math.Max(0, Array.IndexOf(SettingsForm.MethodKeys, s.Mode))]), (a, b) => b.Mode = a.Mode);
+        all[0].Good = s => Array.IndexOf(SettingsForm.MethodKeys, s.Mode) >= 0;
+        add(0, "Normal", "NORMAL", s => s.NormalLevel + " %", (a, b) => b.NormalLevel = a.NormalLevel);
+        add(0, "Gedimmt", "GEDIMMT", s => s.DimLevel + " %", (a, b) => b.DimLevel = a.DimLevel);
+        add(0, "Aufhellen", "AUFHELLEN", s => s.Boost + " %", (a, b) => b.Boost = a.Boost);
+
+        add(1, "Eintrag", "LISTE DER PROGRAMME UND SEITEN", s => s.Entries.Count.ToString(), CopyEntries);
+        all[all.Count - 1].Private = true;
+        all[all.Count - 1].Good = s => s.Entries.Count <= 200 && s.Entries.TrueForAll(e => e.Text.Trim().Length > 0 && e.Text.Length <= 200 && Preset.Printable(e.Text));
+        add(1, "Inaktiv", "> DIMMEN, WENN NICHTS PASSIERT", s => SettingsForm.Minutes(s.IdleMinutes), (a, b) => b.IdleMinutes = a.IdleMinutes);
+        all[all.Count - 1].Name = () => t("> DIMMEN, WENN NICHTS PASSIERT").Substring(2);
+        all[all.Count - 1].Good = s => Array.IndexOf(SettingsForm.IdleMinutes, s.IdleMinutes) >= 0;
+        add(1, "VollbildAusnahme", "VOLLBILD", s => t(s.SkipFullscreen ? "NICHT DIMMEN" : "TROTZDEM"), (a, b) => b.SkipFullscreen = a.SkipFullscreen);
+        add(1, "Sanft", "SANFT", s => on(s.Fade), (a, b) => b.Fade = a.Fade);
+
+        add(2, "FarbenAn", "FARBEN", s => on(s.ColorsOn), (a, b) => b.ColorsOn = a.ColorsOn);
+        add(2, "Saettigung", "SÄTTIGUNG", s => s.Saturation + " %", (a, b) => b.Saturation = a.Saturation);
+        add(2, "Kontrast", "KONTRAST", s => s.Contrast + " %", (a, b) => b.Contrast = a.Contrast);
+        add(2, "Gamma", "GAMMA (MITTLERE TÖNE)", s => s.Mid + " %", (a, b) => b.Mid = a.Mid);
+        add(2, "Farbtemperatur", "FARBTEMPERATUR", s => SettingsForm.Temperature(s.Temp), (a, b) => b.Temp = a.Temp);
+
+        add(3, "Nachtmodus", "NACHTMODUS", s => on(s.Night) + ", " + time(s.NightFrom) + " - " + time(s.NightTo) + ", " + s.NightWarm + " %",
+            (a, b) => { b.Night = a.Night; b.NightFrom = a.NightFrom; b.NightTo = a.NightTo; b.NightWarm = a.NightWarm; });
+        add(3, "Abends", "ABENDS DUNKLER", s => on(s.Evening) + ", " + time(s.EveningFrom) + " - " + time(s.EveningTo) + ", " + s.EveningLevel + " %",
+            (a, b) => { b.Evening = a.Evening; b.EveningFrom = a.EveningFrom; b.EveningTo = a.EveningTo; b.EveningLevel = a.EveningLevel; });
+
+        add(4, "AufloesungBestaetigen", "NEUE AUFLÖSUNG BESTÄTIGEN", s => on(s.ConfirmModes), (a, b) => b.ConfirmModes = a.ConfirmModes);
+        add(4, "AufloesungsPreset", "EIGENE PRESETS", s => s.Presets.Count.ToString(), CopyPresets);
+        all[all.Count - 1].Good = s => s.Presets.Count <= 200;
+
+        add(5, "SchwarzZeigt", "TASTE ZEIGT", s => t(SettingsForm.ShowsNames[s.BlackShowsScene ? 1 : 0]), (a, b) => b.BlackShowsScene = a.BlackShowsScene);
+        add(5, "SchonerNach", "VON SELBST NACH", s => SettingsForm.Minutes(s.SceneMinutes), (a, b) => b.SceneMinutes = a.SceneMinutes);
+        all[all.Count - 1].Good = s => Array.IndexOf(SettingsForm.IdleMinutes, s.SceneMinutes) >= 0;
+        add(5, "SchonerHintergrund,SchonerElement", "GESTALTUNG", s => Count(s.Scene), (a, b) => b.Scene = a.Scene.Clone());
+        all[all.Count - 1].Good = s => Harmless(s.Scene);
+        add(5, "SchonerAndere", "ANDERE BILDSCHIRME", s => t(SettingsForm.OthersNames[s.SceneOthers]), (a, b) => b.SceneOthers = a.SceneOthers);
+        add(5, "SchonerHintergrund2,SchonerElement2", "", s => Count(s.OtherScene), (a, b) => b.OtherScene = a.OtherScene.Clone());
+        all[all.Count - 1].Name = () => t("ANDERE BILDSCHIRME") + ", " + t("GESTALTUNG");
+        all[all.Count - 1].Good = s => s.OtherScene != null && Harmless(s.OtherScene);
+
+        add(6, "Sprache", "SPRACHE / LANGUAGE", s => Lang.Names[Math.Max(0, Array.IndexOf(Lang.Codes, s.Language))], (a, b) => b.Language = a.Language);
+        all[all.Count - 1].Name = () => "SPRACHE / LANGUAGE";
+        add(6, "Autostart", "MIT WINDOWS STARTEN", s => on(s.Autostart), (a, b) => b.Autostart = a.Autostart);
+        add(6, "EnergiesparmodusUeberschreiben", "ENERGIESPARMODUS ÜBERSCHREIBEN", s => on(s.IgnoreSaver), (a, b) => b.IgnoreSaver = a.IgnoreSaver);
+        add(6, "UpdatesPruefen", "NACH UPDATES SUCHEN", s => on(s.UpdateCheck), (a, b) => b.UpdateCheck = a.UpdateCheck);
+        add(6, "Animationen", "ANIMATIONEN", s => t(SettingsForm.MotionNames[s.Motion]), (a, b) => b.Motion = a.Motion);
+        add(6, "StartanimationImmer", "STARTANIMATION", s => t(SettingsForm.IntroNames[s.IntroAlways ? 1 : 0]), (a, b) => b.IntroAlways = a.IntroAlways);
+        string[] ini = { "Tastenkuerzel", "TasteHeller", "TasteDunkler", "TasteAufloesung", "TasteFarben", "TastePause", "TasteSchwarz" };
+        string[] names = { "DIMMEN AN / AUS", "HELLER", "DUNKLER", "AUFLÖSUNG", "FARBEN", "PAUSE", "BILDSCHIRM SCHWARZ" };
+        for (int i = 0; i < ini.Length; i++)
+        {
+            int slot = i;
+            all.Add(new Part
+            {
+                Tab = 6, Keys = new[] { ini[i] }, Name = () => t("TASTE") + " " + t(names[slot]), Show = s => HotkeyWindow.Describe(s.Keys[slot]).ToUpperInvariant(),
+                Copy = (a, b) => CopyKey(a, b, slot), Good = s => Usable(s.Keys[slot])
+            });
+        }
+        add(6, "PausenMinuten", "PAUSE (STD:MIN)", s => PauseTime.Write(s.PauseMinutes), (a, b) => b.PauseMinutes = a.PauseMinutes);
+        add(6, "Name", "NAME DES SYMBOLS", s => s.TrayName, (a, b) => b.TrayName = a.TrayName);
+        all[all.Count - 1].Good = s => s.TrayName.Length <= 60 && Preset.Printable(s.TrayName);
+        return all;
+    }
+
+    static string Count(Scene s)
+    {
+        int weather = s.Items.FindAll(i => i.Weather).Count;
+        return Lang.T("UHREN: {0}, WETTER: {1}", s.Items.Count - weather, weather);
+    }
+
+    static void CopyEntries(Settings a, Settings b)
+    {
+        foreach (var e in a.Entries)
+        {
+            var same = b.Entries.Find(o => string.Equals(o.Text, e.Text, StringComparison.OrdinalIgnoreCase));
+            if (same != null) same.On = e.On; else b.Entries.Add(new Entry(e.On, e.Text));
+        }
+    }
+
+    static void CopyPresets(Settings a, Settings b)
+    {
+        foreach (var p in a.Presets)
+        {
+            int i = b.Presets.FindIndex(o => o.Name == p.Name);
+            if (i >= 0) b.Presets[i] = p; else b.Presets.Add(p);
+        }
+    }
+
+    // Liegt auf der Taste schon etwas anderes, verliert das andere sie: Beides zugleich geht nicht.
+    static void CopyKey(Settings a, Settings b, int slot)
+    {
+        var k = a.Keys[slot];
+        for (int i = 0; i < b.Keys.Length; i++) if (i != slot && k.Key != 0 && b.Keys[i].Key == k.Key && b.Keys[i].Mods == k.Mods) b.Keys[i] = new Hotkey(0, 0);
+        b.Keys[slot] = k;
+    }
+
+    // Eine fremde Taste darf keine Buchstaben beim Tippen abfangen: mit Strg, Alt oder Win, sonst nur F1 bis F24
+    static bool Usable(Hotkey k)
+    {
+        return k.Key == 0 || (k.Key < 255 && k.Mods < 16 && ((k.Mods & 11) != 0 || (k.Key >= 0x70 && k.Key <= 0x87)));
+    }
+
+    static bool Harmless(Scene s)
+    {
+        return s.Items.TrueForAll(i => i.Place == null || (i.Place.Name.Length <= 80 && Preset.Printable(i.Place.Name)
+            && System.Text.RegularExpressions.Regex.IsMatch(i.Place.Zone, @"\A[A-Za-z0-9_+/-]{0,64}\z")));
+    }
+}
+
+// Ausgewählte Einstellungen unter einem Namen, zum Weitergeben als Code oder Link: SMP1;gepackter Text;Prüfsumme
+// Codes kommen von Fremden. Sie werden nur als Daten gelesen, und übernommen werden nur Zeilen, die zu einem Part gehören.
+class Package
+{
+    const int Version = 1, MaxLength = 16000, MaxText = 65536, MaxLink = 1900;
+    public const string Page = "https://mexipepzi.github.io/ScreenMoon/";
+
+    public string Name = "";
+    public Settings Values;
+    public List<Part> Parts = new List<Part>();
+
+    // null = zu viel für einen Code
+    public static string Write(string name, Settings s, ICollection<Part> parts)
+    {
+        s = s.Clone();
+        s.Scene = WithoutFile(s.Scene);
+        if (s.OtherScene != null) s.OtherScene = WithoutFile(s.OtherScene);
+        var sb = new StringBuilder("Paket=" + Uri.EscapeDataString(name.Trim()));
+        foreach (var line in s.Text().Split('\n'))
+        {
+            var part = PartOf(line);
+            if (part != null && parts.Contains(part)) sb.Append('\n').Append(line.TrimEnd());
+        }
+        byte[] raw = Encoding.UTF8.GetBytes(sb.ToString());
+        if (raw.Length > MaxText) return null;
         using (var packed = new MemoryStream())
         {
             using (var z = new System.IO.Compression.DeflateStream(packed, System.IO.Compression.CompressionMode.Compress, true)) z.Write(raw, 0, raw.Length);
             // ohne Zeichen, aus denen Chatprogramme Fett- oder Schrägschrift machen
-            string body = "SMS" + Version + ";" + Convert.ToBase64String(packed.ToArray()).TrimEnd('=').Replace('+', '-').Replace('/', '.');
-            return body + ";" + PresetCode.Sum(body);
+            string body = "SMP" + Version + ";" + Convert.ToBase64String(packed.ToArray()).TrimEnd('=').Replace('+', '-').Replace('/', '.');
+            string code = body + ";" + PresetCode.Sum(body);
+            return code.Length > MaxLength ? null : code;
         }
     }
 
-    static Scene Shareable(Scene scene)
+    // Der Code steht hinter dem #, dieser Teil wird nie an GitHub geschickt. null = zu lang
+    public static string Link(string code) { return code.Length > MaxLink ? null : Page + "#" + code.Replace(';', '/'); }
+
+    // Ein Pfad verrät den Benutzernamen, und ein fremder könnte auf einen anderen Rechner zeigen
+    static Scene WithoutFile(Scene scene)
     {
         var s = scene.Clone();
         s.File = "";
@@ -11088,26 +11450,67 @@ static class SceneCode
         return s;
     }
 
-    // Findet den Code auch in einer kopierten Nachricht. Bei null steht in problem, woran es liegt.
-    public static Scene Read(string text, out string problem)
+    static Part PartOf(string line)
+    {
+        int eq = line.IndexOf('=');
+        string key = eq < 0 ? "" : line.Substring(0, eq).Trim();
+        return Part.All.Find(p => Array.Exists(p.Keys, k => string.Equals(k, key, StringComparison.OrdinalIgnoreCase)));
+    }
+
+    // Findet den Code auch in einem Link oder einer kopierten Nachricht. Bei null steht in problem, woran es liegt.
+    public static Package Read(string text, out string problem)
     {
         problem = "KEIN GÜLTIGER CODE.";
         if (text == null || text.Length > 2 * MaxLength) return null;
-        var m = System.Text.RegularExpressions.Regex.Match(text, "(?<![A-Za-z0-9])SMS([0-9]{1,4});([0-9A-Za-z.-]*)(;([0-9A-F]{4})(?![0-9A-Za-z]))?", System.Text.RegularExpressions.RegexOptions.CultureInvariant);
-        if (!m.Success || m.Length > MaxLength) return null;
+        var m = System.Text.RegularExpressions.Regex.Match(text, "(?<![A-Za-z0-9])SMP([0-9]{1,4})[;/]([0-9A-Za-z.-]*)([;/]([0-9A-F]{4})(?![0-9A-Za-z]))?", System.Text.RegularExpressions.RegexOptions.CultureInvariant);
+        if (!m.Success) return FromPreset(text, ref problem);
+        if (m.Length > MaxLength) return null;
         if (m.Groups[1].Value != Version.ToString()) { problem = "DIESER CODE BRAUCHT EINE NEUERE VERSION VON SCREENMOON."; return null; }
         problem = "DER CODE IST UNVOLLSTÄNDIG ODER VERÄNDERT.";
         string data = m.Groups[2].Value;
-        if (!m.Groups[3].Success || m.Groups[4].Value != PresetCode.Sum("SMS" + Version + ";" + data)) return null;
+        if (!m.Groups[3].Success || m.Groups[4].Value != PresetCode.Sum("SMP" + Version + ";" + data)) return null;
         string plain;
         try { plain = Unpack(Convert.FromBase64String(data.Replace('-', '+').Replace('.', '/') + new string('=', (4 - data.Length % 4) % 4))); }
         catch (Exception) { return null; }
-        if (plain == null || plain.Split('\n')[0].Split('|').Length != 5) return null;
-        var s = Scene.Parse(plain);
-        if (s.Items.Count != plain.Split('\n').Length - 1) return null;        // unlesbare oder zu viele Elemente
-        foreach (var i in s.Items) if (i.Place != null && !Harmless(i.Place)) return null;
+        if (plain == null || !plain.StartsWith("Paket=")) return null;
+
+        var lines = plain.Split('\n');
+        var pack = new Package();
+        try { pack.Name = Uri.UnescapeDataString(lines[0].Substring(6)).Trim(); } catch (UriFormatException) { return null; }
+        if (pack.Name.Length == 0 || pack.Name.Length > Preset.NameMax || !Preset.Printable(pack.Name)) return null;
+        var known = new List<string>();
+        int items = 0, others = 0, presets = 0;
+        foreach (var line in lines)
+        {
+            var part = PartOf(line);
+            if (part == null) continue;         // aus einer neueren Version, oder etwas, das hier nichts verloren hat
+            if (!pack.Parts.Contains(part)) pack.Parts.Add(part);
+            known.Add(line);
+            if (line.StartsWith("SchonerElement=", StringComparison.OrdinalIgnoreCase)) items++;
+            if (line.StartsWith("SchonerElement2=", StringComparison.OrdinalIgnoreCase)) others++;
+            if (line.StartsWith("AufloesungsPreset=", StringComparison.OrdinalIgnoreCase)) presets++;
+        }
+        var s = pack.Values = Settings.Parse(known);
+        if (pack.Parts.Count == 0 || presets != s.Presets.Count) return null;
+        if (pack.Parts.Contains(Part.Design) && s.Scene.Items.Count != items) return null;        // unlesbare oder zu viele Elemente
+        if (pack.Parts.Contains(Part.OtherDesign) && (s.OtherScene == null || s.OtherScene.Items.Count != others)) return null;
+        foreach (var p in pack.Parts) if (p.Good != null && !p.Good(s)) return null;
+        s.Scene = WithoutFile(s.Scene);
+        if (s.OtherScene != null) s.OtherScene = WithoutFile(s.OtherScene);
+        pack.Parts.Sort((a, b) => Part.All.IndexOf(a).CompareTo(Part.All.IndexOf(b)));
         problem = "";
-        return Shareable(s);
+        return pack;
+    }
+
+    // auch die Codes einzelner Presets (SM1) lassen sich hier einfügen
+    static Package FromPreset(string text, ref string problem)
+    {
+        var preset = PresetCode.Read(text, out problem);
+        if (preset == null) return null;
+        var pack = new Package { Name = preset.Name, Values = new Settings() };
+        pack.Values.Presets.Add(preset);
+        pack.Parts.Add(Part.All.Find(p => p.Keys[0] == "AufloesungsPreset"));
+        return pack;
     }
 
     // null = zu groß: ein kurzer Code kann sonst zu riesigem Text werden
@@ -11122,13 +11525,250 @@ static class SceneCode
         }
     }
 
-    static bool Harmless(Place p)
+    // Steht schon ein Code oder Link in der Zwischenablage?
+    public static string FromClipboard()
     {
-        return p.Name.Length <= 80 && Preset.Printable(p.Name) && System.Text.RegularExpressions.Regex.IsMatch(p.Zone, @"\A[A-Za-z0-9_+/-]{0,64}\z");
+        string text = "", problem;
+        try { text = Clipboard.GetText(); } catch (Exception) { }
+        return Read(text, out problem) == null ? "" : text.Trim();
     }
 }
 
-// Code eines anderen einfügen: erst ansehen, dann übernehmen
+// Angeklickter Link: Der zweite Start von ScreenMoon legt den Code hier ab (siehe Ende der ScreenMoon.ps1) und weckt den laufenden
+static class LinkFile
+{
+    public static string FilePath { get { return Path.Combine(Program.BaseDir, "ScreenMoon.link"); } }
+
+    // null = keiner da. Ein alter Rest zählt nicht.
+    public static string Take()
+    {
+        try
+        {
+            if (!File.Exists(FilePath)) return null;
+            bool fresh = Math.Abs((DateTime.UtcNow - File.GetLastWriteTimeUtc(FilePath)).TotalMinutes) < 10;
+            string text = File.ReadAllText(FilePath, Encoding.UTF8);
+            File.Delete(FilePath);
+            return fresh ? text : null;
+        }
+        catch (Exception) { return null; }
+    }
+}
+
+// Einstellungen mit Haken, nach Reitern geordnet. Der Haken am Reiter gilt für alles darunter.
+class PartList : TermList
+{
+    readonly List<Part> rows = new List<Part>();        // null = Reiter
+
+    public PartList(int x, int y, int w, int h) : base(x, y, w, h)
+    {
+        WholeRow = true;
+        EmptyText = "";
+        Toggled = Toggle;
+        Detail = i => details.Contains(i);
+    }
+
+    // lines = Text zu jedem Teil: Die erste Zeile bekommt den Haken, die übrigen stehen eingerückt darunter
+    public void Fill(List<Part> parts, Func<Part, List<string>> lines, Func<Part, bool> on)
+    {
+        Items.Clear();
+        rows.Clear();
+        details.Clear();
+        int tab = -1;
+        foreach (var p in parts)
+        {
+            if (p.Tab != tab) { tab = p.Tab; Items.Add(new Entry(true, Lang.T(Part.Tabs[tab]))); rows.Add(null); }
+            var texts = lines(p);
+            for (int i = 0; i < texts.Count; i++)
+            {
+                if (i > 0) details.Add(rows.Count);
+                Items.Add(new Entry(on(p), (i > 0 ? "      " : "   ") + texts[i]));
+                rows.Add(p);
+            }
+        }
+        Heads();
+        Selected = -1;
+    }
+    readonly HashSet<int> details = new HashSet<int>();
+
+    void Toggle(int i)
+    {
+        if (rows[i] == null) for (int k = i + 1; k < rows.Count && rows[k] != null; k++) Items[k].On = Items[i].On;
+        else for (int k = i + 1; k < rows.Count && rows[k] == rows[i]; k++) Items[k].On = Items[i].On;
+        Heads();
+        if (Changed != null) Changed();
+    }
+    public Action Changed;
+
+    void Heads()
+    {
+        for (int i = 0; i < rows.Count; i++)
+        {
+            if (rows[i] != null) continue;
+            bool all = true;
+            for (int k = i + 1; k < rows.Count && rows[k] != null; k++) all &= Items[k].On;
+            Items[i].On = all;
+        }
+        Invalidate();
+    }
+
+    public List<Part> Chosen
+    {
+        get
+        {
+            var chosen = new List<Part>();
+            for (int i = 0; i < rows.Count; i++) if (rows[i] != null && Items[i].On && !details.Contains(i)) chosen.Add(rows[i]);
+            return chosen;
+        }
+    }
+}
+
+// Paket zusammenstellen, benennen und als Code oder Link kopieren. only = nur dieser Teil, ohne Auswahl
+class ExportForm : TermForm
+{
+    readonly Settings values;
+    readonly Part only;
+    readonly TermField name;
+    readonly PartList list;
+    readonly Label state;
+    internal static Action<string> Copy = text => Clipboard.SetDataObject(text, true, 5, 100);     // austauschbar für Tests
+
+    public ExportForm(Settings values, Part only) : base(only == null ? "Einstellungen exportieren" : "Gestaltung teilen", 640, only == null ? 560 : 176)
+    {
+        this.values = values;
+        this.only = only;
+        ShowInTaskbar = false;
+        StartPosition = FormStartPosition.CenterParent;
+        int bottom = only == null ? 516 : 132;
+        Controls.Add(Theme.MakeLabel("NAME DES PAKETS", Theme.Fg, 24, 54));
+        name = new TermField(Lang.T(only == null ? "Mein ScreenMoon" : "Mein Bildschirmschoner"), 176, 48, 440, 28);
+        name.Box.MaxLength = Preset.NameMax;
+        name.Box.AccessibleName = Lang.T("NAME DES PAKETS");
+        Controls.Add(name);
+        if (only == null)
+        {
+            Controls.Add(Theme.MakeLabel("WÄHLE, WAS IN DAS PAKET SOLL.", Theme.Fg, 24, 88));
+            list = new PartList(24, 112, 592, 346);
+            list.Fill(Part.All.FindAll(p => p != Part.OtherDesign || values.OtherScene != null), p => new List<string> { p.Name() + ": " + p.Show(values) }, p => !p.Private);
+            Controls.Add(list);
+            Controls.Add(Theme.MakeLabel("NIE DABEI: PASSWORT, BILDDATEIEN, WERTE EINZELNER BILDSCHIRME.", Theme.Muted, 24, 464));
+        }
+        state = Theme.MakeLabel("", Theme.Green, 24, only == null ? 488 : 96);
+        Controls.Add(state);
+        var code = new TermButton("CODE KOPIEREN", 24, bottom, 190, 28) { Primary = true };
+        code.Click += (s, e) => Give(false);
+        Controls.Add(code);
+        var link = new TermButton("LINK KOPIEREN", 222, bottom, 190, 28) { Primary = true };
+        link.Click += (s, e) => Give(true);
+        Controls.Add(link);
+        var close = new TermButton("SCHLIESSEN", 476, bottom, 140, 28);
+        close.DialogResult = DialogResult.Cancel;
+        Controls.Add(close);
+        CancelButton = close;
+        ActiveControl = name.Box;
+        Finish();
+    }
+
+    internal void Give(bool link)
+    {
+        state.ForeColor = Theme.Fg;
+        var parts = only != null ? new List<Part> { only } : list.Chosen;
+        if (name.Box.Text.Trim().Length == 0) { state.Text = Lang.T("BITTE EINEN NAMEN EINGEBEN."); name.Box.Focus(); return; }
+        if (!Preset.Printable(name.Box.Text)) { state.Text = Lang.T("NAME ODER NOTIZ ENTHÄLT UNERLAUBTE ZEICHEN."); return; }
+        if (parts.Count == 0) { state.Text = Lang.T("NICHTS AUSGEWÄHLT."); return; }
+        string code = Package.Write(name.Box.Text, values, parts), text = code == null || !link ? code : Package.Link(code);
+        if (text == null) { state.Text = Lang.T(code == null ? "ZU VIEL FÜR EINEN CODE. WÄHLE WENIGER AUS." : "ZU LANG FÜR EINEN LINK. NIMM DEN CODE ODER WÄHLE WENIGER."); return; }
+        try { Copy(text); }
+        catch (Exception) { state.Text = Lang.T("KOPIEREN GING NICHT. BITTE NOCH EINMAL VERSUCHEN."); return; }
+        bool places = false, picture = false;
+        foreach (var s in new[] { parts.Contains(Part.Design) ? values.Scene : null, parts.Contains(Part.OtherDesign) ? values.OtherScene : null })
+        {
+            if (s == null) continue;
+            places |= s.Items.Exists(i => i.Place != null);
+            picture |= s.Kind == Scene.Picture;
+        }
+        state.ForeColor = Theme.Green;
+        state.Text = Lang.T(link ? "LINK KOPIERT." : "CODE KOPIERT.") + (places ? " " + Lang.T("DEINE ORTE SIND DABEI.") : "") + (picture ? " " + Lang.T("DEIN BILD ODER VIDEO FEHLT.") : "");
+    }
+}
+
+// Paket ansehen und auswählen, was davon übernommen wird
+class ImportForm : TermForm
+{
+    readonly TermField field;
+    readonly Label title, state;
+    readonly PartList list;
+    readonly Stage view;
+    readonly TermButton ok;
+    readonly Settings current;
+    readonly Func<Settings, Settings, List<string>> changes;       // wie in der Frage vor dem Schließen: NAME: alt → neu
+    Package pack;
+
+    public ImportForm(string start, Settings current, Func<Settings, Settings, List<string>> changes) : base("Einstellungen importieren", 900, 560)
+    {
+        this.current = current;
+        this.changes = changes;
+        ShowInTaskbar = false;
+        StartPosition = FormStartPosition.CenterParent;
+        Controls.Add(Theme.MakeLabel("CODE / LINK", Theme.Fg, 24, 54));
+        field = new TermField("", 152, 48, 724, 28);
+        field.Box.MaxLength = 32000;
+        field.Box.AccessibleName = Lang.T("CODE / LINK");
+        field.Box.TextChanged += (s, e) => Check();
+        Controls.Add(field);
+        title = Theme.MakeLabel("", Theme.Green, 24, 88);
+        Controls.Add(title);
+        list = new PartList(24, 112, 852, 370);
+        list.Changed = () => ok.Enabled = list.Chosen.Count > 0;
+        Controls.Add(list);
+        view = new Stage(new Scene(), false) { Location = new Point(604, 112), Size = new Size(272, 153), Framed = true, Visible = false };
+        Controls.Add(view);
+        state = Theme.MakeLabel("", Theme.Muted, 24, 488);
+        Controls.Add(state);
+        var cancel = new TermButton("ABBRECHEN", 602, 516, 126, 28);
+        cancel.DialogResult = DialogResult.Cancel;
+        ok = new TermButton("IMPORTIEREN", 736, 516, 140, 28);
+        ok.Primary = true;
+        ok.Click += (s, e) => { if (pack != null && list.Chosen.Count > 0) DialogResult = DialogResult.OK; };
+        Controls.Add(cancel);
+        Controls.Add(ok);
+        CancelButton = cancel;
+        ActiveControl = field.Box;
+        field.Box.Text = start;
+        Check();
+        Finish();
+    }
+
+    void Check()
+    {
+        string problem = "";
+        pack = field.Box.Text.Trim().Length == 0 ? null : Package.Read(field.Box.Text, out problem);
+        // nur zeigen, was sich wirklich ändern würde
+        var differ = new Dictionary<Part, List<string>>();
+        if (pack != null)
+            foreach (var p in pack.Parts)
+            {
+                var after = current.Clone();
+                p.Copy(pack.Values, after);
+                var lines = changes(current, after).ConvertAll(l => l.Replace("*", ""));
+                if (lines.Count > 1 ) lines.Insert(0, p.Name());
+                if (lines.Count > 0) differ[p] = lines;
+            }
+        int same = pack == null ? 0 : pack.Parts.Count - differ.Count;
+        title.Text = pack == null ? "" : Lang.T("PAKET: {0}", pack.Name) + (same > 0 ? "   (" + Lang.T("SCHON GLEICH: {0}", same) + ")" : "");
+        list.Fill(pack == null ? new List<Part>() : pack.Parts.FindAll(p => differ.ContainsKey(p)), p => differ[p], p => true);
+        ok.Enabled = differ.Count > 0;
+        state.Text = Lang.T(differ.Count > 0 ? "NIMM HERAUS, WAS DU NICHT WILLST. GILT ERST NACH DEM SPEICHERN." : pack != null ? "DAS IST BEI DIR SCHON ALLES SO EINGESTELLT."
+            : problem.Length > 0 ? problem : "FÜGE OBEN DEN CODE ODER LINK EIN, DEN DU BEKOMMEN HAST.");
+        var scene = pack == null ? null : pack.Parts.Contains(Part.Design) ? pack.Values.Scene : pack.Parts.Contains(Part.OtherDesign) ? pack.Values.OtherScene : null;
+        view.Scene = scene ?? new Scene();
+        view.Visible = scene != null;
+        list.Width = scene != null ? view.Left - list.Left - Theme.Px(12) : view.Right - list.Left;
+    }
+
+    public void Apply(Settings to) { foreach (var p in list.Chosen) p.Copy(pack.Values, to); }
+}
+
+// Gestaltung eines anderen einfügen: erst ansehen, dann übernehmen
 class SceneCodeForm : TermForm
 {
     readonly TermField field;
@@ -11141,10 +11781,10 @@ class SceneCodeForm : TermForm
     {
         ShowInTaskbar = false;
         StartPosition = FormStartPosition.CenterParent;
-        Controls.Add(Theme.MakeLabel("CODE", Theme.Fg, 24, 54));
-        field = new TermField("", 84, 48, 452, 28);
-        field.Box.MaxLength = 16000;
-        field.Box.AccessibleName = Lang.T("CODE");
+        Controls.Add(Theme.MakeLabel("CODE / LINK", Theme.Fg, 24, 54));
+        field = new TermField("", 152, 48, 384, 28);
+        field.Box.MaxLength = 32000;
+        field.Box.AccessibleName = Lang.T("CODE / LINK");
         field.Box.TextChanged += (s, e) => Check();
         Controls.Add(field);
         state = Theme.MakeLabel("", Theme.Muted, 24, 86);
@@ -11169,9 +11809,11 @@ class SceneCodeForm : TermForm
     void Check()
     {
         string problem = "";
-        Value = field.Box.Text.Trim().Length == 0 ? null : SceneCode.Read(field.Box.Text, out problem);
+        var pack = field.Box.Text.Trim().Length == 0 ? null : Package.Read(field.Box.Text, out problem);
+        Value = pack == null ? null : pack.Parts.Contains(Part.Design) ? pack.Values.Scene : pack.Parts.Contains(Part.OtherDesign) ? pack.Values.OtherScene : null;
+        if (pack != null && Value == null) problem = "IN DIESEM CODE IST KEINE GESTALTUNG.";
         ok.Enabled = Value != null;
-        state.Text = Lang.T(Value != null ? "ERSETZT DEINE GESTALTUNG. STRG + Z HOLT SIE ZURÜCK." : problem.Length > 0 ? problem : "FÜGE OBEN DEN CODE EIN, DEN DU BEKOMMEN HAST. ER BEGINNT MIT SMS1.");
+        state.Text = Lang.T(Value != null ? "ERSETZT DEINE GESTALTUNG. STRG + Z HOLT SIE ZURÜCK." : problem.Length > 0 ? problem : "FÜGE OBEN DEN CODE ODER LINK EIN, DEN DU BEKOMMEN HAST.");
         view.Scene = Value ?? new Scene();
     }
 }
@@ -11530,23 +12172,12 @@ class SceneForm : TermForm
 
     void Share()
     {
-        var s = stage.Scene;
-        bool picture = s.Kind == Scene.Picture, places = s.Items.Exists(i => i.Place != null);
-        try
-        {
-            Clipboard.SetDataObject(SceneCode.Write(s), true, 5, 100);
-            hint.Text = Lang.T(picture && places ? "CODE KOPIERT. DEINE ORTE SIND DABEI, BILD ODER VIDEO NICHT." : picture ? "CODE KOPIERT. DEIN BILD ODER VIDEO IST NICHT DABEI."
-                : places ? "CODE KOPIERT. WER IHN BEKOMMT, SIEHT AUCH DEINE ORTE." : "CODE KOPIERT. FÜG IHN MIT STRG + V IN EINE NACHRICHT EIN.");
-        }
-        catch (Exception) { hint.Text = Lang.T("KOPIEREN GING NICHT. BITTE NOCH EINMAL VERSUCHEN."); }
+        using (var d = new ExportForm(new Settings { Scene = stage.Scene.Clone() }, Part.Design)) d.ShowDialog(this);
     }
 
     void Paste()
     {
-        string start = "", problem;
-        try { start = Clipboard.GetText(); } catch (Exception) { }
-        if (SceneCode.Read(start, out problem) == null) start = "";        // steht schon ein Code in der Zwischenablage?
-        using (var d = new SceneCodeForm(start))
+        using (var d = new SceneCodeForm(Package.FromClipboard()))
         {
             if (d.ShowDialog(this) != DialogResult.OK) return;
             Mark("code" + marks.Count);
@@ -11629,13 +12260,13 @@ class SettingsForm : TermForm
 {
     public readonly Settings S;
 
-    static readonly string[] MethodKeys = { "auto", "brightness", "overlay" };
-    static readonly string[] MethodNames = { "AUTOMATISCH", "NUR HELLIGKEIT", "NUR ABDUNKELN" };
+    internal static readonly string[] MethodKeys = { "auto", "brightness", "overlay" };
+    internal static readonly string[] MethodNames = { "AUTOMATISCH", "NUR HELLIGKEIT", "NUR ABDUNKELN" };
     static readonly string[] OffOn = { "AUS", "AN" };
-    static readonly string[] IntroNames = { "EINMAL AM TAG", "BEI JEDEM ÖFFNEN" };
-    static readonly string[] MotionNames = { "VOLL", "BEGRENZT", "KEINE" };
-    static readonly int[] IdleMinutes = { 0, 1, 2, 5, 10, 15, 30, 60 };
-    static readonly string[] IdleNames = { "AUS", "1 MINUTE", "2 MINUTEN", "5 MINUTEN", "10 MINUTEN", "15 MINUTEN", "30 MINUTEN", "60 MINUTEN" };
+    internal static readonly string[] IntroNames = { "EINMAL AM TAG", "BEI JEDEM ÖFFNEN" };
+    internal static readonly string[] MotionNames = { "VOLL", "BEGRENZT", "KEINE" };
+    internal static readonly int[] IdleMinutes = { 0, 1, 2, 5, 10, 15, 30, 60 };
+    internal static readonly string[] IdleNames = { "AUS", "1 MINUTE", "2 MINUTEN", "5 MINUTEN", "10 MINUTEN", "15 MINUTEN", "30 MINUTEN", "60 MINUTEN" };
 
     const int W = 760, H = 646, PW = 712;      // Fenster, Breite eines Reiters
     const string ColorHint = "WIRD SOFORT ANGEZEIGT. GILT FÜR ALLE BILDSCHIRME.";
@@ -12044,7 +12675,7 @@ class SettingsForm : TermForm
         list.Selected = i;   // holt die Auswahl in den gültigen Bereich
     }
 
-    static string Temperature(int v) { return v == 0 ? Lang.T("NEUTRAL") : v < 0 ? Lang.T("WÄRMER {0}", -v) : Lang.T("KÄLTER {0}", v); }
+    internal static string Temperature(int v) { return v == 0 ? Lang.T("NEUTRAL") : v < 0 ? Lang.T("WÄRMER {0}", -v) : Lang.T("KÄLTER {0}", v); }
 
     // ---------- Reiter: Farben
     void BuildColors(Panel p)
@@ -12336,9 +12967,9 @@ class SettingsForm : TermForm
 
     // ---------- Reiter: Bildschirmschoner
     public Action<Scene, Scene> TestScene;  // Hauptbildschirm und andere, zeigt ihn sofort im Vollbild
-    static readonly string[] ShowsNames = { "NUR SCHWARZ", "BILDSCHIRMSCHONER" };
+    internal static readonly string[] ShowsNames = { "NUR SCHWARZ", "BILDSCHIRMSCHONER" };
     const string BlackHint = "DER PC ARBEITET WEITER. ZURÜCK MIT TASTE, ESC ODER KLICK.";
-    static readonly string[] OthersNames = { "WIE HAUPTBILDSCHIRM", "NUR HINTERGRUND", "SCHWARZ", "EIGENE GESTALTUNG" };
+    internal static readonly string[] OthersNames = { "WIE HAUPTBILDSCHIRM", "NUR HINTERGRUND", "SCHWARZ", "EIGENE GESTALTUNG" };
     TermValue sceneShows, sceneAfter, sceneOthers;
     Stage scenePreview;
     Label sceneHint;
@@ -12476,17 +13107,41 @@ class SettingsForm : TermForm
         pauseTimer.Start();
         FormClosed += (s, e) => pauseTimer.Dispose();
 
-        hotHint = Theme.MakeLabel(PauseHint, Theme.Muted, 0, 208);
+        hotHint = Theme.MakeLabel(PauseHint, Theme.Muted, 0, 205);
         p.Controls.Add(hotHint);
 
-        p.Controls.Add(new TermLeader("NAME DES SYMBOLS", 0, 238, 460, 26));
-        nameField = new TermField(S.TrayName, 466, 238, 246, 26);
+        p.Controls.Add(new TermLeader("NAME DES SYMBOLS", 0, 225, 460, 25));
+        nameField = new TermField(S.TrayName, 466, 225, 246, 25);
         p.Controls.Add(nameField);
 
-        IconRow(p, "SYMBOL NORMAL", 268, true);
-        IconRow(p, "SYMBOL GEDIMMT", 298, false);
+        IconRow(p, "SYMBOL NORMAL", 252, true);
+        IconRow(p, "SYMBOL GEDIMMT", 279, false);
+
+        p.Controls.Add(new TermLeader("EXPORT UND IMPORT", 0, 306, 300, 24));
+        var export = new TermButton("EXPORTIEREN …", 308, 306, 198, 24);
+        export.Click += (s, e) => { Collect(); using (var f = new ExportForm(S, null)) f.ShowDialog(this); };
+        p.Controls.Add(export);
+        var import = new TermButton("IMPORTIEREN …", 514, 306, 198, 24);
+        import.Click += (s, e) => Import(Package.FromClipboard(), false);
+        p.Controls.Add(import);
         ShowSwitches();
     }
+
+    // false = abgebrochen. Danach öffnet DimmerContext das Fenster mit den neuen Werten wieder, gespeichert ist noch nichts.
+    public bool Import(string start, bool onTop)
+    {
+        Collect();
+        using (var f = new ImportForm(start, S, Changes) { TopMost = onTop })
+        {
+            if (f.ShowDialog(this) != DialogResult.OK) return false;
+            f.Apply(S);
+        }
+        Imported = true;
+        DialogResult = DialogResult.Retry;
+        return true;
+    }
+    public bool Imported;
+    public void ShowImported() { hotHint.Text = Lang.T("IMPORTIERT. JETZT NOCH SPEICHERN."); hotHint.ForeColor = Theme.Green; }
 
     const string PauseHint = "IN DER PAUSE DIMMT SCREENMOON NICHT VON SELBST.";
     const string LengthHint = "EIGENE DAUER, Z. B. 3:00. ENTER STARTET DIE PAUSE NEU MIT DIESER DAUER.";
@@ -12755,7 +13410,7 @@ class SettingsForm : TermForm
     }
 
     static string Idle(Settings s) { return Minutes(s.IdleMinutes); }
-    static string Minutes(int m) { return Lang.T(IdleNames[Math.Max(0, Array.IndexOf(IdleMinutes, m))]); }
+    internal static string Minutes(int m) { return Lang.T(IdleNames[Math.Max(0, Array.IndexOf(IdleMinutes, m))]); }
 
     static string ModePair(Settings s, string id)
     {
@@ -13447,6 +14102,25 @@ class DimmerContext : ApplicationContext
         }
         catch (Exception) { }
 
+        // ein angeklickter Link: der zweite Start von ScreenMoon weckt diesen hier
+        linkTimer.Tick += delegate { TakeLink(); };
+        try
+        {
+            var linkSignal = new EventWaitHandle(false, EventResetMode.AutoReset, "ScreenMoon_Link");
+            var linkWaiter = new Thread(() =>
+            {
+                while (true)
+                {
+                    linkSignal.WaitOne();
+                    try { ui.BeginInvoke((MethodInvoker)TakeLink); } catch (InvalidOperationException) { return; }
+                }
+            });
+            linkWaiter.IsBackground = true;
+            linkWaiter.Start();
+        }
+        catch (Exception) { }
+        linkTimer.Start();          // vielleicht hat erst der Link ScreenMoon gestartet
+
         // nicht gleich beim Windows-Start suchen, da ist das Netz oft noch nicht da
         updateTimer.Interval = 30 * 1000;
         updateTimer.Tick += delegate { updateTimer.Interval = 60 * 60 * 1000; AutoCheck(); };
@@ -13591,7 +14265,26 @@ class DimmerContext : ApplicationContext
         UpdateTray();
     }
 
-    void OpenSettings()
+    string link;                // angeklickter Link, der noch auf ein freies Fenster wartet
+    readonly System.Windows.Forms.Timer linkTimer = new System.Windows.Forms.Timer { Interval = 500 };
+
+    void TakeLink()
+    {
+        link = LinkFile.Take() ?? link;
+        linkTimer.Stop();
+        if (link == null || quitting) return;
+        bool busy = black != null || welcome != null || languageForm != null || updateForm != null || keepForm != null
+            || (settingsForm != null && !settingsForm.CanFocus);        // dort ist gerade ein anderes Fenster offen
+        if (busy) { linkTimer.Start(); return; }
+        string start = link;
+        link = null;
+        if (settingsForm != null) settingsForm.Import(start, true); else OpenSettings(start);
+    }
+
+    void OpenSettings() { OpenSettings(null); }
+
+    // import = gleich mit der Vorschau dieses Codes beginnen
+    void OpenSettings(string import)
     {
         if (settingsForm != null) { settingsForm.Activate(); return; }
         if (welcome != null) { welcome.Activate(); return; }
@@ -13603,12 +14296,21 @@ class DimmerContext : ApplicationContext
         Point? place = null;
         Settings opened = null;
         DialogResult result;
-        do      // Retry = Sprache gewechselt
+        bool imported = false;
+        do      // Retry = Sprache gewechselt oder etwas importiert
         {
             using (settingsForm = new SettingsForm(draft, normalIcon))
             {
                 if (place.HasValue) settingsForm.ContinueAt(place.Value);
-                else settingsForm.WithIntro = true;
+                else settingsForm.WithIntro = import == null;
+                if (imported) settingsForm.ShowImported();
+                if (import != null)
+                {
+                    var form = settingsForm;
+                    string start = import;
+                    import = null;
+                    form.Shown += (s, e) => form.BeginInvoke((MethodInvoker)delegate { if (!form.Import(start, true)) form.DialogResult = DialogResult.Cancel; });
+                }
                 if (opened == null) opened = settingsForm.Before; else settingsForm.Before = opened;
                 settingsForm.DimToggle = ToggleInSettings;
                 settingsForm.Pause = PauseInSettings;
@@ -13620,6 +14322,7 @@ class DimmerContext : ApplicationContext
                 result = settingsForm.ShowDialog();
                 place = settingsForm.Location;
                 draft = settingsForm.S;
+                imported = settingsForm.Imported;
                 Lang.Set(draft.Language);
             }
         } while (result == DialogResult.Retry && !quitting);

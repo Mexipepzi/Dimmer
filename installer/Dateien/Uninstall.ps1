@@ -6,6 +6,7 @@ param(
     [string]$Desktop      = [Environment]::GetFolderPath('Desktop'),
     [string]$UninstallKey = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\ScreenMoon',
     [string]$RunKey       = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run',
+    [string]$LinkKey      = 'HKCU:\Software\Classes\screenmoon',      # Links, die mit screenmoon:// beginnen
     [string]$Mutex        = 'ScreenMoon_SingleInstance',
     [string]$QuitEvent    = 'ScreenMoon_Quit',
     [switch]$Quiet,         # keine Fragen, Einstellungen bleiben erhalten
@@ -28,7 +29,11 @@ try {
     $run = (Get-ItemProperty -Path $RunKey -ErrorAction SilentlyContinue).ScreenMoon
     if ($run -and (Test-SamePath (Get-ScriptPath $run) (Join-Path $target 'ScreenMoon.ps1'))) { Remove-ItemProperty -Path $RunKey -Name ScreenMoon }
 
-    $names = @('ScreenMoon.ps1', 'ScreenMoon.ico', 'ScreenMoon.farben', 'ScreenMoon.schwarz', 'ScreenMoon.presets', 'Uninstall.ps1', 'Common.ps1')
+    # dasselbe für die Links mit screenmoon://
+    $open = (Get-ItemProperty -Path "$LinkKey\shell\open\command" -ErrorAction SilentlyContinue).'(default)'
+    if ($open -and $open.IndexOf((Join-Path $target 'ScreenMoon.ps1'), [StringComparison]::OrdinalIgnoreCase) -ge 0) { Remove-Item -Path $LinkKey -Recurse -Force }
+
+    $names = @('ScreenMoon.ps1', 'ScreenMoon.ico', 'ScreenMoon.farben', 'ScreenMoon.schwarz', 'ScreenMoon.presets', 'ScreenMoon.link', 'Uninstall.ps1', 'Common.ps1')
     if ($RemoveSettings) { $names += 'ScreenMoon.ini' }
     $paths = @(Join-Path $StartMenu 'ScreenMoon.lnk') + @($names | ForEach-Object { Join-Path $target $_ })
     foreach ($p in $paths) { if (Test-Path -LiteralPath $p) { Remove-Item -LiteralPath $p -Force } }

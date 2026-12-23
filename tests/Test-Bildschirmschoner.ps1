@@ -47,11 +47,15 @@ foreach($case in @('bild',"$tmp\bild.png"),@('video',"$here\video-test.mp4"),@('
   "$($case[0]) : Videoebene $($null -ne (T 'Stage').GetField('video',$f).GetValue($st)), Meldung '$((T 'Stage').GetField('problem',$f).GetValue($st))', geänderte Punkte $diff von 2040, $([math]::Round(($me.TotalProcessorTime.TotalMilliseconds-$c)/15)) % eines Kerns"
   $a.Dispose();$b.Dispose();$form.Dispose()}
 
-# Gestaltung per Code: hin und zurück, Pfad des Bildes bleibt draußen, Verändertes wird abgelehnt
-$write=(T 'SceneCode').GetMethod('Write',$f);$read=(T 'SceneCode').GetMethod('Read',$f)
-foreach($n in 0..5){$s=$preset.Invoke($null,@($n));$code=$write.Invoke($null,@($s));$a=[object[]]@("Hallo $code.",$null);$r=$read.Invoke($null,$a);$a2=[object[]]@($code.Replace(';',';A'),$null);$bad=$read.Invoke($null,$a2)
-  "Code Vorlage $n : $($code.Length) Zeichen, gleich $($null -ne $r -and $r.Text -eq $s.Text), verändert abgelehnt $($null -eq $bad)"}
-$s=$preset.Invoke($null,@(1));$s.Kind=1;$s.File='C:\Users\x\b.png';$a=[object[]]@($write.Invoke($null,@($s)),$null);$r=$read.Invoke($null,$a);"Code ohne Pfad: $($r.File -eq '' -and $r.Kind -eq 0)"
+# Export und Import: hin und zurück, Passwort und Dateipfad bleiben draußen, Verändertes wird abgelehnt
+$write=(T 'Package').GetMethod('Write',$f);$read=(T 'Package').GetMethod('Read',$f);$all=(T 'Part').GetField('All',$f).GetValue($null);$design=(T 'Part').GetField('Design',$f).GetValue($null)
+$only=[Activator]::CreateInstance($all.GetType());[void]$only.Add($design)
+function Read($text){$a=New-Object object[] 2;$a[0]=[string]$text;$read.Invoke($null,$a)}
+function Write-Package($name,$settings,$parts){$a=New-Object object[] 3;$a[0]=[string]$name;$a[1]=$settings.PSObject.BaseObject;$a[2]=$parts.PSObject.BaseObject;$write.Invoke($null,$a)}
+$full=[Activator]::CreateInstance((T 'Settings'));$full.NormalLevel=81;$full.ScenePass='1;2;3';$full.Scene=$preset.Invoke($null,@(1));$full.Scene.Kind=1;$full.Scene.File='C:\Users\x\b.png'
+$code=Write-Package 'Test ä' $full $all;$r=Read "Hallo $code.";$link=(T 'Package').GetMethod('Link',$f).Invoke($null,@($code))
+"Paket : $($code.Length) Zeichen, Name '$($r.Name)', Teile $($r.Parts.Count) von $($all.Count), Normal $($r.Values.NormalLevel), ohne Passwort $($r.Values.ScenePass -eq ''), ohne Pfad $($r.Values.Scene.File -eq ''), Link $($link.Length) Zeichen, lesbar $($null -ne (Read $link)), verändert abgelehnt $($null -eq (Read $code.Replace(';',';A')))"
+[IO.File]::WriteAllText("$here\testlink.txt",$link)
 
 # Passwortfrage in einem kleinen Fenster, mit echten Tastennachrichten
 Add-Type 'using System;using System.Runtime.InteropServices;public static class Msg{[DllImport("user32.dll")]public static extern bool PostMessage(IntPtr h,uint m,IntPtr w,IntPtr l);[DllImport("user32.dll")]public static extern bool PrintWindow(IntPtr h,IntPtr dc,uint flags);}'
@@ -78,7 +82,10 @@ foreach($l in 'de','en','fr'){
   $sf=New 'SettingsForm' @([Activator]::CreateInstance((T 'Settings')),$null);$sf.Show();(T 'SettingsForm').GetField('tabs',$f).GetValue($sf).Selected=5;Wait 900;Shot $sf "reiter-$l"
   (T 'SettingsForm').GetField('tabs',$f).GetValue($sf).Selected=6;Wait 900;Shot $sf "system-$l";(T 'SettingsForm').GetField('Quiet',$f).SetValue($sf,$true);$sf.Dispose()
   $v=New 'PasswordForm' @($true);$v.Show();Wait 300;Shot $v "passwort-$l";$v.Dispose()
-  $v=New 'SceneCodeForm' @((T 'SceneCode').GetMethod('Write',$f).Invoke($null,@($preset.Invoke($null,@(1)))));$v.Show();Wait 400;Shot $v "code-$l";$v.Dispose()
+  $v=New 'ExportForm' @($full,$null);$v.Show();Wait 400;Shot $v "export-$l";$v.Dispose()
+  $sf=New 'SettingsForm' @([Activator]::CreateInstance((T 'Settings')),$null);$list=[Delegate]::CreateDelegate((T 'ImportForm').GetConstructors($f)[0].GetParameters()[2].ParameterType,$sf,(T 'SettingsForm').GetMethod('Changes',$f))
+  $v=New 'ImportForm' @($code,[Activator]::CreateInstance((T 'Settings')),$list);$v.Show();Wait 600;Shot $v "import-$l";$v.Dispose();$sf.Dispose()
+  $v=New 'SceneCodeForm' @((Write-Package 'Test' $full $only));$v.Show();Wait 400;Shot $v "code-$l";$v.Dispose()
   $v=New 'GalleryForm' @();$v.Show();Wait 300;Shot $v "vorlagen-$l";$v.Dispose()
 }
 'FERTIG'

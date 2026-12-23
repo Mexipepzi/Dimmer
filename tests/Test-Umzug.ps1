@@ -11,7 +11,7 @@ $sb = Join-Path $env:TEMP ('MoonTest-' + [guid]::NewGuid().ToString('N').Substri
 $reg = 'HKCU:\Software\MoonTest'
 try {
     $target = "$sb\Programs\ScreenMoon"; $old = "$sb\Programs\Dimmer"; $menu = "$sb\StartMenu"; $startup = "$menu\Startup"; $desk = "$sb\Desktop"; $tools = "$sb\Tools"
-    $un = "$reg\ScreenMoon"; $oldUn = "$reg\Dimmer"; $run = "$reg\Run"; $app = "$reg\Approved"
+    $un = "$reg\ScreenMoon"; $oldUn = "$reg\Dimmer"; $run = "$reg\Run"; $app = "$reg\Approved"; $link = "$reg\screenmoon"
     foreach ($d in $old, $startup, $desk, $tools) { [void](New-Item -ItemType Directory -Force -Path $d) }
     foreach ($d in $old, $tools) { Set-Content "$d\Dimmer.ps1" '# Dimmer_SingleInstance'; Set-Content "$d\Dimmer.ico" 'x' }
     Set-Content "$old\Uninstall.ps1" '# Entfernt den Dimmer'; Set-Content "$old\Common.ps1" '# Wait-DimmerClosed'
@@ -32,7 +32,7 @@ try {
     $job = Start-Job { $m = New-Object Threading.Mutex($true, 'MoonTest_AltMutex'); $e = New-Object Threading.EventWaitHandle($false, 'AutoReset', 'MoonTest_AltQuit'); [void]$e.WaitOne(40000); $m.ReleaseMutex(); $m.Dispose() }
     for ($i = 0; $i -lt 50 -and -not (Test-MoonRunning 'MoonTest_AltMutex'); $i++) { Start-Sleep -Milliseconds 200 }
     Check (Test-MoonRunning 'MoonTest_AltMutex') 'alter Dimmer (Attrappe) läuft'
-    $common = @('-Target', $target, '-StartMenu', $menu, '-Startup', $startup, '-Desktop', $desk, '-UninstallKey', $un, '-RunKey', $run, '-Mutex', 'MoonTest_Mutex', '-QuitEvent', 'MoonTest_Quit', '-Quiet')
+    $common = @('-Target', $target, '-StartMenu', $menu, '-Startup', $startup, '-Desktop', $desk, '-UninstallKey', $un, '-RunKey', $run, '-LinkKey', $link, '-Mutex', 'MoonTest_Mutex', '-QuitEvent', 'MoonTest_Quit', '-Quiet')
     $setup = $common + @('-OldTarget', $old, '-OldUninstallKey', $oldUn, '-OldMutex', 'MoonTest_AltMutex', '-OldQuitEvent', 'MoonTest_AltQuit', '-ApprovedKey', $app, '-NoStart')
     $out = & powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$files\Setup.ps1" @setup 2>&1
     Check ($LASTEXITCODE -eq 0) "Umzug: Exit $LASTEXITCODE $out"
@@ -50,15 +50,17 @@ try {
     Check ((Names $startup) -eq '') 'alte Autostart-Verknüpfung weg'
     Check ((Names $desk) -eq 'Mein Licht.lnk,ScreenMoon.lnk') ('Desktop: ' + (Names $desk))
     Check ((Test-SamePath (& $goal "$desk\ScreenMoon.lnk") "$target\ScreenMoon.ps1") -and (Test-SamePath (& $goal "$desk\Mein Licht.lnk") "$target\ScreenMoon.ps1")) 'Verknüpfungen zeigen auf ScreenMoon'
-    $u = Get-ItemProperty $un; Check ($u.DisplayName -eq 'ScreenMoon' -and $u.DisplayVersion -eq '1.2.1') "Eintrag unter Apps: $($u.DisplayName) $($u.DisplayVersion)"
+    $u = Get-ItemProperty $un; Check ($u.DisplayName -eq 'ScreenMoon' -and $u.DisplayVersion -eq (Get-Content "$files\Version.txt" -Raw).Trim()) "Eintrag unter Apps: $($u.DisplayName) $($u.DisplayVersion)"
+    $cmd = (Get-ItemProperty "$link\shell\open\command").'(default)'
+    Check ((Get-Item $link).GetValue('URL Protocol') -eq '' -and (Test-SamePath (Get-ScriptPath $cmd) "$target\ScreenMoon.ps1") -and $cmd.EndsWith('"%1"')) "Links mit screenmoon:// eingetragen: $cmd"
     # noch einmal = normales Update; nur alte Einstellungen in Programs\Dimmer
     [void](New-Item -ItemType Directory -Force -Path $old); Set-Content "$old\Dimmer.ini" 'Sprache=es'
     $out = & powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$files\Setup.ps1" @setup -Update -OldFolder $target 2>&1
     Check ($LASTEXITCODE -eq 0 -and (Get-Content "$target\ScreenMoon.ini") -eq 'Sprache=es' -and -not (Test-Path $old)) "Update, übrig gebliebene Einstellungen aus Programs\Dimmer geholt: Exit $LASTEXITCODE $out"
-    Set-Content "$target\ScreenMoon.presets" '{}'
-    $rest = @('-StartMenu', $menu, '-Startup', $startup, '-Desktop', $desk, '-UninstallKey', $un, '-RunKey', $run, '-Mutex', 'MoonTest_Mutex', '-QuitEvent', 'MoonTest_Quit', '-Quiet', '-RemoveSettings')
+    Set-Content "$target\ScreenMoon.presets" '{}'; Set-Content "$target\ScreenMoon.link" 'x'
+    $rest = @('-StartMenu', $menu, '-Startup', $startup, '-Desktop', $desk, '-UninstallKey', $un, '-RunKey', $run, '-LinkKey', $link, '-Mutex', 'MoonTest_Mutex', '-QuitEvent', 'MoonTest_Quit', '-Quiet', '-RemoveSettings')
     $out = & powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$target\Uninstall.ps1" @rest 2>&1
-    Check ($LASTEXITCODE -eq 0 -and -not (Test-Path $target) -and -not (Test-Path $un) -and (Names $desk) -eq '' -and (Names $menu) -eq 'Startup') "Deinstallation räumt alles weg: Exit $LASTEXITCODE $out"
+    Check ($LASTEXITCODE -eq 0 -and -not (Test-Path $target) -and -not (Test-Path $un) -and -not (Test-Path $link) -and (Names $desk) -eq '' -and (Names $menu) -eq 'Startup') "Deinstallation räumt alles weg: Exit $LASTEXITCODE $out"
 }
 finally {
     Remove-Item $reg -Recurse -Force -ErrorAction SilentlyContinue
