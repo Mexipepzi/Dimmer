@@ -12284,7 +12284,7 @@ class SettingsForm : TermForm
     TermValue autostart, ignoreSaver, updates, motion, intro;
     TermButton sameAsAll, sameColors;
     TermField nameField;
-    Label hotHint, boostHint, colorHint;
+    Label hotHint, boostHint, colorHint, footer;
     bool loading;                              // Werte werden gerade eingetragen, nicht vom Nutzer geändert
 
     readonly KeyValuePair<string, string>[] screens = Hardware.Screens;      // Id, Name
@@ -12314,7 +12314,8 @@ class SettingsForm : TermForm
         Collect();                  // gerundete Werte zählen nicht als Änderung
         Before = S.Clone();
 
-        Controls.Add(Theme.MakeLabel("PFEILTASTEN = BEWEGEN   ENTER = WÄHLEN   ESC = ABBRECHEN", Theme.Muted, 24, H - 39));
+        footer = Theme.MakeLabel("PFEILTASTEN = BEWEGEN   ENTER = WÄHLEN   ESC = ABBRECHEN", Theme.Muted, 24, H - 39);
+        Controls.Add(footer);
         var cancel = new TermButton("ABBRECHEN", W - 260, H - 44, 114, 28);
         cancel.DialogResult = DialogResult.Cancel;
         var save = new TermButton("SPEICHERN", W - 138, H - 44, 114, 28);
@@ -13123,7 +13124,13 @@ class SettingsForm : TermForm
         return true;
     }
     public bool Imported;
-    public void ShowImported() { hotHint.Text = Lang.T("IMPORTIERT. JETZT NOCH SPEICHERN."); hotHint.ForeColor = Theme.Green; }
+    // Direkt neben den Knöpfen und in jedem Reiter zu sehen, bis gespeichert oder abgebrochen wird
+    public void ShowImported()
+    {
+        footer.Text = Lang.T("IMPORTIERT. JETZT NOCH SPEICHERN.");
+        footer.ForeColor = Theme.Green;
+        footer.Left = ((Control)CancelButton).Left - footer.Width - Theme.Px(12);
+    }
 
     const string PauseHint = "IN DER PAUSE DIMMT SCREENMOON NICHT VON SELBST.";
     const string LengthHint = "EIGENE DAUER, Z. B. 3:00. ENTER STARTET DIE PAUSE NEU MIT DIESER DAUER.";
@@ -14296,7 +14303,7 @@ class DimmerContext : ApplicationContext
                 result = settingsForm.ShowDialog();
                 place = settingsForm.Location;
                 draft = settingsForm.S;
-                imported = settingsForm.Imported;
+                imported |= settingsForm.Imported;      // auch nach einem Wechsel der Sprache noch ungespeichert
                 Lang.Set(draft.Language);
             }
         } while (result == DialogResult.Retry && !quitting);
