@@ -5745,7 +5745,7 @@ class BlackForm : Form
 static class Password
 {
     public const int Shortest = 4, Longest = 64;
-    const int Rounds = 100000;
+    const int Rounds = 40000;        // mit .NET unter Windows schon einige Zehntelsekunden
 
     public static string Make(string password)
     {

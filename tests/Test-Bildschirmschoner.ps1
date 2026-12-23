@@ -12,7 +12,7 @@ $body=$src.Replace($run,'').Replace('$PSCommandPath',"'x'") -replace '(?s)\r?\nc
 . ([scriptblock]::Create($body)); "Add-Type OK, PS $($PSVersionTable.PSVersion), Version $([ScreenMoon.Program]::Version)"
 $asm=[ScreenMoon.Program].Assembly; $f=[Reflection.BindingFlags]'Static,Instance,Public,NonPublic'
 function T($n){$asm.GetType("ScreenMoon.$n")}
-function New($n,[object[]]$a){$c=(T $n).GetConstructors($f)|?{$_.GetParameters().Count -eq $a.Count}|Select-Object -First 1;$c.Invoke($a)}
+function New($n,[object[]]$a){$c=(T $n).GetConstructors($f)|?{$_.GetParameters().Count -eq $a.Count}|Select-Object -First 1;$c.Invoke([object[]]@($a|%{if($null -eq $_){,$null}else{$_.PSObject.BaseObject}}))}
 function Wait($ms){$q=[Diagnostics.Stopwatch]::StartNew();while($q.ElapsedMilliseconds -lt $ms){[Windows.Forms.Application]::DoEvents();Start-Sleep -Milliseconds 5}}
 function Shot($c,$name){$b=New-Object Drawing.Bitmap $c.Width,$c.Height;$c.DrawToBitmap($b,(New-Object Drawing.Rectangle 0,0,$c.Width,$c.Height));$b.Save("$out\$name.png");$b.Dispose()}
 function Screenshot($c,$name){$r=$c.RectangleToScreen($c.ClientRectangle);$b=New-Object Drawing.Bitmap $r.Width,$r.Height;$g=[Drawing.Graphics]::FromImage($b);$g.CopyFromScreen($r.Location,[Drawing.Point]::Empty,$r.Size);$g.Dispose();$b.Save("$out\$name.png");$b}
@@ -56,7 +56,7 @@ foreach($pic in '',"$here\video-test.mp4"){
   $bf=New 'BlackForm' @((New-Object Drawing.Rectangle 20,20,960,540),$s);$script:open=0
   $bf.Ask=[Action]{$bf.ShowPanel($stored,[Action]{$script:open++})};$bf.Show();$bf.Activate();Wait 1500
   $before=$bf.Asking;Key $bf.Handle 65;$panel=(T 'BlackForm').GetField('panel',$f).GetValue($bf);$box=$panel.Field.Box
-  $first=$box.Text;foreach($k in 66,67){Key $box.Handle $k};$typed=$box.Text;Key $box.Handle 13;$wrong=$script:open;(Screenshot $bf "passwort$(if($pic){'-video'})").Dispose()
+  $first=$box.Text;foreach($k in 66,67){Key $box.Handle $k};$typed=$box.Text;Key $box.Handle 13;$wrong=$script:open;if($pic){(Screenshot $bf 'passwort-video').Dispose()}else{Shot $bf 'passwort'}
   foreach($k in 65,66,67,68){Key $box.Handle $k};Key $box.Handle 13;$right=$script:open;Key $box.Handle 27
   "Passwortfrage $(if($pic){'über Video'}else{'über Uhren'}) : vorher $before, erste Taste '$first', getippt '$typed', falsch öffnet $wrong, richtig öffnet $right, nach Esc sichtbar $($bf.Asking)"
   $bf.Dispose()}
