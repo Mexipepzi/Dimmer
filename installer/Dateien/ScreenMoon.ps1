@@ -9193,7 +9193,6 @@ class Scene
     public static Scene Preset(int n)
     {
         var s = new Scene();
-        var grey = Color.FromArgb(145, 145, 145);
         var green = Color.FromArgb(0, 200, 83);
         if (n == 0) s.Items.Add(new SceneItem { Size = 0.13, Font = ItemPainter.Digital, Precision = 6, Date = 2, Fore = green });
         else if (n == 1)
@@ -9204,7 +9203,7 @@ class Scene
             {
                 double x = 0.2 + 0.3 * i;
                 s.Items.Add(new SceneItem { X = x, Y = 0.63, Size = 0.085, Precision = 1, Place = places[i], ShowPlace = true });
-                s.Items.Add(new SceneItem { Weather = true, X = x, Y = 0.83, Size = 0.055, Place = places[i], Fore = grey, Range = false });
+                s.Items.Add(new SceneItem { Weather = true, X = x, Y = 0.83, Size = 0.055, Place = places[i], Range = false });
             }
         }
         else if (n == 2)
@@ -9975,9 +9974,9 @@ class Stage : Control
         g.CompositingMode = CompositingMode.SourceCopy;
         g.DrawImage(ground, e.ClipRectangle, e.ClipRectangle, GraphicsUnit.Pixel);
         g.CompositingMode = CompositingMode.SourceOver;
-        double t = still ? 7 : watch.Elapsed.TotalSeconds + 7;
-        if (scene.Kind == Scene.Stars) DrawStars(g, t);
-        if (scene.Kind == Scene.Rain) DrawRain(g, t);
+        double t = lastFrame / 1000.0 + 7;      // zwischen zwei Bildern gleich, damit Teilstücke zusammenpassen
+        if (scene.Kind == Scene.Stars) DrawStars(g, t, e.ClipRectangle);
+        if (scene.Kind == Scene.Rain) DrawRain(g, t, e.ClipRectangle);
         if (Moving && scene.Shade > 0) using (var b = new SolidBrush(Color.FromArgb(255 * scene.Shade / 100, Color.Black))) g.FillRectangle(b, e.ClipRectangle);
         Front(g, e.ClipRectangle);
     }
@@ -10049,7 +10048,7 @@ class Stage : Control
     }
 
     // Sterne: feste Plätze, jeder funkelt in seinem eigenen Takt
-    void DrawStars(Graphics g, double t)
+    void DrawStars(Graphics g, double t, Rectangle clip)
     {
         g.SmoothingMode = SmoothingMode.AntiAlias;
         for (int i = 0; i < 260; i++)
@@ -10058,6 +10057,7 @@ class Stage : Control
             double light = 0.35 + 0.65 * GlyphArt.Noise(i * 5 + 3);
             light *= 0.72 + 0.28 * Math.Sin(t * (0.5 + 1.8 * GlyphArt.Noise(i * 5 + 4)) + i);
             float x = (float)(((GlyphArt.Noise(i * 5) + t * 0.0006) % 1) * Width), y = (float)(GlyphArt.Noise(i * 5 + 1) * Height), r = (float)Math.Max(0.6, size);
+            if (x + r < clip.Left || x - r > clip.Right || y + r < clip.Top || y - r > clip.Bottom) continue;
             using (var b = new SolidBrush(Color.FromArgb((int)(255 * light), 255, 255, 255))) g.FillEllipse(b, x - r, y - r, 2 * r, 2 * r);
         }
         g.SmoothingMode = SmoothingMode.None;
@@ -10068,7 +10068,7 @@ class Stage : Control
     Bitmap[] drops;
     string dropsKey;
 
-    void DrawRain(Graphics g, double t)
+    void DrawRain(Graphics g, double t, Rectangle clip)
     {
         int ch = Math.Max(5, Height / 34), cw = Math.Max(3, ch * 6 / 10), rows = Height / ch + 1;
         var color = scene.Color.GetBrightness() < 0.12f ? Theme.Green : scene.Color;
@@ -10092,18 +10092,21 @@ class Stage : Control
                     }
                 }
         }
-        for (int c = 0; c * cw < Width; c++)
+        g.InterpolationMode = InterpolationMode.NearestNeighbor;        // gleiche Größe, also nichts umrechnen
+        g.PixelOffsetMode = PixelOffsetMode.Half;
+        for (int c = clip.Left / cw; c * cw < clip.Right; c++)
         {
             double speed = 7 + 12 * GlyphArt.Noise(c * 3);
             int round = rows + Tail + (int)(30 * GlyphArt.Noise(c * 3 + 1)), head = (int)(t * speed + 500 * GlyphArt.Noise(c * 3 + 2)) % round;
             for (int k = 0; k < Tail; k++)
             {
                 int r = head - k;
-                if (r < 0 || r >= rows) continue;
+                if (r < 0 || r >= rows || (r + 1) * ch <= clip.Top || r * ch >= clip.Bottom) continue;
                 int digit = (int)(10 * GlyphArt.Noise(c * 131 + r * 17 + (k == 0 ? head : (int)(t * 0.7 + r * 0.37))));
                 g.DrawImage(drops[(k * Fades / Tail) * 10 + digit], c * cw, r * ch, cw, ch);
             }
         }
+        g.PixelOffsetMode = PixelOffsetMode.Default;
     }
 
     void FreeDrops()

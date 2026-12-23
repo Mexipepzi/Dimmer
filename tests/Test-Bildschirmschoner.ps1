@@ -33,6 +33,10 @@ $me=[Diagnostics.Process]::GetCurrentProcess()
 foreach($n in 0..5){$form=Show ($preset.Invoke($null,@($n))) 960 540;Wait 2500;Shot $form.Controls[0] "vorlage$n"
   $me.Refresh();$c=$me.TotalProcessorTime.TotalMilliseconds;Wait 1500;$me.Refresh();"Vorlage $n : $([math]::Round(($me.TotalProcessorTime.TotalMilliseconds-$c)/15)) % eines Kerns bei 960x540";$form.Dispose()}
 
+# ganzes Bild in Full HD zeichnen, ohne es zu zeigen
+foreach($n in 0..5){$s=New 'Stage' @(($preset.Invoke($null,@($n))),$false);$s.Size=New-Object Drawing.Size 1920,1080;[void]$s.Handle;$b=New-Object Drawing.Bitmap 1920,1080;$r=New-Object Drawing.Rectangle 0,0,1920,1080;$s.DrawToBitmap($b,$r)
+  $q=[Diagnostics.Stopwatch]::StartNew();foreach($k in 1..20){$s.DrawToBitmap($b,$r)};"Vorlage $n : $([math]::Round($q.Elapsed.TotalMilliseconds/20,1)) ms je Bild in 1920x1080";$b.Dispose();$s.Dispose()}
+
 # Bild und Video dahinter
 $pic=New-Object Drawing.Bitmap 400,300;$g=[Drawing.Graphics]::FromImage($pic);$g.Clear('DarkOrange');$g.Dispose();$pic.Save("$tmp\bild.png");$pic.Dispose()
 foreach($case in @('bild',"$tmp\bild.png"),@('video',"$here\video-test.mp4"),@('kaputt',"$tmp\kaputt.mp4"),@('fehlt',"$tmp\gibtsnicht.mp4")){
