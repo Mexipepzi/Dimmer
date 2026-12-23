@@ -1,0 +1,151 @@
+# Baut ScreenMoon.exe, testet sie auf einem frischen Windows und packt die Dateien für das Release.
+# Release vorbereiten: Actions > Build > Run workflow > Haken bei "Prepare a release". Danach liegt ein Entwurf unter Releases,
+# veröffentlicht wird er von Hand. Sobald die SIGNPATH-Werte eingetragen sind (siehe docs/signing.md), wird dabei signiert.
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      release:
+        description: Prepare a release
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    outputs:
+      version: ${{ steps.build.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Build
+        id: build
+        shell: pwsh
+        run: |
+          dotnet build src -c Release -o build
+          if ($LASTEXITCODE) { exit 1 }
+          $info = (Get-Item build/ScreenMoon.exe).VersionInfo
+          $version = ([xml](Get-Content src/ScreenMoon.csproj -Raw)).Project.PropertyGroup.Version
+          if ($info.ProductName -ne 'ScreenMoon' -or $info.FileVersion -ne "$version.0" -or $info.ProductVersion -ne $version) { throw "Dateieigenschaften: $($info.ProductName) $($info.FileVersion) $($info.ProductVersion)" }
+          "version=$version" >> $env:GITHUB_OUTPUT
+
+      - name: Upload unsigned program
+        id: unsigned
+        uses: actions/upload-artifact@v7
+        with:
+          name: unsigned
+          path: build/ScreenMoon.exe
+          if-no-files-found: error
+
+      # Unterschrieben wird nur ein Release, und jede Anfrage muss bei SignPath noch von Hand freigegeben werden.
+      - name: Sign
+        if: inputs.release && vars.SIGNPATH_ORGANIZATION_ID != ''
+        uses: signpath/github-action-submit-signing-request@v3
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: ScreenMoon
+          signing-policy-slug: release-signing
+          github-artifact-id: ${{ steps.unsigned.outputs.artifact-id }}
+          wait-for-completion: true
+          wait-for-completion-timeout-in-seconds: 1200
+          output-artifact-directory: signed
+
+      - name: Check signature
+        if: inputs.release && vars.SIGNPATH_ORGANIZATION_ID != ''
+        shell: pwsh
+        run: |
+          $s = Get-AuthenticodeSignature signed/ScreenMoon.exe
+          $s | Format-List Status, StatusMessage, SignerCertificate, TimeStamperCertificate
+          if ($s.Status -ne 'Valid') { exit 1 }
+          Copy-Item signed/ScreenMoon.exe build/ScreenMoon.exe -Force
+
+      - name: Pack
+        id: pack
+        shell: pwsh
+        run: ./installer/Pack.ps1 -Exe build/ScreenMoon.exe -Out dist
+
+      - name: Test setup and uninstall
+        shell: powershell
+        run: ./tests/Test-Umzug.ps1 -Exe dist/ScreenMoon-Setup.exe
+
+      # runas: ohne Adminrechte, so wie bei normalen Benutzern
+      - name: Test update from the script version
+        if: ${{ !cancelled() && steps.pack.outcome == 'success' }}
+        shell: powershell
+        run: |
+          $work = Join-Path $env:RUNNER_TEMP 'weg'
+          [void](New-Item -ItemType Directory -Force $work)
+          Copy-Item tests/Test-Update-Weg.ps1, dist/* $work
+          runas /trustlevel:0x20000 "powershell.exe -NoProfile -ExecutionPolicy Bypass -File $work\Test-Update-Weg.ps1 -Zip $work\ScreenMoon-Setup.zip -Work $work"
+          $end = (Get-Date).AddMinutes(8)
+          do { Start-Sleep 2; $log = Get-Content "$work\weg.log" -Encoding UTF8 -ErrorAction SilentlyContinue } until ($log -match '^(ALLES OK|FEHLER)' -or (Get-Date) -gt $end)
+          $log
+          if ($log -notcontains 'ALLES OK') { exit 1 }
+
+      - name: Upload test pictures
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-pictures
+          path: ${{ runner.temp }}/weg/*.png
+          if-no-files-found: ignore
+
+      - name: Upload setup
+        uses: actions/upload-artifact@v7
+        with:
+          name: ScreenMoon-Setup
+          path: dist
+          if-no-files-found: error
+
+  # Alle Fenster in allen Sprachen öffnen, Bildschirmschoner, Video, Codes und Links lesen
+  windows:
+    needs: build
+    runs-on: windows-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        test: [Animation, Bildschirmschoner]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: unsigned
+          path: build
+      - name: Test ${{ matrix.test }}
+        shell: powershell
+        run: ./tests/Test-${{ matrix.test }}.ps1 -Exe build/ScreenMoon.exe
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: pictures-${{ matrix.test }}
+          path: tests/bilder
+          if-no-files-found: ignore
+
+  draft:
+    if: inputs.release
+    needs: [build, windows]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: ScreenMoon-Setup
+          path: dist
+      - name: Create draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.build.outputs.version }}
+        run: gh release create "v$VERSION" dist/ScreenMoon-Setup.exe dist/ScreenMoon-Setup.zip --draft --target "$GITHUB_SHA" --title "ScreenMoon $VERSION" --notes-file docs/release-notes.md

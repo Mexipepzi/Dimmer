@@ -1,15 +1,13 @@
-﻿# Test des Bildschirmschoners unter Windows: nutzt die ScreenMoon.ps1 aus der ZIP unverändert, nur ohne den Programmstart.
+﻿# Test des Bildschirmschoners unter Windows: nutzt die fertige ScreenMoon.exe unverändert, nur ohne den Programmstart.
 # Ändert nichts am installierten ScreenMoon und zeigt nur kleine Fenster, nie das Vollbild.
+param([string]$Exe)
 $ErrorActionPreference='Stop'
-$here=$PSScriptRoot; $x=Join-Path $here 'entpackt'; $out=Join-Path $here 'bilder'; $tmp=Join-Path $here 'daten'
-if(Test-Path $x){Remove-Item $x -Recurse -Force}
-New-Item -ItemType Directory -Force $out,$tmp | Out-Null
-Expand-Archive (Join-Path $here 'ScreenMoon-Setup.zip') $x
-$src=[IO.File]::ReadAllText("$x\ScreenMoon\Dateien\ScreenMoon.ps1")
-$run='[ScreenMoon.Program]::Run($PSScriptRoot, $autostart)'
-if(-not $src.Contains($run)){throw 'Startzeile fehlt'}
-$body=$src.Replace($run,'').Replace('$PSCommandPath',"'x'") -replace '(?s)\r?\ncatch \{.*$',"`r`ncatch { throw }"
-. ([scriptblock]::Create($body)); "Add-Type OK, PS $($PSVersionTable.PSVersion), Version $([ScreenMoon.Program]::Version)"
+$here=$PSScriptRoot; $out=Join-Path $here 'bilder'; $tmp=Join-Path $here 'daten'
+New-Item -ItemType Directory -Force $out | Out-Null
+if(-not $Exe){$Exe=Join-Path $here 'ScreenMoon.exe'}
+Add-Type -AssemblyName System.Windows.Forms,System.Drawing
+[void][Reflection.Assembly]::LoadFrom((Resolve-Path $Exe).Path); "PS $($PSVersionTable.PSVersion), Version $([ScreenMoon.Program]::Version)"
+New-Item -ItemType Directory -Force $tmp | Out-Null
 $asm=[ScreenMoon.Program].Assembly; $f=[Reflection.BindingFlags]'Static,Instance,Public,NonPublic'
 function T($n){$asm.GetType("ScreenMoon.$n")}
 function New($n,[object[]]$a){$c=(T $n).GetConstructors($f)|?{$_.GetParameters().Count -eq $a.Count}|Select-Object -First 1;$c.Invoke([object[]]@($a|%{if($null -eq $_){,$null}else{$_.PSObject.BaseObject}}))}

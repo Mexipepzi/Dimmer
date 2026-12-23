@@ -93,13 +93,39 @@ Measured with version 1.2.0 on a Windows laptop with 16 GB of RAM. Values may di
 
 ## Requirements
 
-Windows 10 or 11, Windows PowerShell (powershell.exe; PowerShell 7 is not supported)
+Windows 10 (version 1803 or newer) or 11. Nothing else has to be installed.
 
 ## Installation
 
-Download [ScreenMoon-Setup.zip](../../releases/latest), extract it, double-click ScreenMoon-Setup.cmd and confirm. Re-running the setup updates the program, keeps your settings and removes the old version completely. If you still have the program under its old name, Dimmer, the setup turns it into ScreenMoon.
+Download [ScreenMoon-Setup.exe](../../releases/latest), double-click it and confirm. Re-running the setup updates the program, keeps your settings and removes the old version completely. If you still have the program under its old name, Dimmer, the setup turns it into ScreenMoon.
 
-Note: the setup script is not code-signed, so Windows SmartScreen may show a warning.
+Note: the program is not code-signed yet, so Windows SmartScreen may show a warning.
+
+To uninstall, open Windows Settings > Apps > ScreenMoon > Uninstall.
+
+## Build it yourself
+
+Install the [.NET SDK](https://dotnet.microsoft.com/download) (version 8 or newer) and run `dotnet build src -c Release -o build`. Every release is built the same way by [GitHub Actions](.github/workflows/build.yml) from the source code in this repository.
+
+## Code signing policy
+
+Releases are not signed yet. ScreenMoon plans to apply for free code signing provided by [SignPath.io](https://signpath.io/), certificate by [SignPath Foundation](https://signpath.org/).
+
+- Only files that GitHub Actions built from the source code in this repository are signed, never files from somebody's PC.
+- Author, reviewer and approver: [Mexipepzi](https://github.com/Mexipepzi). Changes from others are reviewed before they are merged, and every signing request is approved by hand.
+- What ScreenMoon sends over the internet is listed under [Privacy](#privacy).
+
+## Privacy
+
+ScreenMoon has no account, no ads and no usage statistics. It connects to these services only:
+
+| Service | When | What is sent | Turn it off |
+| --- | --- | --- | --- |
+| GitHub | About once a day: looks for a new version and the list of community presets. When you open the About tab: names and pictures of the contributors | Nothing about you or your settings, only the version of ScreenMoon | Settings > System, check for updates. Without it, the preset list is not loaded either |
+| [Open-Meteo](https://open-meteo.com/) | Only for a screensaver with weather and when you search for a place | The coordinates of the places you chose, the text of your search | Do not use weather |
+| Time servers (PTB, Cloudflare, Microsoft) | Only while a clock with seconds is on screen, at most once an hour | A time request without personal data | Do not show seconds |
+
+As with every connection on the internet, these services see your IP address. Everything else, including your settings and your list of programs and websites, stays on your PC. A code or link you share contains only what you ticked.
 
 And yes, it is coded with the help of Claude. I am still learning and I hope some day I can do it by myself.
 
