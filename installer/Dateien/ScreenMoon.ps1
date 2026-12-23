@@ -152,7 +152,151 @@ static class Lang
     }
 
     // je 6 Zeilen: Deutsch, Englisch, Französisch, Spanisch, Türkisch, Polnisch
-    const string Table = @"BILDSCHIRMSCHONER
+    const string Table = @"PASSWORT
+PASSWORD
+MOT DE PASSE
+CONTRASEÑA
+PAROLA
+HASŁO
+Passwort für den Bildschirmschoner
+Screensaver password
+Mot de passe de l'écran de veille
+Contraseña del salvapantallas
+Ekran koruyucu parolası
+Hasło wygaszacza
+AUS, FESTLEGEN …
+OFF, SET …
+NON, DÉFINIR …
+NO, CREAR …
+KAPALI, BELİRLE …
+WYŁ., USTAW …
+AN, ÄNDERN …
+ON, CHANGE …
+OUI, MODIFIER …
+SÍ, CAMBIAR …
+AÇIK, DEĞİŞTİR …
+WŁ., ZMIEŃ …
+ERSETZT NICHT DIE WINDOWS-SPERRE (WIN + L).
+DOES NOT REPLACE THE WINDOWS LOCK (WIN + L).
+NE REMPLACE PAS LE VERROU WINDOWS (WIN + L).
+NO SUSTITUYE EL BLOQUEO DE WINDOWS (WIN+L).
+WINDOWS KİLİDİNİN YERİNE GEÇMEZ (WIN + L).
+NIE ZASTĘPUJE BLOKADY WINDOWS (WIN + L).
+NEUES PASSWORT
+NEW PASSWORD
+NOUVEAU
+CONTRASEÑA
+YENİ PAROLA
+NOWE HASŁO
+WIEDERHOLEN
+REPEAT
+RÉPÉTER
+REPETIR
+TEKRARLA
+POWTÓRZ
+MINDESTENS 4 ZEICHEN. NIMM NICHT DEIN WINDOWS-PASSWORT.
+AT LEAST 4 CHARACTERS. DO NOT USE YOUR WINDOWS PASSWORD.
+AU MOINS 4 CARACTÈRES. PAS TON MOT DE PASSE WINDOWS.
+MÍNIMO 4 CARACTERES. NO USES TU CONTRASEÑA DE WINDOWS.
+EN AZ 4 KARAKTER. WINDOWS PAROLANI KULLANMA.
+CO NAJMNIEJ 4 ZNAKI. NIE UŻYWAJ HASŁA WINDOWS.
+VERGESSEN? DANN KOMMST DU MIT DER WINDOWS-ANMELDUNG ZURÜCK.
+FORGOT IT? SIGNING IN TO WINDOWS BRINGS YOU BACK.
+OUBLIÉ ? LA CONNEXION WINDOWS TE FAIT REVENIR.
+¿OLVIDADA? INICIA SESIÓN EN WINDOWS PARA VOLVER.
+UNUTTUN MU? WINDOWS OTURUMUYLA GERİ DÖNERSİN.
+NIE PAMIĘTASZ? WRÓCISZ PRZEZ LOGOWANIE DO WINDOWS.
+DIE BEIDEN PASSWÖRTER SIND NICHT GLEICH.
+THE TWO PASSWORDS DO NOT MATCH.
+LES DEUX MOTS DE PASSE DIFFÈRENT.
+LAS CONTRASEÑAS NO COINCIDEN.
+İKİ PAROLA AYNI DEĞİL.
+HASŁA NIE SĄ TAKIE SAME.
+PASSWORT AUSSCHALTEN
+TURN PASSWORD OFF
+DÉSACTIVER
+DESACTIVAR
+PAROLAYI KAPAT
+WYŁĄCZ HASŁO
+PASSWORT EINGEBEN
+ENTER PASSWORD
+SAISIS LE MOT DE PASSE
+INTRODUCE LA CONTRASEÑA
+PAROLAYI GİR
+WPISZ HASŁO
+FALSCHES PASSWORT.
+WRONG PASSWORD.
+MOT DE PASSE INCORRECT.
+CONTRASEÑA INCORRECTA.
+YANLIŞ PAROLA.
+BŁĘDNE HASŁO.
+ZU OFT FALSCH. WARTE {0} SEKUNDEN.
+TOO MANY TRIES. WAIT {0} SECONDS.
+TROP D'ESSAIS. ATTENDS {0} SECONDES.
+DEMASIADOS INTENTOS. ESPERA {0} SEGUNDOS.
+ÇOK FAZLA DENEME. {0} SANİYE BEKLE.
+ZA DUŻO PRÓB. CZEKAJ {0} S.
+VERGESSEN? ÜBER WINDOWS ANMELDEN
+FORGOT IT? SIGN IN TO WINDOWS
+OUBLIÉ ? VIA WINDOWS
+¿OLVIDADA? USAR WINDOWS
+UNUTTUN MU? WINDOWS İLE AÇ
+ZALOGUJ PRZEZ WINDOWS
+WINDOWS LÄSST SICH GERADE NICHT SPERREN. DRÜCKE WIN + L.
+WINDOWS CANNOT BE LOCKED RIGHT NOW. PRESS WIN + L.
+IMPOSSIBLE DE VERROUILLER WINDOWS. APPUIE SUR WIN + L.
+WINDOWS NO SE PUEDE BLOQUEAR AHORA. PULSA WIN + L.
+WINDOWS ŞU ANDA KİLİTLENEMİYOR. WIN + L'YE BAS.
+NIE MOŻNA ZABLOKOWAĆ WINDOWS. NACIŚNIJ WIN + L.
+ANDERE BILDSCHIRME
+OTHER SCREENS
+AUTRES ÉCRANS
+OTRAS PANTALLAS
+DİĞER EKRANLAR
+INNE EKRANY
+WIE HAUPTBILDSCHIRM
+SAME AS MAIN
+COMME LE PRINCIPAL
+COMO LA PRINCIPAL
+ANA EKRAN GİBİ
+JAK GŁÓWNY
+NUR HINTERGRUND
+BACKGROUND ONLY
+FOND SEUL
+SOLO EL FONDO
+SADECE ARKA PLAN
+TYLKO TŁO
+SCHWARZ
+BLACK
+NOIR
+NEGRO
+SİYAH
+CZARNE
+EIGENE GESTALTUNG
+OWN DESIGN
+DESIGN PROPRE
+DISEÑO PROPIO
+KENDİ TASARIMI
+WŁASNY WYGLĄD
+HAUPTBILDSCHIRM …
+MAIN SCREEN …
+ÉCRAN PRINCIPAL …
+PRINCIPAL …
+ANA EKRAN …
+GŁÓWNY …
+ANDERE …
+OTHERS …
+AUTRES …
+OTRAS …
+DİĞERLERİ …
+INNE …
+Andere Bildschirme gestalten
+Design the other screens
+Personnaliser les autres écrans
+Diseñar las otras pantallas
+Diğer ekranları tasarla
+Wygląd innych ekranów
+BILDSCHIRMSCHONER
 SCREENSAVER
 ÉCRAN DE VEILLE
 SALVAPANTALLAS
@@ -212,12 +356,6 @@ COULEUR, IMAGE OU VIDÉO DERRIÈRE.
 COLOR, IMAGEN O VÍDEO DETRÁS.
 ARKADA RENK, RESİM VEYA VİDEO.
 W TLE KOLOR, OBRAZ LUB WIDEO.
-ALLES MIT DER MAUS ZIEHEN.
-DRAG EVERYTHING WITH THE MOUSE.
-TOUT SE DÉPLACE À LA SOURIS.
-ARRÁSTRALO TODO CON EL RATÓN.
-HER ŞEYİ FAREYLE SÜRÜKLE.
-WSZYSTKO PRZECIĄGASZ MYSZĄ.
 VON SELBST NACH
 STARTS AFTER
 AUTO APRÈS
@@ -3999,6 +4137,9 @@ class Settings
     public bool BlackShowsScene;        // Taste "Bildschirm schwarz" zeigt den Bildschirmschoner statt Schwarz
     public int SceneMinutes = 0;        // Bildschirmschoner nach so vielen Minuten ohne Eingabe, 0 = aus
     public Scene Scene = Scene.Preset(0);
+    public int SceneOthers = 0;         // was die anderen Bildschirme dabei zeigen, siehe OtherNames
+    public Scene OtherScene;            // eigene Gestaltung dafür, null = noch keine
+    public string ScenePass = "";       // Prüfwert des Passworts zum Beenden, siehe Password; leer = keins
     public bool BlackKnown;             // weiß der Nutzer schon, wie man aus "Bildschirm schwarz" herauskommt?
     public bool ColorsOn = true;        // per Taste abschaltbar, die Werte bleiben gespeichert
     public bool HasColors
@@ -4023,6 +4164,17 @@ class Settings
     public bool SkipFullscreen = true;  // bei Vollbild nicht von selbst dimmen
     public bool Fade = true;            // sanfter Übergang
 
+    static readonly string[] OtherNames = { "gleich", "hintergrund", "schwarz", "eigen" };
+
+    // Bildschirmschoner für die anderen Bildschirme, null = schwarz
+    public Scene ForOthers()
+    {
+        if (SceneOthers == 2) return null;
+        var s = (SceneOthers == 3 && OtherScene != null ? OtherScene : Scene).Clone();
+        if (SceneOthers == 1) s.Items.Clear();
+        return s;
+    }
+
     public static string FilePath
     {
         get { return Path.Combine(Program.BaseDir, "ScreenMoon.ini"); }
@@ -4035,6 +4187,7 @@ class Settings
         foreach (var e in Entries) c.Entries.Add(new Entry(e.On, e.Text));
         c.Keys = (Hotkey[])Keys.Clone();
         c.Scene = Scene.Clone();
+        if (OtherScene != null) c.OtherScene = OtherScene.Clone();
         c.Levels = new Dictionary<string, int[]>();
         foreach (var l in Levels) c.Levels[l.Key] = (int[])l.Value.Clone();
         c.ProvenModes = new List<string>(ProvenModes);
@@ -4102,6 +4255,10 @@ class Settings
                 case "schonernach": if (int.TryParse(val, out n)) s.SceneMinutes = Clamp(n, 0, 60); break;
                 case "schonerhintergrund": scene = new Scene(); scene.ReadGround(val); break;
                 case "schonerelement": if (scene != null) scene.Add(SceneItem.Parse(val)); break;
+                case "schonerandere": s.SceneOthers = Math.Max(0, Array.IndexOf(OtherNames, val)); break;
+                case "schonerhintergrund2": s.OtherScene = new Scene(); s.OtherScene.ReadGround(val); break;
+                case "schonerelement2": if (s.OtherScene != null) s.OtherScene.Add(SceneItem.Parse(val)); break;
+                case "schonerpasswort": s.ScenePass = val; break;
                 case "farbenan": s.ColorsOn = val == "1"; break;
                 case "startanimationimmer": s.IntroAlways = val == "1"; break;
                 case "animationen": if (int.TryParse(val, out n)) s.Motion = Clamp(n, 0, 2); break;
@@ -4185,6 +4342,13 @@ class Settings
         sb.Append("SchonerNach=" + SceneMinutes + "\r\n");
         sb.Append("SchonerHintergrund=" + Scene.Ground + "\r\n");
         foreach (var i in Scene.Items) sb.Append("SchonerElement=" + i.Line + "\r\n");
+        sb.Append("SchonerAndere=" + OtherNames[SceneOthers] + "\r\n");
+        if (OtherScene != null)
+        {
+            sb.Append("SchonerHintergrund2=" + OtherScene.Ground + "\r\n");
+            foreach (var i in OtherScene.Items) sb.Append("SchonerElement2=" + i.Line + "\r\n");
+        }
+        if (ScenePass.Length > 0) sb.Append("SchonerPasswort=" + ScenePass + "\r\n");
         sb.Append("FarbenAn=" + (ColorsOn ? 1 : 0) + "\r\n");
         sb.Append("StartanimationImmer=" + (IntroAlways ? 1 : 0) + "\r\n");
         sb.Append("Animationen=" + Motion + "\r\n");
@@ -5457,6 +5621,48 @@ class BlackForm : Form
     Point? first;
     bool escape, mouse;
 
+    // mit Passwort: Taste, Klick oder Mausbewegung fragt erst danach
+    public Action Ask, PanelUsed;
+    LockPanel panel;
+    public bool Asking { get { return panel != null && panel.Visible; } }
+
+    public void ShowPanel(string stored, Action opened)
+    {
+        if (panel == null)
+        {
+            panel = new LockPanel(stored, opened) { Visible = false };
+            panel.Location = new Point((ClientSize.Width - panel.Width) / 2, (ClientSize.Height - panel.Height) / 2);
+            Controls.Add(panel);
+        }
+        panel.BringToFront();
+        panel.Visible = true;
+        panel.Field.Box.Focus();
+    }
+
+    public void HidePanel()
+    {
+        if (!Asking) return;
+        ActiveControl = null;
+        panel.Clear();
+        panel.Visible = false;
+        ForgetMouse();
+    }
+
+    public void ForgetMouse() { first = null; }
+
+    // Die Taste, mit der das Feld aufging, zählt schon als erstes Zeichen
+    protected override void OnKeyPress(KeyPressEventArgs e)
+    {
+        base.OnKeyPress(e);
+        if (Asking && !char.IsControl(e.KeyChar)) { panel.Field.Box.AppendText(e.KeyChar.ToString()); e.Handled = true; }
+    }
+
+    protected override void OnClientSizeChanged(EventArgs e)
+    {
+        base.OnClientSizeChanged(e);
+        if (panel != null) panel.Location = new Point((ClientSize.Width - panel.Width) / 2, (ClientSize.Height - panel.Height) / 2);
+    }
+
     // scene = Bildschirmschoner, null = schwarz
     public BlackForm(Rectangle area, Scene scene)
     {
@@ -5496,6 +5702,14 @@ class BlackForm : Form
     // Kein Tastendruck kommt weiter. Zurück geht es erst beim Loslassen, sonst bekäme das Programm dahinter den Rest ab.
     protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
     {
+        if (Ask != null)
+        {
+            if (Asking && keyData == Keys.Escape) { HidePanel(); return true; }
+            if (keyData == (Keys.Alt | Keys.F4)) return true;
+            if (Asking) { if (PanelUsed != null) PanelUsed(); return base.ProcessCmdKey(ref msg, keyData); }
+            Ask();
+            return keyData == Keys.Escape || keyData == Keys.Enter || keyData == Keys.Tab;      // alles andere tippt gleich los
+        }
         uint m = ((keyData & Keys.Alt) != 0 ? 1u : 0) | ((keyData & Keys.Control) != 0 ? 2u : 0) | ((keyData & Keys.Shift) != 0 ? 4u : 0);
         var k = keyData & Keys.KeyCode;
         if (k == Keys.Escape) escape = true;
@@ -5523,6 +5737,101 @@ class BlackForm : Form
     }
 }
 
+// Passwort nur für den Bildschirmschoner. Gespeichert wird nie das Passwort, nur ein Prüfwert (PBKDF2).
+static class Password
+{
+    public const int Shortest = 4, Longest = 64;
+    const int Rounds = 100000;
+
+    public static string Make(string password)
+    {
+        var salt = new byte[16];
+        using (var random = System.Security.Cryptography.RandomNumberGenerator.Create()) random.GetBytes(salt);
+        return Rounds + ";" + Convert.ToBase64String(salt) + ";" + Convert.ToBase64String(Hash(password, salt, Rounds));
+    }
+
+    // Ein beschädigter Prüfwert passt zu keinem Passwort
+    public static bool Check(string stored, string password)
+    {
+        try
+        {
+            var f = stored.Split(';');
+            int rounds = int.Parse(f[0]);
+            if (f.Length != 3 || rounds < 1000 || rounds > 2000000) return false;
+            byte[] want = Convert.FromBase64String(f[2]), got = Hash(password, Convert.FromBase64String(f[1]), rounds);
+            int differ = want.Length ^ got.Length;
+            for (int i = 0; i < want.Length && i < got.Length; i++) differ |= want[i] ^ got[i];
+            return differ == 0;
+        }
+        catch (Exception) { return false; }
+    }
+
+    static byte[] Hash(string password, byte[] salt, int rounds)
+    {
+        using (var k = new System.Security.Cryptography.Rfc2898DeriveBytes(Encoding.UTF8.GetBytes(password.Normalize()), salt, rounds)) return k.GetBytes(20);
+    }
+}
+
+// Fragt über dem Bildschirmschoner nach dem Passwort
+class LockPanel : Panel
+{
+    [DllImport("user32.dll")] static extern bool LockWorkStation();
+    internal static Func<bool> LockWindows = () => LockWorkStation();       // austauschbar für Tests
+    internal static Func<DateTime> Now = () => DateTime.UtcNow;
+    static int wrong;                   // zählt weiter, auch wenn das Feld zwischendurch verschwindet
+    static DateTime blocked = DateTime.MinValue;
+
+    readonly string stored;
+    readonly Action opened;
+    readonly Label state;
+    public readonly TermField Field;
+
+    public LockPanel(string stored, Action opened)
+    {
+        this.stored = stored;
+        this.opened = opened;
+        BackColor = Theme.Bg;
+        Size = new Size(Theme.Px(420), Theme.Px(168));
+        state = Theme.MakeLabel("PASSWORT EINGEBEN", Theme.Fg, Theme.Px(20), Theme.Px(18));
+        Controls.Add(state);
+        Field = new TermField("", Theme.Px(20), Theme.Px(46), Theme.Px(380), Theme.Px(30));
+        Field.Box.UseSystemPasswordChar = true;
+        Field.Box.MaxLength = Password.Longest;
+        Field.Box.AccessibleName = Lang.T("PASSWORT");
+        Field.Box.KeyDown += (s, e) => { if (e.KeyCode == Keys.Enter) { e.SuppressKeyPress = true; Try(); } };
+        Controls.Add(Field);
+        var ok = new TermButton("OK", Theme.Px(20), Theme.Px(86), Theme.Px(380), Theme.Px(28)) { Primary = true };
+        ok.Click += (s, e) => Try();
+        Controls.Add(ok);
+        var forgot = new TermButton("VERGESSEN? ÜBER WINDOWS ANMELDEN", Theme.Px(20), Theme.Px(122), Theme.Px(380), Theme.Px(28));
+        // Windows sperrt, und nach der Anmeldung dort ist der Bildschirmschoner weg
+        forgot.Click += (s, e) => { if (!LockWindows()) state.Text = Lang.T("WINDOWS LÄSST SICH GERADE NICHT SPERREN. DRÜCKE WIN + L."); };
+        Controls.Add(forgot);
+    }
+
+    public void Clear() { Field.Box.Text = ""; state.Text = Lang.T("PASSWORT EINGEBEN"); }
+
+    internal void Try()
+    {
+        int left = (int)Math.Ceiling((blocked - Now()).TotalSeconds);
+        if (left > 0) state.Text = Lang.T("ZU OFT FALSCH. WARTE {0} SEKUNDEN.", left);
+        else if (Password.Check(stored, Field.Box.Text)) { wrong = 0; Field.Box.Text = ""; opened(); return; }
+        else
+        {
+            state.Text = Lang.T("FALSCHES PASSWORT.");
+            if (++wrong % 5 == 0) { blocked = Now().AddSeconds(30); state.Text = Lang.T("ZU OFT FALSCH. WARTE {0} SEKUNDEN.", 30); }
+        }
+        Field.Box.Text = "";
+        Field.Box.Focus();
+    }
+
+    protected override void OnPaint(PaintEventArgs e)
+    {
+        base.OnPaint(e);
+        using (var p = new Pen(Theme.Fg)) e.Graphics.DrawRectangle(p, 0, 0, Width - 1, Height - 1);
+    }
+}
+
 class BlackScreen
 {
     [DllImport("kernel32.dll")] static extern uint SetThreadExecutionState(uint flags);
@@ -5537,16 +5846,23 @@ class BlackScreen
     readonly System.Windows.Forms.Timer guard = new System.Windows.Forms.Timer(), hint = new System.Windows.Forms.Timer(), last = new System.Windows.Forms.Timer();
     readonly IntPtr before = Foreground();
     readonly bool light, auto;
-    readonly Scene scene;
+    readonly Scene scene, others;
     readonly Hotkey key;
     readonly Action ended;
-    bool leaving, closed;
+    readonly string pass;               // Prüfwert des Passworts, leer = ohne
+    readonly System.Windows.Forms.Timer idle = new System.Windows.Forms.Timer();        // blendet die Passwortfrage wieder aus
+    int lastInput;
+    bool leaving, closed, unlocked, cursor;
 
-    // light = auch das Hintergrundlicht senken, scene = Bildschirmschoner statt Schwarz,
+    public bool Locked { get { return pass.Length > 0 && !unlocked; } }
+
+    // light = auch das Hintergrundlicht senken, scene = Bildschirmschoner statt Schwarz, others = dasselbe für die anderen Bildschirme,
     // auto = von selbst gestartet: Mausbewegung beendet, und der PC darf wie sonst schlafen gehen
-    public BlackScreen(Hotkey key, bool explain, bool light, Scene scene, bool auto, Action ended)
+    public BlackScreen(Hotkey key, bool explain, bool light, Scene scene, Scene others, bool auto, string pass, Action ended)
     {
+        this.pass = pass;
         this.scene = scene;
+        this.others = others;
         this.auto = auto;
         this.key = key;
         this.light = light;
@@ -5572,7 +5888,13 @@ class BlackScreen
             if (light) Hardware.Dark(true);
         };
         if (explain) hint.Start();
-        guard.Interval = 300;       // Meldungen und andere Fenster nicht darüber lassen
+        idle.Interval = 500;
+        idle.Tick += delegate
+        {
+            if (forms[0].Asking && unchecked(Environment.TickCount - lastInput) > 20000) forms[0].HidePanel();
+            if (!forms[0].Asking) { idle.Stop(); ShowCursor(false); foreach (var f in forms) f.ForgetMouse(); }
+        };
+        guard.Interval = Locked ? 100 : 300;       // Meldungen und andere Fenster nicht darüber lassen
         guard.Tick += delegate { Front(); };
         guard.Start();
         last.Tick += delegate { Close(); };
@@ -5587,11 +5909,12 @@ class BlackScreen
         for (int i = 0; i < screens.Length; i++)
         {
             if (i < forms.Count) { forms[i].Bounds = screens[i].Bounds; continue; }
-            var f = new BlackForm(screens[i].Bounds, scene);
+            var f = new BlackForm(screens[i].Bounds, i == 0 ? scene : others);
             f.MoveEnds = auto;
             f.Key = key;
             f.Back = Leave;
-            f.FormClosing += (s, e) => { if (!closed) { e.Cancel = true; Leave(false); } };
+            if (Locked) f.Ask = AskPassword;
+            f.FormClosing += (s, e) => { if (!closed && e.CloseReason != CloseReason.WindowsShutDown) { e.Cancel = true; Leave(false); } };
             forms.Add(f);
             f.Show();
         }
@@ -5616,6 +5939,7 @@ class BlackScreen
     public void Leave(bool mouse)
     {
         if (leaving) return;
+        if (Locked) { AskPassword(); return; }
         leaving = true;
         hint.Stop();
         if (light) Hardware.Dark(false);
@@ -5623,15 +5947,33 @@ class BlackScreen
         last.Start();
     }
 
+    void AskPassword()
+    {
+        if (leaving || forms[0].Asking) return;
+        lastInput = Environment.TickCount;
+        forms[0].ShowPanel(pass, () => { unlocked = true; forms[0].HidePanel(); Leave(true); });
+        forms[0].Activate();
+        forms[0].PanelUsed = () => lastInput = Environment.TickCount;
+        ShowCursor(true);
+        idle.Start();
+    }
+
+    void ShowCursor(bool on)
+    {
+        if (on == cursor) return;
+        cursor = on;
+        if (on) Cursor.Show(); else Cursor.Hide();
+    }
+
     // sofort weg, z. B. beim Beenden oder Sperren
     public void Close()
     {
         if (closed) return;
         leaving = closed = true;
-        guard.Dispose(); hint.Dispose(); last.Dispose();
+        guard.Dispose(); hint.Dispose(); last.Dispose(); idle.Dispose();
         if (light) Hardware.Dark(false);
         if (!auto) KeepAwake(false);
-        Cursor.Show();
+        ShowCursor(true);
         if (before != IntPtr.Zero) Focus(before);
         foreach (var f in forms) f.Dispose();
         ended();
@@ -10571,6 +10913,57 @@ class PlaceForm : TermForm
     }
 }
 
+// Passwort für den Bildschirmschoner festlegen
+class PasswordForm : TermForm
+{
+    public string Stored = "";          // neuer Prüfwert, leer = ausgeschaltet
+
+    public PasswordForm(bool set) : base("Passwort für den Bildschirmschoner", 520, 246)
+    {
+        ShowInTaskbar = false;
+        StartPosition = FormStartPosition.CenterParent;
+        var one = Row("NEUES PASSWORT", 48);
+        var two = Row("WIEDERHOLEN", 86);
+        var hint = Theme.MakeLabel("MINDESTENS 4 ZEICHEN. NIMM NICHT DEIN WINDOWS-PASSWORT.", Theme.Muted, 24, 132);
+        Controls.Add(hint);
+        Controls.Add(Theme.MakeLabel("VERGESSEN? DANN KOMMST DU MIT DER WINDOWS-ANMELDUNG ZURÜCK.", Theme.Muted, 24, 152));
+        if (set)
+        {
+            var off = new TermButton("PASSWORT AUSSCHALTEN", 24, 196, 190, 28);
+            off.Click += (s, e) => { Stored = ""; DialogResult = DialogResult.OK; };
+            Controls.Add(off);
+        }
+        var cancel = new TermButton("ABBRECHEN", 248, 196, 120, 28);
+        cancel.DialogResult = DialogResult.Cancel;
+        var ok = new TermButton("OK", 376, 196, 120, 28);
+        ok.Primary = true;
+        ok.Click += (s, e) =>
+        {
+            if (one.Text.Length < Password.Shortest) { hint.ForeColor = Theme.Fg; one.Focus(); return; }
+            if (one.Text != two.Text) { hint.ForeColor = Theme.Fg; hint.Text = Lang.T("DIE BEIDEN PASSWÖRTER SIND NICHT GLEICH."); two.Text = ""; two.Focus(); return; }
+            Stored = Password.Make(one.Text);
+            DialogResult = DialogResult.OK;
+        };
+        Controls.Add(cancel);
+        Controls.Add(ok);
+        AcceptButton = ok;
+        CancelButton = cancel;
+        ActiveControl = one;
+        Finish();
+    }
+
+    TextBox Row(string label, int y)
+    {
+        Controls.Add(Theme.MakeLabel(label, Theme.Fg, 24, y + 6));
+        var f = new TermField("", 168, y, 328, 28);
+        f.Box.UseSystemPasswordChar = true;
+        f.Box.MaxLength = Password.Longest;
+        f.Box.AccessibleName = Lang.T(label);
+        Controls.Add(f);
+        return f.Box;
+    }
+}
+
 // Vorlagen als kleine Bilder
 class GalleryForm : TermForm
 {
@@ -11727,10 +12120,11 @@ class SettingsForm : TermForm
     }
 
     // ---------- Reiter: Bildschirmschoner
-    public Action<Scene> TestScene;         // zeigt ihn sofort im Vollbild
+    public Action<Scene, Scene> TestScene;  // Hauptbildschirm und andere, zeigt ihn sofort im Vollbild
     static readonly string[] ShowsNames = { "NUR SCHWARZ", "BILDSCHIRMSCHONER" };
     const string BlackHint = "DER PC ARBEITET WEITER. ZURÜCK MIT TASTE, ESC ODER KLICK.";
-    TermValue sceneShows, sceneAfter;
+    static readonly string[] OthersNames = { "WIE HAUPTBILDSCHIRM", "NUR HINTERGRUND", "SCHWARZ", "EIGENE GESTALTUNG" };
+    TermValue sceneShows, sceneAfter, sceneOthers;
     Stage scenePreview;
     Label sceneHint;
 
@@ -11740,7 +12134,7 @@ class SettingsForm : TermForm
         sceneShows = Choice(p, "TASTE ZEIGT", ShowsNames, S.BlackShowsScene ? 1 : 0, 0, 24, PW);
         p.Controls.Add(new TermLeader("BILDSCHIRM SCHWARZ", 0, 52, 300, 26));
         var now = new TermButton("JETZT STARTEN", 308, 52, 198, 26);
-        now.Click += (s, e) => { S.BlackShowsScene = sceneShows.Value == 1; if (GoBlack != null) GoBlack(); };
+        now.Click += (s, e) => { S.BlackShowsScene = sceneShows.Value == 1; S.SceneOthers = sceneOthers.Value; if (GoBlack != null) GoBlack(); };
         p.Controls.Add(now);
         KeyButton(p, 6, 52, 514, 198);
         sceneHint = Theme.MakeLabel(BlackHint, Theme.Muted, 0, 82);
@@ -11751,26 +12145,70 @@ class SettingsForm : TermForm
         scenePreview.Click += (s, e) => EditScene();
         p.Controls.Add(scenePreview);
         const int X = 364, CW = PW - X;
-        var edit = new TermButton("GESTALTEN …", X, 138, CW, 36);
+        var edit = new TermButton("GESTALTEN …", X, 138, CW, 30);
         edit.Primary = true;
         edit.Click += (s, e) => EditScene();
         p.Controls.Add(edit);
-        string[] lines = { "UHREN UND WETTER FÜR MEHRERE ORTE,", "FARBE, BILD ODER VIDEO DAHINTER.", "ALLES MIT DER MAUS ZIEHEN." };
-        for (int i = 0; i < lines.Length; i++) p.Controls.Add(Theme.MakeLabel(lines[i], Theme.Muted, X, 186 + i * 18));
-        sceneAfter = Choice(p, "VON SELBST NACH", IdleNames, Math.Max(0, Array.IndexOf(IdleMinutes, S.SceneMinutes)), X, 256, CW);
-        p.Controls.Add(Theme.MakeLabel("ENDET, SOBALD DU DIE MAUS BEWEGST.", Theme.Muted, X, 284));
-        p.Controls.Add(Theme.MakeLabel("NICHT IN DER PAUSE.", Theme.Muted, X, 302));
+        // zwei Knöpfe, sobald die anderen Bildschirme eine eigene Gestaltung haben
+        var editMain = new TermButton("HAUPTBILDSCHIRM …", X, 138, CW / 2 - 4, 30) { Primary = true };
+        editMain.Click += (s, e) => EditScene();
+        var editOthers = new TermButton("ANDERE …", X + CW / 2 + 4, 138, CW / 2 - 4, 30) { Primary = true };
+        editOthers.Click += (s, e) => EditOthers();
+        p.Controls.Add(editMain);
+        p.Controls.Add(editOthers);
+        sceneOthers = Choice(p, "ANDERE BILDSCHIRME", OthersNames, S.SceneOthers, X, 208, CW);
+        Action split = () => { editMain.Visible = editOthers.Visible = sceneOthers.Value == 3; edit.Visible = !editMain.Visible; };
+        sceneOthers.ValueChanged += (s, e) => split();
+        split();
+        string[] lines = { "UHREN UND WETTER FÜR MEHRERE ORTE,", "FARBE, BILD ODER VIDEO DAHINTER." };
+        for (int i = 0; i < lines.Length; i++) p.Controls.Add(Theme.MakeLabel(lines[i], Theme.Muted, X, 172 + i * 16));
+        sceneAfter = Choice(p, "VON SELBST NACH", IdleNames, Math.Max(0, Array.IndexOf(IdleMinutes, S.SceneMinutes)), X, 233, CW);
+        p.Controls.Add(Theme.MakeLabel("ENDET, SOBALD DU DIE MAUS BEWEGST.", Theme.Muted, X, 257));
+        p.Controls.Add(Theme.MakeLabel("NICHT IN DER PAUSE.", Theme.Muted, X, 272));
+        p.Controls.Add(new TermLeader("PASSWORT", X, 289, 122, 24));
+        scenePass = new TermButton("", X + 128, 289, CW - 128, 24);
+        scenePass.Click += (s, e) =>
+        {
+            using (var f = new PasswordForm(S.ScenePass.Length > 0)) if (f.ShowDialog(this) == DialogResult.OK) S.ScenePass = f.Stored;
+            ShowPass();
+        };
+        p.Controls.Add(scenePass);
+        ShowPass();
+        p.Controls.Add(Theme.MakeLabel("ERSETZT NICHT DIE WINDOWS-SPERRE (WIN + L).", Theme.Muted, X, 314));
     }
+
+    TermButton scenePass;
+    void ShowPass() { scenePass.Text = Lang.T(S.ScenePass.Length > 0 ? "AN, ÄNDERN …" : "AUS, FESTLEGEN …"); }
 
     void EditScene()
     {
         using (var f = new SceneForm(S.Scene, Icon))
         {
-            f.Test = scene => { if (TestScene != null) TestScene(scene); };
+            f.Test = scene =>
+            {
+                var draft = S.Clone();
+                draft.Scene = scene;
+                draft.SceneOthers = sceneOthers.Value;
+                if (TestScene != null) TestScene(scene, draft.ForOthers());
+            };
             if (f.ShowDialog(this) != DialogResult.OK || f.Result.Text == S.Scene.Text) return;
             S.Scene = f.Result.Clone();
             scenePreview.Scene = S.Scene;
             sceneShows.Value = 1;           // wer einen gestaltet, will ihn auch sehen
+            sceneHint.Text = Lang.T("ÜBERNOMMEN. JETZT NOCH SPEICHERN.");
+        }
+    }
+
+    void EditOthers()
+    {
+        var now = S.OtherScene ?? S.Scene;
+        using (var f = new SceneForm(now, Icon) { Text = Lang.T("Andere Bildschirme gestalten") })
+        {
+            // mit nur einem Bildschirm dort zeigen, sonst sähe man nichts davon
+            f.Test = scene => { if (TestScene != null) TestScene(Screen.AllScreens.Length > 1 ? S.Scene.Clone() : scene, scene); };
+            if (f.ShowDialog(this) != DialogResult.OK) return;
+            S.OtherScene = f.Result.Clone();
+            sceneShows.Value = 1;
             sceneHint.Text = Lang.T("ÜBERNOMMEN. JETZT NOCH SPEICHERN.");
         }
     }
@@ -12071,6 +12509,10 @@ class SettingsForm : TermForm
         add(t("TASTE ZEIGT"), t(ShowsNames[a.BlackShowsScene ? 1 : 0]), t(ShowsNames[b.BlackShowsScene ? 1 : 0]));
         add(t("BILDSCHIRMSCHONER") + ", " + t("VON SELBST NACH"), Minutes(a.SceneMinutes), Minutes(b.SceneMinutes));
         if (a.Scene.Text != b.Scene.Text) add(t("BILDSCHIRMSCHONER"), t("BISHER"), t("GEÄNDERT"));
+        add(t("ANDERE BILDSCHIRME"), t(OthersNames[a.SceneOthers]), t(OthersNames[b.SceneOthers]));
+        string wasOther = a.OtherScene == null ? "" : a.OtherScene.Text, isOther = b.OtherScene == null ? "" : b.OtherScene.Text;
+        if (wasOther != isOther) add(t("ANDERE BILDSCHIRME") + ", " + t("EIGENE GESTALTUNG"), t("BISHER"), t("GEÄNDERT"));
+        add(t("PASSWORT"), on(a.ScenePass.Length > 0), a.ScenePass.Length > 0 && b.ScenePass.Length > 0 && a.ScenePass != b.ScenePass ? t("GEÄNDERT") : on(b.ScenePass.Length > 0));
 
         // System
         add("SPRACHE / LANGUAGE", Lang.Names[Math.Max(0, Array.IndexOf(Lang.Codes, a.Language))], Lang.Names[Math.Max(0, Array.IndexOf(Lang.Codes, b.Language))]);
@@ -12147,6 +12589,7 @@ class SettingsForm : TermForm
         S.EveningLevel = eveningLevel.Value;
         S.BlackShowsScene = sceneShows.Value == 1;
         S.SceneMinutes = IdleMinutes[sceneAfter.Value];
+        S.SceneOthers = sceneOthers.Value;
         ReadPause();
         S.Autostart = autostart.Value == 1;
         S.Language = Lang.Codes[language.Value];
@@ -12766,7 +13209,7 @@ class DimmerContext : ApplicationContext
             if (!saver) saverTouched = false;
         };
         SystemEvents.DisplaySettingsChanged += delegate { RestartScreenTimer(); };
-        SystemEvents.PowerModeChanged += delegate(object s, PowerModeChangedEventArgs e) { if (e.Mode == PowerModes.Resume) RestartScreenTimer(); else if (e.Mode == PowerModes.Suspend) EndBlack(); };
+        SystemEvents.PowerModeChanged += delegate(object s, PowerModeChangedEventArgs e) { if (e.Mode == PowerModes.Resume) RestartScreenTimer(); else if (e.Mode == PowerModes.Suspend && (black == null || !black.Locked)) EndBlack(); };
         SystemEvents.SessionSwitch += delegate(object s, SessionSwitchEventArgs e) { if (e.Reason == SessionSwitchReason.SessionLock) EndBlack(); };    // sonst wäre der Sperrbildschirm dunkel
         SystemEvents.TimeChanged += delegate { TimeZoneInfo.ClearCachedData(); };      // .NET merkt sich sonst die alte Zeitzone
         SystemEvents.SessionEnding += delegate { RestoreNormal(); };
@@ -12949,7 +13392,7 @@ class DimmerContext : ApplicationContext
                 settingsForm.DimToggle = ToggleInSettings;
                 settingsForm.Pause = PauseInSettings;
                 settingsForm.GoBlack = ToggleBlack;
-                settingsForm.TestScene = scene => StartBlack(scene, false);
+                settingsForm.TestScene = (scene, others) => StartBlack(scene, others, false, "");      // beim Gestalten ohne Passwort
                 settingsForm.Dimmed = dimmed;
                 settingsForm.BeforeScreensOff = BeforeScreensOff;
                 settingsForm.AfterScreens = AfterScreens;
@@ -13042,11 +13485,11 @@ class DimmerContext : ApplicationContext
     {
         if (black != null) { black.Leave(false); return; }
         var s = settingsForm != null ? settingsForm.S : settings;
-        StartBlack(s.BlackShowsScene ? s.Scene.Clone() : null, false);
+        if (s.BlackShowsScene) StartBlack(s.Scene.Clone(), s.ForOthers(), false, s.ScenePass); else StartBlack(null, null, false, "");
     }
 
     // scene = Bildschirmschoner, null = schwarz; auto = von selbst, weil lange nichts passiert ist
-    void StartBlack(Scene scene, bool auto)
+    void StartBlack(Scene scene, Scene others, bool auto, string pass)
     {
         if (black != null || keepForm != null) return;       // die Frage zur Auflösung muss sichtbar bleiben
         bool explain = !settings.BlackKnown && !auto;
@@ -13057,7 +13500,7 @@ class DimmerContext : ApplicationContext
             if (settingsForm != null) settingsForm.S.BlackKnown = true;
         }
         var key = settingsForm != null ? settingsForm.S.Keys[6] : settings.Keys[6];
-        black = new BlackScreen(key, explain, scene == null && mode != "overlay", scene, auto, () =>
+        black = new BlackScreen(key, explain, scene == null && mode != "overlay", scene, others, auto, pass, () =>
         {
             black = null;
             if (screensChanged) { screensChanged = false; RestartScreenTimer(); }
@@ -13178,7 +13621,7 @@ class DimmerContext : ApplicationContext
         UpdateTray();
 
         if (settings.SceneMinutes > 0 && !Paused && IdleSeconds() >= settings.SceneMinutes * 60 && !(settings.SkipFullscreen && IsFullscreen()))
-            StartBlack(settings.Scene.Clone(), true);
+            StartBlack(settings.Scene.Clone(), settings.ForOthers(), true, settings.ScenePass);
     }
 
     // Einen deaktivierten Laptop-Bildschirm kann Windows nicht mehr regeln, ScreenMoon dunkelt dann das Bild ab.
