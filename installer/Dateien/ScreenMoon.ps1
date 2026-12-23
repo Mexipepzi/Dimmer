@@ -32,7 +32,7 @@ namespace ScreenMoon
 
 public static class Program
 {
-    public const string Version = "1.2.1";      // muss zu Version.txt passen
+    public const string Version = "1.3.0";      // muss zu Version.txt passen
     internal static string BaseDir;
     internal static string AutostartCommand;
 
@@ -151,7 +151,625 @@ static class Lang
     }
 
     // je 6 Zeilen: Deutsch, Englisch, Französisch, Spanisch, Türkisch, Polnisch
-    const string Table = @"NUTZUNG AUF EIGENE GEFAHR. PRÜFE DIE REGELN DEINES SPIELS.
+    const string Table = @"BILDSCHIRMSCHONER
+SCREENSAVER
+ÉCRAN DE VEILLE
+SALVAPANTALLAS
+EKRAN KORUYUCU
+WYGASZACZ
+> BILDSCHIRM SCHWARZ ODER BILDSCHIRMSCHONER
+> BLACK SCREEN OR SCREENSAVER
+> ÉCRAN NOIR OU ÉCRAN DE VEILLE
+> PANTALLA NEGRA O SALVAPANTALLAS
+> SİYAH EKRAN VEYA EKRAN KORUYUCU
+> CZARNY EKRAN LUB WYGASZACZ
+TASTE ZEIGT
+KEY SHOWS
+LA TOUCHE AFFICHE
+LA TECLA MUESTRA
+TUŞ GÖSTERİR
+KLAWISZ POKAZUJE
+NUR SCHWARZ
+JUST BLACK
+NOIR SEUL
+SOLO NEGRO
+SADECE SİYAH
+TYLKO CZERŃ
+JETZT STARTEN
+START NOW
+LANCER
+INICIAR AHORA
+ŞİMDİ BAŞLAT
+URUCHOM TERAZ
+DER PC ARBEITET WEITER. ZURÜCK MIT TASTE, ESC ODER KLICK.
+YOUR PC KEEPS WORKING. GO BACK WITH THE KEY, ESC OR A CLICK.
+LE PC CONTINUE. RETOUR : TOUCHE, ÉCHAP OU CLIC.
+EL PC SIGUE TRABAJANDO. VUELVE CON LA TECLA, ESC O UN CLIC.
+PC ÇALIŞMAYA DEVAM EDER. TUŞ, ESC VEYA TIKLAMA İLE GERİ DÖN.
+PC PRACUJE DALEJ. POWRÓT: KLAWISZ, ESC LUB KLIKNIĘCIE.
+> DEIN BILDSCHIRMSCHONER
+> YOUR SCREENSAVER
+> TON ÉCRAN DE VEILLE
+> TU SALVAPANTALLAS
+> EKRAN KORUYUCUN
+> TWÓJ WYGASZACZ
+GESTALTEN …
+DESIGN …
+PERSONNALISER …
+DISEÑAR …
+TASARLA …
+ZAPROJEKTUJ …
+UHREN UND WETTER FÜR MEHRERE ORTE,
+CLOCKS AND WEATHER FOR SEVERAL PLACES,
+HEURE ET MÉTÉO DE PLUSIEURS LIEUX,
+RELOJES Y TIEMPO DE VARIOS LUGARES,
+BİRDEN ÇOK YER İÇİN SAAT VE HAVA,
+ZEGARY I POGODA DLA WIELU MIEJSC,
+FARBE, BILD ODER VIDEO DAHINTER.
+COLOR, PICTURE OR VIDEO BEHIND THEM.
+COULEUR, IMAGE OU VIDÉO DERRIÈRE.
+COLOR, IMAGEN O VÍDEO DETRÁS.
+ARKADA RENK, RESİM VEYA VİDEO.
+W TLE KOLOR, OBRAZ LUB WIDEO.
+ALLES MIT DER MAUS ZIEHEN.
+DRAG EVERYTHING WITH THE MOUSE.
+TOUT SE DÉPLACE À LA SOURIS.
+ARRÁSTRALO TODO CON EL RATÓN.
+HER ŞEYİ FAREYLE SÜRÜKLE.
+WSZYSTKO PRZECIĄGASZ MYSZĄ.
+VON SELBST NACH
+STARTS AFTER
+AUTO APRÈS
+SE INICIA TRAS
+BAŞLAMA SÜRESİ
+START PO
+ENDET, SOBALD DU DIE MAUS BEWEGST.
+ENDS AS SOON AS YOU MOVE THE MOUSE.
+S'ARRÊTE DÈS QUE LA SOURIS BOUGE.
+TERMINA AL MOVER EL RATÓN.
+FAREYİ OYNATINCA BİTER.
+KOŃCZY SIĘ PO RUCHU MYSZĄ.
+NICHT IN DER PAUSE.
+NOT WHILE PAUSED.
+PAS PENDANT LA PAUSE.
+NO DURANTE LA PAUSA.
+DURAKLATMA SIRASINDA BAŞLAMAZ.
+NIE PODCZAS PAUZY.
+ÜBERNOMMEN. JETZT NOCH SPEICHERN.
+APPLIED. NOW SAVE YOUR SETTINGS.
+APPLIQUÉ. IL RESTE À ENREGISTRER.
+APLICADO. AHORA FALTA GUARDAR.
+UYGULANDI. ŞİMDİ KAYDET.
+ZASTOSOWANO. TERAZ ZAPISZ.
+BISHER
+BEFORE
+AVANT
+ANTES
+ÖNCEKİ
+DOTYCHCZAS
+GEÄNDERT
+CHANGED
+MODIFIÉ
+CAMBIADO
+DEĞİŞTİ
+ZMIENIONO
+Bildschirmschoner gestalten
+Design screensaver
+Personnaliser l'écran de veille
+Diseñar salvapantallas
+Ekran koruyucuyu tasarla
+Zaprojektuj wygaszacz
++ UHR
++ CLOCK
++ HORLOGE
++ RELOJ
++ SAAT
++ ZEGAR
++ WETTER
++ WEATHER
++ MÉTÉO
++ TIEMPO
++ HAVA
++ POGODA
+DUPLIZIEREN
+DUPLICATE
+DUPLIQUER
+DUPLICAR
+ÇOĞALT
+DUPLIKUJ
+RÜCKGÄNGIG
+UNDO
+DÉFAIRE
+DESHACER
+GERİ AL
+COFNIJ
+VORLAGEN …
+TEMPLATES …
+MODÈLES …
+PLANTILLAS …
+ŞABLONLAR …
+SZABLONY …
+Vorlagen
+Templates
+Modèles
+Plantillas
+Şablonlar
+Szablony
+IM VOLLBILD TESTEN
+TEST FULL SCREEN
+TEST PLEIN ÉCRAN
+PROBAR COMPLETO
+TAM EKRANDA DENE
+TEST PEŁNY EKRAN
+> UHR
+> CLOCK
+> HORLOGE
+> RELOJ
+> SAAT
+> ZEGAR
+> WETTER
+> WEATHER
+> MÉTÉO
+> TIEMPO
+> HAVA
+> POGODA
+> HINTERGRUND
+> BACKGROUND
+> ARRIÈRE-PLAN
+> FONDO
+> ARKA PLAN
+> TŁO
+HINTERGRUND
+BACKGROUND
+FOND
+FONDO
+ARKA PLAN
+TŁO
+ORT
+PLACE
+LIEU
+LUGAR
+YER
+MIEJSCE
+DIESER PC
+THIS PC
+CE PC
+ESTE PC
+BU PC
+TEN PC
+Hier
+Here
+Ici
+Aquí
+Burası
+Tutaj
+FORMAT
+FORMAT
+FORMAT
+FORMATO
+BİÇİM
+FORMAT
+24 STUNDEN
+24 HOURS
+24 HEURES
+24 HORAS
+24 SAAT
+24 GODZINY
+12 STUNDEN
+12 HOURS
+12 HEURES
+12 HORAS
+12 SAAT
+12 GODZIN
+GENAUIGKEIT
+PRECISION
+PRÉCISION
+PRECISIÓN
+HASSASİYET
+DOKŁADNOŚĆ
+STUNDEN
+HOURS
+HEURES
+HORAS
+SAAT
+GODZINY
+MINUTEN
+MINUTES
+MINUTES
+MINUTOS
+DAKİKA
+MINUTY
+SEKUNDEN
+SECONDS
+SECONDES
+SEGUNDOS
+SANİYE
+SEKUNDY
+ZEHNTEL
+TENTHS
+DIXIÈMES
+DÉCIMAS
+ONDA BİR
+DZIESIĄTE
+MILLISEKUNDEN
+MILLISECONDS
+MILLISECONDES
+MILISEGUNDOS
+MİLİSANİYE
+MILISEKUNDY
+MIKROSEKUNDEN
+MICROSECONDS
+MICROSECONDES
+MICROSEGUNDOS
+MİKROSANİYE
+MIKROSEKUNDY
+NANOSEKUNDEN
+NANOSECONDS
+NANOSECONDES
+NANOSEGUNDOS
+NANOSANİYE
+NANOSEKUNDY
+DATUM
+DATE
+DATE
+FECHA
+TARİH
+DATA
+KURZ
+SHORT
+COURTE
+CORTA
+KISA
+KRÓTKA
+LANG
+LONG
+LONGUE
+LARGA
+UZUN
+DŁUGA
+ORTSNAME
+PLACE NAME
+NOM DU LIEU
+NOMBRE
+YER ADI
+NAZWA MIEJSCA
+SCHRIFT
+FONT
+POLICE
+FUENTE
+YAZI TİPİ
+CZCIONKA
+GRÖSSE
+SIZE
+TAILLE
+TAMAÑO
+BOYUT
+ROZMIAR
+SCHRIFTFARBE
+TEXT COLOR
+COULEUR DU TEXTE
+COLOR DEL TEXTO
+YAZI RENGİ
+KOLOR TEKSTU
+MODERN
+MODERN
+MODERNE
+MODERNA
+MODERN
+NOWOCZESNA
+TECHNISCH
+TECHNICAL
+TECHNIQUE
+TÉCNICA
+TEKNİK
+TECHNICZNA
+KLASSISCH
+CLASSIC
+CLASSIQUE
+CLÁSICA
+KLASİK
+KLASYCZNA
+DIGITAL
+DIGITAL
+DIGITALE
+DIGITAL
+DİJİTAL
+CYFROWA
+TERMINAL
+TERMINAL
+TERMINAL
+TERMINAL
+TERMİNAL
+TERMINAL
+EINHEIT
+UNITS
+UNITÉS
+UNIDADES
+BİRİM
+JEDNOSTKI
+°C, KM/H
+°C, KM/H
+°C, KM/H
+°C, KM/H
+°C, KM/SA
+°C, KM/H
+°F, MPH
+°F, MPH
+°F, MPH
+°F, MPH
+°F, MPH
+°F, MPH
+SYMBOL
+ICON
+ICÔNE
+ICONO
+SİMGE
+IKONA
+BESCHREIBUNG
+DESCRIPTION
+DESCRIPTION
+DESCRIPCIÓN
+AÇIKLAMA
+OPIS
+MAX. / MIN.
+HIGH / LOW
+MAX. / MIN.
+MÁX. / MÍN.
+MAKS. / MİN.
+MAKS. / MIN.
+WIND
+WIND
+VENT
+VIENTO
+RÜZGAR
+WIATR
+ART
+TYPE
+TYPE
+TIPO
+TÜR
+RODZAJ
+FARBE
+COLOR
+COULEUR
+COLOR
+RENK
+KOLOR
+BILD / VIDEO
+PICTURE / VIDEO
+IMAGE / VIDÉO
+IMAGEN / VÍDEO
+RESİM / VİDEO
+OBRAZ / WIDEO
+STERNENHIMMEL
+STARRY SKY
+CIEL ÉTOILÉ
+CIELO ESTRELLADO
+YILDIZLI GÖK
+GWIEZDNE NIEBO
+ZAHLENREGEN
+DIGITAL RAIN
+PLUIE DE CHIFFRES
+LLUVIA DE NÚMEROS
+SAYI YAĞMURU
+DESZCZ CYFR
+ATOMUHR
+ATOMIC CLOCK
+HORLOGE ATOMIQUE
+RELOJ ATÓMICO
+ATOM SAATİ
+ZEGAR ATOMOWY
+WELTUHR
+WORLD CLOCK
+HORLOGE MONDIALE
+RELOJ MUNDIAL
+DÜNYA SAATİ
+ZEGAR ŚWIATOWY
+SCHLICHT
+SIMPLE
+SOBRE
+SENCILLO
+SADE
+PROSTY
+NACHTTISCH
+BEDSIDE
+CHEVET
+MESITA DE NOCHE
+BAŞUCU
+STOLIK NOCNY
+Tokio
+Tokyo
+Tokyo
+Tokio
+Tokyo
+Tokio
+ABDUNKELN
+DARKEN
+ASSOMBRIR
+OSCURECER
+KARARTMA
+PRZYCIEMNIENIE
+DATEI WÄHLEN …
+CHOOSE FILE …
+CHOISIR UN FICHIER …
+ELEGIR ARCHIVO …
+DOSYA SEÇ …
+WYBIERZ PLIK …
+ANPASSEN
+FIT
+AJUSTEMENT
+AJUSTE
+SIĞDIRMA
+DOPASOWANIE
+FÜLLEN
+FILL
+REMPLIR
+RELLENAR
+DOLDUR
+WYPEŁNIJ
+GANZ ZEIGEN
+SHOW ALL
+ENTIÈRE
+COMPLETA
+TAMAMI
+POKAŻ CAŁY
+Bild oder Video wählen
+Choose picture or video
+Choisir une image ou une vidéo
+Elegir imagen o vídeo
+Resim veya video seç
+Wybierz obraz lub wideo
+Bilder und Videos
+Pictures and videos
+Images et vidéos
+Imágenes y vídeos
+Resimler ve videolar
+Obrazy i filmy
+BILD ODER VIDEO NICHT GEFUNDEN.
+PICTURE OR VIDEO NOT FOUND.
+IMAGE OU VIDÉO INTROUVABLE.
+IMAGEN O VÍDEO NO ENCONTRADO.
+RESİM VEYA VİDEO BULUNAMADI.
+NIE ZNALEZIONO OBRAZU LUB WIDEO.
+DIESES VIDEO KANN WINDOWS NICHT ABSPIELEN. AM BESTEN GEHT MP4.
+WINDOWS CANNOT PLAY THIS VIDEO. MP4 WORKS BEST.
+WINDOWS NE PEUT PAS LIRE CETTE VIDÉO. PRÉFÈRE LE MP4.
+WINDOWS NO PUEDE REPRODUCIR ESTE VÍDEO. MEJOR MP4.
+WINDOWS BU VİDEOYU OYNATAMIYOR. EN İYİSİ MP4.
+WINDOWS NIE ODTWORZY TEGO FILMU. NAJLEPIEJ DZIAŁA MP4.
+DIESES BILD KONNTE NICHT GELADEN WERDEN.
+THIS PICTURE COULD NOT BE LOADED.
+IMPOSSIBLE DE CHARGER CETTE IMAGE.
+NO SE PUDO CARGAR ESTA IMAGEN.
+BU RESİM YÜKLENEMEDİ.
+NIE UDAŁO SIĘ WCZYTAĆ OBRAZU.
+KLICKE AUF EINE UHR ODER EIN WETTER, UM ES ZU ÄNDERN.
+CLICK A CLOCK OR WEATHER TO CHANGE IT.
+CLIQUE SUR UNE HORLOGE OU UNE MÉTÉO POUR LA MODIFIER.
+HAZ CLIC EN UN RELOJ O TIEMPO PARA CAMBIARLO.
+DEĞİŞTİRMEK İÇİN BİR SAATE VEYA HAVA DURUMUNA TIKLA.
+KLIKNIJ ZEGAR LUB POGODĘ, ABY JE ZMIENIĆ.
+WETTERDATEN: OPEN-METEO.COM (CC BY 4.0). DORTHIN GEHEN NUR DIE KOORDINATEN DES ORTES.
+WEATHER DATA: OPEN-METEO.COM (CC BY 4.0). ONLY THE COORDINATES OF THE PLACE ARE SENT.
+DONNÉES : OPEN-METEO.COM (CC BY 4.0). SEULES LES COORDONNÉES DU LIEU SONT ENVOYÉES.
+DATOS: OPEN-METEO.COM (CC BY 4.0). SOLO SE ENVÍAN LAS COORDENADAS DEL LUGAR.
+HAVA VERİLERİ: OPEN-METEO.COM (CC BY 4.0). SADECE YERİN KOORDİNATLARI GÖNDERİLİR.
+DANE: OPEN-METEO.COM (CC BY 4.0). WYSYŁANE SĄ TYLKO WSPÓŁRZĘDNE MIEJSCA.
+NACH ATOMUHR GESTELLT. WINDOWS MISST IN 100 NS, DIE LETZTEN 2 STELLEN SIND GESCHÄTZT.
+SET BY ATOMIC CLOCK. WINDOWS MEASURES IN 100 NS, THE LAST 2 DIGITS ARE ESTIMATED.
+RÉGLÉE SUR HORLOGE ATOMIQUE. WINDOWS MESURE PAR 100 NS, 2 DERNIERS CHIFFRES ESTIMÉS.
+AJUSTADO POR RELOJ ATÓMICO. WINDOWS MIDE EN 100 NS, 2 ÚLTIMAS CIFRAS ESTIMADAS.
+ATOM SAATİNE AYARLI. WINDOWS 100 NS ADIMLA ÖLÇER, SON 2 HANE TAHMİNİDİR.
+WEDŁUG ZEGARA ATOMOWEGO. WINDOWS MIERZY CO 100 NS, 2 OSTATNIE CYFRY SĄ SZACOWANE.
+ZIEHEN = VERSCHIEBEN, ECKE ODER MAUSRAD = GRÖSSE, ALT = NICHT EINRASTEN, ENTF = LÖSCHEN
+DRAG = MOVE, CORNER OR WHEEL = SIZE, ALT = NO SNAPPING, DEL = DELETE
+GLISSER = DÉPLACER, COIN OU MOLETTE = TAILLE, ALT = SANS AIMANT, SUPPR = SUPPRIMER
+ARRASTRAR = MOVER, ESQUINA O RUEDA = TAMAÑO, ALT = SIN AJUSTE, SUPR = ELIMINAR
+SÜRÜKLE = TAŞI, KÖŞE VEYA TEKERLEK = BOYUT, ALT = YAPIŞMA YOK, DEL = SİL
+PRZECIĄGNIJ = PRZESUŃ, RÓG LUB KÓŁKO = ROZMIAR, ALT = BEZ PRZYCIĄGANIA, DEL = USUŃ
+MEHR ALS 40 ELEMENTE GEHEN NICHT.
+NO MORE THAN 40 ELEMENTS.
+40 ÉLÉMENTS AU MAXIMUM.
+MÁXIMO 40 ELEMENTOS.
+EN FAZLA 40 ÖĞE.
+NAJWYŻEJ 40 ELEMENTÓW.
+Vorschau
+Preview
+Aperçu
+Vista previa
+Önizleme
+Podgląd
+Ort wählen
+Choose place
+Choisir un lieu
+Elegir lugar
+Yer seç
+Wybierz miejsce
+STADT ODER ORT EINTIPPEN. SUCHE: OPEN-METEO.COM
+TYPE A CITY OR PLACE. SEARCH: OPEN-METEO.COM
+TAPE UNE VILLE. RECHERCHE : OPEN-METEO.COM
+ESCRIBE UNA CIUDAD. BÚSQUEDA: OPEN-METEO.COM
+ŞEHİR VEYA YER YAZ. ARAMA: OPEN-METEO.COM
+WPISZ MIASTO. WYSZUKIWANIE: OPEN-METEO.COM
+SUCHE LÄUFT …
+SEARCHING …
+RECHERCHE …
+BUSCANDO …
+ARANIYOR …
+SZUKAM …
+KEINE VERBINDUNG ZUM INTERNET.
+NO INTERNET CONNECTION.
+PAS DE CONNEXION INTERNET.
+SIN CONEXIÓN A INTERNET.
+İNTERNET BAĞLANTISI YOK.
+BRAK POŁĄCZENIA Z INTERNETEM.
+Klar
+Clear
+Dégagé
+Despejado
+Açık
+Bezchmurnie
+Leicht bewölkt
+Partly cloudy
+Peu nuageux
+Poco nuboso
+Az bulutlu
+Lekkie zachmurzenie
+Bedeckt
+Overcast
+Couvert
+Cubierto
+Kapalı
+Pochmurno
+Nebel
+Fog
+Brouillard
+Niebla
+Sis
+Mgła
+Regen
+Rain
+Pluie
+Lluvia
+Yağmur
+Deszcz
+Schnee
+Snow
+Neige
+Nieve
+Kar
+Śnieg
+Gewitter
+Thunderstorm
+Orage
+Tormenta
+Fırtına
+Burza
+Wetter wird geladen
+Loading weather
+Chargement
+Cargando
+Yükleniyor
+Wczytywanie
+Max. {0}   Min. {1}
+High {0}   Low {1}
+Max. {0}   Min. {1}
+Máx. {0}   Mín. {1}
+Maks. {0}   Min. {1}
+Maks. {0}   Min. {1}
+Wind {0}
+Wind {0}
+Vent {0}
+Viento {0}
+Rüzgar {0}
+Wiatr {0}
+FETT
+BOLD
+GRASSE
+GRUESA
+KALIN
+GRUBA
+NUTZUNG AUF EIGENE GEFAHR. PRÜFE DIE REGELN DEINES SPIELS.
 USE AT YOUR OWN RISK. CHECK THE RULES OF YOUR GAME.
 À VOS RISQUES ET PÉRILS. VÉRIFIEZ LES RÈGLES DE VOTRE JEU.
 USO BAJO TU PROPIO RIESGO. CONSULTA LAS REGLAS DE TU JUEGO.
@@ -3377,6 +3995,9 @@ class Settings
     }
 
     public int PauseMinutes = 60;       // so lange dimmt ScreenMoon in der Pause nicht von selbst
+    public bool BlackShowsScene;        // Taste "Bildschirm schwarz" zeigt den Bildschirmschoner statt Schwarz
+    public int SceneMinutes = 0;        // Bildschirmschoner nach so vielen Minuten ohne Eingabe, 0 = aus
+    public Scene Scene = Scene.Preset(0);
     public bool BlackKnown;             // weiß der Nutzer schon, wie man aus "Bildschirm schwarz" herauskommt?
     public bool ColorsOn = true;        // per Taste abschaltbar, die Werte bleiben gespeichert
     public bool HasColors
@@ -3412,6 +4033,7 @@ class Settings
         c.Entries = new List<Entry>();
         foreach (var e in Entries) c.Entries.Add(new Entry(e.On, e.Text));
         c.Keys = (Hotkey[])Keys.Clone();
+        c.Scene = Scene.Clone();
         c.Levels = new Dictionary<string, int[]>();
         foreach (var l in Levels) c.Levels[l.Key] = (int[])l.Value.Clone();
         c.ProvenModes = new List<string>(ProvenModes);
@@ -3441,6 +4063,7 @@ class Settings
         }
 
         bool sawEntries = false, pauseKey = false, blackKey = false;
+        Scene scene = null;
         foreach (var raw in File.ReadAllLines(FilePath, Encoding.UTF8))
         {
             var line = raw.Trim();
@@ -3474,6 +4097,10 @@ class Settings
                 case "tasteschwarz": ReadKey(val, ref s.Keys[6]); blackKey = true; break;
                 case "pausenminuten": if (int.TryParse(val, out n)) s.PauseMinutes = Clamp(n, 1, PauseTime.Max); break;
                 case "schwarzbekannt": s.BlackKnown = val == "1"; break;
+                case "schwarzzeigt": s.BlackShowsScene = val == "schoner"; break;
+                case "schonernach": if (int.TryParse(val, out n)) s.SceneMinutes = Clamp(n, 0, 60); break;
+                case "schonerhintergrund": scene = new Scene(); scene.ReadGround(val); break;
+                case "schonerelement": if (scene != null) scene.Add(SceneItem.Parse(val)); break;
                 case "farbenan": s.ColorsOn = val == "1"; break;
                 case "startanimationimmer": s.IntroAlways = val == "1"; break;
                 case "animationen": if (int.TryParse(val, out n)) s.Motion = Clamp(n, 0, 2); break;
@@ -3524,6 +4151,7 @@ class Settings
             }
         }
         // neue Tasten nicht auf eine Kombination legen, die schon jemand für etwas anderes gewählt hat
+        if (scene != null) s.Scene = scene;
         if (!pauseKey) s.FreeKey(5);
         if (!blackKey) s.FreeKey(6);
         if (s.TrayName.Length == 0 || s.TrayName == "Dimmer") s.TrayName = "ScreenMoon";      // so hieß das Programm früher
@@ -3552,6 +4180,10 @@ class Settings
         sb.Append("TasteSchwarz=" + Keys[6].Mods + "," + Keys[6].Key + "\r\n");
         sb.Append("PausenMinuten=" + PauseMinutes + "\r\n");
         sb.Append("SchwarzBekannt=" + (BlackKnown ? 1 : 0) + "\r\n");
+        sb.Append("SchwarzZeigt=" + (BlackShowsScene ? "schoner" : "schwarz") + "\r\n");
+        sb.Append("SchonerNach=" + SceneMinutes + "\r\n");
+        sb.Append("SchonerHintergrund=" + Scene.Ground + "\r\n");
+        foreach (var i in Scene.Items) sb.Append("SchonerElement=" + i.Line + "\r\n");
         sb.Append("FarbenAn=" + (ColorsOn ? 1 : 0) + "\r\n");
         sb.Append("StartanimationImmer=" + (IntroAlways ? 1 : 0) + "\r\n");
         sb.Append("Animationen=" + Motion + "\r\n");
@@ -4818,10 +5450,14 @@ class BlackForm : Form
 {
     public Action<bool> Back;           // true = mit der Maus
     public Hotkey Key;
-    public string[] Hint;               // steht nur beim ersten Mal kurz da
+    string[] hint;                      // steht nur beim ersten Mal kurz da
+    public bool MoveEnds;               // von selbst gestartet: schon eine Mausbewegung beendet
+    readonly Stage stage;
+    Point? first;
     bool escape, mouse;
 
-    public BlackForm(Rectangle area)
+    // scene = Bildschirmschoner, null = schwarz
+    public BlackForm(Rectangle area, Scene scene)
     {
         FormBorderStyle = FormBorderStyle.None;
         BackColor = Color.Black;
@@ -4831,6 +5467,24 @@ class BlackForm : Form
         StartPosition = FormStartPosition.Manual;
         Bounds = area;
         SetStyle(ControlStyles.UserPaint | ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer, true);
+        if (scene == null) return;
+        stage = new Stage(scene, false) { Dock = DockStyle.Fill, Enabled = false };      // gesperrt: Maus und Tasten bekommt dieses Fenster
+        Controls.Add(stage);
+    }
+
+    public void ShowHint(string[] lines)
+    {
+        if (stage != null) { stage.Hint = lines; return; }
+        hint = lines;
+        Invalidate();
+    }
+
+    protected override void OnMouseMove(MouseEventArgs e)
+    {
+        base.OnMouseMove(e);
+        if (!MoveEnds) return;
+        if (!first.HasValue) first = e.Location;
+        if (Math.Abs(e.X - first.Value.X) + Math.Abs(e.Y - first.Value.Y) > 12) Back(true);
     }
 
     protected override CreateParams CreateParams
@@ -4858,9 +5512,9 @@ class BlackForm : Form
     protected override void OnPaint(PaintEventArgs e)
     {
         e.Graphics.Clear(Color.Black);
-        if (Hint == null) return;
-        int h = Theme.Px(26), y = (Height - h * Hint.Length) / 2;
-        foreach (var line in Hint)
+        if (hint == null) return;
+        int h = Theme.Px(26), y = (Height - h * hint.Length) / 2;
+        foreach (var line in hint)
         {
             Theme.Write(e.Graphics, line, Theme.Body, new Rectangle(0, y, Width, h), Theme.Fg, TextFormatFlags.HorizontalCenter);
             y += h;
@@ -4881,27 +5535,30 @@ class BlackScreen
     readonly List<BlackForm> forms = new List<BlackForm>();
     readonly System.Windows.Forms.Timer guard = new System.Windows.Forms.Timer(), hint = new System.Windows.Forms.Timer(), last = new System.Windows.Forms.Timer();
     readonly IntPtr before = Foreground();
-    readonly bool light;
+    readonly bool light, auto;
+    readonly Scene scene;
     readonly Hotkey key;
     readonly Action ended;
     bool leaving, closed;
 
-    // light = auch das Hintergrundlicht senken
-    public BlackScreen(Hotkey key, bool explain, bool light, Action ended)
+    // light = auch das Hintergrundlicht senken, scene = Bildschirmschoner statt Schwarz,
+    // auto = von selbst gestartet: Mausbewegung beendet, und der PC darf wie sonst schlafen gehen
+    public BlackScreen(Hotkey key, bool explain, bool light, Scene scene, bool auto, Action ended)
     {
+        this.scene = scene;
+        this.auto = auto;
         this.key = key;
         this.light = light;
         this.ended = ended;
-        KeepAwake(true);
+        if (!auto) KeepAwake(true);
         Cover();
         if (explain)
         {
-            forms[0].Hint = new[]
+            forms[0].ShowHint(new[]
             {
                 Lang.T("DER PC ARBEITET WEITER."),
                 key.Key == 0 ? Lang.T("ZURÜCK: ESC ODER KLICK") : Lang.T("ZURÜCK: {0}, ESC ODER KLICK", HotkeyWindow.Describe(key).ToUpperInvariant())
-            };
-            forms[0].Invalidate();
+            });
         }
         else if (light) Hardware.Dark(true);
         Cursor.Hide();
@@ -4910,7 +5567,7 @@ class BlackScreen
         hint.Tick += delegate
         {
             hint.Stop();
-            foreach (var f in forms) { f.Hint = null; f.Invalidate(); }
+            foreach (var f in forms) f.ShowHint(null);
             if (light) Hardware.Dark(true);
         };
         if (explain) hint.Start();
@@ -4929,7 +5586,8 @@ class BlackScreen
         for (int i = 0; i < screens.Length; i++)
         {
             if (i < forms.Count) { forms[i].Bounds = screens[i].Bounds; continue; }
-            var f = new BlackForm(screens[i].Bounds);
+            var f = new BlackForm(screens[i].Bounds, scene);
+            f.MoveEnds = auto;
             f.Key = key;
             f.Back = Leave;
             f.FormClosing += (s, e) => { if (!closed) { e.Cancel = true; Leave(false); } };
@@ -4971,7 +5629,7 @@ class BlackScreen
         leaving = closed = true;
         guard.Dispose(); hint.Dispose(); last.Dispose();
         if (light) Hardware.Dark(false);
-        KeepAwake(false);
+        if (!auto) KeepAwake(false);
         Cursor.Show();
         if (before != IntPtr.Zero) Focus(before);
         foreach (var f in forms) f.Dispose();
@@ -8388,6 +9046,1944 @@ static class Local
     public static string Time(DateTime t, System.Globalization.CultureInfo culture) { return t.ToString("t", culture); }
 }
 
+// ================================================================ Bildschirmschoner
+// Ort für Uhr und Wetter. Bei Uhren heißt null: die Zeit dieses PCs.
+class Place
+{
+    public string Name = "", Zone = "";     // Zone wie im Internet üblich: Europe/Berlin
+    public double Lat, Lon;
+    public string Key { get { return Num(Lat) + "," + Num(Lon); } }
+    public static string Num(double v) { return v.ToString("0.####", System.Globalization.CultureInfo.InvariantCulture); }
+}
+
+// Eine Uhr oder ein Wetter-Feld. Lage und Größe sind Anteile des Bildschirms, damit es auf jedem gleich aussieht.
+class SceneItem
+{
+    public bool Weather;
+    public double X = 0.5, Y = 0.5;         // Mitte
+    public double Size = 0.12;              // Höhe der großen Schrift
+    public int Font;
+    public Color Fore = Color.White, Back = Color.Empty;       // Back leer = durchsichtig
+    public Place Place;
+    public bool ShowPlace;
+    public bool H12;                        // Uhr
+    public int Precision = 2;               // 0 = nur Stunden ... 6 = Nanosekunden
+    public int Date;                        // 0 = keins, 1 = kurz, 2 = lang
+    public bool Fahrenheit, Icon = true, Words = true, Range = true, Wind;        // Wetter
+
+    public const double MinSize = 0.015, MaxSize = 0.6;
+
+    public string Line
+    {
+        get
+        {
+            Func<bool, string> b = v => v ? "1" : "0";
+            var f = new List<string>
+            {
+                Weather ? "wetter" : "uhr", Whole(X), Whole(Y), Whole(Size), Font.ToString(), Scene.Hex(Fore), Scene.Hex(Back), b(ShowPlace),
+                b(Weather ? Fahrenheit : H12), Weather ? b(Icon) : Precision.ToString(), Weather ? b(Words) : Date.ToString(), b(Range), b(Wind)
+            };
+            if (Place != null) f.AddRange(new[] { Uri.EscapeDataString(Place.Name), Place.Num(Place.Lat), Place.Num(Place.Lon), Uri.EscapeDataString(Place.Zone) });
+            return string.Join("|", f.ToArray());
+        }
+    }
+
+    static string Whole(double v) { return ((int)Math.Round(v * 10000)).ToString(); }
+
+    // null = unlesbar
+    public static SceneItem Parse(string line)
+    {
+        var f = line.Split('|');
+        if ((f.Length != 13 && f.Length != 17) || (f[0] != "uhr" && f[0] != "wetter")) return null;
+        int x, y, size, font, a, b;
+        if (!int.TryParse(f[1], out x) || !int.TryParse(f[2], out y) || !int.TryParse(f[3], out size) || !int.TryParse(f[4], out font)
+            || !int.TryParse(f[9], out a) || !int.TryParse(f[10], out b)) return null;
+        var i = new SceneItem { Weather = f[0] == "wetter", X = Within(x / 10000.0, 0, 1), Y = Within(y / 10000.0, 0, 1), Size = Within(size / 10000.0, MinSize, MaxSize) };
+        i.Font = (int)Within(font, 0, ItemPainter.FontNames.Length - 1);
+        i.Fore = Scene.ReadHex(f[5], Color.White);
+        i.Back = Scene.ReadHex(f[6], Color.Empty);
+        i.ShowPlace = f[7] == "1";
+        if (i.Weather) { i.Fahrenheit = f[8] == "1"; i.Icon = a == 1; i.Words = b == 1; }
+        else { i.H12 = f[8] == "1"; i.Precision = (int)Within(a, 0, 6); i.Date = (int)Within(b, 0, 2); }
+        i.Range = f[11] == "1";
+        i.Wind = f[12] == "1";
+        if (f.Length == 17)
+        {
+            var p = new Place();
+            var style = System.Globalization.NumberStyles.Float;
+            var plain = System.Globalization.CultureInfo.InvariantCulture;
+            if (!double.TryParse(f[14], style, plain, out p.Lat) || !double.TryParse(f[15], style, plain, out p.Lon)) return null;
+            if (!(Math.Abs(p.Lat) <= 90 && Math.Abs(p.Lon) <= 180)) return null;
+            try { p.Name = Uri.UnescapeDataString(f[13]); p.Zone = Uri.UnescapeDataString(f[16]); } catch (UriFormatException) { return null; }
+            i.Place = p;
+        }
+        return i.Weather && i.Place == null ? null : i;
+    }
+
+    public static double Within(double v, double lo, double hi) { return v < lo ? lo : v > hi ? hi : v; }
+}
+
+// Alles, was der Bildschirmschoner zeigt
+class Scene
+{
+    public const int Plain = 0, Picture = 1, Stars = 2, Rain = 3;
+    public int Kind;
+    public Color Color = Color.Black;
+    public string File = "";
+    public bool Whole;                      // Bild ganz zeigen statt den Bildschirm zu füllen
+    public int Shade;                       // Hintergrund abdunkeln, %
+    public List<SceneItem> Items = new List<SceneItem>();
+
+    const int MaxItems = 40;
+    public bool Full { get { return Items.Count >= MaxItems; } }
+
+    public string Ground { get { return Kind + "|" + Hex(Color) + "|" + (Whole ? 1 : 0) + "|" + Shade + "|" + Uri.EscapeDataString(File); } }
+
+    public void ReadGround(string line)
+    {
+        var f = line.Split('|');
+        int kind, shade;
+        if (f.Length != 5 || !int.TryParse(f[0], out kind) || !int.TryParse(f[3], out shade)) return;
+        Kind = (int)SceneItem.Within(kind, 0, 3);
+        Color = ReadHex(f[1], Color.Black);
+        Whole = f[2] == "1";
+        Shade = (int)SceneItem.Within(shade, 0, 90);
+        try { File = Uri.UnescapeDataString(f[4]); } catch (UriFormatException) { }
+    }
+
+    // erste Zeile Hintergrund, dann je Element eine
+    public string Text
+    {
+        get
+        {
+            var sb = new StringBuilder(Ground);
+            foreach (var i in Items) sb.Append('\n').Append(i.Line);
+            return sb.ToString();
+        }
+    }
+
+    public static Scene Parse(string text)
+    {
+        var s = new Scene();
+        var lines = text.Split('\n');
+        s.ReadGround(lines[0]);
+        for (int k = 1; k < lines.Length; k++) s.Add(SceneItem.Parse(lines[k]));
+        return s;
+    }
+
+    public void Add(SceneItem i) { if (i != null && !Full) Items.Add(i); }
+    public Scene Clone() { return Parse(Text); }
+
+    public static string Hex(Color c) { return c.A == 0 ? "-" : (c.ToArgb() & 0xFFFFFF).ToString("X6"); }
+    public static Color ReadHex(string s, Color other)
+    {
+        int v;
+        if (s.Length != 6 || !int.TryParse(s, System.Globalization.NumberStyles.HexNumber, System.Globalization.CultureInfo.InvariantCulture, out v)) return other;
+        return Color.FromArgb(255, (v >> 16) & 255, (v >> 8) & 255, v & 255);
+    }
+
+    // ---------- Vorlagen
+    public static readonly string[] PresetNames = { "ATOMUHR", "WELTUHR", "STERNENHIMMEL", "ZAHLENREGEN", "SCHLICHT", "NACHTTISCH" };
+
+    static Place Berlin { get { return new Place { Name = "Berlin", Lat = 52.5244, Lon = 13.4105, Zone = "Europe/Berlin" }; } }
+    static Place NewYork { get { return new Place { Name = "New York", Lat = 40.7143, Lon = -74.006, Zone = "America/New_York" }; } }
+    static Place Tokyo { get { return new Place { Name = Lang.T("Tokio"), Lat = 35.6895, Lon = 139.6917, Zone = "Asia/Tokyo" }; } }
+
+    public static Scene Preset(int n)
+    {
+        var s = new Scene();
+        var grey = Color.FromArgb(145, 145, 145);
+        var green = Color.FromArgb(0, 200, 83);
+        if (n == 0) s.Items.Add(new SceneItem { Size = 0.13, Font = ItemPainter.Digital, Precision = 6, Date = 2, Fore = green });
+        else if (n == 1)
+        {
+            s.Items.Add(new SceneItem { Y = 0.3, Size = 0.2, Precision = 2, Date = 2 });
+            var places = new[] { Berlin, NewYork, Tokyo };
+            for (int i = 0; i < 3; i++)
+            {
+                double x = 0.2 + 0.3 * i;
+                s.Items.Add(new SceneItem { X = x, Y = 0.63, Size = 0.085, Precision = 1, Place = places[i], ShowPlace = true });
+                s.Items.Add(new SceneItem { Weather = true, X = x, Y = 0.83, Size = 0.055, Place = places[i], Fore = grey, Range = false });
+            }
+        }
+        else if (n == 2)
+        {
+            s.Kind = Stars;
+            s.Color = Color.FromArgb(4, 7, 22);
+            s.Items.Add(new SceneItem { Y = 0.42, Size = 0.24, Font = 1, Precision = 1, Date = 2 });
+        }
+        else if (n == 3)
+        {
+            s.Kind = Rain;
+            s.Color = green;
+            s.Shade = 35;
+            s.Items.Add(new SceneItem { Size = 0.17, Precision = 4, Back = Color.Black, Date = 1 });
+        }
+        else if (n == 4)
+        {
+            s.Color = Color.FromArgb(235, 235, 230);
+            s.Items.Add(new SceneItem { Size = 0.34, Font = 1, Precision = 1, Fore = Color.FromArgb(20, 20, 20) });
+        }
+        else s.Items.Add(new SceneItem { X = 0.5, Y = 0.5, Size = 0.3, Font = ItemPainter.Digital, Precision = 1, Fore = Color.FromArgb(120, 0, 0) });
+        return s;
+    }
+}
+
+// Uhrzeit für den Bildschirmschoner: Uhr dieses PCs plus Abweichung von einer Atomuhr (NTP).
+// Windows misst in Schritten von 100 Nanosekunden, die letzten beiden Stellen dahinter sind geschätzt.
+static class AtomTime
+{
+    [DllImport("kernel32.dll")] static extern void GetSystemTimePreciseAsFileTime(out long time);
+
+    // PTB = Atomuhren in Braunschweig, danach zwei zum Ausweichen
+    static readonly string[] Servers = { "ptbtime1.ptb.de", "time.cloudflare.com", "time.windows.com" };
+    static readonly long Epoch = new DateTime(1900, 1, 1).Ticks;
+    static long offset;
+    static DateTime next = DateTime.MinValue;
+    static bool loading;
+    internal static volatile string Source = "";        // Server, von dem die Abweichung stammt
+
+    internal static Func<long> PcTicks = () =>          // austauschbar für Tests
+    {
+        long t;
+        GetSystemTimePreciseAsFileTime(out t);
+        return t + 504911232000000000L;                 // 1601 -> .NET
+    };
+
+    public static long UtcTicks { get { return PcTicks() + Interlocked.Read(ref offset); } }
+    public static double OffsetMs { get { return Interlocked.Read(ref offset) / 10000.0; } }
+
+    // höchstens einmal in der Stunde
+    public static void Refresh()
+    {
+        if (loading || DateTime.UtcNow < next) return;
+        loading = true;
+        next = DateTime.UtcNow.AddMinutes(10);          // falls es nicht klappt
+        var t = new Thread(() =>
+        {
+            try
+            {
+                foreach (var server in Servers)
+                {
+                    long found;
+                    try { found = Ask(server); } catch (Exception) { continue; }
+                    if (Math.Abs(found) > TimeSpan.TicksPerDay) continue;
+                    Interlocked.Exchange(ref offset, found);
+                    Source = server;
+                    next = DateTime.UtcNow.AddHours(1);
+                    break;
+                }
+            }
+            finally { loading = false; }
+        });
+        t.IsBackground = true;
+        t.Start();
+    }
+
+    static long Ask(string server)
+    {
+        using (var udp = new System.Net.Sockets.UdpClient())
+        {
+            udp.Client.ReceiveTimeout = 3000;
+            udp.Connect(server, 123);
+            var ask = new byte[48];
+            ask[0] = 0x23;                              // Version 4, Client
+            var mark = Guid.NewGuid().ToByteArray();    // kommt in der Antwort zurück, sonst ist es nicht unsere
+            Array.Copy(mark, 0, ask, 40, 8);
+            long sent = PcTicks();
+            udp.Send(ask, ask.Length);
+            System.Net.IPEndPoint from = null;
+            var got = udp.Receive(ref from);
+            long back = PcTicks();
+            return Offset(got, mark, sent, back);
+        }
+    }
+
+    internal static long Offset(byte[] got, byte[] mark, long sent, long back)
+    {
+        if (got.Length < 48 || (got[0] & 7) != 4 || (got[0] >> 6) == 3 || got[1] == 0 || got[1] > 15) throw new InvalidDataException();
+        for (int i = 0; i < 8; i++) if (got[24 + i] != mark[i]) throw new InvalidDataException();
+        return ((Stamp(got, 32) - sent) + (Stamp(got, 40) - back)) / 2;
+    }
+
+    static long Stamp(byte[] b, int at)
+    {
+        ulong s = 0, f = 0;
+        for (int i = 0; i < 4; i++) { s = s << 8 | b[at + i]; f = f << 8 | b[at + 4 + i]; }
+        if (s < 0x80000000UL) s += 0x100000000UL;       // ab 2036 zählt NTP wieder von vorn
+        return Epoch + (long)s * TimeSpan.TicksPerSecond + (long)(f * 10000000UL >> 32);
+    }
+
+    // Zeit an einem Ort, null = Zeitzone (noch) unbekannt
+    public static DateTime? At(Place p, long utc)
+    {
+        var time = new DateTime(utc, DateTimeKind.Utc);
+        if (p == null) return TimeZoneInfo.ConvertTimeFromUtc(time, TimeZoneInfo.Local);
+        var zone = Zone(p.Zone);
+        if (zone != null) return TimeZoneInfo.ConvertTimeFromUtc(time, zone);
+        var w = WeatherData.Get(p);
+        return w == null ? (DateTime?)null : time.AddSeconds(w.UtcOffset);
+    }
+
+    [DllImport("icu.dll", CallingConvention = CallingConvention.Cdecl, CharSet = CharSet.Unicode)]
+    static extern int ucal_getWindowsTimeZoneID(string id, int length, StringBuilder result, int capacity, out int status);
+
+    static readonly Dictionary<string, TimeZoneInfo> zones = new Dictionary<string, TimeZoneInfo>();
+
+    // Europe/Berlin -> Zeitzone von Windows, samt Sommerzeit
+    internal static TimeZoneInfo Zone(string name)
+    {
+        TimeZoneInfo zone;
+        if (zones.TryGetValue(name, out zone)) return zone;
+        try
+        {
+            var windows = new StringBuilder(128);
+            int status, n = ucal_getWindowsTimeZoneID(name, name.Length, windows, windows.Capacity, out status);
+            if (status <= 0 && n > 0) zone = TimeZoneInfo.FindSystemTimeZoneById(windows.ToString());
+        }
+        catch (Exception) { }           // altes Windows 10 ohne icu.dll
+        if (zone == null) try { zone = TimeZoneInfo.FindSystemTimeZoneById(name); } catch (Exception) { }
+        return zones[name] = zone;
+    }
+}
+
+// Wetter und Ortssuche von open-meteo.com (ohne Konto). Dorthin gehen nur Koordinaten und Suchwörter.
+class WeatherNow
+{
+    public double Temp, Max, Min, Wind;
+    public int Code, UtcOffset;
+    public bool Day;
+    public DateTime Loaded;
+}
+
+static class WeatherData
+{
+    class Slot { public WeatherNow Now; public DateTime Next; public bool Loading; }
+    static readonly Dictionary<string, Slot> slots = new Dictionary<string, Slot>();
+    internal static Func<string, string> Fetch = FetchReal;     // austauschbar für Tests
+
+    // Zuletzt geladenes Wetter, höchstens drei Stunden alt; lädt still nach
+    public static WeatherNow Get(Place p)
+    {
+        lock (slots)
+        {
+            Slot s;
+            if (!slots.TryGetValue(p.Key, out s)) slots[p.Key] = s = new Slot();
+            var now = DateTime.UtcNow;
+            if (!s.Loading && now >= s.Next)
+            {
+                s.Loading = true;
+                s.Next = now.AddMinutes(2);         // falls es nicht klappt
+                string url = "https://api.open-meteo.com/v1/forecast?latitude=" + Place.Num(p.Lat) + "&longitude=" + Place.Num(p.Lon)
+                    + "&current=temperature_2m,weather_code,is_day,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min&forecast_days=1&timezone=auto";
+                var t = new Thread(() =>
+                {
+                    WeatherNow found = null;
+                    try { found = Read(Fetch(url)); } catch (Exception) { }     // kein Internet: das alte gilt weiter
+                    lock (slots)
+                    {
+                        s.Loading = false;
+                        if (found == null) return;
+                        s.Now = found;
+                        s.Next = DateTime.UtcNow.AddMinutes(15);
+                    }
+                });
+                t.IsBackground = true;
+                t.Start();
+            }
+            return s.Now != null && (now - s.Now.Loaded).TotalHours < 3 ? s.Now : null;
+        }
+    }
+
+    internal static WeatherNow Read(string json)
+    {
+        var root = (Dictionary<string, object>)new System.Web.Script.Serialization.JavaScriptSerializer().DeserializeObject(json);
+        var c = (Dictionary<string, object>)root["current"];
+        var d = (Dictionary<string, object>)root["daily"];
+        return new WeatherNow
+        {
+            Temp = Number(c["temperature_2m"]), Code = (int)Number(c["weather_code"]), Day = Number(c["is_day"]) != 0, Wind = Number(c["wind_speed_10m"]),
+            Max = Number(((object[])d["temperature_2m_max"])[0]), Min = Number(((object[])d["temperature_2m_min"])[0]),
+            UtcOffset = (int)Number(root["utc_offset_seconds"]), Loaded = DateTime.UtcNow
+        };
+    }
+
+    static double Number(object o) { return Convert.ToDouble(o, System.Globalization.CultureInfo.InvariantCulture); }
+
+    // Orte mit diesem Namen, der Schlüssel ist der ausführliche Name. Wirft bei Netzwerkfehlern.
+    public static List<KeyValuePair<string, Place>> Search(string name, string language)
+    {
+        string json = Fetch("https://geocoding-api.open-meteo.com/v1/search?count=20&format=json&language=" + language + "&name=" + Uri.EscapeDataString(name));
+        var list = new List<KeyValuePair<string, Place>>();
+        var root = (Dictionary<string, object>)new System.Web.Script.Serialization.JavaScriptSerializer().DeserializeObject(json);
+        object results;
+        if (!root.TryGetValue("results", out results) || !(results is object[])) return list;
+        foreach (var o in (object[])results)
+        {
+            var r = o as Dictionary<string, object>;
+            if (r == null || !r.ContainsKey("latitude") || !r.ContainsKey("longitude")) continue;
+            var p = new Place { Name = Str(r, "name"), Zone = Str(r, "timezone"), Lat = Number(r["latitude"]), Lon = Number(r["longitude"]) };
+            if (p.Name.Length == 0) continue;
+            string full = p.Name;
+            foreach (var part in new[] { Str(r, "admin1"), Str(r, "country") }) if (part.Length > 0 && !full.EndsWith(part)) full += ", " + part;
+            list.Add(new KeyValuePair<string, Place>(full, p));
+        }
+        return list;
+    }
+
+    static string Str(Dictionary<string, object> r, string key) { object v; return r.TryGetValue(key, out v) ? v as string ?? "" : ""; }
+
+    static string FetchReal(string url)
+    {
+        try { System.Net.ServicePointManager.SecurityProtocol |= (System.Net.SecurityProtocolType)3072; } catch (NotSupportedException) { }
+        var req = (System.Net.HttpWebRequest)System.Net.WebRequest.Create(url);
+        req.UserAgent = "ScreenMoon/" + Program.Version;
+        req.Timeout = 15000;
+        req.ReadWriteTimeout = 15000;
+        using (var resp = req.GetResponse())
+        using (var r = new StreamReader(resp.GetResponseStream(), Encoding.UTF8)) return r.ReadToEnd();
+    }
+
+    // Wetterschlüssel der WMO -> 0 klar, 1 leicht bewölkt, 2 bedeckt, 3 Nebel, 4 Regen, 5 Schnee, 6 Gewitter
+    public static int Group(int code)
+    {
+        if (code <= 0) return 0;
+        if (code <= 2) return 1;
+        if (code == 3) return 2;
+        if (code <= 48) return 3;
+        if (code >= 95) return 6;
+        return (code >= 71 && code <= 77) || code == 85 || code == 86 ? 5 : 4;
+    }
+    static readonly string[] Words = { "Klar", "Leicht bewölkt", "Bedeckt", "Nebel", "Regen", "Schnee", "Gewitter" };
+    public static string Describe(int code) { return Lang.T(Words[Group(code)]); }
+}
+
+// Rechnet ein Element in Textteile um und zeichnet sie. Alles wächst gleichmäßig mit, die Vorschau stimmt also genau.
+static class ItemPainter
+{
+    public const int Digital = 5;
+    public static readonly string[] FontNames = { "TERMINAL", "MODERN", "FETT", "TECHNISCH", "KLASSISCH", "DIGITAL" };
+    static readonly string[][] Families =
+    {
+        new[] { "Cascadia Mono", "Consolas", "Courier New" }, new[] { "Segoe UI Light", "Segoe UI" }, new[] { "Segoe UI Black", "Arial Black", "Arial" },
+        new[] { "Bahnschrift", "Arial" }, new[] { "Cambria", "Times New Roman" }, new[] { "Cascadia Mono", "Consolas", "Courier New" }
+    };
+    static readonly FontFamily[] families = new FontFamily[6];
+    static readonly Dictionary<int, float> widths = new Dictionary<int, float>();
+    static readonly Dictionary<int, Font> fonts = new Dictionary<int, Font>();
+    static readonly StringFormat Tight = MakeFormat();
+
+    public class Part { public char Kind; public string Text; public float X, Y, W, Em; }       // T = Text, D = Ziffern, I = Wettersymbol
+    public class Block { public readonly List<Part> Parts = new List<Part>(); public RectangleF Box; public string Key = ""; }
+
+    static StringFormat MakeFormat()
+    {
+        var f = new StringFormat(StringFormat.GenericTypographic);
+        f.FormatFlags |= StringFormatFlags.MeasureTrailingSpaces | StringFormatFlags.NoWrap;
+        return f;
+    }
+
+    static FontFamily Family(int font)
+    {
+        if (families[font] != null) return families[font];
+        foreach (var n in Families[font]) try { return families[font] = new FontFamily(n); } catch (ArgumentException) { }
+        return families[font] = FontFamily.GenericSansSerif;
+    }
+
+    static Font Get(int font, float px)
+    {
+        int size = Math.Max(8, (int)Math.Round(px * 4)), key = font * 1000000 + size;
+        Font f;
+        if (fonts.TryGetValue(key, out f)) return f;
+        if (fonts.Count > 80)           // beim Ziehen entstehen viele Größen
+        {
+            foreach (var old in fonts.Values) old.Dispose();
+            fonts.Clear();
+        }
+        var family = Family(font);
+        var style = family.IsStyleAvailable(FontStyle.Regular) ? FontStyle.Regular : FontStyle.Bold;
+        return fonts[key] = new Font(family, size / 4f, style, GraphicsUnit.Pixel);
+    }
+
+    static Bitmap measure;
+    static float CharWidth(int font, char c)        // in Teilen der Schriftgröße
+    {
+        int key = font << 16 | c;
+        float w;
+        if (widths.TryGetValue(key, out w)) return w;
+        if (measure == null) measure = new Bitmap(1, 1);
+        using (var g = Graphics.FromImage(measure))
+        {
+            g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.AntiAlias;
+            w = g.MeasureString(c.ToString(), Get(font, 100), PointF.Empty, Tight).Width / 100;
+        }
+        return widths[key] = w;
+    }
+
+    static float TextWidth(int font, string s) { float w = 0; foreach (char c in s) w += CharWidth(font, c); return w; }
+
+    // Ziffern stehen in gleich breiten Feldern, sonst zittert die Uhr
+    static float DigitWidth(int font)
+    {
+        if (font == Digital) return 0.66f;
+        float w = 0;
+        for (char c = '0'; c <= '9'; c++) w = Math.Max(w, CharWidth(font, c));
+        return w;
+    }
+    static float Cell(int font, char c)
+    {
+        if (char.IsDigit(c)) return DigitWidth(font);
+        if (c == ' ') return 0.2f;
+        if (font == Digital && (c == ':' || c == '.')) return 0.28f;
+        return CharWidth(font, c);
+    }
+    static float DigitsWidth(int font, string s) { float w = 0; foreach (char c in s) w += Cell(font, c); return w; }
+
+    static float LineHeight(int font)
+    {
+        var f = Family(font);
+        return Math.Min(1.45f, f.GetLineSpacing(FontStyle.Regular) / (float)f.GetEmHeight(FontStyle.Regular));
+    }
+
+    // ---------- Uhrzeit als Text
+    internal static string Digits(DateTime t, bool h12, int precision, int extra)
+    {
+        int h = h12 ? (t.Hour + 11) % 12 + 1 : t.Hour;
+        string s = h12 ? h.ToString() : h.ToString("00");
+        if (precision >= 1) s += ":" + t.Minute.ToString("00");
+        if (precision >= 2) s += ":" + t.Second.ToString("00");
+        if (precision < 3) return s;
+        long rest = t.Ticks % TimeSpan.TicksPerSecond;      // 100 ns
+        s += ".";
+        if (precision == 3) return s + rest / 1000000;
+        s += (rest / 10000).ToString("000");
+        if (precision >= 5) s += " " + (rest / 10 % 1000).ToString("000");
+        if (precision >= 6) s += " " + (rest % 10 * 100 + extra).ToString("000");
+        return s;
+    }
+
+    public static Block Build(SceneItem it, Size stage, long utc)
+    {
+        var block = new Block();
+        float em = (float)(it.Size * stage.Height), small = em * (it.Weather ? 0.36f : 0.3f);
+        int plain = it.Font;
+        var lines = new List<Part[]>();
+        Action<string, float> text = (s, size) => { if (s.Length > 0) lines.Add(new[] { new Part { Kind = 'T', Text = s, Em = size } }); };
+        if (it.ShowPlace) text(it.Place == null ? Lang.T("Hier") : it.Place.Name, small);
+
+        if (!it.Weather)
+        {
+            var t = AtomTime.At(it.Place, utc);
+            string digits = t.HasValue ? Digits(t.Value, it.H12, it.Precision, (int)(((ulong)utc * 2654435761UL >> 9) % 100)) : "--:--";
+            string after = !t.HasValue ? "" : it.H12 ? t.Value.Hour < 12 ? " AM" : " PM" : it.Precision == 0 ? " h" : "";
+            var row = new List<Part> { new Part { Kind = 'D', Text = digits, Em = em } };
+            if (after.Length > 0) row.Add(new Part { Kind = 'T', Text = after, Em = em * 0.4f });
+            lines.Add(row.ToArray());
+            if (it.Date > 0 && t.HasValue) text(t.Value.ToString(it.Date == 1 ? "d" : "D", Lang.Culture), small);
+        }
+        else
+        {
+            var w = WeatherData.Get(it.Place);
+            Func<double, string> degrees = c => (int)Math.Round(it.Fahrenheit ? c * 9 / 5 + 32 : c) + "°";
+            var row = new List<Part>();
+            if (it.Icon && w != null) row.Add(new Part { Kind = 'I', Text = WeatherData.Group(w.Code) + (w.Day ? "d" : "n"), Em = em });
+            row.Add(new Part { Kind = 'T', Text = (row.Count > 0 ? " " : "") + (w == null ? "--°" : degrees(w.Temp)) + (it.Fahrenheit ? "F" : "C"), Em = em });
+            lines.Add(row.ToArray());
+            if (it.Words) text(w == null ? Lang.T("Wetter wird geladen") : WeatherData.Describe(w.Code), small);
+            if (it.Range && w != null) text(Lang.T("Max. {0}   Min. {1}", degrees(w.Max), degrees(w.Min)), small);
+            if (it.Wind && w != null) text(Lang.T("Wind {0}", it.Fahrenheit ? Math.Round(w.Wind / 1.609344) + " mph" : Math.Round(w.Wind) + " km/h"), small);
+        }
+
+        // untereinander, jede Zeile mittig
+        float line = LineHeight(plain), width = 0, height = 0;
+        foreach (var row in lines)
+        {
+            float w = 0, h = 0;
+            foreach (var p in row)
+            {
+                p.W = p.Kind == 'I' ? p.Em * 1.1f : p.Em * (p.Kind == 'D' ? DigitsWidth(plain, p.Text) : TextWidth(plain, p.Text));
+                w += p.W;
+                h = Math.Max(h, p.Em * line);
+            }
+            width = Math.Max(width, w);
+            height += h;
+        }
+        float cx = (float)(it.X * stage.Width), y = (float)(it.Y * stage.Height) - height / 2, pad = em * (it.Back.A > 0 ? 0.25f : 0.1f);
+        block.Box = new RectangleF(cx - width / 2 - pad, y - pad, width + 2 * pad, height + 2 * pad);
+        foreach (var row in lines)
+        {
+            float w = 0, h = 0;
+            foreach (var p in row) { w += p.W; h = Math.Max(h, p.Em * line); }
+            float x = cx - w / 2;
+            float ascent = Ascent(plain);
+            foreach (var p in row)
+            {
+                p.X = x;
+                p.Y = y + (h - row[0].Em * line) + (row[0].Em - p.Em) * ascent;      // gemeinsame Grundlinie
+                x += p.W;
+                block.Parts.Add(p);
+                block.Key += p.Kind + p.Text + "\n";
+            }
+            y += h;
+        }
+        return block;
+    }
+
+    static float Ascent(int font)
+    {
+        var f = Family(font);
+        return f.GetCellAscent(FontStyle.Regular) / (float)f.GetEmHeight(FontStyle.Regular);
+    }
+
+    public static void Draw(Graphics g, SceneItem it, Block block)
+    {
+        g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.AntiAlias;
+        g.SmoothingMode = SmoothingMode.AntiAlias;
+        g.PixelOffsetMode = PixelOffsetMode.Half;
+        if (it.Back.A > 0) using (var b = new SolidBrush(it.Back)) g.FillRectangle(b, block.Box);
+        using (var brush = new SolidBrush(it.Fore))
+            foreach (var p in block.Parts)
+            {
+                if (p.Kind == 'I') { WeatherIcon(g, p.Text[0] - '0', p.Text[1] == 'd', new RectangleF(p.X, p.Y + p.Em * (Ascent(it.Font) - 0.97f), p.Em * 1.1f, p.Em * 1.1f), it.Fore); continue; }
+                var font = Get(it.Font, p.Em);
+                if (p.Kind == 'T') { g.DrawString(p.Text, font, brush, p.X, p.Y, Tight); continue; }
+                float x = p.X;
+                foreach (char c in p.Text)
+                {
+                    float w = Cell(it.Font, c) * p.Em;
+                    if (it.Font == Digital && c != ' ') Segments(g, c, x, p.Y + p.Em * (Ascent(it.Font) - 0.78f), p.Em * 0.78f, it.Fore, brush);
+                    else if (c != ' ') g.DrawString(c.ToString(), font, brush, x + (w - CharWidth(it.Font, c) * p.Em) / 2, p.Y, Tight);
+                    x += w;
+                }
+            }
+        g.SmoothingMode = SmoothingMode.None;
+        g.PixelOffsetMode = PixelOffsetMode.Default;
+    }
+
+    // ---------- Digitalanzeige: sieben Balken je Ziffer, ausgeschaltete schimmern leicht durch
+    //                                       0     1     2     3     4     5     6     7     8     9
+    static readonly int[] Lit = { 0x3F, 0x06, 0x5B, 0x4F, 0x66, 0x6D, 0x7D, 0x07, 0x7F, 0x6F };
+
+    static void Segments(Graphics g, char c, float x, float y, float h, Color color, Brush on)
+    {
+        float t = h * 0.12f, w = h * 0.6f, left = x + h * 0.12f;
+        if (c == ':' || c == '.')
+        {
+            float dot = t * 1.15f, middle = x + h * 0.18f - dot / 2;
+            if (c == ':') { g.FillRectangle(on, middle, y + h * 0.28f, dot, dot); g.FillRectangle(on, middle, y + h * 0.62f, dot, dot); }
+            else g.FillRectangle(on, middle, y + h - dot, dot, dot);
+            return;
+        }
+        int lit = char.IsDigit(c) ? Lit[c - '0'] : 0x40;        // sonst ein Strich
+        float gap = t * 0.12f, mid = y + h / 2, l = left + t / 2, r = left + w - t / 2, top = y + t / 2, low = y + h - t / 2;
+        using (var off = new SolidBrush(Color.FromArgb(22, color)))
+        {
+            Bar(g, (lit & 1) != 0 ? on : off, l, top, r, top, t, gap);
+            Bar(g, (lit & 2) != 0 ? on : off, r, top, r, mid, t, gap);
+            Bar(g, (lit & 4) != 0 ? on : off, r, mid, r, low, t, gap);
+            Bar(g, (lit & 8) != 0 ? on : off, l, low, r, low, t, gap);
+            Bar(g, (lit & 16) != 0 ? on : off, l, mid, l, low, t, gap);
+            Bar(g, (lit & 32) != 0 ? on : off, l, top, l, mid, t, gap);
+            Bar(g, (lit & 64) != 0 ? on : off, l, mid, r, mid, t, gap);
+        }
+    }
+
+    // Balken mit angespitzten Enden
+    static void Bar(Graphics g, Brush b, float x1, float y1, float x2, float y2, float t, float gap)
+    {
+        float s = t / 2;
+        if (y1 == y2) g.FillPolygon(b, new[] { new PointF(x1 + gap, y1), new PointF(x1 + gap + s, y1 - s), new PointF(x2 - gap - s, y1 - s), new PointF(x2 - gap, y1), new PointF(x2 - gap - s, y1 + s), new PointF(x1 + gap + s, y1 + s) });
+        else g.FillPolygon(b, new[] { new PointF(x1, y1 + gap), new PointF(x1 + s, y1 + gap + s), new PointF(x1 + s, y2 - gap - s), new PointF(x1, y2 - gap), new PointF(x1 - s, y2 - gap - s), new PointF(x1 - s, y1 + gap + s) });
+    }
+
+    // ---------- Wettersymbole
+    static void WeatherIcon(Graphics g, int group, bool day, RectangleF r, Color color)
+    {
+        float u = r.Width / 32;
+        using (var pen = new Pen(color, 2.2f * u))
+        using (var brush = new SolidBrush(color))
+        {
+            pen.StartCap = pen.EndCap = LineCap.Round;
+            pen.LineJoin = LineJoin.Round;
+            Func<float, float, PointF> at = (x, y) => new PointF(r.X + x * u, r.Y + y * u);
+            if (group == 0) { Sky(g, day, at(16, 16), 6.5f * u, u, pen, brush); return; }
+            if (group == 1)
+            {
+                var old = g.Clip;
+                using (var cloud = Cloud(at(3, 12), u * 0.95f))
+                using (var hole = Cloud(at(1.3f, 10.9f), u * 1.08f))        // etwas größer, damit Luft zwischen Wolke und Sonne bleibt
+                {
+                    g.SetClip(hole, CombineMode.Exclude);
+                    Sky(g, day, at(21, 11), 5 * u, u * 0.8f, pen, brush);
+                    g.Clip = old;
+                    g.DrawPath(pen, cloud);
+                }
+                old.Dispose();
+                return;
+            }
+            float up = group == 2 ? 7 : 3;
+            using (var cloud = Cloud(at(3, up), u)) g.DrawPath(pen, cloud);
+            if (group == 3) foreach (int k in new[] { 0, 1 }) g.DrawLine(pen, at(6 + 3 * k, 25 + 4 * k), at(23 + 3 * k, 25 + 4 * k));
+            if (group == 4) foreach (int k in new[] { 0, 1, 2 }) g.DrawLine(pen, at(11 + 6 * k, 24), at(9 + 6 * k, 29));
+            if (group == 5) foreach (int k in new[] { 0, 1, 2 }) { var p = at(9 + 6 * k, 25 + 3 * (k % 2)); g.FillEllipse(brush, p.X - 1.6f * u, p.Y - 1.6f * u, 3.2f * u, 3.2f * u); }
+            if (group == 6) g.DrawLines(pen, new[] { at(17, 22), at(13, 26.5f), at(18, 26.5f), at(14, 31) });
+        }
+    }
+
+    // Umriss einer Wolke, 26 x 17 Einheiten
+    static GraphicsPath Cloud(PointF o, float u)
+    {
+        var p = new GraphicsPath();
+        p.AddArc(o.X, o.Y + 6.5f * u, 10.5f * u, 10.5f * u, 90, 155);
+        p.AddArc(o.X + 5 * u, o.Y, 13 * u, 13 * u, 190, 135);
+        p.AddArc(o.X + 15.5f * u, o.Y + 6 * u, 11 * u, 11 * u, 280, 170);
+        p.CloseFigure();
+        return p;
+    }
+
+    static void Sky(Graphics g, bool day, PointF c, float r, float u, Pen pen, Brush brush)
+    {
+        if (!day)
+        {
+            using (var moon = new GraphicsPath())
+            {
+                r *= 1.35f;
+                moon.AddArc(c.X - r, c.Y - r, 2 * r, 2 * r, 10, 250);
+                moon.AddArc(c.X - r * 0.35f, c.Y - r * 1.05f, 1.6f * r, 1.6f * r, 205, -155);
+                moon.CloseFigure();
+                g.FillPath(brush, moon);
+            }
+            return;
+        }
+        g.FillEllipse(brush, c.X - r, c.Y - r, 2 * r, 2 * r);
+        for (int i = 0; i < 8; i++)
+        {
+            float x = (float)Math.Cos(i * Math.PI / 4), y = (float)Math.Sin(i * Math.PI / 4);
+            g.DrawLine(pen, c.X + x * (r + 3 * u), c.Y + y * (r + 3 * u), c.X + x * (r + 6 * u), c.Y + y * (r + 6 * u));
+        }
+    }
+}
+
+// Video hinter den Uhren. Nur hier wird WPF gebraucht, und es wird erst geladen, wenn wirklich ein Video läuft.
+class VideoLayer : IDisposable
+{
+    public readonly Control Host;
+    readonly System.Windows.Controls.MediaElement media = new System.Windows.Controls.MediaElement();
+    readonly System.Windows.Media.Imaging.WriteableBitmap front;
+    readonly int w, h;
+
+    public VideoLayer(string file, bool whole, Color ground, int shade, Size size, Action failed)
+    {
+        w = Math.Max(1, size.Width);
+        h = Math.Max(1, size.Height);
+        front = new System.Windows.Media.Imaging.WriteableBitmap(w, h, 96, 96, System.Windows.Media.PixelFormats.Pbgra32, null);
+        media.LoadedBehavior = media.UnloadedBehavior = System.Windows.Controls.MediaState.Manual;
+        media.IsMuted = true;
+        media.Stretch = whole ? System.Windows.Media.Stretch.Uniform : System.Windows.Media.Stretch.UniformToFill;
+        media.HorizontalAlignment = System.Windows.HorizontalAlignment.Center;
+        media.VerticalAlignment = System.Windows.VerticalAlignment.Center;
+        media.Opacity = 1 - shade / 100.0;
+        media.MediaEnded += delegate { media.Position = TimeSpan.FromMilliseconds(1); media.Play(); };       // von vorn
+        media.MediaFailed += delegate { failed(); };
+        media.Source = new Uri(file);
+        var image = new System.Windows.Controls.Image();
+        image.Source = front;
+        image.Stretch = System.Windows.Media.Stretch.Fill;
+        var grid = new System.Windows.Controls.Grid();
+        grid.ClipToBounds = true;
+        double dark = 1 - shade / 100.0;
+        grid.Background = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb((byte)(ground.R * dark), (byte)(ground.G * dark), (byte)(ground.B * dark)));
+        grid.Children.Add(media);
+        grid.Children.Add(image);
+        var host = new System.Windows.Forms.Integration.ElementHost();
+        host.Size = size;
+        host.Enabled = false;           // Maus und Tasten gehen an das Fenster dahinter
+        host.Child = grid;
+        Host = host;
+        media.Play();
+    }
+
+    // nur den geänderten Teil neu zeichnen
+    public void Paint(Rectangle dirty, Action<Graphics> draw)
+    {
+        dirty.Intersect(new Rectangle(0, 0, w, h));
+        if (dirty.Width <= 0 || dirty.Height <= 0) return;
+        front.Lock();
+        try
+        {
+            using (var b = new Bitmap(w, h, front.BackBufferStride, System.Drawing.Imaging.PixelFormat.Format32bppPArgb, front.BackBuffer))
+            using (var g = Graphics.FromImage(b))
+            {
+                g.SetClip(dirty);
+                g.Clear(Color.Transparent);
+                draw(g);
+            }
+            front.AddDirtyRect(new System.Windows.Int32Rect(dirty.X, dirty.Y, dirty.Width, dirty.Height));
+        }
+        finally { front.Unlock(); }
+    }
+
+    public void Dispose()
+    {
+        media.Stop();
+        media.Close();
+        Host.Dispose();
+    }
+}
+
+// Zeigt eine Scene, im Vollbild genauso wie in der Vorschau
+class Stage : Control
+{
+    static readonly string[] Videos = { ".mp4", ".m4v", ".mov", ".wmv", ".avi", ".mpg", ".mpeg", ".mkv", ".webm", ".gif" };
+    public static bool IsVideo(string file) { return Array.IndexOf(Videos, Path.GetExtension(file).ToLowerInvariant()) >= 0; }
+
+    protected Scene scene;
+    protected ItemPainter.Block[] blocks;
+    readonly System.Windows.Forms.Timer timer = new System.Windows.Forms.Timer();
+    readonly Stopwatch watch = Stopwatch.StartNew();
+    Bitmap ground;
+    string groundKey, videoKey;
+    VideoLayer video;
+    long lastFrame;
+    string problem;             // Bild oder Video geht nicht
+    string[] hint;
+    readonly bool still;        // kleines Vorschaubild ohne Bewegung
+    public bool Framed;
+
+    public Stage(Scene scene, bool still)
+    {
+        this.scene = scene;
+        this.still = still;
+        SetStyle(ControlStyles.UserPaint | ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.ResizeRedraw | ControlStyles.Opaque, true);
+        SetStyle(ControlStyles.StandardDoubleClick, false);
+        BackColor = Color.Black;
+        timer.Tick += delegate { Step(); };
+    }
+
+    public Scene Scene { get { return scene; } set { scene = value; Changed(); } }
+    public string[] Hint { set { hint = value; Redraw(ClientRectangle); } }
+
+    // nach jeder Änderung an der Scene aufrufen
+    public void Changed()
+    {
+        blocks = null;
+        SetPace();
+        if (IsHandleCreated) LoadVideo();
+        Redraw(ClientRectangle);
+    }
+
+    bool Moving { get { return scene.Kind == Scene.Stars || scene.Kind == Scene.Rain; } }
+
+    void SetPace()
+    {
+        if (still) return;
+        int finest = 0;
+        foreach (var i in scene.Items) if (!i.Weather) finest = Math.Max(finest, i.Precision);
+        timer.Interval = finest >= 4 ? 15 : finest == 3 || Moving ? 40 : 100;
+        timer.Enabled = Visible && IsHandleCreated;
+        if (timer.Enabled && finest >= 2) AtomTime.Refresh();
+    }
+
+    protected override void OnHandleCreated(EventArgs e) { base.OnHandleCreated(e); SetPace(); LoadVideo(); }
+    protected override void OnVisibleChanged(EventArgs e) { base.OnVisibleChanged(e); SetPace(); LoadVideo(); }
+    protected override void OnSizeChanged(EventArgs e) { base.OnSizeChanged(e); blocks = null; if (IsHandleCreated) LoadVideo(); }
+
+    ItemPainter.Block[] BuildAll()
+    {
+        long now = AtomTime.UtcTicks;
+        return scene.Items.ConvertAll(i => ItemPainter.Build(i, ClientSize, now)).ToArray();
+    }
+
+    protected void NeedBlocks() { if (blocks == null || blocks.Length != scene.Items.Count) blocks = BuildAll(); }
+
+    // Nur was sich geändert hat, neu zeichnen
+    void Step()
+    {
+        if (!Visible || ClientSize.Height <= 0) return;
+        var old = blocks;
+        blocks = BuildAll();
+        if (Moving && watch.ElapsedMilliseconds - lastFrame >= 60)
+        {
+            lastFrame = watch.ElapsedMilliseconds;
+            Redraw(ClientRectangle);
+            return;
+        }
+        for (int i = 0; i < blocks.Length; i++)
+        {
+            if (old != null && i < old.Length && old[i].Key == blocks[i].Key) continue;
+            var r = Rectangle.Ceiling(blocks[i].Box);
+            if (old != null && i < old.Length) r = Rectangle.Union(r, Rectangle.Ceiling(old[i].Box));
+            r.Inflate(3, 3);
+            Redraw(r);
+        }
+    }
+
+    protected void Redraw(Rectangle r)
+    {
+        if (video == null) { Invalidate(r); return; }
+        NeedBlocks();
+        video.Paint(r, g => Front(g, r));
+    }
+
+    void LoadVideo()
+    {
+        bool wanted = !still && Visible && Width > 0 && Height > 0 && scene.Kind == Scene.Picture && IsVideo(scene.File);
+        string key = wanted ? scene.Ground + Size : null;
+        if (key == videoKey) return;
+        videoKey = key;
+        problem = null;
+        if (video != null) { Controls.Clear(); video.Dispose(); video = null; }
+        if (!wanted) return;
+        if (!File.Exists(scene.File)) { problem = Missing; return; }
+        try
+        {
+            var layer = OpenVideo();
+            video = layer;
+            Controls.Add(layer.Host);
+        }
+        catch (Exception) { problem = Unplayable; }
+        Redraw(ClientRectangle);
+    }
+
+    const string Missing = "BILD ODER VIDEO NICHT GEFUNDEN.";
+    const string Unplayable = "DIESES VIDEO KANN WINDOWS NICHT ABSPIELEN. AM BESTEN GEHT MP4.";
+
+    // eigene Methode, damit WPF wirklich erst hier geladen wird
+    [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+    VideoLayer OpenVideo()
+    {
+        string key = videoKey;
+        return new VideoLayer(scene.File, scene.Whole, scene.Color, scene.Shade, ClientSize, () => BeginInvoke((MethodInvoker)delegate
+        {
+            if (videoKey != key || video == null) return;
+            Controls.Clear();
+            video.Dispose();
+            video = null;
+            problem = Unplayable;
+            Invalidate();
+        }));
+    }
+
+    // ---------- Zeichnen
+    protected override void OnPaint(PaintEventArgs e)
+    {
+        if (Width <= 0 || Height <= 0) return;
+        NeedBlocks();
+        var g = e.Graphics;
+        LoadGround();
+        g.CompositingMode = CompositingMode.SourceCopy;
+        g.DrawImage(ground, e.ClipRectangle, e.ClipRectangle, GraphicsUnit.Pixel);
+        g.CompositingMode = CompositingMode.SourceOver;
+        double t = still ? 7 : watch.Elapsed.TotalSeconds + 7;
+        if (scene.Kind == Scene.Stars) DrawStars(g, t);
+        if (scene.Kind == Scene.Rain) DrawRain(g, t);
+        if (Moving && scene.Shade > 0) using (var b = new SolidBrush(Color.FromArgb(255 * scene.Shade / 100, Color.Black))) g.FillRectangle(b, e.ClipRectangle);
+        Front(g, e.ClipRectangle);
+    }
+
+    void Front(Graphics g, Rectangle clip)
+    {
+        for (int i = 0; i < blocks.Length; i++) if (blocks[i].Box.IntersectsWith(clip)) ItemPainter.Draw(g, scene.Items[i], blocks[i]);
+        Decorate(g);
+        var lines = hint ?? (problem == null || still ? null : new[] { Lang.T(problem) });
+        if (lines == null) return;
+        int h = Theme.Px(26), y = Height - h * lines.Length - Theme.Px(12);
+        using (var b = new SolidBrush(Theme.Bg)) g.FillRectangle(b, 0, y - Theme.Px(6), Width, h * lines.Length + Theme.Px(12));
+        // kein TextRenderer: der schreibt auf einem Video ohne Deckkraft
+        using (var f = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center })
+        using (var b = new SolidBrush(Theme.Fg))
+            foreach (var l in lines) { g.DrawString(l, Theme.Body, b, new RectangleF(0, y, Width, h), f); y += h; }
+    }
+
+    protected virtual void Decorate(Graphics g)
+    {
+        if (Framed) using (var p = new Pen(Theme.Dots)) g.DrawRectangle(p, 0, 0, Width - 1, Height - 1);
+    }
+
+    void LoadGround()
+    {
+        string key = scene.Ground + Size;
+        if (key == groundKey) return;
+        groundKey = key;
+        if (ground != null) ground.Dispose();
+        ground = new Bitmap(Width, Height, System.Drawing.Imaging.PixelFormat.Format32bppPArgb);
+        if (scene.Kind != Scene.Picture) problem = null;
+        using (var g = Graphics.FromImage(ground))
+        {
+            g.Clear(scene.Kind == Scene.Rain ? Color.Black : scene.Color);
+            if (Moving) return;
+            if (scene.Kind == Scene.Picture && scene.File.Length > 0 && !IsVideo(scene.File))
+                try
+                {
+                    problem = File.Exists(scene.File) ? null : Missing;
+                    if (problem == null)
+                        using (var fs = new FileStream(scene.File, FileMode.Open, FileAccess.Read, FileShare.ReadWrite))
+                        using (var image = Image.FromStream(fs))
+                        {
+                            Turn(image);
+                            double a = Width / (double)image.Width, b = Height / (double)image.Height, k = scene.Whole ? Math.Min(a, b) : Math.Max(a, b);
+                            float w = (float)(image.Width * k), h = (float)(image.Height * k);
+                            g.InterpolationMode = InterpolationMode.HighQualityBicubic;
+                            g.PixelOffsetMode = PixelOffsetMode.Half;
+                            using (var edge = new System.Drawing.Imaging.ImageAttributes())     // sonst schimmert der Rand durch
+                            {
+                                edge.SetWrapMode(WrapMode.TileFlipXY);
+                                g.DrawImage(image, Rectangle.Round(new RectangleF((Width - w) / 2, (Height - h) / 2, w, h)), 0, 0, image.Width, image.Height, GraphicsUnit.Pixel, edge);
+                            }
+                        }
+                }
+                catch (Exception) { problem = "DIESES BILD KONNTE NICHT GELADEN WERDEN."; }
+            if (scene.Shade > 0) using (var b = new SolidBrush(Color.FromArgb(255 * scene.Shade / 100, Color.Black))) g.FillRectangle(b, 0, 0, Width, Height);
+        }
+    }
+
+    // Handyfotos liegen oft gedreht in der Datei
+    static void Turn(Image image)
+    {
+        if (Array.IndexOf(image.PropertyIdList, 0x112) < 0) return;
+        int way = BitConverter.ToUInt16(image.GetPropertyItem(0x112).Value, 0);
+        if (way == 3) image.RotateFlip(RotateFlipType.Rotate180FlipNone);
+        else if (way == 6) image.RotateFlip(RotateFlipType.Rotate90FlipNone);
+        else if (way == 8) image.RotateFlip(RotateFlipType.Rotate270FlipNone);
+    }
+
+    // Sterne: feste Plätze, jeder funkelt in seinem eigenen Takt
+    void DrawStars(Graphics g, double t)
+    {
+        g.SmoothingMode = SmoothingMode.AntiAlias;
+        for (int i = 0; i < 260; i++)
+        {
+            double size = (0.7 + 2.2 * Math.Pow(GlyphArt.Noise(i * 5 + 2), 5)) * Height / 720;
+            double light = 0.35 + 0.65 * GlyphArt.Noise(i * 5 + 3);
+            light *= 0.72 + 0.28 * Math.Sin(t * (0.5 + 1.8 * GlyphArt.Noise(i * 5 + 4)) + i);
+            float x = (float)(((GlyphArt.Noise(i * 5) + t * 0.0006) % 1) * Width), y = (float)(GlyphArt.Noise(i * 5 + 1) * Height), r = (float)Math.Max(0.6, size);
+            using (var b = new SolidBrush(Color.FromArgb((int)(255 * light), 255, 255, 255))) g.FillEllipse(b, x - r, y - r, 2 * r, 2 * r);
+        }
+        g.SmoothingMode = SmoothingMode.None;
+    }
+
+    // Zahlenregen: die Ziffern sind vorab gezeichnet, je Helligkeit einmal
+    const int Fades = 8, Tail = 20;
+    Bitmap[] drops;
+    string dropsKey;
+
+    void DrawRain(Graphics g, double t)
+    {
+        int ch = Math.Max(5, Height / 34), cw = Math.Max(3, ch * 6 / 10), rows = Height / ch + 1;
+        var color = scene.Color.GetBrightness() < 0.12f ? Theme.Green : scene.Color;
+        string key = ch + "|" + color.ToArgb();
+        if (key != dropsKey)
+        {
+            FreeDrops();
+            dropsKey = key;
+            drops = new Bitmap[Fades * 10];
+            using (var f = new Font(Theme.Body.FontFamily, ch * 0.82f, GraphicsUnit.Pixel))
+                for (int i = 0; i < drops.Length; i++)
+                {
+                    drops[i] = new Bitmap(cw, ch, System.Drawing.Imaging.PixelFormat.Format32bppPArgb);
+                    int fade = i / 10;
+                    var c = fade == 0 ? Color.FromArgb(color.R + (255 - color.R) * 2 / 3, color.G + (255 - color.G) * 2 / 3, color.B + (255 - color.B) * 2 / 3) : Color.FromArgb(255 - 225 * fade / Fades, color);
+                    using (var d = Graphics.FromImage(drops[i]))
+                    using (var b = new SolidBrush(c))
+                    {
+                        d.TextRenderingHint = System.Drawing.Text.TextRenderingHint.AntiAlias;
+                        d.DrawString((i % 10).ToString(), f, b, 0, 0, StringFormat.GenericTypographic);
+                    }
+                }
+        }
+        for (int c = 0; c * cw < Width; c++)
+        {
+            double speed = 7 + 12 * GlyphArt.Noise(c * 3);
+            int round = rows + Tail + (int)(30 * GlyphArt.Noise(c * 3 + 1)), head = (int)(t * speed + 500 * GlyphArt.Noise(c * 3 + 2)) % round;
+            for (int k = 0; k < Tail; k++)
+            {
+                int r = head - k;
+                if (r < 0 || r >= rows) continue;
+                int digit = (int)(10 * GlyphArt.Noise(c * 131 + r * 17 + (k == 0 ? head : (int)(t * 0.7 + r * 0.37))));
+                g.DrawImage(drops[(k * Fades / Tail) * 10 + digit], c * cw, r * ch, cw, ch);
+            }
+        }
+    }
+
+    void FreeDrops()
+    {
+        if (drops != null) foreach (var d in drops) if (d != null) d.Dispose();
+        drops = null;
+    }
+
+    protected override void Dispose(bool disposing)
+    {
+        if (disposing)
+        {
+            timer.Dispose();
+            if (video != null) { Controls.Clear(); video.Dispose(); video = null; }
+            if (ground != null) ground.Dispose();
+            ground = null;
+            groundKey = null;
+            FreeDrops();
+            dropsKey = null;
+        }
+        base.Dispose(disposing);
+    }
+}
+
+// Vorschau zum Anfassen: ziehen, an den Ecken größer und kleiner machen, Mausrad, Pfeiltasten
+class EditStage : Stage
+{
+    public int Selected = -1;
+    public event EventHandler Picked;           // andere Auswahl
+    public event EventHandler Moved;            // Lage oder Größe geändert
+    public event EventHandler<string> Editing;  // gleich ändert sich etwas (für RÜCKGÄNGIG), mit Namen der Änderung
+    int corner = -1;                            // 0-3 = Ecke wird gezogen, 4 = ganzes Element
+    int drags;
+    PointF grab, still;                         // Griff zum Element, feste Ecke gegenüber
+    double startSize, startX, startY, startWay;
+    float guideX = float.NaN, guideY = float.NaN;
+    bool begun;
+
+    public EditStage(Scene scene) : base(scene, false)
+    {
+        SetStyle(ControlStyles.Selectable, true);
+        TabStop = true;
+        AccessibleName = Lang.T("Vorschau");
+    }
+
+    SceneItem Current { get { return Selected >= 0 && Selected < scene.Items.Count ? scene.Items[Selected] : null; } }
+    int Grip { get { return Theme.Px(5); } }
+
+    public void Pick(int i)
+    {
+        Selected = i;
+        Redraw(ClientRectangle);
+        if (Picked != null) Picked(this, EventArgs.Empty);
+    }
+
+    static PointF[] Corners(RectangleF b) { return new[] { new PointF(b.Left, b.Top), new PointF(b.Right, b.Top), new PointF(b.Right, b.Bottom), new PointF(b.Left, b.Bottom) }; }
+
+    // Griffe eines Elements, das über den Rand ragt, bleiben erreichbar
+    RectangleF Frame(int i)
+    {
+        var b = blocks[i].Box;
+        float m = Grip + 1;
+        return RectangleF.FromLTRB(Math.Max(m, b.Left), Math.Max(m, b.Top), Math.Min(Width - 1 - m, b.Right), Math.Min(Height - 1 - m, b.Bottom));
+    }
+
+    int CornerAt(Point p)
+    {
+        if (Current == null) return -1;
+        var c = Corners(Frame(Selected));
+        int reach = Grip + Theme.Px(4);
+        for (int i = 0; i < 4; i++) if (Math.Abs(p.X - c[i].X) <= reach && Math.Abs(p.Y - c[i].Y) <= reach) return i;
+        return -1;
+    }
+
+    int ItemAt(Point p)
+    {
+        for (int i = blocks.Length - 1; i >= 0; i--)
+        {
+            var b = blocks[i].Box;
+            b.Inflate(3, 3);
+            if (b.Contains(p)) return i;
+        }
+        return -1;
+    }
+
+    void Begin(string what) { if (Editing != null) Editing(this, what); }
+    void Done()
+    {
+        Changed();
+        if (Moved != null) Moved(this, EventArgs.Empty);
+    }
+
+    protected override void OnMouseDown(MouseEventArgs e)
+    {
+        base.OnMouseDown(e);
+        Focus();
+        if (e.Button != MouseButtons.Left) return;
+        NeedBlocks();
+        int c = CornerAt(e.Location);
+        if (c < 0)
+        {
+            // liegt etwas übereinander, bleibt das Gewählte gewählt
+            int i = Current != null && blocks[Selected].Box.Contains(e.Location) ? Selected : ItemAt(e.Location);
+            if (i != Selected) Pick(i);
+            if (i < 0) return;
+            c = 4;
+        }
+        corner = c;
+        begun = false;
+        drags++;
+        var it = Current;
+        startSize = it.Size; startX = it.X * Width; startY = it.Y * Height;
+        grab = new PointF((float)startX - e.X, (float)startY - e.Y);
+        if (c == 4) return;
+        still = Corners(blocks[Selected].Box)[(c + 2) % 4];
+        startWay = Math.Max(1, Way(e.Location));
+    }
+
+    double Way(Point p) { return Math.Sqrt((p.X - still.X) * (p.X - still.X) + (p.Y - still.Y) * (p.Y - still.Y)); }
+
+    protected override void OnMouseMove(MouseEventArgs e)
+    {
+        base.OnMouseMove(e);
+        NeedBlocks();
+        if (corner < 0)
+        {
+            int c = CornerAt(e.Location);
+            Cursor = c >= 0 ? (c % 2 == 0 ? Cursors.SizeNWSE : Cursors.SizeNESW) : ItemAt(e.Location) >= 0 ? Cursors.SizeAll : Cursors.Default;
+            return;
+        }
+        var it = Current;
+        if (it == null) { corner = -1; return; }
+        if (!begun)
+        {
+            // ein Klick mit leicht zittriger Hand verschiebt noch nichts
+            double dx = e.X + grab.X - startX, dy = e.Y + grab.Y - startY;
+            if (corner == 4 && dx * dx + dy * dy < 9) return;
+            begun = true;
+            Begin("maus" + drags);
+        }
+        if (corner == 4)
+        {
+            it.X = SceneItem.Within((e.X + grab.X) / Width, 0, 1);
+            it.Y = SceneItem.Within((e.Y + grab.Y) / Height, 0, 1);
+            guideX = guideY = float.NaN;
+            if ((ModifierKeys & Keys.Alt) == 0) Snap(it);
+        }
+        else
+        {
+            it.Size = SceneItem.Within(startSize * Way(e.Location) / startWay, SceneItem.MinSize, SceneItem.MaxSize);
+            double k = it.Size / startSize;                 // die Ecke gegenüber bleibt stehen
+            it.X = SceneItem.Within((still.X + (startX - still.X) * k) / Width, 0, 1);
+            it.Y = SceneItem.Within((still.Y + (startY - still.Y) * k) / Height, 0, 1);
+        }
+        Done();
+    }
+
+    // rastet an der Bildschirmmitte und an den Kanten und Mitten der anderen Elemente ein
+    void Snap(SceneItem it)
+    {
+        var box = ItemPainter.Build(it, ClientSize, AtomTime.UtcTicks).Box;
+        var xs = new List<float> { Width / 2f };
+        var ys = new List<float> { Height / 2f };
+        for (int i = 0; i < blocks.Length; i++)
+        {
+            if (i == Selected) continue;
+            var b = blocks[i].Box;
+            xs.AddRange(new[] { b.X + b.Width / 2, b.Left, b.Right });
+            ys.AddRange(new[] { b.Y + b.Height / 2, b.Top, b.Bottom });
+        }
+        float d;
+        if (Nearest(xs, new[] { box.X + box.Width / 2, box.Left, box.Right }, out d, out guideX)) it.X = SceneItem.Within(it.X + d / Width, 0, 1);
+        if (Nearest(ys, new[] { box.Y + box.Height / 2, box.Top, box.Bottom }, out d, out guideY)) it.Y = SceneItem.Within(it.Y + d / Height, 0, 1);
+    }
+
+    static bool Nearest(List<float> lines, float[] own, out float move, out float guide)
+    {
+        move = 0;
+        guide = float.NaN;
+        float best = Theme.Px(6);
+        foreach (var l in lines)
+            foreach (var o in own)
+                if (Math.Abs(l - o) < best) { best = Math.Abs(l - o); move = l - o; guide = l; }
+        return !float.IsNaN(guide);
+    }
+
+    protected override void OnMouseUp(MouseEventArgs e) { base.OnMouseUp(e); EndDrag(); }
+    protected override void OnMouseCaptureChanged(EventArgs e) { base.OnMouseCaptureChanged(e); if (!Capture) EndDrag(); }
+    void EndDrag()
+    {
+        if (corner < 0) return;
+        corner = -1;
+        guideX = guideY = float.NaN;
+        Redraw(ClientRectangle);
+    }
+
+    protected override void OnMouseWheel(MouseEventArgs e)
+    {
+        base.OnMouseWheel(e);
+        var handled = e as HandledMouseEventArgs;
+        if (handled != null) handled.Handled = true;
+        Grow(Math.Pow(1.06, e.Delta / 120.0));
+    }
+
+    void Grow(double k)
+    {
+        var it = Current;
+        if (it == null || corner >= 0) return;
+        Begin("größe" + Selected);
+        it.Size = SceneItem.Within(it.Size * k, SceneItem.MinSize, SceneItem.MaxSize);
+        Done();
+    }
+
+    // vom Fenster aufgerufen, wenn die Vorschau den Fokus hat
+    public bool HandleKey(Keys key)
+    {
+        if (Current == null || corner >= 0) return false;
+        int step = (key & Keys.Shift) != 0 ? 10 : 1;
+        int dx = 0, dy = 0;
+        switch (key & ~Keys.Shift)
+        {
+            case Keys.Left: dx = -step; break;
+            case Keys.Right: dx = step; break;
+            case Keys.Up: dy = -step; break;
+            case Keys.Down: dy = step; break;
+            case Keys.Add: case Keys.Oemplus: Grow(1.03); return true;
+            case Keys.Subtract: case Keys.OemMinus: Grow(1 / 1.03); return true;
+            default: return false;
+        }
+        Begin("pfeile" + Selected);
+        Current.X = SceneItem.Within(Current.X + dx / (double)Width, 0, 1);
+        Current.Y = SceneItem.Within(Current.Y + dy / (double)Height, 0, 1);
+        Done();
+        return true;
+    }
+
+    protected override void OnGotFocus(EventArgs e) { base.OnGotFocus(e); Redraw(ClientRectangle); }
+    protected override void OnLostFocus(EventArgs e) { base.OnLostFocus(e); Redraw(ClientRectangle); }
+
+    protected override void Decorate(Graphics g)
+    {
+        using (var guide = new Pen(Theme.Green))
+        {
+            if (!float.IsNaN(guideX)) g.DrawLine(guide, guideX, 0, guideX, Height);
+            if (!float.IsNaN(guideY)) g.DrawLine(guide, 0, guideY, Width, guideY);
+        }
+        if (Current != null)
+        {
+            var b = Frame(Selected);
+            using (var dark = new Pen(Color.Black, 3))
+            using (var light = new Pen(Color.White))
+            using (var white = new SolidBrush(Color.White))
+            {
+                g.DrawRectangle(dark, b.X, b.Y, b.Width, b.Height);
+                light.DashStyle = DashStyle.Dash;
+                g.DrawRectangle(light, b.X, b.Y, b.Width, b.Height);
+                light.DashStyle = DashStyle.Solid;
+                foreach (var c in Corners(b))
+                {
+                    g.FillRectangle(white, c.X - Grip, c.Y - Grip, 2 * Grip, 2 * Grip);
+                    using (var edge = new Pen(Color.Black)) g.DrawRectangle(edge, c.X - Grip, c.Y - Grip, 2 * Grip, 2 * Grip);
+                }
+            }
+        }
+        using (var p = new Pen(Focused ? Theme.Fg : Theme.Dots)) g.DrawRectangle(p, 0, 0, Width - 1, Height - 1);
+    }
+}
+
+// Zeile mit Farbfeldern, das letzte öffnet die Farbauswahl von Windows
+class TermColors : TermControl
+{
+    static readonly Color[] Palette =
+    {
+        Color.White, Color.FromArgb(145, 145, 145), Color.Black, Color.FromArgb(0, 200, 83), Color.FromArgb(0, 176, 255), Color.FromArgb(255, 193, 7),
+        Color.FromArgb(255, 112, 67), Color.FromArgb(229, 57, 53), Color.FromArgb(234, 128, 252)
+    };
+    static readonly int[] own = new int[16];        // eigene Farben im Windows-Fenster, bis ScreenMoon beendet wird
+    readonly bool none;
+    Color value;
+    public event EventHandler ValueChanged;
+
+    // none = erstes Feld heißt "keine Farbe"
+    public TermColors(string label, bool none, int x, int y, int w) : base(x, y, w, 46)
+    {
+        this.none = none;
+        Text = Lang.T(label);
+        AccessibleName = Text;
+        Cursor = Cursors.Hand;
+        value = none ? Color.Empty : Color.White;
+    }
+
+    public Color Value
+    {
+        get { return value; }
+        set
+        {
+            if (value.ToArgb() == this.value.ToArgb()) return;
+            this.value = value;
+            Invalidate();
+            if (ValueChanged != null) ValueChanged(this, EventArgs.Empty);
+        }
+    }
+
+    int Count { get { return Palette.Length + (none ? 2 : 1); } }
+    Rectangle Field(int i)
+    {
+        int gap = Theme.Px(4), w = (Width - (Count - 1) * gap) / Count;
+        return new Rectangle(i * (w + gap), Theme.Px(22), w, Theme.Px(20));
+    }
+    Color ColorOf(int i) { return none ? i == 0 ? Color.Empty : Palette[i - 1] : Palette[i]; }
+    int Index { get { for (int i = 0; i < Count - 1; i++) if (ColorOf(i).ToArgb() == value.ToArgb()) return i; return Count - 1; } }
+
+    protected override void OnPaint(PaintEventArgs e)
+    {
+        var g = e.Graphics;
+        g.Clear(Theme.Bg);
+        string name = value.A == 0 ? Lang.T("KEINE") : "#" + Scene.Hex(value);
+        int w = Theme.Measure(g, name, Font) + Theme.Px(6);
+        Theme.Leader(g, Text, new Rectangle(0, 0, Width - w, Theme.Px(20)));
+        Theme.Write(g, name, Font, new Rectangle(0, 0, Width, Theme.Px(20)), Theme.Fg, TextFormatFlags.Right);
+        for (int i = 0; i < Count; i++)
+        {
+            var r = Field(i);
+            bool last = i == Count - 1, on = i == Index;
+            var c = last ? on ? value : Theme.Bg : ColorOf(i);
+            using (var b = new SolidBrush(c.A == 0 ? Theme.Bg : c)) g.FillRectangle(b, r);
+            using (var p = new Pen(on ? Theme.Fg : Theme.Dots)) g.DrawRectangle(p, r.X, r.Y, r.Width - 1, r.Height - 1);
+            if (on) using (var p = new Pen(c.A > 0 && c.GetBrightness() > 0.6f ? Color.Black : Color.White, Focused ? 3 : 1)) g.DrawRectangle(p, r.X + 3, r.Y + 3, r.Width - 7, r.Height - 7);
+            if (c.A == 0 && !last) using (var p = new Pen(Theme.Muted)) g.DrawLine(p, r.X + 1, r.Bottom - 2, r.Right - 2, r.Y + 1);
+            if (last) Theme.Write(g, "…", Font, r, on && c.GetBrightness() > 0.6f ? Theme.Bg : Theme.Fg, TextFormatFlags.HorizontalCenter);
+        }
+    }
+
+    void Choose()
+    {
+        using (var d = new ColorDialog())
+        {
+            d.FullOpen = true;
+            d.Color = value.A == 0 ? Color.Black : value;
+            d.CustomColors = own;
+            if (d.ShowDialog(FindForm()) != DialogResult.OK) return;
+            d.CustomColors.CopyTo(own, 0);
+            Value = Color.FromArgb(255, d.Color);
+        }
+    }
+
+    void Take(int i) { if (i == Count - 1) Choose(); else Value = ColorOf(i); }
+
+    protected override void OnMouseDown(MouseEventArgs e)
+    {
+        base.OnMouseDown(e);
+        if (e.Button != MouseButtons.Left) return;
+        for (int i = 0; i < Count; i++) if (Field(i).Contains(e.Location)) { Take(i); return; }
+    }
+    protected override bool IsInputKey(Keys k) { return k == Keys.Left || k == Keys.Right || k == Keys.Enter || base.IsInputKey(k); }
+    protected override void OnKeyDown(KeyEventArgs e)
+    {
+        base.OnKeyDown(e);
+        int i = Index;
+        if (e.KeyCode == Keys.Left) Value = ColorOf(Math.Max(0, i - 1));
+        else if (e.KeyCode == Keys.Right && i < Count - 2) Value = ColorOf(i + 1);
+        else if (e.KeyCode == Keys.Enter || e.KeyCode == Keys.Space) Choose();
+    }
+}
+
+// Ort suchen
+class PlaceForm : TermForm
+{
+    public Place Chosen;            // null = dieser PC
+    readonly TermField search;
+    readonly TermList list;
+    readonly Label state;
+    readonly bool withPc;
+    readonly System.Windows.Forms.Timer wait = new System.Windows.Forms.Timer();
+    List<KeyValuePair<string, Place>> found = new List<KeyValuePair<string, Place>>();
+    int asked;                      // Antworten auf ältere Eingaben zählen nicht mehr
+
+    public PlaceForm(bool withPc) : base("Ort wählen", 480, 366)
+    {
+        this.withPc = withPc;
+        ShowInTaskbar = false;
+        StartPosition = FormStartPosition.CenterParent;
+        Controls.Add(Theme.MakeLabel("ORT", Theme.Fg, 24, 54));
+        search = new TermField("", 84, 48, 372, 28);
+        search.Box.AccessibleName = Lang.T("ORT");
+        search.Box.MaxLength = 60;
+        Controls.Add(search);
+        list = new TermList(24, 88, 432, 194);
+        list.Checks = false;
+        list.EmptyText = "";
+        list.EditRequested += (s, e) => Accept();
+        Controls.Add(list);
+        state = Theme.MakeLabel("", Theme.Muted, 24, 292);
+        Controls.Add(state);
+        var cancel = new TermButton("ABBRECHEN", 208, 320, 120, 28);
+        cancel.DialogResult = DialogResult.Cancel;
+        var ok = new TermButton("OK", 336, 320, 120, 28);
+        ok.Primary = true;
+        ok.Click += (s, e) => Accept();
+        Controls.Add(cancel);
+        Controls.Add(ok);
+        AcceptButton = ok;
+        CancelButton = cancel;
+        search.Box.TextChanged += (s, e) => { wait.Stop(); wait.Start(); asked++; found.Clear(); Fill(""); };
+        wait.Interval = 350;
+        wait.Tick += (s, e) => { wait.Stop(); Search(); };
+        FormClosed += (s, e) => wait.Dispose();
+        ActiveControl = search.Box;
+        Fill("");
+        Finish();
+    }
+
+    void Fill(string text)
+    {
+        list.Items.Clear();
+        if (withPc && search.Box.Text.Trim().Length == 0) list.Items.Add(new Entry(true, Lang.T("DIESER PC")));
+        foreach (var f in found) list.Items.Add(new Entry(true, f.Key));
+        list.Selected = list.Items.Count > 0 ? 0 : -1;
+        list.Invalidate();
+        state.Text = Lang.T(text.Length > 0 ? text : "STADT ODER ORT EINTIPPEN. SUCHE: OPEN-METEO.COM");
+    }
+
+    void Search()
+    {
+        string name = search.Box.Text.Trim(), language = Lang.Culture.Name;
+        if (name.Length < 2) return;
+        int id = asked;
+        state.Text = Lang.T("SUCHE LÄUFT …");
+        var t = new Thread(() =>
+        {
+            List<KeyValuePair<string, Place>> hits = null;
+            try { hits = WeatherData.Search(name, language); } catch (Exception) { }
+            try
+            {
+                BeginInvoke((MethodInvoker)delegate
+                {
+                    if (id != asked || IsDisposed) return;
+                    found = hits ?? new List<KeyValuePair<string, Place>>();
+                    Fill(hits == null ? "KEINE VERBINDUNG ZUM INTERNET." : hits.Count == 0 ? "NICHTS GEFUNDEN" : "");
+                });
+            }
+            catch (InvalidOperationException) { }       // Fenster ist schon zu
+        });
+        t.IsBackground = true;
+        t.Start();
+    }
+
+    void Accept()
+    {
+        int i = list.Selected;
+        if (i < 0) { search.Box.Focus(); return; }
+        if (withPc && search.Box.Text.Trim().Length == 0) i--;
+        Chosen = i < 0 ? null : found[i].Value;
+        DialogResult = DialogResult.OK;
+    }
+
+    // im Suchfeld wandern die Pfeiltasten durch die Treffer
+    protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
+    {
+        if (search.Box.Focused && (keyData == Keys.Up || keyData == Keys.Down)) { list.MoveBy(keyData == Keys.Down ? 1 : -1); return true; }
+        return base.ProcessCmdKey(ref msg, keyData);
+    }
+}
+
+// Vorlagen als kleine Bilder
+class GalleryForm : TermForm
+{
+    public int Chosen;
+
+    public GalleryForm() : base("Vorlagen", 756, 398)
+    {
+        ShowInTaskbar = false;
+        StartPosition = FormStartPosition.CenterParent;
+        for (int i = 0; i < Scene.PresetNames.Length; i++)
+        {
+            int n = i, x = 24 + i % 3 * 240, y = 48 + i / 3 * 176;
+            var view = new Stage(Scene.Preset(i), true) { Location = new Point(x, y), Size = new Size(228, 128), Cursor = Cursors.Hand, Framed = true };
+            view.Click += (s, e) => Take(n);
+            Controls.Add(view);
+            var b = new TermButton(Scene.PresetNames[i], x, y + 128, 228, 28);
+            b.Click += (s, e) => Take(n);
+            Controls.Add(b);
+            if (i == 0) ActiveControl = b;
+        }
+        CancelButton = null;
+        Finish();
+    }
+
+    void Take(int n) { Chosen = n; DialogResult = DialogResult.OK; }
+
+    protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
+    {
+        if (keyData == Keys.Escape) { DialogResult = DialogResult.Cancel; return true; }
+        return base.ProcessCmdKey(ref msg, keyData);
+    }
+}
+
+// Bildschirmschoner gestalten: links die Vorschau zum Anfassen, rechts die Werte des Gewählten
+class SceneForm : TermForm
+{
+    static readonly string[] OffOn = { "AUS", "AN" };
+    internal static readonly string[] PrecisionNames = { "STUNDEN", "MINUTEN", "SEKUNDEN", "ZEHNTEL", "MILLISEKUNDEN", "MIKROSEKUNDEN", "NANOSEKUNDEN" };
+    const int Side = 340;
+
+    public Scene Result { get { return stage.Scene; } }
+    public Action<Scene> Test;
+    readonly EditStage stage;
+    readonly string before;
+    readonly Panel clock, weather, ground;
+    readonly Label hint;
+    readonly TermButton copy, delete, undo;
+    readonly List<Action<SceneItem>> loadClock = new List<Action<SceneItem>>(), loadWeather = new List<Action<SceneItem>>();
+    TermValue groundKind, whole, shade;
+    TermColors groundColor;
+    TermButton file;
+    bool loading;
+
+    // so groß, wie der Bildschirm es zulässt, im Format des Bildschirms
+    static Size StageSize()
+    {
+        var screen = Screen.FromPoint(Cursor.Position);
+        double shape = SceneItem.Within(screen.Bounds.Width / (double)screen.Bounds.Height, 0.5, 3.6);
+        double w = SceneItem.Within(screen.WorkingArea.Width / Theme.Scale - Side - 92, 560, 960), h = w / shape, most = Math.Max(340, screen.WorkingArea.Height / Theme.Scale - 196);
+        if (h > most) { h = most; w = h * shape; }
+        return new Size((int)w, (int)h);
+    }
+
+    public SceneForm(Scene scene, Icon icon) : this(scene, icon, StageSize()) { }
+
+    internal SceneForm(Scene scene, Icon icon, Size view) : base("Bildschirmschoner gestalten", Math.Max(560, view.Width) + Side + 72, Math.Max(340, view.Height) + 166)
+    {
+        Icon = icon;
+        ShowInTaskbar = false;
+        StartPosition = FormStartPosition.CenterParent;
+        int left = Math.Max(560, view.Width), high = Math.Max(340, view.Height);
+        before = scene.Text;
+
+        stage = new EditStage(scene.Clone());
+        stage.Location = new Point(24 + (left - view.Width) / 2, 46 + (high - view.Height) / 2);
+        stage.Size = view;
+        stage.Picked += (s, e) => ShowSelected();
+        stage.Moved += (s, e) => LoadValues();
+        stage.Editing += (s, what) => Mark(what);
+        Controls.Add(stage);
+
+        int y = 46 + high + 10;
+        var addClock = SmallButton("+ UHR", 0, y, left);
+        addClock.Click += (s, e) => Add(new SceneItem { X = 0.5, Y = FreeY(), Size = 0.12 });
+        var addWeather = SmallButton("+ WETTER", 1, y, left);
+        addWeather.Click += (s, e) =>
+        {
+            using (var f = new PlaceForm(false))
+                if (f.ShowDialog(this) == DialogResult.OK) Add(new SceneItem { Weather = true, X = 0.5, Y = FreeY(), Size = 0.1, Place = f.Chosen, ShowPlace = true });
+        };
+        copy = SmallButton("DUPLIZIEREN", 2, y, left);
+        copy.Click += (s, e) => Duplicate();
+        delete = SmallButton("LÖSCHEN", 3, y, left);
+        delete.Click += (s, e) => Delete();
+        undo = SmallButton("RÜCKGÄNGIG", 4, y, left);
+        undo.Click += (s, e) => Undo();
+
+        hint = Theme.MakeLabel("", Theme.Muted, 24, y + 38);
+        Controls.Add(hint);
+
+        clock = SidePanel(left, high);
+        BuildClock();
+        weather = SidePanel(left, high);
+        BuildWeather();
+        ground = SidePanel(left, high);
+        BuildGround();
+
+        int bottom = high + 122;
+        var presets = new TermButton("VORLAGEN …", 24, bottom, 150, 28);
+        presets.Click += (s, e) =>
+        {
+            using (var f = new GalleryForm())
+                if (f.ShowDialog(this) == DialogResult.OK) { Mark("vorlage" + marks.Count); stage.Selected = -1; stage.Scene = Scene.Preset(f.Chosen); ShowSelected(); }
+        };
+        Controls.Add(presets);
+        var test = new TermButton("IM VOLLBILD TESTEN", 182, bottom, 190, 28);
+        test.Click += (s, e) => { if (Test != null) Test(stage.Scene.Clone()); };
+        Controls.Add(test);
+        int right = left + Side + 48;
+        var cancel = new TermButton("ABBRECHEN", right - 260, bottom, 126, 28);
+        cancel.DialogResult = DialogResult.Cancel;
+        var ok = new TermButton("ÜBERNEHMEN", right - 126, bottom, 126, 28);
+        ok.Primary = true;
+        ok.DialogResult = DialogResult.OK;
+        Controls.Add(cancel);
+        Controls.Add(ok);
+        CancelButton = cancel;
+        ActiveControl = stage;
+        if (stage.Scene.Items.Count > 0) stage.Selected = 0;
+        ShowSelected();
+        Finish();
+    }
+
+    TermButton SmallButton(string text, int i, int y, int left)
+    {
+        int w = (left - 4 * 8) / 5;
+        var b = new TermButton(text, 24 + i * (w + 8), y, w, 28);
+        Controls.Add(b);
+        return b;
+    }
+
+    Panel SidePanel(int left, int high)
+    {
+        var p = new Panel { Location = new Point(24 + left + 24, 46), Size = new Size(Side, high + 38), BackColor = Theme.Bg, Visible = false };
+        Controls.Add(p);
+        return p;
+    }
+
+    // ---------- rechte Seite
+    SceneItem Current { get { return stage.Selected >= 0 && stage.Selected < stage.Scene.Items.Count ? stage.Scene.Items[stage.Selected] : null; } }
+
+    // jede Änderung rechts: merken, übernehmen, neu zeichnen
+    void Change(string what, Action<SceneItem> set)
+    {
+        var it = Current;
+        if (loading || it == null) return;
+        Mark(what + stage.Selected);
+        set(it);
+        stage.Changed();
+    }
+
+    void Choice(Panel p, List<Action<SceneItem>> load, string label, string[] names, int y, Func<SceneItem, int> get, Action<SceneItem, int> set)
+    {
+        var v = new TermValue(label, names, 0, 0, y, Side, 24);
+        v.ValueChanged += (s, e) => Change(label, i => set(i, v.Value));
+        load.Add(i => v.Value = get(i));
+        p.Controls.Add(v);
+    }
+
+    void PlaceRow(Panel p, List<Action<SceneItem>> load, bool withPc, int y)
+    {
+        p.Controls.Add(new TermLeader("ORT", 0, y, 90, 26));
+        var b = new TermButton("", 96, y, Side - 96, 26);
+        b.Click += (s, e) =>
+        {
+            using (var f = new PlaceForm(withPc))
+                if (f.ShowDialog(this) == DialogResult.OK) { Change("ort", i => { i.Place = f.Chosen; i.ShowPlace |= f.Chosen != null; }); LoadValues(); }
+        };
+        load.Add(i => b.Text = i.Place == null ? Lang.T("DIESER PC") : i.Place.Name);
+        p.Controls.Add(b);
+    }
+
+    void LookRows(Panel p, List<Action<SceneItem>> load, int y)
+    {
+        Choice(p, load, "SCHRIFT", ItemPainter.FontNames, y, i => i.Font, (i, v) => i.Font = v);
+        var size = new TermValue("GRÖSSE", null, 0, 0, y + 26, Side, 46);
+        size.SetRange(15, 600, 120);
+        size.Format = v => (v / 10.0).ToString("0.0", Lang.Culture) + " %";
+        size.ValueChanged += (s, e) => Change("größe", i => i.Size = size.Value / 1000.0);
+        load.Add(i => size.Value = (int)Math.Round(i.Size * 1000));
+        p.Controls.Add(size);
+        var fore = new TermColors("SCHRIFTFARBE", false, 0, y + 76, Side);
+        fore.ValueChanged += (s, e) => Change("farbe", i => i.Fore = fore.Value);
+        load.Add(i => fore.Value = i.Fore);
+        p.Controls.Add(fore);
+        var back = new TermColors("HINTERGRUND", true, 0, y + 124, Side);
+        back.ValueChanged += (s, e) => Change("grund", i => i.Back = back.Value);
+        load.Add(i => back.Value = i.Back);
+        p.Controls.Add(back);
+    }
+
+    void BuildClock()
+    {
+        var p = clock;
+        var l = loadClock;
+        p.Controls.Add(Theme.MakeLabel("> UHR", Theme.Fg, 0, 0));
+        PlaceRow(p, l, true, 24);
+        Choice(p, l, "FORMAT", new[] { "24 STUNDEN", "12 STUNDEN" }, 54, i => i.H12 ? 1 : 0, (i, v) => i.H12 = v == 1);
+        Choice(p, l, "GENAUIGKEIT", PrecisionNames, 80, i => i.Precision, (i, v) => { i.Precision = v; ShowHint(); });
+        Choice(p, l, "DATUM", new[] { "AUS", "KURZ", "LANG" }, 106, i => i.Date, (i, v) => i.Date = v);
+        Choice(p, l, "ORTSNAME", OffOn, 132, i => i.ShowPlace ? 1 : 0, (i, v) => i.ShowPlace = v == 1);
+        LookRows(p, l, 158);
+    }
+
+    void BuildWeather()
+    {
+        var p = weather;
+        var l = loadWeather;
+        p.Controls.Add(Theme.MakeLabel("> WETTER", Theme.Fg, 0, 0));
+        PlaceRow(p, l, false, 24);
+        Choice(p, l, "EINHEIT", new[] { "°C, KM/H", "°F, MPH" }, 54, i => i.Fahrenheit ? 1 : 0, (i, v) => i.Fahrenheit = v == 1);
+        Choice(p, l, "ORTSNAME", OffOn, 78, i => i.ShowPlace ? 1 : 0, (i, v) => i.ShowPlace = v == 1);
+        Choice(p, l, "SYMBOL", OffOn, 102, i => i.Icon ? 1 : 0, (i, v) => i.Icon = v == 1);
+        Choice(p, l, "BESCHREIBUNG", OffOn, 126, i => i.Words ? 1 : 0, (i, v) => i.Words = v == 1);
+        Choice(p, l, "MAX. / MIN.", OffOn, 150, i => i.Range ? 1 : 0, (i, v) => i.Range = v == 1);
+        Choice(p, l, "WIND", OffOn, 174, i => i.Wind ? 1 : 0, (i, v) => i.Wind = v == 1);
+        LookRows(p, l, 198);
+    }
+
+    void BuildGround()
+    {
+        var p = ground;
+        p.Controls.Add(Theme.MakeLabel("> HINTERGRUND", Theme.Fg, 0, 0));
+        groundKind = new TermValue("ART", new[] { "FARBE", "BILD / VIDEO", "STERNENHIMMEL", "ZAHLENREGEN" }, 0, 0, 24, Side, 24);
+        groundKind.ValueChanged += (s, e) =>
+        {
+            ChangeGround("art", g => g.Kind = groundKind.Value);
+            ShowGroundRows();
+            if (!loading && groundKind.Value == Scene.Picture && stage.Scene.File.Length == 0) PickFile();
+        };
+        p.Controls.Add(groundKind);
+        groundColor = new TermColors("FARBE", false, 0, 54, Side);
+        groundColor.ValueChanged += (s, e) => ChangeGround("farbe", g => g.Color = groundColor.Value);
+        p.Controls.Add(groundColor);
+        shade = new TermValue("ABDUNKELN", null, 0, 0, 106, Side, 46);
+        shade.SetRange(0, 90, 0);
+        shade.ValueChanged += (s, e) => ChangeGround("dunkel", g => g.Shade = shade.Value);
+        p.Controls.Add(shade);
+        file = new TermButton("DATEI WÄHLEN …", 0, 164, Side, 28);
+        file.Click += (s, e) => PickFile();
+        p.Controls.Add(file);
+        whole = new TermValue("ANPASSEN", new[] { "FÜLLEN", "GANZ ZEIGEN" }, 0, 0, 200, Side, 24);
+        whole.ValueChanged += (s, e) => ChangeGround("anpassen", g => g.Whole = whole.Value == 1);
+        p.Controls.Add(whole);
+    }
+
+    void ChangeGround(string what, Action<Scene> set)
+    {
+        if (loading) return;
+        Mark(what);
+        set(stage.Scene);
+        stage.Changed();
+    }
+
+    void PickFile()
+    {
+        using (var d = new OpenFileDialog())
+        {
+            d.Title = Lang.T("Bild oder Video wählen");
+            const string All = "*.png;*.jpg;*.jpeg;*.bmp;*.gif;*.mp4;*.m4v;*.mov;*.wmv;*.avi;*.mpg;*.mpeg;*.mkv;*.webm";
+            d.Filter = Lang.T("Bilder und Videos") + "|" + All;
+            if (d.ShowDialog(this) != DialogResult.OK) return;
+            ChangeGround("datei" + marks.Count, g => { g.Kind = Scene.Picture; g.File = d.FileName; });
+        }
+        LoadValues();
+    }
+
+    void ShowGroundRows()
+    {
+        file.Visible = whole.Visible = groundKind.Value == Scene.Picture;
+        string name = Path.GetFileName(stage.Scene.File);
+        file.Text = name.Length == 0 ? Lang.T("DATEI WÄHLEN …") : name.Length > 40 ? name.Substring(0, 39) + "…" : name;
+    }
+
+    void LoadValues()
+    {
+        loading = true;
+        var it = Current;
+        if (it == null)
+        {
+            var g = stage.Scene;
+            groundKind.Value = g.Kind;
+            groundColor.Value = g.Color;
+            shade.Value = g.Shade;
+            whole.Value = g.Whole ? 1 : 0;
+            ShowGroundRows();
+        }
+        else foreach (var load in it.Weather ? loadWeather : loadClock) load(it);
+        loading = false;
+        undo.Enabled = marks.Count > 0;
+    }
+
+    void ShowSelected()
+    {
+        var it = Current;
+        LoadValues();
+        clock.Visible = it != null && !it.Weather;
+        weather.Visible = it != null && it.Weather;
+        ground.Visible = it == null;
+        copy.Enabled = delete.Enabled = it != null;
+        ShowHint();
+    }
+
+    void ShowHint()
+    {
+        var it = Current;
+        hint.Text = Lang.T(it == null ? "KLICKE AUF EINE UHR ODER EIN WETTER, UM ES ZU ÄNDERN."
+            : it.Weather ? "WETTERDATEN: OPEN-METEO.COM (CC BY 4.0). DORTHIN GEHEN NUR DIE KOORDINATEN DES ORTES."
+            : it.Precision == 6 ? "NACH ATOMUHR GESTELLT. WINDOWS MISST IN 100 NS, DIE LETZTEN 2 STELLEN SIND GESCHÄTZT."
+            : "ZIEHEN = VERSCHIEBEN, ECKE ODER MAUSRAD = GRÖSSE, ALT = NICHT EINRASTEN, ENTF = LÖSCHEN");
+    }
+
+    // ---------- Elemente
+    // unter das unterste Element, solange dort noch Platz ist
+    double FreeY()
+    {
+        double y = 0.2;
+        foreach (var i in stage.Scene.Items) y = Math.Max(y, i.Y + i.Size * 1.2 + 0.08);
+        return y > 0.9 ? 0.5 : y;
+    }
+
+    void Add(SceneItem it)
+    {
+        if (stage.Scene.Full) { hint.Text = Lang.T("MEHR ALS 40 ELEMENTE GEHEN NICHT."); return; }
+        Mark("neu" + marks.Count);
+        stage.Scene.Items.Add(it);
+        stage.Changed();
+        stage.Pick(stage.Scene.Items.Count - 1);
+        stage.Focus();
+    }
+
+    void Duplicate()
+    {
+        if (Current == null) return;
+        var it = SceneItem.Parse(Current.Line);
+        it.X = Math.Min(1, it.X + 0.03);
+        it.Y = Math.Min(1, it.Y + 0.05);
+        Add(it);
+    }
+
+    void Delete()
+    {
+        if (Current == null) return;
+        Mark("weg" + marks.Count);
+        stage.Scene.Items.RemoveAt(stage.Selected);
+        stage.Selected = -1;
+        stage.Changed();
+        stage.Pick(-1);
+        stage.Focus();
+    }
+
+    // ---------- Rückgängig: der Stand vor jeder Änderung; dieselbe Änderung kurz hintereinander zählt einmal
+    readonly List<string> marks = new List<string>();
+    string lastMark;
+    DateTime lastTime;
+
+    void Mark(string what)
+    {
+        bool same = what == lastMark && (DateTime.UtcNow - lastTime).TotalSeconds < 1.5;
+        lastMark = what;
+        lastTime = DateTime.UtcNow;
+        if (same) return;
+        marks.Add(stage.Scene.Text);
+        if (marks.Count > 200) marks.RemoveAt(0);
+        undo.Enabled = true;
+    }
+
+    void Undo()
+    {
+        if (marks.Count == 0) return;
+        string old = marks[marks.Count - 1];
+        marks.RemoveAt(marks.Count - 1);
+        lastMark = null;
+        var s = Scene.Parse(old);
+        if (stage.Selected >= s.Items.Count) stage.Selected = -1;
+        stage.Scene = s;
+        ShowSelected();
+        if (!undo.Enabled) stage.Focus();
+    }
+
+    protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
+    {
+        if (keyData == (Keys.Control | Keys.Z)) { Undo(); return true; }
+        if (stage.Focused)
+        {
+            if (stage.HandleKey(keyData)) return true;
+            if (keyData == Keys.Delete) { Delete(); return true; }
+            if (keyData == (Keys.Control | Keys.D)) { Duplicate(); return true; }
+        }
+        return base.ProcessCmdKey(ref msg, keyData);
+    }
+
+    // Arbeit nicht aus Versehen wegwerfen
+    protected override void OnFormClosing(FormClosingEventArgs e)
+    {
+        bool byUser = e.CloseReason == CloseReason.None || e.CloseReason == CloseReason.UserClosing;
+        if (byUser && DialogResult != DialogResult.OK && stage.Scene.Text != before)
+            using (var ask = new UnsavedForm(new[] { Lang.T("BILDSCHIRMSCHONER") + ": " + Lang.T("BISHER") + " → *" + Lang.T("GEÄNDERT") + "*" }))
+            {
+                var answer = ask.ShowDialog(this);
+                if (answer == DialogResult.Yes) DialogResult = DialogResult.OK;
+                else if (answer != DialogResult.No) e.Cancel = true;
+            }
+        base.OnFormClosing(e);
+    }
+}
+
 // ================================================================ Einstellungsfenster
 // Beim Schließen der Einstellungen: was noch nicht gespeichert ist. Yes = speichern, No = verwerfen, Cancel = zurück
 class UnsavedForm : TermForm
@@ -8477,7 +11073,7 @@ class SettingsForm : TermForm
         Text += "   " + Program.Version;
 
         BuildHeader();
-        tabs = new TermTabs(new[] { "HELLIGKEIT", "AUTOMATISCH", "FARBEN", "UHRZEIT", "AUFLÖSUNG", "SYSTEM", "ÜBER" }, 24, 220, PW, 26);
+        tabs = new TermTabs(new[] { "HELLIGKEIT", "AUTOMATISCH", "FARBEN", "UHRZEIT", "AUFLÖSUNG", "BILDSCHIRMSCHONER", "SYSTEM", "ÜBER" }, 24, 220, PW, 26);
         tabs.SelectedChanged += (s, e) => ShowPage();
         Controls.Add(tabs);
 
@@ -8486,6 +11082,7 @@ class SettingsForm : TermForm
         BuildColors(NewPage());
         BuildTimes(NewPage());
         BuildResolution(NewPage());
+        BuildScene(NewPage());
         BuildSystem(NewPage());
         BuildAbout(NewPage());
         ShowPage();
@@ -8510,7 +11107,7 @@ class SettingsForm : TermForm
         FormClosed += (s, e) => Credits.Changed -= changed;
     }
 
-    const int ResolutionPage = 4, SystemPage = 5, AboutPage = 6;
+    const int ResolutionPage = 4, SystemPage = 6, AboutPage = 7;
 
     // Kleiner Bildschirm (z. B. 1366 x 768 mit 125 %): Kopf mit Logo und Farbtest weglassen, damit alles draufpasst
     internal static bool ForceCompact = false;      // für Tests (ohne "= false" warnt der Compiler, und Add-Type bricht ab)
@@ -9125,6 +11722,55 @@ class SettingsForm : TermForm
         modeHint.Text = Lang.T(first.Same(m) ? "DAS IST SCHON DEINE NORMALE AUFLÖSUNG." : "PRESET ÜBERNOMMEN. JETZT NOCH SPEICHERN.");
     }
 
+    // ---------- Reiter: Bildschirmschoner
+    public Action<Scene> TestScene;         // zeigt ihn sofort im Vollbild
+    static readonly string[] ShowsNames = { "NUR SCHWARZ", "BILDSCHIRMSCHONER" };
+    const string BlackHint = "DER PC ARBEITET WEITER. ZURÜCK MIT TASTE, ESC ODER KLICK.";
+    TermValue sceneShows, sceneAfter;
+    Stage scenePreview;
+    Label sceneHint;
+
+    void BuildScene(Panel p)
+    {
+        p.Controls.Add(Theme.MakeLabel("> BILDSCHIRM SCHWARZ ODER BILDSCHIRMSCHONER", Theme.Fg, 0, 0));
+        sceneShows = Choice(p, "TASTE ZEIGT", ShowsNames, S.BlackShowsScene ? 1 : 0, 0, 24, PW);
+        p.Controls.Add(new TermLeader("BILDSCHIRM SCHWARZ", 0, 52, 300, 26));
+        var now = new TermButton("JETZT STARTEN", 308, 52, 198, 26);
+        now.Click += (s, e) => { S.BlackShowsScene = sceneShows.Value == 1; if (GoBlack != null) GoBlack(); };
+        p.Controls.Add(now);
+        KeyButton(p, 6, 52, 514, 198);
+        sceneHint = Theme.MakeLabel(BlackHint, Theme.Muted, 0, 82);
+        p.Controls.Add(sceneHint);
+
+        p.Controls.Add(Theme.MakeLabel("> DEIN BILDSCHIRMSCHONER", Theme.Fg, 0, 112));
+        scenePreview = new Stage(S.Scene, false) { Location = new Point(0, 138), Size = new Size(340, 191), Cursor = Cursors.Hand, Framed = true };
+        scenePreview.Click += (s, e) => EditScene();
+        p.Controls.Add(scenePreview);
+        const int X = 364, CW = PW - X;
+        var edit = new TermButton("GESTALTEN …", X, 138, CW, 36);
+        edit.Primary = true;
+        edit.Click += (s, e) => EditScene();
+        p.Controls.Add(edit);
+        string[] lines = { "UHREN UND WETTER FÜR MEHRERE ORTE,", "FARBE, BILD ODER VIDEO DAHINTER.", "ALLES MIT DER MAUS ZIEHEN." };
+        for (int i = 0; i < lines.Length; i++) p.Controls.Add(Theme.MakeLabel(lines[i], Theme.Muted, X, 186 + i * 18));
+        sceneAfter = Choice(p, "VON SELBST NACH", IdleNames, Math.Max(0, Array.IndexOf(IdleMinutes, S.SceneMinutes)), X, 256, CW);
+        p.Controls.Add(Theme.MakeLabel("ENDET, SOBALD DU DIE MAUS BEWEGST.", Theme.Muted, X, 284));
+        p.Controls.Add(Theme.MakeLabel("NICHT IN DER PAUSE.", Theme.Muted, X, 302));
+    }
+
+    void EditScene()
+    {
+        using (var f = new SceneForm(S.Scene, Icon))
+        {
+            f.Test = scene => { if (TestScene != null) TestScene(scene); };
+            if (f.ShowDialog(this) != DialogResult.OK || f.Result.Text == S.Scene.Text) return;
+            S.Scene = f.Result.Clone();
+            scenePreview.Scene = S.Scene;
+            sceneShows.Value = 1;           // wer einen gestaltet, will ihn auch sehen
+            sceneHint.Text = Lang.T("ÜBERNOMMEN. JETZT NOCH SPEICHERN.");
+        }
+    }
+
     // ---------- Reiter: System
     void BuildSystem(Panel p)
     {
@@ -9173,25 +11819,20 @@ class SettingsForm : TermForm
         pauseTimer.Start();
         FormClosed += (s, e) => pauseTimer.Dispose();
 
-        var black = Row(p, "BILDSCHIRM SCHWARZ", 206, 6, BlackHint);
-        black.Text = Lang.T("JETZT SCHWARZ");
-        black.Click += (s, e) => { if (GoBlack != null) GoBlack(); };
-
-        hotHint = Theme.MakeLabel(PauseHint, Theme.Muted, 0, 233);
+        hotHint = Theme.MakeLabel(PauseHint, Theme.Muted, 0, 208);
         p.Controls.Add(hotHint);
 
-        p.Controls.Add(new TermLeader("NAME DES SYMBOLS", 0, 250, 460, 26));
-        nameField = new TermField(S.TrayName, 466, 250, 246, 26);
+        p.Controls.Add(new TermLeader("NAME DES SYMBOLS", 0, 238, 460, 26));
+        nameField = new TermField(S.TrayName, 466, 238, 246, 26);
         p.Controls.Add(nameField);
 
-        IconRow(p, "SYMBOL NORMAL", 277, true);
-        IconRow(p, "SYMBOL GEDIMMT", 304, false);
+        IconRow(p, "SYMBOL NORMAL", 268, true);
+        IconRow(p, "SYMBOL GEDIMMT", 298, false);
         ShowSwitches();
     }
 
     const string PauseHint = "IN DER PAUSE DIMMT SCREENMOON NICHT VON SELBST.";
     const string LengthHint = "EIGENE DAUER, Z. B. 3:00. ENTER STARTET DIE PAUSE NEU MIT DIESER DAUER.";
-    const string BlackHint = "ALLES SCHWARZ, DER PC ARBEITET WEITER. ZURÜCK MIT TASTE, ESC ODER KLICK.";
 
     void ShowHint(string text) { if (capturing < 0 && text.Length > 0) hotHint.Text = Lang.T(text); }
 
@@ -9258,7 +11899,7 @@ class SettingsForm : TermForm
     // ---------- Tastenkürzel aufnehmen
     readonly TermButton[] hotButtons = new TermButton[7];
     int capturing = -1;      // welches Kürzel gerade aufgenommen wird
-    Label KeyHint { get { return capturing == 3 ? modeHint : capturing == 4 ? colorHint : hotHint; } }
+    Label KeyHint { get { return capturing == 3 ? modeHint : capturing == 4 ? colorHint : capturing == 6 ? sceneHint : hotHint; } }
 
     void StartCapture(int slot)
     {
@@ -9272,7 +11913,7 @@ class SettingsForm : TermForm
     {
         if (capturing < 0) return;
         hotButtons[capturing].Text = HotkeyWindow.Describe(S.Keys[capturing]).ToUpperInvariant();
-        if (capturing == 4) ShowColorHint(true, true); else KeyHint.Text = Lang.T(capturing == 3 ? ModeHint : PauseHint);
+        if (capturing == 4) ShowColorHint(true, true); else KeyHint.Text = Lang.T(capturing == 3 ? ModeHint : capturing == 6 ? BlackHint : PauseHint);
         capturing = -1;
     }
 
@@ -9422,6 +12063,11 @@ class SettingsForm : TermForm
         }
         foreach (var p in left) add(t("PRESET") + " " + p.Name, t("NICHT DA"), p.Mode.Label);
 
+        // Bildschirmschoner
+        add(t("TASTE ZEIGT"), t(ShowsNames[a.BlackShowsScene ? 1 : 0]), t(ShowsNames[b.BlackShowsScene ? 1 : 0]));
+        add(t("BILDSCHIRMSCHONER") + ", " + t("VON SELBST NACH"), Minutes(a.SceneMinutes), Minutes(b.SceneMinutes));
+        if (a.Scene.Text != b.Scene.Text) add(t("BILDSCHIRMSCHONER"), t("BISHER"), t("GEÄNDERT"));
+
         // System
         add("SPRACHE / LANGUAGE", Lang.Names[Math.Max(0, Array.IndexOf(Lang.Codes, a.Language))], Lang.Names[Math.Max(0, Array.IndexOf(Lang.Codes, b.Language))]);
         add(t("MIT WINDOWS STARTEN"), on(a.Autostart), on(b.Autostart));
@@ -9447,7 +12093,8 @@ class SettingsForm : TermForm
         lines.Add(Lang.T(label) + ": " + Clean(name(old)) + " → *" + Clean(name(now)) + "*");
     }
 
-    static string Idle(Settings s) { return Lang.T(IdleNames[Math.Max(0, Array.IndexOf(IdleMinutes, s.IdleMinutes))]); }
+    static string Idle(Settings s) { return Minutes(s.IdleMinutes); }
+    static string Minutes(int m) { return Lang.T(IdleNames[Math.Max(0, Array.IndexOf(IdleMinutes, m))]); }
 
     static string ModePair(Settings s, string id)
     {
@@ -9494,6 +12141,8 @@ class SettingsForm : TermForm
         S.EveningFrom = eveningFrom.Value * 30;
         S.EveningTo = eveningTo.Value * 30;
         S.EveningLevel = eveningLevel.Value;
+        S.BlackShowsScene = sceneShows.Value == 1;
+        S.SceneMinutes = IdleMinutes[sceneAfter.Value];
         ReadPause();
         S.Autostart = autostart.Value == 1;
         S.Language = Lang.Codes[language.Value];
@@ -10296,6 +12945,7 @@ class DimmerContext : ApplicationContext
                 settingsForm.DimToggle = ToggleInSettings;
                 settingsForm.Pause = PauseInSettings;
                 settingsForm.GoBlack = ToggleBlack;
+                settingsForm.TestScene = scene => StartBlack(scene, false);
                 settingsForm.Dimmed = dimmed;
                 settingsForm.BeforeScreensOff = BeforeScreensOff;
                 settingsForm.AfterScreens = AfterScreens;
@@ -10387,8 +13037,15 @@ class DimmerContext : ApplicationContext
     void ToggleBlack()
     {
         if (black != null) { black.Leave(false); return; }
-        if (keepForm != null) return;       // die Frage zur Auflösung muss sichtbar bleiben
-        bool explain = !settings.BlackKnown;
+        var s = settingsForm != null ? settingsForm.S : settings;
+        StartBlack(s.BlackShowsScene ? s.Scene.Clone() : null, false);
+    }
+
+    // scene = Bildschirmschoner, null = schwarz; auto = von selbst, weil lange nichts passiert ist
+    void StartBlack(Scene scene, bool auto)
+    {
+        if (black != null || keepForm != null) return;       // die Frage zur Auflösung muss sichtbar bleiben
+        bool explain = !settings.BlackKnown && !auto;
         if (explain)
         {
             settings.BlackKnown = true;
@@ -10396,7 +13053,7 @@ class DimmerContext : ApplicationContext
             if (settingsForm != null) settingsForm.S.BlackKnown = true;
         }
         var key = settingsForm != null ? settingsForm.S.Keys[6] : settings.Keys[6];
-        black = new BlackScreen(key, explain, mode != "overlay", () =>
+        black = new BlackScreen(key, explain, scene == null && mode != "overlay", scene, auto, () =>
         {
             black = null;
             if (screensChanged) { screensChanged = false; RestartScreenTimer(); }
@@ -10515,6 +13172,9 @@ class DimmerContext : ApplicationContext
             ApplyColors();
         }
         UpdateTray();
+
+        if (settings.SceneMinutes > 0 && !Paused && IdleSeconds() >= settings.SceneMinutes * 60 && !(settings.SkipFullscreen && IsFullscreen()))
+            StartBlack(settings.Scene.Clone(), true);
     }
 
     // Einen deaktivierten Laptop-Bildschirm kann Windows nicht mehr regeln, ScreenMoon dunkelt dann das Bild ab.
@@ -10702,6 +13362,7 @@ try {
     Add-Type -TypeDefinition $code -ReferencedAssemblies @(
         'System.Windows.Forms', 'System.Drawing', 'System.Management',
         'UIAutomationClient', 'UIAutomationTypes', 'WindowsBase',
+        'PresentationCore', 'PresentationFramework', 'WindowsFormsIntegration', 'System.Xaml',
         'System.Web.Extensions', 'System.IO.Compression', 'System.IO.Compression.FileSystem'
     )
 

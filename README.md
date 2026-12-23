@@ -15,9 +15,19 @@ All features listed here are included in the [latest version](../../releases/lat
 - More hotkeys to brighten and darken
 - Pause automatic dimming for as long as you like (AltGr + F6)
 - Black screen (AltGr + F5): all screens go completely black while the PC keeps working. The same key, Esc or a click brings everything back
+- Screensaver instead of the black screen, see below
 - Night mode with warmer colors and optional evening dimming on a schedule
 - Dimming after a period of inactivity, optionally skipped in full-screen mode
 - Real brightness control for laptop screens (WMI) and external monitors (DDC/CI), with a black overlay as fallback for monitors that don't support DDC/CI
+
+### Screensaver
+
+- Clocks and weather for as many places as you like, each with its own settings: 12 or 24 hours, from hours only down to nanoseconds, date, font, size, text and background color, °C or °F
+- Design it with the mouse: drag clocks and weather anywhere in the preview, pull a corner to resize, everything snaps into place, undo with Ctrl + Z
+- Background: a color, your own picture or video, a starry sky or digital rain
+- Six templates to start from
+- Start it with the black screen key or automatically after some minutes without input
+- Clocks are set by an atomic clock over the internet (NTP, PTB in Germany). Windows measures time in steps of 100 nanoseconds, so the last two digits of the nanoseconds are estimated
 
 ### Resolution and games
 
@@ -47,6 +57,10 @@ All features listed here are included in the [latest version](../../releases/lat
 Is your game missing? Create a preset for it under Settings > Resolution > Game presets and click UPLOAD. Your browser opens a [filled-in form](../../issues/new?template=preset.yml) here on GitHub, you only have to submit it (this needs a free GitHub account). Every preset is checked first. Once it is approved, ScreenMoon shows it to everyone together with your GitHub name, without a new version.
 
 ScreenMoon loads [the list](presets/community.json) about once a day. If you turn off the update check, the list is not loaded either.
+
+## Weather and time
+
+Weather and place search come from [Open-Meteo](https://open-meteo.com/) (CC BY 4.0). ScreenMoon only sends the coordinates of the places you chose and the text you type into the place search. It asks for the weather only while a screensaver with weather or its preview is on screen. While a clock with seconds is on screen, it asks a time server for the exact time, at most once an hour.
 
 ## Use at your own risk
 

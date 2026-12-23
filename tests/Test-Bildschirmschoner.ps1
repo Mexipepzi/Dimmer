@@ -1,0 +1,56 @@
+﻿# Test des Bildschirmschoners unter Windows: nutzt die ScreenMoon.ps1 aus der ZIP unverändert, nur ohne den Programmstart.
+# Ändert nichts am installierten ScreenMoon und zeigt nur kleine Fenster, nie das Vollbild.
+$ErrorActionPreference='Stop'
+$here=$PSScriptRoot; $x=Join-Path $here 'entpackt'; $out=Join-Path $here 'bilder'; $tmp=Join-Path $here 'daten'
+if(Test-Path $x){Remove-Item $x -Recurse -Force}
+New-Item -ItemType Directory -Force $out,$tmp | Out-Null
+Expand-Archive (Join-Path $here 'ScreenMoon-Setup.zip') $x
+$src=[IO.File]::ReadAllText("$x\ScreenMoon\Dateien\ScreenMoon.ps1")
+$run='[ScreenMoon.Program]::Run($PSScriptRoot, $autostart)'
+if(-not $src.Contains($run)){throw 'Startzeile fehlt'}
+$body=$src.Replace($run,'').Replace('$PSCommandPath',"'x'") -replace '(?s)\r?\ncatch \{.*$',"`r`ncatch { throw }"
+. ([scriptblock]::Create($body)); "Add-Type OK, PS $($PSVersionTable.PSVersion), Version $([ScreenMoon.Program]::Version)"
+$asm=[ScreenMoon.Program].Assembly; $f=[Reflection.BindingFlags]'Static,Instance,Public,NonPublic'
+function T($n){$asm.GetType("ScreenMoon.$n")}
+function New($n,[object[]]$a){$c=(T $n).GetConstructors($f)|?{$_.GetParameters().Count -eq $a.Count}|Select-Object -First 1;$c.Invoke($a)}
+function Wait($ms){$q=[Diagnostics.Stopwatch]::StartNew();while($q.ElapsedMilliseconds -lt $ms){[Windows.Forms.Application]::DoEvents();Start-Sleep -Milliseconds 5}}
+function Shot($c,$name){$b=New-Object Drawing.Bitmap $c.Width,$c.Height;$c.DrawToBitmap($b,(New-Object Drawing.Rectangle 0,0,$c.Width,$c.Height));$b.Save("$out\$name.png");$b.Dispose()}
+function Screenshot($c,$name){$r=$c.RectangleToScreen($c.ClientRectangle);$b=New-Object Drawing.Bitmap $r.Width,$r.Height;$g=[Drawing.Graphics]::FromImage($b);$g.CopyFromScreen($r.Location,[Drawing.Point]::Empty,$r.Size);$g.Dispose();$b.Save("$out\$name.png");$b}
+(T 'Program').GetField('BaseDir',$f).SetValue($null,$tmp)
+[void](T 'Lang').GetMethod('Set',$f).Invoke($null,@('de'))
+"Skalierung $((T 'Theme').GetField('Scale',$f).GetValue($null)), Arbeitsbereich $([Windows.Forms.Screen]::PrimaryScreen.WorkingArea)"
+
+# Zeitzonen über icu.dll, Zeit, Atomuhr, Ortssuche, Wetter
+foreach($z in 'Europe/Berlin','America/New_York','Asia/Dhaka','Asia/Kathmandu','Australia/Lord_Howe'){$i=(T 'AtomTime').GetMethod('Zone',$f).Invoke($null,@($z));"Zone $z -> $(if($i){$i.Id}else{'FEHLT'})"}
+[void](T 'AtomTime').GetMethod('Refresh',$f).Invoke($null,@());Wait 4000
+"Atomuhr: Quelle '$((T 'AtomTime').GetField('Source',$f).GetValue($null))', Abweichung $((T 'AtomTime').GetProperty('OffsetMs',$f).GetValue($null,$null)) ms, UTC $([DateTime]::new((T 'AtomTime').GetProperty('UtcTicks',$f).GetValue($null,$null)).ToString('HH:mm:ss.fffffff'))"
+foreach($q in 'Dorfen','New York','Bangladesh','Köln'){try{$h=(T 'WeatherData').GetMethod('Search',$f).Invoke($null,@($q,'de'));"Suche $q : $($h.Count) Treffer, erster: $($h[0].Key) / $($h[0].Value.Zone)"}catch{"Suche $q FEHLER: $($_.Exception.InnerException.Message)"}}
+
+function Show($scene,$w,$h){$form=New-Object Windows.Forms.Form;$form.FormBorderStyle='None';$form.StartPosition='Manual';$form.Location=New-Object Drawing.Point 20,20;$form.ClientSize=New-Object Drawing.Size $w,$h;$form.TopMost=$true;$form.ShowInTaskbar=$false
+  $s=New 'Stage' @($scene,$false);$s.Dock='Fill';$s.Enabled=$false;$form.Controls.Add($s);$form.Show();$form}
+$preset=(T 'Scene').GetMethod('Preset',$f)
+$me=[Diagnostics.Process]::GetCurrentProcess()
+foreach($n in 0..5){$form=Show ($preset.Invoke($null,@($n))) 960 540;Wait 2500;Shot $form.Controls[0] "vorlage$n"
+  $me.Refresh();$c=$me.TotalProcessorTime.TotalMilliseconds;Wait 1500;$me.Refresh();"Vorlage $n : $([math]::Round(($me.TotalProcessorTime.TotalMilliseconds-$c)/15)) % eines Kerns bei 960x540";$form.Dispose()}
+
+# Bild und Video dahinter
+$pic=New-Object Drawing.Bitmap 400,300;$g=[Drawing.Graphics]::FromImage($pic);$g.Clear('DarkOrange');$g.Dispose();$pic.Save("$tmp\bild.png");$pic.Dispose()
+foreach($case in @('bild',"$tmp\bild.png"),@('video',"$here\video-test.mp4"),@('kaputt',"$tmp\kaputt.mp4"),@('fehlt',"$tmp\gibtsnicht.mp4")){
+  if($case[0] -eq 'kaputt'){[IO.File]::WriteAllText($case[1],'kein Video')}
+  $s=$preset.Invoke($null,@(1));$s.Kind=1;$s.File=$case[1];$form=Show $s 960 540;$st=$form.Controls[0]
+  Wait 2500;$a=Screenshot $form "$($case[0])-1";Wait 2400;$b=Screenshot $form "$($case[0])-2";$diff=0;for($i=0;$i -lt 960;$i+=16){for($j=0;$j -lt 540;$j+=16){if($a.GetPixel($i,$j) -ne $b.GetPixel($i,$j)){$diff++}}}
+  $me.Refresh();$c=$me.TotalProcessorTime.TotalMilliseconds;Wait 1500;$me.Refresh()
+  "$($case[0]) : Videoebene $($null -ne (T 'Stage').GetField('video',$f).GetValue($st)), Meldung '$((T 'Stage').GetField('problem',$f).GetValue($st))', geänderte Punkte $diff von 2040, $([math]::Round(($me.TotalProcessorTime.TotalMilliseconds-$c)/15)) % eines Kerns"
+  $a.Dispose();$b.Dispose();$form.Dispose()}
+
+# Fenster
+foreach($l in 'de','en','fr'){
+  [void](T 'Lang').GetMethod('Set',$f).Invoke($null,@($l))
+  $e=(T 'SceneForm').GetConstructors($f)|?{$_.GetParameters().Count -eq 2}|%{$_.Invoke(@($preset.Invoke($null,@(1)),$null))}
+  $e.Show();Wait 800;Shot $e "gestalten-$l";"Gestalten $l : $($e.Size)"
+  $st=(T 'SceneForm').GetField('stage',$f).GetValue($e);$st.Pick(4);Wait 200;Shot $e "gestalten-wetter-$l";$st.Pick(-1);Wait 200;Shot $e "gestalten-hintergrund-$l";$e.Dispose()
+  $sf=New 'SettingsForm' @([Activator]::CreateInstance((T 'Settings')),$null);$sf.Show();(T 'SettingsForm').GetField('tabs',$f).GetValue($sf).Selected=5;Wait 900;Shot $sf "reiter-$l"
+  (T 'SettingsForm').GetField('tabs',$f).GetValue($sf).Selected=6;Wait 900;Shot $sf "system-$l";(T 'SettingsForm').GetField('Quiet',$f).SetValue($sf,$true);$sf.Dispose()
+  $v=New 'GalleryForm' @();$v.Show();Wait 300;Shot $v "vorlagen-$l";$v.Dispose()
+}
+'FERTIG'
