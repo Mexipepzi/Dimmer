@@ -5846,6 +5846,9 @@ class BlackScreen
     internal static Action<IntPtr> Focus = h => SetForegroundWindow(h);
     internal static Action<bool> KeepAwake = on => SetThreadExecutionState(on ? 0x80000003u : 0x80000000u);     // PC und Bildschirm an lassen
 
+    // BringToFront macht das Fenster dabei auch aktiv: mit zwei Bildschirmen verlor das Passwortfeld so ständig den Fokus
+    [DllImport("user32.dll")] static extern bool SetWindowPos(IntPtr h, IntPtr after, int x, int y, int w, int hh, uint flags);
+    internal static Action<IntPtr> Raise = h => SetWindowPos(h, IntPtr.Zero, 0, 0, 0, 0, 0x13);       // NOSIZE | NOMOVE | NOACTIVATE
     // Kurz nach der letzten Eingabe lässt Windows kein anderes Programm nach vorn, Tasten landeten dann im Programm dahinter.
     // Eine Mausbewegung um 0 Punkte zählt als eigene Eingabe und hebt das auf.
     [DllImport("user32.dll")] static extern void mouse_event(uint flags, int dx, int dy, uint data, UIntPtr extra);
@@ -5941,7 +5944,7 @@ class BlackScreen
     {
         var now = Foreground();
         bool ours = false;
-        foreach (var f in forms) { f.BringToFront(); if (f.Handle == now) ours = true; }
+        foreach (var f in forms) { Raise(f.Handle); if (f.Handle == now) ours = true; }
         if (ours) return;
         Focus(forms[0].Handle);
         if (Foreground() != forms[0].Handle && nudges++ < 5) { Nudge(); Focus(forms[0].Handle); }
