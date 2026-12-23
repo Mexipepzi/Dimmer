@@ -15,6 +15,7 @@ param(
     [string]$Desktop      = [Environment]::GetFolderPath('Desktop'),
     [string]$UninstallKey = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\ScreenMoon',
     [string]$RunKey       = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run',
+    [string]$LinkKey      = 'HKCU:\Software\Classes\screenmoon',      # Links, die mit screenmoon:// beginnen
     [string]$Mutex        = 'ScreenMoon_SingleInstance',
     [string]$QuitEvent    = 'ScreenMoon_Quit',
     [string]$OldTarget       = (Join-Path $env:LOCALAPPDATA 'Programs\Dimmer'),      # unter dem alten Namen
@@ -161,6 +162,12 @@ try {
     foreach ($v in $values.GetEnumerator()) { Set-ItemProperty -Path $UninstallKey -Name $v.Key -Value $v.Value }
     foreach ($n in 'NoModify', 'NoRepair') { Set-ItemProperty -Path $UninstallKey -Name $n -Value 1 -Type DWord }
     Set-ItemProperty -Path $UninstallKey -Name EstimatedSize -Value $size -Type DWord
+
+    # Links zum Importieren von Einstellungen: ScreenMoon prüft sie, zeigt den Inhalt und fragt, bevor es etwas übernimmt
+    [void](New-Item -Path "$LinkKey\shell\open\command" -Force)
+    Set-ItemProperty -Path $LinkKey -Name '(default)' -Value 'URL:ScreenMoon'
+    Set-ItemProperty -Path $LinkKey -Name 'URL Protocol' -Value ''
+    Set-ItemProperty -Path "$LinkKey\shell\open\command" -Name '(default)' -Value ('"{0}" {1} "%1"' -f (Join-Path $env:SystemRoot 'System32\conhost.exe'), (Get-StartArguments (Join-Path $Target 'ScreenMoon.ps1')))
 
     # nach einem Update aus dem Programm meldet sich der neue ScreenMoon selbst
     if (-not $Update) {

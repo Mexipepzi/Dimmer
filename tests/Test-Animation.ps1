@@ -40,16 +40,16 @@ foreach($case in 'set','compact','lang'){
   if($case -eq 'set'){
     $wf=(T 'SettingsForm').GetField('wave',$f);$tabs=(T 'SettingsForm').GetField('tabs',$f).GetValue($form);$wreal=(T 'TermWave').GetField('Clock',$f).GetValue($null)
     (T 'TermWave').GetField('Clock',$f).SetValue($null,[Uhr]::F)
-    $q=[Diagnostics.Stopwatch]::StartNew();while((T 'SettingsForm').GetField('prepared',$f).GetValue($form) -lt 7 -and $q.Elapsed.TotalSeconds -lt 10){Start-Sleep -Milliseconds 5;[Windows.Forms.Application]::DoEvents()};"Reiter vorab angelegt nach $([math]::Round($q.Elapsed.TotalMilliseconds)) ms"
-    foreach($p in 1,2,3,4,5,6,0){[Uhr]::Jetzt=0;$q=[Diagnostics.Stopwatch]::StartNew();$tabs.Selected=$p;$ms=$q.Elapsed.TotalMilliseconds;$w=$wf.GetValue($form)
+    $q=[Diagnostics.Stopwatch]::StartNew();while((T 'SettingsForm').GetField('prepared',$f).GetValue($form) -lt 8 -and $q.Elapsed.TotalSeconds -lt 10){Start-Sleep -Milliseconds 5;[Windows.Forms.Application]::DoEvents()};"Reiter vorab angelegt nach $([math]::Round($q.Elapsed.TotalMilliseconds)) ms"
+    foreach($p in 1,2,3,4,5,6,7,0){[Uhr]::Jetzt=0;$q=[Diagnostics.Stopwatch]::StartNew();$tabs.Selected=$p;$ms=$q.Elapsed.TotalMilliseconds;$w=$wf.GetValue($form)
       $n=0;$q.Restart();for($t=0.02;$t -lt 0.38;$t+=0.03){[Uhr]::Jetzt=$t;$w.Refresh();$n++};$fr=$q.Elapsed.TotalMilliseconds/$n
       foreach($t in 0.1,0.18,0.26,0.379){[Uhr]::Jetzt=$t;(Shot $w "welle$p-$t").Dispose()}
       [Uhr]::Jetzt=9;for($k=0;$k -lt 6;$k++){Start-Sleep -Milliseconds 20;[Windows.Forms.Application]::DoEvents()}
       (Shot ((T 'SettingsForm').GetField('pages',$f).GetValue($form)[$p]) "welle$p-fertig").Dispose()
       "Reiter $p : Vorbereitung $([math]::Round($ms,1)) ms, Bild $([math]::Round($fr,1)) ms, Welle weg: $($null -eq $wf.GetValue($form))"}
     (T 'TermWave').GetField('Clock',$f).SetValue($null,$wreal)
-    $q=[Diagnostics.Stopwatch]::StartNew();foreach($p in 1..14){$tabs.Selected=$tabs.Selected+1;[Windows.Forms.Application]::DoEvents();Start-Sleep -Milliseconds 30};while($wf.GetValue($form)){[Windows.Forms.Application]::DoEvents()}
-    "14 schnelle Wechsel samt letzter Welle: $([math]::Round($q.Elapsed.TotalMilliseconds)) ms, Reiter $($tabs.Selected)"
+    $q=[Diagnostics.Stopwatch]::StartNew();foreach($p in 1..16){$tabs.Selected=$tabs.Selected+1;[Windows.Forms.Application]::DoEvents();Start-Sleep -Milliseconds 30};while($wf.GetValue($form)){[Windows.Forms.Application]::DoEvents()}
+    "16 schnelle Wechsel samt letzter Welle: $([math]::Round($q.Elapsed.TotalMilliseconds)) ms, Reiter $($tabs.Selected)"
     Add-Type -TypeDefinition 'using System;public static class Schalter{public static bool An;public static Func<bool> F=()=>An=!An;}'
     (T 'SettingsForm').GetField('DimToggle',$f).SetValue($form,[Schalter]::F);$logo=(T 'SettingsForm').GetField('logo',$f).GetValue($form)
     foreach($k in 1,2){[void][Windows.Forms.Control].GetMethod('OnClick',$f).Invoke($logo,@([EventArgs]::Empty));"Logo geklickt: gedimmt=$($logo.Dimmed)";(Shot $form "logo-klick$k").Dispose()}
@@ -114,8 +114,8 @@ foreach($d in (T 'Hardware').GetMethod('DetectReal',$f).Invoke($null,@())){$dt=$
 $aw=(T 'BlackScreen').GetField('KeepAwake',$f).GetValue($null);$aw.Invoke($true);$aw.Invoke($false);'Wachhalten: ein und aus ok'
 $hk=[Activator]::CreateInstance((T 'HotkeyWindow'));$keys=[Activator]::CreateInstance((T 'Settings')).Keys
 foreach($i in 5,6){"Taste $((T 'HotkeyWindow').GetMethod('Describe',$f,$null,[type[]]@((T 'Hotkey')),$null).Invoke($null,@($keys[$i]))) frei: $($hk.Register($i,$keys[$i]))"};$hk.UnregisterAll()
-$bf=[Activator]::CreateInstance((T 'BlackForm'),[object[]]@([Drawing.Rectangle]::new(100,100,600,160)))
-(T 'BlackForm').GetField('Hint',$f).SetValue($bf,[string[]]@('DER PC ARBEITET WEITER.','ZURÜCK: ALTGR + F5, ESC ODER KLICK'))
+$bf=[Activator]::CreateInstance((T 'BlackForm'),[object[]]@([Drawing.Rectangle]::new(100,100,600,160),$null))
+(T 'BlackForm').GetField('hint',$f).SetValue($bf,[string[]]@('DER PC ARBEITET WEITER.','ZURÜCK: ALTGR + F5, ESC ODER KLICK'))
 $bi=New-Object Drawing.Bitmap 600,160;$bf.DrawToBitmap($bi,[Drawing.Rectangle]::new(0,0,600,160));$bi.Save("$PSScriptRoot\bilder\schwarz.png");$bi.Dispose();$bf.Dispose()
 # Ungespeicherte Änderungen: echte Fenster, die Antwort gibt ein Zeitgeber
 $SFTyp=T 'SettingsForm'
@@ -141,7 +141,7 @@ foreach($l in 'de','en','fr','es','tr','pl'){
   (Shot $form "aufloesung-$l").Dispose()
   $set=(T 'SettingsForm').GetField('S',$f).GetValue($form);$set.ConfirmModes=$false;$q=[Activator]::CreateInstance((T 'SettingsForm'),[object[]]@($set,$null));$q.Show();(T 'SettingsForm').GetField('tabs',$f).GetValue($q).Selected=4
   for($k=0;$k -lt 40;$k++){Start-Sleep -Milliseconds 20;[Windows.Forms.Application]::DoEvents()};(Shot $q "sofort-$l").Dispose();(Still $q).Close();$q.Dispose()
-  foreach($t in 2,5,6){(T 'SettingsForm').GetField('tabs',$f).GetValue($form).Selected=$t;for($k=0;$k -lt 30;$k++){Start-Sleep -Milliseconds 20;[Windows.Forms.Application]::DoEvents()};(Shot $form "reiter$t-$l").Dispose()}
+  foreach($t in 2,5,6,7){(T 'SettingsForm').GetField('tabs',$f).GetValue($form).Selected=$t;for($k=0;$k -lt 30;$k++){Start-Sleep -Milliseconds 20;[Windows.Forms.Application]::DoEvents()};(Shot $form "reiter$t-$l").Dispose()}
   (Still $form).Close();$form.Dispose()
   $forms=[ordered]@{
     menue=[Activator]::CreateInstance((T 'ModeForm'),[object[]]@('AUFLÖSUNG 2',$modes,$now,$now,$true))
