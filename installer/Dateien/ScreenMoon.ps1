@@ -26,6 +26,7 @@ using System.Threading;
 using System.Windows.Automation;
 using System.Windows.Forms;
 using Microsoft.Win32;
+using OpenFileDialog = System.Windows.Forms.OpenFileDialog;      // gibt es durch WPF auch in Microsoft.Win32
 
 namespace ScreenMoon
 {
