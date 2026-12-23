@@ -102,3 +102,9 @@ Download [ScreenMoon-Setup.zip](../../releases/latest), extract it, double-click
 Note: the setup script is not code-signed, so Windows SmartScreen may show a warning.
 
 And yes, it is coded with the help of Claude. I am still learning and I hope some day I can do it by myself.
+
+## License
+
+Copyright (C) 2026 Mexipepzi and contributors
+
+ScreenMoon is free software under the [GNU General Public License, version 3](LICENSE). You may use, change and share it. If you pass on a changed version, you must publish its source code under the same license. ScreenMoon comes without any warranty.
