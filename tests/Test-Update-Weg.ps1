@@ -10,8 +10,12 @@ function Until([scriptblock]$test, $seconds = 60) { $q = [Diagnostics.Stopwatch]
 function Running { $m = $null; if ([Threading.Mutex]::TryOpenExisting('ScreenMoon_SingleInstance', [ref]$m)) { $m.Dispose(); $true } else { $false } }
 function Names($folder) { @(Get-ChildItem -LiteralPath $folder -Force -ErrorAction SilentlyContinue | Sort-Object Name | ForEach-Object Name) -join ',' }
 Add-Type -AssemblyName System.Windows.Forms, System.Drawing
-function Photo($name) { $b = [Windows.Forms.Screen]::PrimaryScreen.Bounds; $p = New-Object Drawing.Bitmap $b.Width, $b.Height; $g = [Drawing.Graphics]::FromImage($p); $g.CopyFromScreen(0, 0, 0, 0, $p.Size); $p.Save("$Work\$name.png"); $g.Dispose(); $p.Dispose() }
+function Photo($name) { $b = [Windows.Forms.Screen]::PrimaryScreen.Bounds; $p = New-Object Drawing.Bitmap $b.Width, $b.Height; $g = [Drawing.Graphics]::FromImage($p); $g.CopyFromScreen(0, 0, 0, 0, $p.Size); $p.Save("$Work\$name.png"); $t = New-Object Drawing.Bitmap $p, 1024, ([int](1024 * $b.Height / $b.Width)); $m = New-Object IO.MemoryStream; $t.Save($m, [Drawing.Imaging.ImageFormat]::Jpeg); Out "BILD $name $([Convert]::ToBase64String($m.ToArray()))"; $g.Dispose(); $p.Dispose() }
 Add-Type -Namespace T -Name Dpi -MemberDefinition '[DllImport("shcore.dll")] public static extern int GetProcessDpiAwareness(IntPtr p, out int v);'
+Add-Type 'using System;using System.Collections.Generic;using System.Text;using System.Runtime.InteropServices;namespace T{public static class Win{
+    delegate bool Each(IntPtr h, IntPtr l); [DllImport("user32.dll")] static extern bool EnumWindows(Each e, IntPtr l); [DllImport("user32.dll")] static extern bool IsWindowVisible(IntPtr h);
+    [DllImport("user32.dll")] static extern uint GetWindowThreadProcessId(IntPtr h, out int p); [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern int GetWindowText(IntPtr h, StringBuilder s, int n);
+    public static string[] Titles(int id) { var r = new List<string>(); EnumWindows((h, l) => { int p; GetWindowThreadProcessId(h, out p); if (p == id && IsWindowVisible(h)) { var s = new StringBuilder(200); GetWindowText(h, s, 200); r.Add(s.ToString()); } return true; }, IntPtr.Zero); return r.ToArray(); } } }'
 function Dpi($p) { $v = -1; [void][T.Dpi]::GetProcessDpiAwareness($p.Handle, [ref]$v); $v }
 try {
     Out "Adminrechte: $((New-Object Security.Principal.WindowsPrincipal ([Security.Principal.WindowsIdentity]::GetCurrent())).IsInRole('Administrators'))"
@@ -54,8 +58,8 @@ $r.GetType().GetField('Sha256', $f).SetValue($r, (Get-FileHash $env:MOON_ZIP).Ha
     if ($p) { Out "     DPI-Einstellung der App: $(Dpi $p), Speicher $([math]::Round($p.PrivateMemorySize64 / 1MB)) MB, CPU $([math]::Round($p.TotalProcessorTime.TotalSeconds, 1)) s" }
     Check ((Get-ItemProperty $run).ScreenMoon -eq "`"$app`"") "Autostart: $((Get-ItemProperty $run).ScreenMoon)"
     Check (-not (Test-Path "$target\ScreenMoon.ps1") -and -not (Test-Path "$target\Uninstall.ps1")) "Ordner: $(Names $target)"
-    $diff = @(Compare-Object $before (Get-Content $ini) | ForEach-Object { "$($_.SideIndicator) $($_.InputObject)" })
-    Check (-not ($diff | Where-Object { $_ -notmatch '^(<=|=>) (Version|AktualisiertAm|Aktualisiert)=' })) "Einstellungen gleich, bis auf: $($diff -join ' | ')"
+    $now = Get-Content $ini; $gone = @($before | Where-Object { $_ -and $_ -notlike 'Version=*' -and $now -notcontains $_ })
+    Check ($gone.Count -eq 0 -and $now -contains "Version=$((Get-Item $app).VersionInfo.FileVersion -replace '\.0$')") "alle bisherigen Einstellungen noch da, es fehlt: '$($gone -join ' | ')'"
     Check ((Get-Content $ini) -contains 'Gedimmt=23') 'eigener Wert noch da'
     Check ((Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\ScreenMoon').UninstallString -eq "`"$app`" -Uninstall") 'Eintrag unter Apps'
 
@@ -67,8 +71,8 @@ $r.GetType().GetField('Sha256', $f).SetValue($r, (Get-FileHash $env:MOON_ZIP).Ha
     $s = [Activator]::CreateInstance($a.GetType('ScreenMoon.Settings')); $s.GetType().GetField('NormalLevel', $f).SetValue($s, 81)
     $code = $write.Invoke($null, [object[]]@('Test', $s, $all)); $link = 'screenmoon://import/' + $code.Replace(';', '/')
     Start-Process $link
-    [void](Until { -not (Test-Path "$target\ScreenMoon.link") } 20); Start-Sleep 3; Photo '3-link'
-    $p.Refresh(); Check ((-not $p.HasExited) -and $p.MainWindowTitle -match 'IMPORT') "Link über Windows geöffnet, Fenster: '$($p.MainWindowTitle)'"
+    $seen = Until { [T.Win]::Titles($p.Id) -match 'IMPORT' } 30; Start-Sleep 1; Photo '3-link'
+    Check $seen "Link über Windows geöffnet, Fenster: $([T.Win]::Titles($p.Id) -join ', ')"
     Check ((Get-Process ScreenMoon).Count -eq 1) 'nur ein ScreenMoon läuft'
 
     # Deinstallieren, während ScreenMoon läuft

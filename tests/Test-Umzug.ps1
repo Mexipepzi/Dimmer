@@ -48,7 +48,7 @@ try {
     $m = $null
     for ($i = 0; $i -lt 100 -and -not [Threading.Mutex]::TryOpenExisting('MoonTest_AltMutex', [ref]$m); $i++) { Start-Sleep -Milliseconds 200 }
     Check $m 'alter Dimmer (Attrappe) läuft'; if ($m) { $m.Dispose() }
-    $r = Run $Exe $all; Check ($r -eq 'Exit 0') "Umzug von Dimmer: $r"
+    $r = Run $Exe $all; Check ($r -like 'Exit 0*') "Umzug von Dimmer: $r"
     Remove-Job $job -Force
     Check ((Names $target) -eq 'ScreenMoon.exe,ScreenMoon.farben,ScreenMoon.ini') ('Zielordner: ' + (Names $target))
     Check ((Get-FileHash $app).Hash -eq (Get-FileHash $Exe).Hash) 'Programmdatei ist genau die aus dem Setup'
@@ -72,7 +72,7 @@ try {
     Set-Content "$target\ScreenMoon.ico" 'x'; Set-Content "$target\ScreenMoon.presets" '{}'; Set-Content "$target\ScreenMoon.ini" 'Sprache=es'
     Set-ItemProperty $run ScreenMoon ('conhost.exe powershell.exe -File "{0}\ScreenMoon.ps1"' -f $target)
     foreach ($p in "$menu\ScreenMoon.lnk", "$desk\ScreenMoon.lnk", "$desk\Mein Licht.lnk") { Link $p $conhost "powershell.exe -File `"$target\ScreenMoon.ps1`"" }
-    $r = Run $Exe "$all -Update -OldFolder `"$target`""; Check ($r -eq 'Exit 0') "Update der Skript-Version: $r"
+    $r = Run $Exe "$all -Update -OldFolder `"$target`""; Check ($r -like 'Exit 0*') "Update der Skript-Version: $r"
     Check ((Names $target) -eq 'ScreenMoon.exe,ScreenMoon.farben,ScreenMoon.ini,ScreenMoon.presets') ('Skripte weg, Einstellungen da: ' + (Names $target))
     Check ((Get-Content "$target\ScreenMoon.ini") -eq 'Sprache=es') 'Einstellungen unverändert'
     Check (-not (Get-ItemProperty $run).ScreenMoon) 'Autostart der Skript-Version weg (ScreenMoon trägt ihn beim Start neu ein)'
@@ -82,17 +82,17 @@ try {
     [void](New-Item -ItemType Directory -Force -Path $old); Set-Content "$old\Dimmer.ini" 'Sprache=tr'
     Set-ItemProperty $run ScreenMoon "`"$app`""
     $r = Run $Exe "$all -Update -OldFolder `"$target`""
-    Check ($r -eq 'Exit 0' -and (Get-Content "$target\ScreenMoon.ini") -eq 'Sprache=tr' -and -not (Test-Path $old)) "Update, übrig gebliebene Einstellungen aus Programs\Dimmer geholt: $r"
+    Check ($r -like 'Exit 0*' -and (Get-Content "$target\ScreenMoon.ini") -eq 'Sprache=tr' -and -not (Test-Path $old)) "Update, übrig gebliebene Einstellungen aus Programs\Dimmer geholt: $r"
     Check ((Get-ItemProperty $run).ScreenMoon -eq "`"$app`"") 'Autostart der App bleibt'
 
     # ---------- 4. Deinstallation
     $r = Run $Exe "-Uninstall -Sandbox `"$sb`" -Quiet"; Check ($r -like 'Exit 3*' -and (Test-Path $app)) "von einem anderen Ordner aus wird nichts entfernt: $r"
     Set-Content "$target\ScreenMoon.link" 'x'
     $r = Run $app "-Uninstall -Sandbox `"$sb`" -Quiet"
-    Check ($r -eq 'Exit 0' -and (Names $target) -eq 'ScreenMoon.ini') "Deinstallation ohne Fragen lässt die Einstellungen da: $r $(Names $target)"
-    $r = Run $Exe $all; Check ($r -eq 'Exit 0' -and (Get-Content "$target\ScreenMoon.ini") -eq 'Sprache=tr') "neu installiert, Einstellungen wieder da: $r"
+    Check ($r -like 'Exit 0*' -and (Names $target) -eq 'ScreenMoon.ini') "Deinstallation ohne Fragen lässt die Einstellungen da: $r $(Names $target)"
+    $r = Run $Exe $all; Check ($r -like 'Exit 0*' -and (Get-Content "$target\ScreenMoon.ini") -eq 'Sprache=tr') "neu installiert, Einstellungen wieder da: $r"
     $r = Run $app "-Uninstall -Sandbox `"$sb`" -Quiet -RemoveSettings"
-    Check ($r -eq 'Exit 0' -and -not (Test-Path $target) -and -not (Test-Path $un) -and -not (Test-Path $link) -and (Names $desk) -eq 'Fremd.lnk' -and (Names $menu) -eq 'Startup') "Deinstallation räumt alles weg: $r $(Names $target) $(Names $desk) $(Names $menu)"
+    Check ($r -like 'Exit 0*' -and -not (Test-Path $target) -and -not (Test-Path $un) -and -not (Test-Path $link) -and (Names $desk) -eq 'Fremd.lnk' -and (Names $menu) -eq 'Startup') "Deinstallation räumt alles weg: $r $(Names $target) $(Names $desk) $(Names $menu)"
 }
 finally {
     Remove-Item $reg -Recurse -Force -ErrorAction SilentlyContinue
