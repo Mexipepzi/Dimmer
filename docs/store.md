@@ -6,6 +6,7 @@ What is different from the version on GitHub:
 
 - No setup and no update check, the Store installs and updates. The setting only covers the list of community presets.
 - No help for true stretch, because it needs administrator rights, which the Store does not allow.
+- Needs Windows 10 version 1809 instead of 1803, Partner Center does not accept packages for older versions.
 - *Start with Windows* is off until the user turns it on.
 - Settings are stored in the folder of the package. On the first start, the settings of an installed version from GitHub are copied.
 

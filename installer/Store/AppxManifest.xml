@@ -13,8 +13,8 @@
     <Logo>Assets\StoreLogo.png</Logo>
   </Properties>
   <Dependencies>
-    <!-- Windows 10 1803: ab da ist .NET Framework 4.7.2 dabei -->
-    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.17134.0" MaxVersionTested="10.0.26100.0" />
+    <!-- Windows 10 1809: Pakete für ältere Versionen nimmt das Partner Center nicht an -->
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.17763.0" MaxVersionTested="10.0.26100.0" />
   </Dependencies>
   <Resources>
     <Resource Language="en-US" />
