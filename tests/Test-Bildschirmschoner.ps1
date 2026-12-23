@@ -48,7 +48,7 @@ foreach($case in @('bild',"$tmp\bild.png"),@('video',"$here\video-test.mp4"),@('
   $a.Dispose();$b.Dispose();$form.Dispose()}
 
 # Passwortfrage in einem kleinen Fenster, mit echten Tastennachrichten
-Add-Type 'using System;using System.Runtime.InteropServices;public static class Msg{[DllImport("user32.dll")]public static extern bool PostMessage(IntPtr h,uint m,IntPtr w,IntPtr l);}'
+Add-Type 'using System;using System.Runtime.InteropServices;public static class Msg{[DllImport("user32.dll")]public static extern bool PostMessage(IntPtr h,uint m,IntPtr w,IntPtr l);[DllImport("user32.dll")]public static extern bool PrintWindow(IntPtr h,IntPtr dc,uint flags);}'
 function Key($h,$vk){[void][Msg]::PostMessage($h,0x100,[IntPtr]$vk,[IntPtr]1);[void][Msg]::PostMessage($h,0x101,[IntPtr]$vk,[IntPtr]0xC0000001L);Wait 150}
 $make=(T 'Password').GetMethod('Make',$f);$q=[Diagnostics.Stopwatch]::StartNew();$stored=$make.Invoke($null,@('abcd'));"Prüfwert: $($q.ElapsedMilliseconds) ms, Länge $($stored.Length)"
 foreach($pic in '',"$here\video-test.mp4"){
@@ -56,7 +56,8 @@ foreach($pic in '',"$here\video-test.mp4"){
   $bf=New 'BlackForm' @((New-Object Drawing.Rectangle 20,20,960,540),$s);$script:open=0
   $bf.Ask=[Action]{$bf.ShowPanel($stored,[Action]{$script:open++})};$bf.Show();$bf.Activate();Wait 1500
   $before=$bf.Asking;Key $bf.Handle 65;$panel=(T 'BlackForm').GetField('panel',$f).GetValue($bf);$box=$panel.Field.Box
-  $first=$box.Text;foreach($k in 66,67){Key $box.Handle $k};$typed=$box.Text;Key $box.Handle 13;$wrong=$script:open;if($pic){(Screenshot $bf 'passwort-video').Dispose()}else{Shot $bf 'passwort'}
+  $first=$box.Text;foreach($k in 66,67){Key $box.Handle $k};$typed=$box.Text;Key $box.Handle 13;$wrong=$script:open;$b=New-Object Drawing.Bitmap $bf.Width,$bf.Height;$g=[Drawing.Graphics]::FromImage($b);$dc=$g.GetHdc();[void][Msg]::PrintWindow($bf.Handle,$dc,2);$g.ReleaseHdc($dc);$g.Dispose()      # so, wie Windows es zeigt, auch verdeckt
+  $b.Save("$out\passwort$(if($pic){'-video'}).png");$b.Dispose()
   foreach($k in 65,66,67,68){Key $box.Handle $k};Key $box.Handle 13;$right=$script:open;Key $box.Handle 27
   "Passwortfrage $(if($pic){'über Video'}else{'über Uhren'}) : vorher $before, erste Taste '$first', getippt '$typed', falsch öffnet $wrong, richtig öffnet $right, nach Esc sichtbar $($bf.Asking)"
   if(-not $pic){(T 'BlackScreen').GetField('Raise',$f).GetValue($null).Invoke($bf.Handle);(T 'BlackScreen').GetField('Nudge',$f).GetValue($null).Invoke();'Nach vorn holen: Aufrufe ok'}
