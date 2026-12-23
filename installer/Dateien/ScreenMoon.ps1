@@ -152,7 +152,43 @@ static class Lang
     }
 
     // je 6 Zeilen: Deutsch, Englisch, Französisch, Spanisch, Türkisch, Polnisch
-    const string Table = @"PASSWORT
+    const string Table = @"Gestaltung einfügen
+Paste a design
+Coller un design
+Pegar diseño
+Tasarım yapıştır
+Wklej wygląd
+FÜGE OBEN DEN CODE EIN, DEN DU BEKOMMEN HAST. ER BEGINNT MIT SMS1.
+PASTE THE CODE YOU WERE GIVEN ABOVE. IT STARTS WITH SMS1.
+COLLEZ CI-DESSUS LE CODE REÇU. IL COMMENCE PAR SMS1.
+PEGA ARRIBA EL CÓDIGO QUE TE HAN DADO. EMPIEZA POR SMS1.
+SANA VERİLEN KODU YUKARIYA YAPIŞTIR. SMS1 İLE BAŞLAR.
+WKLEJ POWYŻEJ OTRZYMANY KOD. ZACZYNA SIĘ OD SMS1.
+ERSETZT DEINE GESTALTUNG. STRG + Z HOLT SIE ZURÜCK.
+REPLACES YOUR DESIGN. CTRL + Z BRINGS IT BACK.
+REMPLACE VOTRE DESIGN. CTRL + Z LE RÉTABLIT.
+SUSTITUYE TU DISEÑO. CTRL + Z LO RECUPERA.
+TASARIMININ YERİNE GEÇER. CTRL + Z GERİ GETİRİR.
+ZASTĄPI TWÓJ WYGLĄD. CTRL + Z GO PRZYWRÓCI.
+CODE KOPIERT. DEIN BILD ODER VIDEO IST NICHT DABEI.
+CODE COPIED. YOUR PICTURE OR VIDEO IS NOT INCLUDED.
+CODE COPIÉ. TON IMAGE OU TA VIDÉO N'Y EST PAS.
+CÓDIGO COPIADO. TU IMAGEN O VÍDEO NO VA INCLUIDO.
+KOD KOPYALANDI. RESMİN VEYA VİDEON DAHİL DEĞİL.
+KOD SKOPIOWANY. OBRAZU ANI WIDEO W NIM NIE MA.
+CODE KOPIERT. WER IHN BEKOMMT, SIEHT AUCH DEINE ORTE.
+CODE COPIED. WHOEVER GETS IT ALSO SEES YOUR PLACES.
+CODE COPIÉ. QUI LE REÇOIT VOIT AUSSI TES LIEUX.
+CÓDIGO COPIADO. QUIEN LO RECIBA VERÁ TUS LUGARES.
+KOD KOPYALANDI. ALAN KİŞİ YERLERİNİ DE GÖRÜR.
+KOD SKOPIOWANY. ODBIORCA ZOBACZY TEŻ TWOJE MIEJSCA.
+CODE KOPIERT. DEINE ORTE SIND DABEI, BILD ODER VIDEO NICHT.
+CODE COPIED. INCLUDES YOUR PLACES, NOT PICTURE OR VIDEO.
+CODE COPIÉ. AVEC TES LIEUX, SANS IMAGE NI VIDÉO.
+CÓDIGO COPIADO. CON TUS LUGARES, SIN IMAGEN NI VÍDEO.
+KOD KOPYALANDI. YERLERİN VAR, RESİM VEYA VİDEO YOK.
+KOD SKOPIOWANY. SĄ TWOJE MIEJSCA, NIE MA OBRAZU ANI WIDEO.
+PASSWORT
 PASSWORD
 MOT DE PASSE
 CONTRASEÑA
@@ -8709,7 +8745,7 @@ class Preset
     }
 
     // keine Steuerzeichen, Zeilenumbrüche oder unsichtbaren Zeichen, die etwas anderes vortäuschen als dasteht
-    static bool Printable(string s)
+    internal static bool Printable(string s)
     {
         foreach (char c in s)
             switch (char.GetUnicodeCategory(c))
@@ -8766,7 +8802,7 @@ static class PresetCode
     // auch die Zeichen, aus denen Chatprogramme sonst Fett- oder Schrägschrift machen
     static string Escape(string s) { return Uri.EscapeDataString(s).Replace("_", "%5F").Replace("*", "%2A").Replace("~", "%7E"); }
 
-    static string Sum(string s)
+    internal static string Sum(string s)
     {
         using (var sha = System.Security.Cryptography.SHA256.Create())
             return BitConverter.ToString(sha.ComputeHash(Encoding.UTF8.GetBytes(s)), 0, 2).Replace("-", "");
@@ -11025,6 +11061,121 @@ class GalleryForm : TermForm
     }
 }
 
+// Gestaltung als Text zum Weitergeben: SMS1;gepackter Text der Scene;Prüfsumme
+// Codes kommen von Fremden. Sie werden nur als Daten gelesen. Ein Dateipfad steht nie darin und wird nie übernommen:
+// Er verrät den Benutzernamen, und ein fremder könnte auf einen anderen Rechner zeigen.
+static class SceneCode
+{
+    const int Version = 1, MaxLength = 8000, MaxText = 32768;
+
+    public static string Write(Scene scene)
+    {
+        byte[] raw = Encoding.UTF8.GetBytes(Shareable(scene).Text);
+        using (var packed = new MemoryStream())
+        {
+            using (var z = new System.IO.Compression.DeflateStream(packed, System.IO.Compression.CompressionMode.Compress, true)) z.Write(raw, 0, raw.Length);
+            // ohne Zeichen, aus denen Chatprogramme Fett- oder Schrägschrift machen
+            string body = "SMS" + Version + ";" + Convert.ToBase64String(packed.ToArray()).TrimEnd('=').Replace('+', '-').Replace('/', '.');
+            return body + ";" + PresetCode.Sum(body);
+        }
+    }
+
+    static Scene Shareable(Scene scene)
+    {
+        var s = scene.Clone();
+        s.File = "";
+        if (s.Kind == Scene.Picture) s.Kind = Scene.Plain;
+        return s;
+    }
+
+    // Findet den Code auch in einer kopierten Nachricht. Bei null steht in problem, woran es liegt.
+    public static Scene Read(string text, out string problem)
+    {
+        problem = "KEIN GÜLTIGER CODE.";
+        if (text == null || text.Length > 2 * MaxLength) return null;
+        var m = System.Text.RegularExpressions.Regex.Match(text, "(?<![A-Za-z0-9])SMS([0-9]{1,4});([0-9A-Za-z.-]*)(;([0-9A-F]{4})(?![0-9A-Za-z]))?", System.Text.RegularExpressions.RegexOptions.CultureInvariant);
+        if (!m.Success || m.Length > MaxLength) return null;
+        if (m.Groups[1].Value != Version.ToString()) { problem = "DIESER CODE BRAUCHT EINE NEUERE VERSION VON SCREENMOON."; return null; }
+        problem = "DER CODE IST UNVOLLSTÄNDIG ODER VERÄNDERT.";
+        string data = m.Groups[2].Value;
+        if (!m.Groups[3].Success || m.Groups[4].Value != PresetCode.Sum("SMS" + Version + ";" + data)) return null;
+        string plain;
+        try { plain = Unpack(Convert.FromBase64String(data.Replace('-', '+').Replace('.', '/') + new string('=', (4 - data.Length % 4) % 4))); }
+        catch (Exception) { return null; }
+        if (plain == null || plain.Split('\n')[0].Split('|').Length != 5) return null;
+        var s = Scene.Parse(plain);
+        if (s.Items.Count != plain.Split('\n').Length - 1) return null;        // unlesbare oder zu viele Elemente
+        foreach (var i in s.Items) if (i.Place != null && !Harmless(i.Place)) return null;
+        problem = "";
+        return Shareable(s);
+    }
+
+    // null = zu groß: ein kurzer Code kann sonst zu riesigem Text werden
+    static string Unpack(byte[] packed)
+    {
+        using (var z = new System.IO.Compression.DeflateStream(new MemoryStream(packed), System.IO.Compression.CompressionMode.Decompress))
+        {
+            var raw = new byte[MaxText + 1];
+            int n = 0, got;
+            while (n < raw.Length && (got = z.Read(raw, n, raw.Length - n)) > 0) n += got;
+            return n > MaxText ? null : Encoding.UTF8.GetString(raw, 0, n);
+        }
+    }
+
+    static bool Harmless(Place p)
+    {
+        return p.Name.Length <= 80 && Preset.Printable(p.Name) && System.Text.RegularExpressions.Regex.IsMatch(p.Zone, @"\A[A-Za-z0-9_+/-]{0,64}\z");
+    }
+}
+
+// Code eines anderen einfügen: erst ansehen, dann übernehmen
+class SceneCodeForm : TermForm
+{
+    readonly TermField field;
+    readonly Stage view;
+    readonly Label state;
+    readonly TermButton ok;
+    public Scene Value;
+
+    public SceneCodeForm(string start) : base("Gestaltung einfügen", 560, 456)
+    {
+        ShowInTaskbar = false;
+        StartPosition = FormStartPosition.CenterParent;
+        Controls.Add(Theme.MakeLabel("CODE", Theme.Fg, 24, 54));
+        field = new TermField("", 84, 48, 452, 28);
+        field.Box.MaxLength = 16000;
+        field.Box.AccessibleName = Lang.T("CODE");
+        field.Box.TextChanged += (s, e) => Check();
+        Controls.Add(field);
+        state = Theme.MakeLabel("", Theme.Muted, 24, 86);
+        Controls.Add(state);
+        view = new Stage(new Scene(), false) { Location = new Point(24, 112), Size = new Size(512, 288), Framed = true };
+        Controls.Add(view);
+        var cancel = new TermButton("ABBRECHEN", 276, 412, 126, 28);
+        cancel.DialogResult = DialogResult.Cancel;
+        ok = new TermButton("ÜBERNEHMEN", 410, 412, 126, 28);
+        ok.Primary = true;
+        ok.Click += (s, e) => { if (Value != null) DialogResult = DialogResult.OK; };
+        Controls.Add(cancel);
+        Controls.Add(ok);
+        AcceptButton = ok;
+        CancelButton = cancel;
+        ActiveControl = field.Box;
+        field.Box.Text = start;
+        Check();
+        Finish();
+    }
+
+    void Check()
+    {
+        string problem = "";
+        Value = field.Box.Text.Trim().Length == 0 ? null : SceneCode.Read(field.Box.Text, out problem);
+        ok.Enabled = Value != null;
+        state.Text = Lang.T(Value != null ? "ERSETZT DEINE GESTALTUNG. STRG + Z HOLT SIE ZURÜCK." : problem.Length > 0 ? problem : "FÜGE OBEN DEN CODE EIN, DEN DU BEKOMMEN HAST. ER BEGINNT MIT SMS1.");
+        view.Scene = Value ?? new Scene();
+    }
+}
+
 // Bildschirmschoner gestalten: links die Vorschau zum Anfassen, rechts die Werte des Gewählten
 class SceneForm : TermForm
 {
@@ -11112,6 +11263,12 @@ class SceneForm : TermForm
         var test = new TermButton("IM VOLLBILD TESTEN", 182, bottom, 190, 28);
         test.Click += (s, e) => { if (Test != null) Test(stage.Scene.Clone()); };
         Controls.Add(test);
+        var share = new TermButton("TEILEN", 380, bottom, 116, 28);
+        share.Click += (s, e) => Share();
+        Controls.Add(share);
+        var paste = new TermButton("CODE EINFÜGEN", 504, bottom, 150, 28);
+        paste.Click += (s, e) => Paste();
+        Controls.Add(paste);
         int right = left + Side + 48;
         var cancel = new TermButton("ABBRECHEN", right - 260, bottom, 126, 28);
         cancel.DialogResult = DialogResult.Cancel;
@@ -11369,6 +11526,34 @@ class SceneForm : TermForm
         marks.Add(stage.Scene.Text);
         if (marks.Count > 200) marks.RemoveAt(0);
         undo.Enabled = true;
+    }
+
+    void Share()
+    {
+        var s = stage.Scene;
+        bool picture = s.Kind == Scene.Picture, places = s.Items.Exists(i => i.Place != null);
+        try
+        {
+            Clipboard.SetDataObject(SceneCode.Write(s), true, 5, 100);
+            hint.Text = Lang.T(picture && places ? "CODE KOPIERT. DEINE ORTE SIND DABEI, BILD ODER VIDEO NICHT." : picture ? "CODE KOPIERT. DEIN BILD ODER VIDEO IST NICHT DABEI."
+                : places ? "CODE KOPIERT. WER IHN BEKOMMT, SIEHT AUCH DEINE ORTE." : "CODE KOPIERT. FÜG IHN MIT STRG + V IN EINE NACHRICHT EIN.");
+        }
+        catch (Exception) { hint.Text = Lang.T("KOPIEREN GING NICHT. BITTE NOCH EINMAL VERSUCHEN."); }
+    }
+
+    void Paste()
+    {
+        string start = "", problem;
+        try { start = Clipboard.GetText(); } catch (Exception) { }
+        if (SceneCode.Read(start, out problem) == null) start = "";        // steht schon ein Code in der Zwischenablage?
+        using (var d = new SceneCodeForm(start))
+        {
+            if (d.ShowDialog(this) != DialogResult.OK) return;
+            Mark("code" + marks.Count);
+            stage.Selected = -1;
+            stage.Scene = d.Value;
+            ShowSelected();
+        }
     }
 
     void Undo()

@@ -26,6 +26,7 @@ All features listed here are included in the [latest version](../../releases/lat
 - Design it with the mouse: drag clocks and weather anywhere in the preview, pull a corner to resize, everything snaps into place, undo with Ctrl + Z
 - Background: a color, your own picture or video, a starry sky or digital rain
 - Six templates to start from
+- Share your design as a short code and paste the codes of others. The code contains the places you chose, but never your password or your picture or video
 - Start it with the black screen key or automatically after some minutes without input
 - More than one monitor: the other screens show the same, only the background, black or their own design
 - Optional password of your own to end the screensaver. ScreenMoon stores only a salted hash. If you forget it, lock Windows and sign in. This keeps curious people out, but it does not replace the Windows lock (Win + L)
