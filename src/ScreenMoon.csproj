@@ -18,6 +18,8 @@
     <!-- Alles in einer einzigen .exe, und derselbe Quelltext ergibt immer dieselbe Datei. -->
     <DebugType>none</DebugType>
     <Deterministic>true</Deterministic>
+    <!-- sonst steht hinter der Produktversion die Commit-Nummer, SignPath will sie überall gleich -->
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <GenerateSupportedRuntime>false</GenerateSupportedRuntime>
     <AutoGenerateBindingRedirects>false</AutoGenerateBindingRedirects>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>

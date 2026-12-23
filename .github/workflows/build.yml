@@ -34,7 +34,7 @@ jobs:
           if ($LASTEXITCODE) { exit 1 }
           $info = (Get-Item build/ScreenMoon.exe).VersionInfo
           $version = ([xml](Get-Content src/ScreenMoon.csproj -Raw)).Project.PropertyGroup.Version
-          if ($info.ProductName -ne 'ScreenMoon' -or $info.FileVersion -ne "$version.0") { throw "Dateieigenschaften: $($info.ProductName) $($info.FileVersion)" }
+          if ($info.ProductName -ne 'ScreenMoon' -or $info.FileVersion -ne "$version.0" -or $info.ProductVersion -ne $version) { throw "Dateieigenschaften: $($info.ProductName) $($info.FileVersion) $($info.ProductVersion)" }
           "version=$version" >> $env:GITHUB_OUTPUT
 
       - name: Upload unsigned program
