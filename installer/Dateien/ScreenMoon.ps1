@@ -5846,6 +5846,12 @@ class BlackScreen
     internal static Action<IntPtr> Focus = h => SetForegroundWindow(h);
     internal static Action<bool> KeepAwake = on => SetThreadExecutionState(on ? 0x80000003u : 0x80000000u);     // PC und Bildschirm an lassen
 
+    // Kurz nach der letzten Eingabe lässt Windows kein anderes Programm nach vorn, Tasten landeten dann im Programm dahinter.
+    // Eine Mausbewegung um 0 Punkte zählt als eigene Eingabe und hebt das auf.
+    [DllImport("user32.dll")] static extern void mouse_event(uint flags, int dx, int dy, uint data, UIntPtr extra);
+    internal static Action Nudge = () => mouse_event(1, 0, 0, 0, UIntPtr.Zero);
+    int nudges;                         // nur ein paar Mal, sonst ginge der PC nie schlafen
+
     readonly List<BlackForm> forms = new List<BlackForm>();
     readonly System.Windows.Forms.Timer guard = new System.Windows.Forms.Timer(), hint = new System.Windows.Forms.Timer(), last = new System.Windows.Forms.Timer();
     readonly IntPtr before = Foreground();
@@ -5936,7 +5942,10 @@ class BlackScreen
         var now = Foreground();
         bool ours = false;
         foreach (var f in forms) { f.BringToFront(); if (f.Handle == now) ours = true; }
-        if (!ours) { Focus(forms[0].Handle); forms[0].Activate(); }
+        if (ours) return;
+        Focus(forms[0].Handle);
+        if (Foreground() != forms[0].Handle && nudges++ < 5) { Nudge(); Focus(forms[0].Handle); }
+        forms[0].Activate();
     }
 
     // Die Fenster bleiben noch einen Moment stehen und fangen einen Doppelklick oder zweiten Tastendruck ab
