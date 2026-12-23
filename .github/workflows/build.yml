@@ -131,6 +131,28 @@ jobs:
           path: tests/bilder
           if-no-files-found: ignore
 
+  # Fassung für den Microsoft Store: das Artefakt ScreenMoon-Store wird im Partner Center hochgeladen (siehe docs/store.md)
+  store:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build
+        shell: pwsh
+        run: dotnet build src -c Release -p:Store=true -o build-store; if ($LASTEXITCODE) { exit 1 }
+      - name: Pack
+        shell: pwsh
+        run: ./installer/Store/Pack-Store.ps1 -Exe build-store/ScreenMoon.exe -Out dist-store
+      - name: Test package
+        shell: powershell
+        run: ./tests/Test-Store.ps1 -Exe build-store/ScreenMoon.exe -Out dist-store/test
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: ScreenMoon-Store
+          path: dist-store
+          if-no-files-found: ignore
+
   draft:
     if: inputs.release
     needs: [build, windows]

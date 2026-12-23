@@ -30,7 +30,14 @@ namespace ScreenMoon
 public static class Program
 {
     public static readonly string Version = typeof(Program).Assembly.GetName().Version.ToString(3);      // steht in ScreenMoon.csproj
-    internal static string BaseDir;
+    internal static string BaseDir;     // hier liegen Einstellungen und Merkdateien
+    // Fassung für den Microsoft Store (dotnet build -p:Store=true): Updates und Deinstallation macht der Store,
+    // und alles, was Adminrechte braucht, ist dort nicht erlaubt und fehlt deshalb.
+#if STORE
+    public static readonly bool Store = true;
+#else
+    public static readonly bool Store = false;
+#endif
     internal static string AutostartCommand { get { return "\"" + Application.ExecutablePath + "\""; } }
 
     public static void Run(string baseDir)
@@ -3879,6 +3886,18 @@ IGNORUJ OSZCZĘDZANIE ENERGII
 , ahorro de energía
 , enerji tasarrufu
 , oszczędzanie energii
+NACH NEUEN PRESETS SUCHEN
+CHECK FOR NEW PRESETS
+CHERCHER DE NOUVEAUX PRÉRÉGLAGES
+BUSCAR PREAJUSTES NUEVOS
+YENİ ÖN AYARLARI DENETLE
+SZUKAJ NOWYCH PRESETÓW
+REGELN / MELDEN
+RULES / REPORT
+RÈGLES / SIGNALER
+NORMAS / DENUNCIAR
+KURALLAR / BİLDİR
+ZASADY / ZGŁOŚ
 NACH UPDATES SUCHEN
 CHECK FOR UPDATES
 CHERCHER DES MISES À JOUR
@@ -4302,7 +4321,7 @@ class Settings
     public int IntervalMs = 400;
     // Dimmen an/aus = AltGr+F8, heller = AltGr+F9, dunkler = AltGr+F7, Auflösung = AltGr+F10, Farben = AltGr+F11
     public Hotkey[] Keys = { new Hotkey(3, 0x77), new Hotkey(3, 0x78), new Hotkey(3, 0x76), new Hotkey(3, 0x79), new Hotkey(3, 0x7A), new Hotkey(3, 0x75), new Hotkey(3, 0x74) };
-    public bool Autostart = true;
+    public bool Autostart = !Program.Store;      // aus dem Store nur, wenn der Nutzer es selbst einschaltet
     public string Language = "de";
     public bool IgnoreSaver = false;    // auch im Energiesparmodus von selbst dimmen
     public bool FirstRun;               // es gab noch keine ScreenMoon.ini, wird nicht gespeichert
@@ -4710,6 +4729,55 @@ static class Win
     }
 }
 
+#if STORE
+// Im Store-Paket trägt Windows den Autostart ein (windows.startupTask im Manifest). Hat ihn der Nutzer im
+// Task-Manager ausgeschaltet, bleibt er aus.
+static class Autostart
+{
+    const string TaskId = "ScreenMoonStartup";      // wie in installer/Store/AppxManifest.xml
+    static readonly object gate = new object();
+    static bool wanted;
+
+    public static void Set(bool on)
+    {
+        wanted = on;
+        ThreadPool.QueueUserWorkItem(delegate
+        {
+            lock (gate)
+                try
+                {
+                    var task = WindowsRuntimeSystemExtensions.AsTask(Windows.ApplicationModel.StartupTask.GetAsync(TaskId)).Result;
+                    if (!wanted) task.Disable();
+                    else if (task.State == Windows.ApplicationModel.StartupTaskState.Disabled) WindowsRuntimeSystemExtensions.AsTask(task.RequestEnableAsync()).Wait();
+                }
+                catch (Exception) { }       // ohne Paket gestartet
+        });
+    }
+}
+
+// Der Programmordner ist im Store-Paket schreibgeschützt, die Daten liegen im Ordner des Pakets
+static class StoreData
+{
+    [DllImport("kernel32.dll", CharSet = CharSet.Unicode)] static extern int GetCurrentPackageFamilyName(ref int length, StringBuilder name);
+
+    public static string Folder()
+    {
+        string local = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+        int length = 256;
+        var name = new StringBuilder(length);
+        string folder = GetCurrentPackageFamilyName(ref length, name) == 0
+            ? Path.Combine(local, "Packages", name.ToString(), "LocalState") : Path.Combine(local, "ScreenMoon-Store");
+        Directory.CreateDirectory(folder);
+
+        // Wer von der Fassung von GitHub kommt, behält seine Einstellungen. Die dortige bleibt, wie sie ist.
+        string goal = Path.Combine(folder, "ScreenMoon.ini"), old = Path.Combine(local, @"Programs\ScreenMoon\ScreenMoon.ini");
+        try { if (!File.Exists(goal) && File.Exists(old)) File.Copy(old, goal); }
+        catch (IOException) { }
+        catch (UnauthorizedAccessException) { }
+        return folder;
+    }
+}
+#else
 static class Autostart
 {
     const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
@@ -4727,6 +4795,7 @@ static class Autostart
         catch { }
     }
 }
+#endif
 
 static class Brightness
 {
@@ -7905,7 +7974,7 @@ class WelcomeForm : TermForm
             "FENSTER AUS DEINER LISTE VORNE IST.",
             "",
             Lang.T("STANDARD: {0}, GEDIMMT AUF {1} %,", string.Join(", ", s.Entries.ConvertAll(e => e.Text).ToArray()), s.DimLevel),
-            "STARTET MIT WINDOWS."
+            Program.Store ? "" : "STARTET MIT WINDOWS."
         };
         for (int i = 0; i < lines.Length; i++) if (lines[i].Length > 0) Controls.Add(Theme.MakeLabel(lines[i], Theme.Muted, 204, 78 + i * 18));
 
@@ -8500,7 +8569,9 @@ static class ScreenDevices
     // austauschbar für Tests
     internal static Func<List<Device>> List = ListReal;
     internal static Func<List<KeyValuePair<string, int[]>>> Paths = PathsReal;
+#if !STORE
     internal static Func<List<string>, bool, string, Process> Change = ChangeReal;
+#endif
 
     static List<Device> ListReal()
     {
@@ -8569,6 +8640,7 @@ static class ScreenDevices
         return null;
     }
 
+#if !STORE
     // Der Helfer mit Adminrechten. Beim Deaktivieren wartet er auf die Antwort in der Datei: "1" = behalten.
     // Kommt keine, etwa weil ScreenMoon abgestürzt oder nichts mehr zu sehen ist, schaltet er selbst alles wieder ein.
     internal static string Script(List<string> ids, bool on, string answer)
@@ -8599,7 +8671,10 @@ static class ScreenDevices
         start.WorkingDirectory = Environment.SystemDirectory;
         return Process.Start(start);
     }
+#endif
 }
+
+#if !STORE
 
 // Bildschirme deaktivieren und wieder aktivieren. Nach dem Deaktivieren fragt das Fenster, ob noch alles zu sehen ist.
 class ScreensForm : TermForm
@@ -8818,6 +8893,8 @@ class ScreensForm : TermForm
     protected override void Dispose(bool disposing) { if (disposing) timer.Dispose(); base.Dispose(disposing); }
 }
 
+#endif
+
 // ================================================================ Auflösung wählen: Suche und Übersicht
 class ModeForm : TermForm
 {
@@ -9002,6 +9079,7 @@ static class PresetCode
 static class Community
 {
     internal static string Address = "https://raw.githubusercontent.com/Mexipepzi/ScreenMoon/main/presets/community.json";
+    public const string RulesPage = "https://mexipepzi.github.io/ScreenMoon/community.html";
     const int MaxBytes = 512 * 1024, MaxItems = 1000;
 
     public static event Action Changed;             // kommt aus dem Hintergrund-Thread
@@ -9223,9 +9301,9 @@ In der *Intel Graphics Software* unter Display den Modus *GPU Scaling* und die M
         new GameTopic("VALORANT", "valo riot true stretch stretched", "1280x960 1440x1080 1680x1050 1920x1440", "# VALORANT" + Pros +
             "Die meisten spielen *normal*: 68 % nutzen 1920 x 1080. Wer streckt, nimmt am häufigsten *1280 x 960*, danach *1440 x 1080*." + Setup + Full +
             "4. Stell unter Video, Allgemein die Option *Aspect Ratio Method* auf *Fill*.\nSo werden Fadenkreuz, Anzeigen und Waffe breiter. Das Sichtfeld bleibt bei 103 Grad.\n" +
-            "\n# True Stretch\nSo nennen Spieler einen Trick, bei dem auch die Gegner breiter werden. Er steht in Anleitungen von Spielern, nicht bei Riot:\n" +
+            (Program.Store ? "" : "\n# True Stretch\nSo nennen Spieler einen Trick, bei dem auch die Gegner breiter werden. Er steht in Anleitungen von Spielern, nicht bei Riot:\n" +
             "1. Schließ Valorant und deaktivier hier unter AUFLÖSUNG bei *BILDSCHIRME FÜR TRUE STRETCH* alle Bildschirme.\n2. Starte Valorant in deiner normalen Auflösung und stell *Vollbild* und *Fill* ein.\n3. Drück die Taste erst, wenn du im Match bist. Vor dem nächsten Match drückst du sie wieder.\n" +
-            "*Achtung:* Ob das im aktuellen Patch noch klappt, konnten wir nicht prüfen. Einen ähnlichen Trick hat Riot in Patch 9.09 entfernt und *Exploit* genannt. Du nutzt es auf eigenes Risiko.\n" + Rules +
+            "*Achtung:* Ob das im aktuellen Patch noch klappt, konnten wir nicht prüfen. Einen ähnlichen Trick hat Riot in Patch 9.09 entfernt und *Exploit* genannt. Du nutzt es auf eigenes Risiko.\n") + Rules +
             "Riot führt 4:3 in der Liste der unterstützten Auflösungen, empfiehlt aber 16:9.\n" + Sources + "- support.riotgames.com\n- playvalorant.com (Patch 9.09)\n- prosettings.net\n- clip.dor.gg"),
 
         new GameTopic("COUNTER-STRIKE 2", "cs cs2 csgo counterstrike counter strike valve", "1280x960 1024x768 1440x1080 1280x1024 1680x1050", "# COUNTER-STRIKE 2" + Pros +
@@ -9465,7 +9543,7 @@ class PresetForm : TermForm
         remove.Click += (s, e) => RemoveOwn();
         share = new TermButton("TEILEN", 248, 540, 104, 26);
         share.Click += (s, e) => Share();
-        upload = new TermButton("HOCHLADEN", 360, 540, 104, 26);
+        upload = new TermButton("HOCHLADEN", 360, 540, 160, 26);
         upload.Click += (s, e) => Upload();
         var cancel = new TermButton("SCHLIESSEN", 546, 540, 114, 26);
         cancel.DialogResult = DialogResult.Cancel;
@@ -9526,7 +9604,10 @@ class PresetForm : TermForm
             options.Items.Add(new Entry(!real.Empty, (real.Empty ? m : real).Row + "   " + Lang.T(real.Empty ? "FEHLT" : real.Same(now) ? "JETZT" : "VERFÜGBAR")));
         }
         options.Selected = offered.Length == 0 ? -1 : Math.Max(0, Array.FindIndex(offered, m => !Resolutions.Match(all, m).Empty));
-        edit.Enabled = remove.Enabled = upload.Enabled = p != null && p.By.Length == 0;
+        edit.Enabled = remove.Enabled = p != null && p.By.Length == 0;
+        upload.Enabled = p != null;
+        upload.Text = Lang.T(p != null && p.By.Length > 0 ? "REGELN / MELDEN" : "HOCHLADEN");
+        upload.Invalidate();
         share.Enabled = p != null;
     }
 
@@ -9583,7 +9664,13 @@ class PresetForm : TermForm
     void Upload()
     {
         var p = Current as Preset;
-        if (p == null || p.By.Length > 0) return;
+        if (p == null) return;
+        if (p.By.Length > 0)        // von jemand anderem: Regeln der Community-Liste, dort lässt es sich auch melden
+        {
+            try { Process.Start(Community.RulesPage); }
+            catch (Exception) { state.Text = Lang.T("DER BROWSER LIESS SICH NICHT ÖFFNEN."); }
+            return;
+        }
         try { Process.Start(Community.UploadPage(p)); state.Text = Lang.T("WEITER IM BROWSER. GITHUB-KONTO NÖTIG, DEIN EINTRAG IST ÖFFENTLICH."); }
         catch (Exception) { state.Text = Lang.T("DER BROWSER LIESS SICH NICHT ÖFFNEN."); }
     }
@@ -11320,7 +11407,7 @@ class Part
         all[all.Count - 1].Name = () => "SPRACHE / LANGUAGE";
         add(6, "Autostart", "MIT WINDOWS STARTEN", s => on(s.Autostart), (a, b) => b.Autostart = a.Autostart);
         add(6, "EnergiesparmodusUeberschreiben", "ENERGIESPARMODUS ÜBERSCHREIBEN", s => on(s.IgnoreSaver), (a, b) => b.IgnoreSaver = a.IgnoreSaver);
-        add(6, "UpdatesPruefen", "NACH UPDATES SUCHEN", s => on(s.UpdateCheck), (a, b) => b.UpdateCheck = a.UpdateCheck);
+        add(6, "UpdatesPruefen", Updater.CheckLabel, s => on(s.UpdateCheck), (a, b) => b.UpdateCheck = a.UpdateCheck);
         add(6, "Animationen", "ANIMATIONEN", s => t(SettingsForm.MotionNames[s.Motion]), (a, b) => b.Motion = a.Motion);
         add(6, "StartanimationImmer", "STARTANIMATION", s => t(SettingsForm.IntroNames[s.IntroAlways ? 1 : 0]), (a, b) => b.IntroAlways = a.IntroAlways);
         string[] ini = { "Tastenkuerzel", "TasteHeller", "TasteDunkler", "TasteAufloesung", "TasteFarben", "TastePause", "TasteSchwarz" };
@@ -12793,7 +12880,10 @@ class SettingsForm : TermForm
     class ModeChoice { public string Id, Name; public List<ScreenMode> List; public ScreenMode Now, First; }
     List<ModeChoice> modeScreens;       // erst geladen, wenn der Reiter gebraucht wird: der Treiber lässt sich Zeit
     TermValue modeScreen;
-    TermButton modeFirst, modeSecond, presets, offScreens;
+    TermButton modeFirst, modeSecond, presets;
+#if !STORE
+    TermButton offScreens;
+#endif
     public Action BeforeScreensOff, AfterScreens;
     Label modeHint, noScreen;
 
@@ -12826,10 +12916,12 @@ class SettingsForm : TermForm
         presets = new TermButton("ÖFFNEN …", 466, 230, 246, 26);
         presets.Click += (s, e) => OpenPresets();
         p.Controls.Add(presets);
+#if !STORE
         p.Controls.Add(new TermLeader("BILDSCHIRME FÜR TRUE STRETCH", 0, 259, 460, 26));
         offScreens = new TermButton("ALLE AKTIV …", 466, 259, 246, 26);
         offScreens.Click += (s, e) => OpenScreens();
         p.Controls.Add(offScreens);
+#endif
         p.Controls.Add(Theme.MakeLabel("NUTZUNG AUF EIGENE GEFAHR. PRÜFE DIE REGELN DEINES SPIELS.", Theme.Muted, 0, 291));
         p.Controls.Add(Theme.MakeLabel("DIE MITWIRKENDEN VON SCREENMOON HAFTEN NICHT FÜR SPERREN ODER ANDERE FOLGEN.", Theme.Muted, 0, 309));
     }
@@ -12907,6 +12999,9 @@ class SettingsForm : TermForm
         }
     }
 
+#if STORE
+    void ShowScreensState() { }
+#else
     void ShowScreensState()
     {
         var all = ScreenDevices.List();
@@ -12927,6 +13022,7 @@ class SettingsForm : TermForm
         LoadModes();
         if (at < modeScreens.Count) modeScreen.Value = at;
     }
+#endif
 
     void OpenPresets()
     {
@@ -13051,7 +13147,7 @@ class SettingsForm : TermForm
         language.ValueChanged += (s, e) => { Collect(); DialogResult = DialogResult.Retry; };
         autostart = Choice(p, "MIT WINDOWS STARTEN", OffOn, S.Autostart ? 1 : 0, 0, 27, PW);
         ignoreSaver = Choice(p, "ENERGIESPARMODUS ÜBERSCHREIBEN", OffOn, S.IgnoreSaver ? 1 : 0, 0, 51, PW);
-        updates = Choice(p, "NACH UPDATES SUCHEN", OffOn, S.UpdateCheck ? 1 : 0, 0, 75, PW);
+        updates = Choice(p, Updater.CheckLabel, OffOn, S.UpdateCheck ? 1 : 0, 0, 75, PW);
         motion = Choice(p, "ANIMATIONEN", MotionNames, S.Motion, 0, 99, 346);
         intro = Choice(p, "STARTANIMATION", IntroNames, S.IntroAlways ? 1 : 0, 366, 99, 346);
         intro.Enabled = S.Motion == 0;
@@ -13370,7 +13466,7 @@ class SettingsForm : TermForm
         add("SPRACHE / LANGUAGE", Lang.Names[Math.Max(0, Array.IndexOf(Lang.Codes, a.Language))], Lang.Names[Math.Max(0, Array.IndexOf(Lang.Codes, b.Language))]);
         add(t("MIT WINDOWS STARTEN"), on(a.Autostart), on(b.Autostart));
         add(t("ENERGIESPARMODUS ÜBERSCHREIBEN"), on(a.IgnoreSaver), on(b.IgnoreSaver));
-        add(t("NACH UPDATES SUCHEN"), on(a.UpdateCheck), on(b.UpdateCheck));
+        add(t(Updater.CheckLabel), on(a.UpdateCheck), on(b.UpdateCheck));
         add(t("ANIMATIONEN"), t(MotionNames[a.Motion]), t(MotionNames[b.Motion]));
         add(t("STARTANIMATION"), t(IntroNames[a.IntroAlways ? 1 : 0]), t(IntroNames[b.IntroAlways ? 1 : 0]));
         string[] keys = { "DIMMEN AN / AUS", "HELLER", "DUNKLER", "AUFLÖSUNG", "FARBEN", "PAUSE", "BILDSCHIRM SCHWARZ" };
@@ -13628,6 +13724,8 @@ static class Updater
     const string Site = "https://github.com/" + Repo + "/";
     public const string LatestPage = Site + "releases/latest";
     const string TempPrefix = "ScreenMoon-Update-";
+    // Dieselbe Einstellung gilt auch für die Liste der Community-Presets. Im Store bleibt nur die übrig.
+    public static readonly string CheckLabel = Program.Store ? "NACH NEUEN PRESETS SUCHEN" : "NACH UPDATES SUCHEN";
     internal static string SetupArgs = "";      // für Tests: weitere Parameter fürs Setup
 
     // austauschbar für Tests
@@ -13743,6 +13841,9 @@ static class Updater
     // Das Setup wartet, bis sich ScreenMoon beendet hat, und startet danach die neue Version.
     internal static void Install(Release r)
     {
+#if STORE
+        throw new NotSupportedException();
+#else
         string safe = System.Text.RegularExpressions.Regex.Replace(r.Version, @"[^0-9A-Za-z.\-]", "");
         string dir = Path.Combine(Path.GetTempPath(), TempPrefix + safe);
         if (Directory.Exists(dir)) Directory.Delete(dir, true);
@@ -13760,6 +13861,7 @@ static class Updater
         start.UseShellExecute = false;
         start.WorkingDirectory = dir;
         Process.Start(start);
+#endif
     }
 
     static string Hash(string file)
@@ -14008,6 +14110,7 @@ class DimmerContext : ApplicationContext
         var open = new ToolStripMenuItem("", null, delegate { OpenSettings(); });
         menu.Items.Add(open);
         var updates = menu.Items.Add("", null, delegate { if (update != null) ShowUpdate(); else CheckUpdates(true); });
+        updates.Visible = !Program.Store;
         menu.Items.Add(new ToolStripSeparator());
         var quit = menu.Items.Add("", null, delegate { QuitByMenu(); });
         Action texts = delegate
@@ -14139,7 +14242,7 @@ class DimmerContext : ApplicationContext
     void AutoCheck()
     {
         if (!cleaned && updateForm == null) { cleaned = true; Updater.CleanUp(); }
-        if (settings.UpdateCheck && (DateTime.Now - lastCheck).TotalHours >= 20) CheckUpdates(false);
+        if (!Program.Store && settings.UpdateCheck && (DateTime.Now - lastCheck).TotalHours >= 20) CheckUpdates(false);
         if (settings.UpdateCheck) Community.Refresh();
     }
 
